@@ -9,15 +9,15 @@
 <meta name="description" content="Explore seven sky stories and search fifteen astronomy collections by question, instrument and wavelength.">
 <link rel="icon" href="atlas/assets/mark.svg">
 <title>Discover · VOID</title>
-<link rel="stylesheet" href="discover.css">
-<script src="discover.js" defer></script>
+<link rel="stylesheet" href="discover.css?v=find1">
+<script src="discover.js?v=find1" defer></script>
 <link rel="stylesheet" href="discover-m31.css"><link rel="stylesheet" href="discover-radio.css"><link rel="stylesheet" href="observation.css"><link rel="stylesheet" href="discover-tauri.css"><link rel="stylesheet" href="discover-spectrum.css"><link rel="stylesheet" href="discover-lens.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
 </head>
 <body>
 <header><a class="brand" href="index.html" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
 <a href="#collections" id="jump">Collections <span aria-hidden="true">↓</span></a></header>
 <main>
-<div class="lead"><h1>Discover</h1><p id="count" role="status">7 stories · 15 collections</p></div>
+<div class="lead"><h1>Discover</h1><p id="count" role="status">7 stories · 2 films · 15 collections</p></div>
 <div class="picked" id="picked-cliffs-webb" data-show="story-cliffs"><p>From the guide · Webb</p><h2>Cosmic Cliffs · NGC 3324</h2><p>ESA/Webb image weic2205a</p><div><a href="cliffs.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2205a/" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-cliffs-roman" data-show="story-cliffs"><p>From the guide · Roman</p><h2>Carina Nebula · Gum 31</h2><p>STScI image 01M8PNH1R695ME1QFH6XFKF164</p><div><a href="cliffs.html#star-100" data-start="">Open view →</a><a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-crab-hubble" data-show="story-crab"><p>From the guide · Hubble</p><h2>Crab Nebula · M1</h2><p>ESA/Webb comparison image weic2326d</p><div><a href="crab.html#hubble" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2326d/" rel="noreferrer">Source record ↗</a></div></div>
@@ -32,11 +32,11 @@
 <div class="picked" id="picked-wasp-39" data-show="story-wasp"><p>From the guide · NIRSpec</p><h2>WASP-39 b</h2><p>ESA/Webb weic2213b</p><div><a href="atmosphere.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2213b/" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-hl-tau" data-show="story-hl"><p>From the guide · ALMA</p><h2>HL Tauri · Taurus</h2><p>ESO image eso1436a</p><div><a href="tauri.html" data-start="">Open view →</a><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">Source record ↗</a></div></div>
 <div role="search" aria-label="Explore VOID" id="filters" hidden>
-<label class="search"><span class="reader">Search by question, mission, object or ID</span>
+<label class="search"><span class="reader">Search by film, scene, mission, object or ID</span>
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Try COSMOS or dust" enterkeyhint="search" spellcheck="false"></label>
+<input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Try Ringfall or M31" enterkeyhint="search" spellcheck="false"></label>
 <label class="select"><span class="reader">Wavelength</span><select id="band"><option value="">All bands</option><option>Radio</option><option>Millimetre</option><option>Infrared</option><option>Visible</option><option>Ultraviolet</option><option>X-ray</option><option>Gamma ray</option></select></label>
-<label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
+<label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Film</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
 <button type="button" id="clear">Clear</button>
 </div>
 <noscript><p>All entries are shown. Open a question for its details or use Find on Page to search.</p></noscript>
@@ -59,6 +59,17 @@
 <figcaption><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505">Close-up of the Einstein ring around galaxy NGC 6505</a> · ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li. Responsive crop · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption></figure></div>
 <p class="rights">Cropped Webb images of Cosmic Cliffs and the Crab · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></p>
 </section>
+<section id="cinema" aria-labelledby="cinema-label"><h2 id="cinema-label">Cinema <small>Choose a scene</small></h2><div class="cuts"><article class="cut" data-title="First Light webb wise infrared firstlight film films cinema movie movies scene scenes video">
+<a class="cut-main" href="index.html#top"><img src="cinema/horizon.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:40</small>
+<div><strong>First Light</strong><span>Illustrated dawn and three telescope images</span></div></a>
+<nav class="frames" aria-label="First Light chapters"><a data-keys="Dawn sunrise horizon sun" data-cue="index.html#film=00&amp;mute=0" href="scenes.html#dawn"><img src="cinema/thumbs/dawn.jpg" alt="" loading="lazy">Dawn<time datetime="PT0S">00:00</time></a><a data-keys="Cliffs cosmic carina nebula" data-cue="index.html#film=80&amp;mute=0" href="scenes.html#cliffs"><img src="cinema/thumbs/cliffs.jpg" alt="" loading="lazy">Cliffs<time datetime="PT8S">00:08</time></a><a data-keys="Crab nebula pulsar" data-cue="index.html#film=160&amp;mute=0" href="scenes.html#crab"><img src="cinema/thumbs/crab.jpg" alt="" loading="lazy">Crab<time datetime="PT16S">00:16</time></a><a data-keys="M31 andromeda galaxy" data-cue="index.html#film=240&amp;mute=0" href="scenes.html#andromeda"><img src="cinema/thumbs/andromeda.jpg" alt="" loading="lazy">M31<time datetime="PT24S">00:24</time></a></nav>
+<div class="cut-tail"><a href="read-film.html#first-light" aria-label="Read First Light">Read film</a><a href="scenes.html#dawn">Scene guide →</a></div>
+</article><article class="cut" data-title="Ringfall ring fall planet planetary film films cinema movie movies scene scenes video">
+<a class="cut-main" href="ringfall/index.html"><img src="ringfall/Ringfall-Poster.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:16</small>
+<div><strong>Ringfall</strong><span>An imagined flight through planetary rings</span></div></a>
+<nav class="frames" aria-label="Ringfall chapters"><a data-keys="Ice shard frozen" data-cue="ringfall/index.html#ice" href="ringfall/index.html#ice"><img src="ringfall/scene-ice.jpg" alt="" loading="lazy">Ice<time datetime="PT0S">00:00</time></a><a data-keys="Shadow dark silence" data-cue="ringfall/index.html#shadow" href="ringfall/index.html#shadow"><img src="ringfall/scene-shadow.jpg" alt="" loading="lazy">Shadow<time datetime="PT6S">00:06</time></a><a data-keys="Sunlight sunrise glow dawn sun" data-cue="ringfall/index.html#rf=9210.finished.0" href="ringfall/index.html#sun"><img src="ringfall/scene-sun.jpg" alt="" loading="lazy">Sunlight<time datetime="PT9S">00:09</time></a><a data-keys="Rings ring planet" data-cue="ringfall/index.html#rings" href="ringfall/index.html#rings"><img src="ringfall/scene-rings.jpg" alt="" loading="lazy">Rings<time datetime="PT12S">00:12</time></a></nav>
+<div class="cut-tail"><a href="read-film.html#ringfall" aria-label="Read Ringfall">Read film</a><a href="ringfall/flight.html">Scene guide →</a></div>
+</article></div></section>
 <section id="collections" aria-labelledby="collections-label">
 <h2 id="collections-label">Collections <small>Source links need internet</small></h2>
 <p id="cosmos">Where do the Webb and Roman footprints meet? <a id="open-map" href="footprints.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--sea);margin-right:10px">Explore the COSMOS map →</a></p>

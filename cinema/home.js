@@ -380,7 +380,7 @@
  const filmToken=/^#film=(\d{2,3})&mute=([01])$/;
  function parseVisit(value){
   const match=filmToken.exec(value||'');
-  if(!match||Number(match[1])<80||Number(match[1])>=320)return null;
+  if(!match||(match[1]!=='00'&&Number(match[1])<80)||Number(match[1])>=320)return null;
   return {at:Number(match[1])/10,muted:match[2]==='1'};
  }
  function remember(token,url){

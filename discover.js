@@ -8,6 +8,17 @@
     node, category: node.dataset.kind, bands: node.dataset.bands.split('|'),
     words: fold([node.dataset.search || node.textContent, node.dataset.bands, node.dataset.kind].join(' '))
   }));
+  const cinema = byId('cinema');
+  if(typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
+    const launch=cinema.querySelector('.cut-main');
+    launch.href='index.html#film=00&mute=0';
+    for(const a of cinema.querySelectorAll('[data-cue]'))a.href=a.dataset.cue;
+  }
+  const films = Array.from(cinema.querySelectorAll('.cut'),node => {
+    const title = fold(node.dataset.title);
+    const scenes = Array.from(node.querySelectorAll('[data-keys]'),a => ({a,words:fold(a.dataset.keys)}));
+    return {node,title,scenes,words:[title,...scenes.map(x=>x.words)].join(' ')};
+  });
   const entries = cards.filter(c => c.category !== 'Story');
   const chart = byId('comparison');
   const options = () => new URLSearchParams(location.hash.slice(1));
@@ -40,8 +51,22 @@
       if (category !== 'Story') node.open = !node.hidden && open.includes(node.dataset.key);
       if (!node.hidden) category === 'Story' ? stories++ : records++;
     }
+    let filmCount = 0;
+    for (const {node,title,scenes,words} of films) {
+      node.hidden=!!(picked || band.value || (kind.value && kind.value!=='Film') || !terms.every(t=>words.includes(t)));
+      if (!node.hidden) filmCount++;
+      const specific=terms.filter(t=>t.length>1 && !title.includes(t));
+      for(const {a,words:keys} of scenes) {
+        a.classList.toggle('match',specific.length>0 && specific.every(t=>keys.includes(t)));
+      }
+    }
+    cinema.hidden=!filmCount;
+    byId('empty').querySelector('p').textContent=kind.value==='Film'&&band.value
+      ?'Films combine different kinds of imagery. Choose All bands to see films.'
+      :'Try a shorter search or clear the filters to see everything.';
     byId('count').textContent = [
       stories && (stories === 1 ? '1 story' : stories + ' stories'),
+      filmCount && (filmCount === 1 ? '1 film' : filmCount + ' films'),
       records && (records === 1 ? '1 collection' : records + ' collections')
     ].filter(Boolean).join(' · ') || 'No matches';
     byId('stories').hidden = !stories;
@@ -49,7 +74,7 @@
     byId('cosmos').hidden = entries.slice(0,2).every(c => c.node.hidden);
     chart.hidden = entries.slice(0,2).some(c => c.node.hidden);
     chart.open = !chart.hidden && showChart;
-    byId('empty').hidden = !!(stories || records);
+    byId('empty').hidden = !!(stories || records || filmCount);
   }
   function restore() {
     const saved = options();
@@ -79,6 +104,15 @@
     const section = a.hash === '#top' ? document.querySelector('h1') : byId(a.hash.slice(1));
     section.tabIndex = -1; section.focus({preventScroll:true});
     (a.hash === '#top' ? document.body : section).scrollIntoView();
+  });
+  // A phone keyboard can cover all matches. Enter reveals the first result without opening it.
+  query.addEventListener('keydown',event=>{
+    if(event.key!=='Enter'||event.isComposing)return;
+    event.preventDefault();
+    const hits=cinema.querySelectorAll('.cut:not([hidden]) .match');
+    const row=(hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
+    row.focus({preventScroll:true});
+    row.scrollIntoView({block:'center'});
   });
   const dialog = byId('offline'), address = byId('address'), notice = byId('notice');
   document.addEventListener('click', event => {
