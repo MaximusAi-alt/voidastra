@@ -1,0 +1,65 @@
+.bar .light{color:var(--ice)}
+.light i{width:16px;height:14px;display:inline-block;background:linear-gradient(90deg,#8fbcff 15%,transparent 15% 28%,#a1e8d6 28% 43%,transparent 43% 57%,#f7d094 57% 72%,transparent 72% 85%,#f39176 85%);transform:skewX(-14deg)}
+@media(max-width:460px){
+ .bar{gap:2px 10px}
+ .bar nav{gap:2px 13px}
+}
+@media(max-width:375px){
+ .bar img{width:68px}
+ .bar nav{column-gap:10px}
+ .bar nav a span{display:none}
+ .light i{width:12px;height:12px}
+}
+
+/* Keep the existing photograph and a single link for the whole first plate. */
+.start{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;gap:10px;border-radius:2rem;background:#ffe1ac;color:#17120d;font:600 1rem/1.15 -apple-system,BlinkMacSystemFont,Arial,sans-serif;box-shadow:0 2px 15px #0004}
+.start svg{width:1.25em;height:1.25em;stroke-width:2}
+.enter:is(:hover,:focus-visible) .start{background:#fff8ea}
+.enter:focus-visible .start{box-shadow:inset 0 0 0 2px #fff}
+@container(max-width:385px){
+ .start{min-height:44px;padding:0 13px;gap:6px;font-size:.92rem}
+ #cosmic-cliffs .heading{column-gap:7px}
+}
+.bookmark,#resume,#forget{display:flex;align-items:center}
+.bookmark{border-radius:14px;background:#10232c;color:var(--ice);justify-content:space-between}
+.bookmark svg{flex:none;width:19px;height:19px}
+#resume{min-height:44px;gap:10px;flex:1;padding:5px 12px;font-size:1rem;line-height:1.25}
+#resume strong{margin-left:.16em;font-weight:550;color:var(--ink)}
+#resume svg:last-child{margin-left:auto}
+#forget{min-width:44px;min-height:44px;justify-content:center;color:#c6ced8;border-left:1px solid #cee9f22b}
+#resume:hover strong{text-decoration:underline;text-underline-offset:3px}
+#forget:hover{color:white}
+.mast:has(.bookmark:not([hidden])){align-items:center}
+.mast:has(.bookmark:not([hidden])) p{display:none}
+@media(max-width:1100px){
+ .mast:has(.bookmark:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr);padding-block:0;min-height:calc(clamp(2rem,9.75vw,4.5rem) + 28px)}
+ .mast:has(.bookmark:not([hidden])) h1,.bookmark{grid-area:1/1}
+ .mast:has(.bookmark:not([hidden])) h1{opacity:0;pointer-events:none}
+ .bookmark{position:relative}
+}
+@media(max-width:360px){
+ .mast:has(.bookmark:not([hidden])){min-height:calc(2rem + 22px)}
+ #resume{font-size:.89rem;gap:6px;padding-inline:8px}
+ .bookmark svg{width:17px;height:17px}
+}
+@media(forced-colors:active){.start,.bookmark{border:1px solid LinkText}}
+@media(min-width:821px) and (max-width:1100px) and (min-aspect-ratio:4/5){
+ .mast:has(.bookmark:not([hidden])){min-height:0;padding-block:clamp(18px,3svh,46px) clamp(19px,3svh,42px)}
+ .bookmark{max-width:26rem;justify-self:center;width:100%}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .mast,.mast:has(.bookmark:not([hidden])){padding:0;min-height:54px}
+ h1{font-size:2.25rem}
+ .mast:has(.bookmark:not([hidden])){position:relative}
+}
+@media(orientation:landscape) and (max-height:380px) and (max-width:820px){
+ .plate{min-height:clamp(210px,66svh,250px)}
+ .plate h2{font-size:2.15rem}
+}
+
+.mast{container-type:inline-size}
+@container(max-width:15rem){
+ #resume svg{display:none}
+ #resume strong{display:block;margin:3px 0 0}
+ #resume{padding:10px}
+}

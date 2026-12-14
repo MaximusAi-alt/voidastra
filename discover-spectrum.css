@@ -1,0 +1,11 @@
+#gallery .local-story:has(#story-wasp){grid-column:1/-1}
+#gallery #story-wasp{background:#07060b;min-height:clamp(180px,42vw,285px)}
+#gallery #story-wasp img{object-position:54% 48%}
+#gallery #story-wasp span{max-width:none}
+@media(max-width:760px){
+ #gallery #story-wasp img{transform:scale(1.48);transform-origin:55% 48%}
+}
+@media(min-width:761px){
+ #gallery #story-wasp img{object-fit:contain;object-position:74% center;transform:scale(1.65);transform-origin:74% 48%}
+ #gallery #story-wasp:after{background:linear-gradient(70deg,#090b11 0%,transparent 57%)}
+}

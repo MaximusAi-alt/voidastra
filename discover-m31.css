@@ -1,0 +1,2 @@
+@media(min-width:1000px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr))}#gallery .photo{font-size:clamp(1.5rem,2.66vw,2.5rem)}}
+@media(max-width:999px){#gallery .local-story:last-child{grid-column:1/-1}#story-m31 span{max-width:none}}

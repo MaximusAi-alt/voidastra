@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c090b">
+<meta name="referrer" content="no-referrer">
+
+<title>The Radio Arc · Galactic Centre · VOID</title>
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="radio.css">
+<script defer src="radio.js"></script>
+<link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
+<script defer src="bookmark.js"></script><link rel="canonical" href="https://maximusai-alt.github.io/voidastra/radio.html">
+</head>
+<body>
+<header><a href="index.html" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
+<nav aria-label="Library"><a href="discover.html">Discover</a><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a></nav></header>
+<main>
+<article id="observation" aria-labelledby="title">
+ <div class="intro">
+  <p class="tag">Galactic Centre <i></i> MeerKAT</p>
+  <h1 id="title">The Radio Arc</h1>
+  <p class="instrument">Radio continuum <i></i> 1,284 MHz <i></i> 4″ resolution</p>
+ </div>
+ <figure class="picture">
+  <div id="window"><img id="plate" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" fetchpriority="high" alt="A gold ribbon of radio filaments rises from lower left towards upper right above the bright Sagittarius A region."></div>
+  <figcaption><a href="#sources">I. Heywood et al. · Fig. 11 · crop</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+ </figure>
+ <div class="controls">
+  <div id="trace" hidden>
+   <div class="trace-title"><label for="along">Along the arc</label><button id="wide"><span aria-hidden="true">↙</span> Wide view</button></div>
+   <input id="along" type="range" min="0" max="100" value="0" step="1" aria-describedby="hint">
+   <div class="stops"><button data-pos="0">Lower left</button><button data-pos="50">Crossing</button><button data-pos="100">Upper right</button></div>
+   <p id="hint">Drag the slider or use arrow keys to pan.</p>
+  </div>
+  <div id="reading" role="status" aria-live="polite" aria-atomic="true"><p>Look above the bright glow of Sagittarius A. What looks like one gold ribbon splits into nearly parallel strands.</p></div>
+  <div class="actions"><button id="follow" hidden aria-expanded="false" aria-controls="trace">Follow the arc <span aria-hidden="true">↗</span></button><a href="#scale">Read the scale ↓</a></div>
+  <p class="key">North is up. East is left. Brighter colours show stronger radio emission.</p>
+ </div>
+</article>
+<section id="science" class="pair">
+ <div><p class="tag">The filaments</p><h2>What makes the threads glow?</h2></div>
+ <div><p>Fast electrons spiral around magnetic field lines and emit radio waves. Astronomers call this synchrotron radiation. In the Radio Arc it reveals narrow, magnetised strands near the centre of the Milky Way.</p>
+ <p>The strands sweep diagonally across a shell called the Radio Arc bubble. We see them projected together on the sky. The picture alone cannot tell us how the filaments formed.</p>
+ <a class="read" href="https://iopscience.iop.org/article/10.3847/1538-4357/ac449a#apjac449af11">Read Heywood and colleagues’ study ↗</a></div>
+</section>
+<section id="scale" class="pair">
+ <div><p class="tag">Original figure</p><h2>Reading the light</h2>
+  <p>The figure uses a logarithmic scale, from dark red through gold to white. This lets us see faint and bright structures together.</p>
+  <p>The chart measures radio brightness in <strong>mJy/beam</strong>, millijanskys per resolution element. The beam is 4 arcseconds wide. Zooming in leaves that resolution unchanged.</p>
+  <div class="compare">
+   <h3>Two marks on the scale</h3>
+   <div class="ticks" aria-hidden="true">
+    <div class="tick"><img loading="lazy" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" alt=""></div>
+    <span>→</span>
+    <div class="tick" id="sample"><img loading="lazy" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" alt=""></div>
+   </div>
+   <p class="minor">Enlarged details from the original colour bar.</p>
+   <div id="values" role="group" aria-label="Choose a brighter mark in millijanskys per beam" hidden>
+    <button data-bright="30" aria-pressed="false">30</button>
+    <button data-bright="150" aria-pressed="false">150</button>
+    <button data-bright="1200" aria-pressed="true">1,200</button>
+   </div>
+   <p class="metric" role="status" aria-live="polite" aria-atomic="true"><b>120×</b><span>1,200 mJy/beam is 120 times as bright as 10 mJy/beam.</span></p>
+  </div>
+  <a class="read" href="plates-radio/apjac449af11_hr.jpg">Open full-size figure ↗</a>
+ </div>
+ <figure id="original"><img width="2017" height="2009" loading="lazy" src="plates-radio/apjac449af11_hr.jpg" alt="Full Figure 11 with right ascension increasing left, declination increasing upwards and the logarithmic brightness scale on the right."><figcaption>Figure 11 · J2000 coordinates · <a href="#sources">I. Heywood et al.</a></figcaption></figure>
+</section>
+<section id="sources" class="pair">
+ <div><p class="tag">Observation record</p><h2>Sources</h2></div>
+ <div>
+  <h3>The image</h3>
+  <p>I. Heywood et al. (2022), <cite>The 1.28 GHz MeerKAT Galactic Center Mosaic</cite>, The Astrophysical Journal, 925, 165. Figure 11 shows the Sagittarius A and Radio Arc bubble regions. Sections 4.2 and 4.5 describe the filaments and the surrounding field.</p>
+  <p>© 2022 The Authors. Published by the American Astronomical Society. Figure 11 is used under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. VOID crops and enlarges the published figure on screen. The colours and orientation are unchanged.</p>
+  <a class="read" href="https://doi.org/10.3847/1538-4357/ac449a">DOI 10.3847/1538-4357/ac449a ↗</a>
+  <h3>The survey</h3>
+  <p>The South African Radio Astronomy Observatory (SARAO) operates MeerKAT. The team combined 20 pointings, with 144 hours of integration over 6.5 square degrees. This view shows a small part of that survey.</p>
+  <p>The total-intensity mosaic has a nominal centre frequency of 1,284 MHz, rounded to 1.28 GHz in the paper. Its separate archive licence is <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. The archive file is linked here and stays outside VOID.</p>
+  <code>MeerKAT_Galactic_Centre_1284MHz-StokesI.fits</code>
+  <a class="read" href="https://doi.org/10.48479/fyst-hj47">SARAO · DOI 10.48479/fyst-hj47 ↗</a>
+ </div>
+</section>
+</main>
+<footer><a href="index.html">← Universe Field Guide</a><a href="#observation">Return to the arc ↑</a></footer>
+<dialog aria-labelledby="address-title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="address-title">Source address</h2><p>You’re offline. Save this address to open when connected.</p><textarea readonly rows="4" aria-label="Source address"></textarea></dialog>
+<section id="obs-drawer" data-field="radio" aria-labelledby="obs-title">
+<div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
+<div class="obs-scroll">
+<div class="obs-choices" hidden role="group" aria-label="Choose an observation"></div>
+<div class="obs-content" aria-live="polite"><article class="obs-sheet gold" data-key="radio-arc" aria-labelledby="title-radio-arc">
+<div class="obs-hero"><div class="obs-kind">MeerKAT · radio</div><h3 id="title-radio-arc">Radio Arc, Galactic Centre</h3><p>MeerKAT resolves a ribbon of radio emission into fine strands near the Galactic Centre.</p></div>
+<div class="obs-links"><a class="obs-discover" href="discover.html#picked-radio-arc">In Discover →</a><a class="obs-primary" href="https://iopscience.iop.org/article/10.3847/1538-4357/ac449a#apjac449af11" rel="noreferrer">Source record ↗</a></div>
+<dl><div><dt>Instrument</dt><dd>SARAO MeerKAT · receiver model unknown</dd></div><div><dt>Bands</dt><dd>Radio continuum · Stokes I · 1,284 MHz</dd></div><div><dt>Data</dt><dd>Processed observation · cropped Figure 11 with logarithmic brightness scale</dd></div><div><dt>Date</dt><dd>Observation dates unknown · published 2022</dd></div><div><dt>Observation ID</dt><dd>Unknown</dd></div><div><dt>Product ID</dt><dd>Figure 11 · apjac449af11</dd></div><div><dt>Image credit</dt><dd>I. Heywood et al., The 1.28 GHz MeerKAT Galactic Center Mosaic, The Astrophysical Journal 925, 165 (2022), Figure 11. © 2022 The Authors. Published by the American Astronomical Society.</dd></div></dl></article></div>
+<a class="obs-rights" href="#sources">Full sources and rights ↓</a>
+<div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
+</div></section>
+</body></html>

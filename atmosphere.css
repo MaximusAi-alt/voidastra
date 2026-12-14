@@ -1,0 +1,102 @@
+:root{--edge:max(var(--space),calc((100vw - 1320px)/2));--sun:#ffcf8a}
+header.bar{padding-inline:var(--edge);padding-bottom:6px;border-bottom:1px solid var(--line)}
+.bar nav{gap:14px}
+.opening,.context,#sources{padding:clamp(20px,4.4svh,64px) var(--edge);border-bottom:1px solid var(--line)}
+.opening{background:radial-gradient(ellipse at 88% 23%,#25203377,transparent 52%);display:grid;grid-template-areas:"intro" "plot" "reading";grid-template-columns:minmax(0,1fr)}
+.intro{grid-area:intro}
+.kicker{color:var(--sun);font:bold .76rem/1.5 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(2.35rem,10vw,4.95rem);max-width:14ch;line-height:1.04;text-wrap:balance;margin:.15em 0 .3em}
+.views{display:flex;flex-wrap:wrap;gap:0 9px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.views a{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:44px;flex:1 0 auto;font-weight:500;font-size:.98rem;color:#cdd6e4;border-bottom:2px solid transparent;scroll-margin-top:100vh}
+.views a:focus-visible{outline-offset:-3px}
+body:not(:has(:is(#co2,#transit):target)) #spectrum,.views a:target{color:var(--sun);border-color:currentColor}
+.measurement,.geometry{grid-area:plot;align-self:center;min-width:0;width:100%;max-width:750px;justify-self:center}
+.geometry,.feature,.explanation,.guide,body:has(#transit:target) .measurement,body:has(:is(#transit,#co2):target) .normal{display:none}
+body:has(#transit:target) :is(.geometry,.explanation),body:has(#co2:target) :is(.feature,.guide){display:block}
+.axis{font-size:.88rem;font-weight:500;color:#e6e9f0}
+.chart{position:relative;margin:12px 1.08rem 1.8rem 2.55rem;font:500 .81rem/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;color:#c9d3e0}
+.plot{position:relative;overflow:hidden;aspect-ratio:511.25/381.5;background:#060509;outline:1px solid #6b6476}
+.plot img{position:absolute;max-width:none;width:calc(1280 / 511.25 * 100%);height:auto;left:calc(-461.75 / 511.25 * 100%);top:calc(-230 / 381.5 * 100%)}
+.guide{position:absolute;inset:0 32% 0 28%;border-inline:2px dashed #ffd488;mask-image:linear-gradient(black 0 32%,transparent 32% 83%,black 83% 100%)}
+.guide:after{content:'';position:absolute;inset:auto -2px 0;height:4px;background:var(--sun)}
+.vertical,.horizontal{white-space:nowrap;position:absolute;display:flex;justify-content:space-between}
+.vertical{top:0;bottom:0;right:calc(100% + 7px);flex-direction:column;text-align:right}
+.vertical span{height:0;display:flex;align-items:center}
+.horizontal{left:0;right:0;top:calc(100% + 9px)}
+.horizontal span{width:0;display:flex;justify-content:center}
+.x{text-align:center}
+.key{display:flex;justify-content:center;gap:6px 16px;flex-wrap:wrap;padding:13px 0 6px;color:#e2e6f0;font-size:.84rem}
+.key span{display:flex;align-items:center;gap:6px}
+.key span:before{content:'';width:7px;height:7px;border-radius:50%;background:white}
+.key span:nth-child(2):before{border-radius:0;width:7px;height:13px;background:linear-gradient(to right,transparent 38%,#c2c9d7 38% 62%,transparent 62%);border-block:1px solid #c2c9d7}
+.key span:last-child:before{width:16px;height:2px;border-radius:0;background:#8b8aff}
+figcaption{font-size:.81rem;color:#c1ccd7;line-height:1.45;margin-top:9px}
+figcaption a,.refs a,.reading a{ text-decoration:underline;text-decoration-color:#acbec677;text-underline-offset:3px}
+.geometry svg{width:100%;height:auto;stroke:none;max-height:55vh}
+.reading{grid-area:reading;padding-top:23px}
+h2{font-size:clamp(1.85rem,7vw,3.1rem);text-wrap:balance}
+.reading p,.context p:not(.kicker),#sources p{color:#d7dce6;margin:.8em 0;max-width:62ch;font-size:clamp(1rem,1.43vw,1.16rem)}
+.reading a,.refs a{display:inline-flex;align-items:center;min-height:44px;color:var(--ice)}
+.feature h2{color:var(--sun)}
+.context{display:grid;gap:26px;align-items:center}
+.context h2{margin-top:6px}
+.context img{display:block;width:100%;height:auto}
+.refs{display:grid;gap:0 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+footer{margin:auto;width:calc(100% - 2 * var(--edge))}
+@media(min-width:900px){
+ .opening{grid-template-areas:"intro plot" "reading plot";grid-template-columns:minmax(0, .84fr) minmax(0,1.25fr);gap:0 6%;align-content:center;min-height:78svh}
+ .intro{align-self:end}
+ h1{font-size:clamp(3rem,5.1vw,5rem)}
+ .reading{align-self:start;padding:9px 0 0}
+ .context{grid-template-columns:1fr 1.5fr;gap:6%}
+ .chart{font-size:.92rem;margin-left:2.9rem}
+}
+@media(max-width:899px) and (min-width:541px){
+ .opening{padding-inline:max(var(--space),calc((100vw - 590px)/2))}
+ h1{font-size:3rem;max-width:none}
+}
+@media(max-width:380px),(max-height:660px){
+ header.bar{padding-block:2px 1px}
+ .opening{padding-block:14px 24px}
+ h1{font-size:2rem}
+ .kicker{font-size:.68rem}
+ .views{margin-bottom:11px}
+ .views a{font-size:.89rem}
+ .axis{font-size:.81rem}
+ .chart{font-size:.73rem;margin:9px .85rem 1.66rem 2.06rem}
+ .key{font-size:.77rem;gap:4px 9px;padding:8px 0 0}
+ figcaption{font-size:.77rem}
+}
+@container(max-width:15rem){
+ .chart{font-size:.61rem;margin-left:2.05rem;margin-right:1.05rem}
+ .horizontal span:nth-child(even):not(:last-child),.horizontal span:nth-child(5),
+ .vertical span:nth-child(2),.vertical span:nth-child(4),.vertical span:nth-child(6){visibility:hidden}
+}
+@container(max-width:11rem){
+ .vertical span:nth-child(7){visibility:hidden}
+}
+.vertical span:after,.horizontal span:after{content:"";position:absolute;background:#b2aabf}
+.vertical span:after{width:4px;height:1px;left:calc(100% + 3px)}
+.horizontal span:after{top:-9px;width:1px;height:5px}
+.intro{container-type:inline-size}
+@container(max-width:11rem){h1{font-size:1.55rem}}
+.measurement{container-type:inline-size}
+@supports not selector(:has(*)){
+ .views,.normal a,.feature a{display:none}
+ .geometry,.feature,.explanation{display:block}
+ .opening{display:block}
+}
+
+.axis.header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px}
+.axis.header span{color:var(--sun);visibility:hidden}
+body:has(#co2:target) .axis.header span{visibility:visible}
+@media(orientation:landscape) and (min-width:540px) and (max-width:899px) and (max-height:490px){
+ .opening{padding-inline:var(--space);grid-template-areas:"intro plot" "reading plot";grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:0 4%}
+ .measurement,.geometry{align-self:start}
+ h1{font-size:clamp(1.65rem,4.6vw,2.2rem)}
+ .views{gap:0 8px;margin-bottom:0}
+ .views a{font-size:.83rem}
+ .reading{padding-top:12px}
+ .reading h2{font-size:1.42rem}
+ .reading p{font-size:.94rem}
+}

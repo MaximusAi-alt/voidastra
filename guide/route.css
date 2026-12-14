@@ -1,0 +1,44 @@
+.guide-route{box-sizing:border-box;width:min(90%,1300px);margin:32px auto 14px;padding:14px 0;border-top:1px solid #b7d0ea38;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 20px;font:500 .96rem/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+.guide-route a,.ring-record a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#bce6e7;overflow-wrap:anywhere}
+.guide-route .here{color:#e6c49c}
+.guide-route a:hover,.ring-record a:hover{text-decoration:underline;text-underline-offset:4px}
+.guide-route a:focus-visible,.ring-record a:focus-visible{outline:3px solid #bce6e7;outline-offset:3px}
+.ring-record{font-size:.95rem}
+@media(max-width:610px){.guide-route .here{order:-1;width:100%;justify-content:flex-start}}
+#ring-story{display:grid;gap:24px 7%;align-items:center;grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+#ring-story figure{grid-area:auto}
+#ring-story img{display:block;width:100%;height:auto}
+#ring-story figcaption{display:block;text-align:left;font-size:.86rem;line-height:1.6}
+#ring-story h2{margin-bottom:18px}
+#ring-story .note{margin:12px 0 8px;max-width:52ch}
+#ring-story .ring-record{margin-top:4px}
+#ring-story .ring-record a{display:inline-flex;align-items:center;min-height:44px}
+#show-lens{border-bottom:1px solid #8ac0cf62}
+#lens-position{color:var(--gold);font-size:.95rem;line-height:1.45;margin-top:9px}
+#lens-position a{color:inherit}
+#viewer #map{scroll-margin-top:16px}
+@media(max-width:800px){
+ #ring-story{grid-template-columns:minmax(0,1fr)}
+ #ring-story img{max-width:450px;margin:auto}
+}
+#ring-story figure{position:static;margin:0 auto;width:100%;max-width:560px}
+#ring-story figcaption{max-width:450px;margin:auto}
+#ring-story h2{font-size:clamp(2.08rem,3.6vw,3.75rem);text-wrap:balance}
+#ring-story .label{color:var(--sea)}
+#ring-story:focus-visible{outline:0}
+#ring-story:focus-visible h2{outline:2px solid var(--sea);outline-offset:4px}
+#ring-story .ring-record a{white-space:normal}
+#lens-entry{font-size:.96rem}
+@media(max-width:450px){
+ #ring-story{gap:18px;padding:18px 0 24px}
+ #ring-story h2{margin:6px 0 10px}
+ #ring-story figcaption{font-size:.83rem;padding-top:9px}
+}
+#ring-story figure{align-self:start}
+#ring-story figcaption a:last-child{white-space:nowrap}
+#ring-scale{border-top:1px solid var(--edge);margin:10px 0}
+#ring-scale summary{font-size:1.26rem}
+#ring-scale strong{color:var(--gold);font-weight:550}
+#ring-scale svg{display:block;width:min(100%,390px);height:auto;margin:10px auto}
+#ring-scale p.note{margin-bottom:20px}
+@media(min-width:801px){#ring-story figcaption{max-width:none}}

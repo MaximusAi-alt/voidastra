@@ -1,0 +1,15 @@
+#gallery .local-story:has(#story-hl){grid-column:1/-1}
+#gallery #story-hl{background:#080507;min-height:clamp(174px,43vw,278px)}
+#gallery #story-hl img{object-fit:contain;object-position:68% center;transform:scale(1.24);transform-origin:68% center}
+#gallery #story-hl:after{background:linear-gradient(35deg,#09060ad9,transparent 45%)}
+#gallery #story-hl span{max-width:none}
+@media(min-width:1140px){
+ #gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+ #gallery .local-story:has(#story-hl){grid-column:auto}
+ #gallery #story-hl{min-height:clamp(208px,20vw,280px)}
+ #gallery #story-hl img{object-fit:cover;transform:none}
+ #gallery .photo{font-size:clamp(1.3rem,1.68vw,1.95rem)}
+}
+#gallery:not(:has(.local-story:not([hidden])~.local-story:not([hidden]))) .local-story:not([hidden]){grid-column:1/-1}
+#gallery:not(:has(.local-story:not([hidden])~.local-story:not([hidden]))) #story-hl img{object-fit:contain;transform:scale(1.24)}
+#stories:not(:has(.local-story:not([hidden]) :is(#story-cliffs,#story-crab))) .rights{display:none}

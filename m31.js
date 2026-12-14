@@ -1,0 +1,110 @@
+'use strict';
+(() => {
+ const id=key=>document.getElementById(key),frame=id('frame'),range=id('split'),button=id('zoom');
+ const note=document.querySelector('dialog'),address=note.querySelector('textarea');
+ document.addEventListener('click',ev=>{
+   const a=ev.target.closest('a[href^="https://"]');
+   if(!a||navigator.onLine!==false||!note.showModal)return;
+   ev.preventDefault();address.value=a.href;note.showModal();address.focus();address.select();
+ });
+ if(!CSS.supports('clip-path','inset(0 50% 0 0)'))return;
+ let position=54,zoom=2,previous=54,marked=false;
+ const pins=id('companions'),mark=id('mark');
+ const labels=['wise','ps1'].map(k=>id(k).querySelector('span'));
+ function label(){
+   const width=frame.clientWidth;
+   labels.forEach((el,i)=>{
+     const space=width*(i===0?position:100-position)/100;
+     el.style.visibility=space>=el.offsetWidth+.04*width+4?'visible':'hidden';
+   });
+ }
+ function apply(value,save=true){
+   position=Math.min(100,Math.max(0,value));range.value=position;
+   const dual=position!==0&&position!==100;
+   if(dual)previous=position;
+   frame.style.setProperty('--p',position+'%');
+   frame.style.setProperty('--zoom',zoom);
+   frame.dataset.zoom=zoom;
+   id('seam').hidden=!dual;
+   range.setAttribute('aria-valuetext',position+'% infrared, '+(100-position)+'% optical');
+   for(const [key,active] of [['both',dual],['infrared',position===100],['optical',!position]])id(key).setAttribute('aria-pressed',String(active));
+   id('wise').setAttribute('aria-hidden',String(!position));
+   id('ps1').setAttribute('aria-hidden',String(position===100));
+   for(const pin of pins.children){
+     pin.style.left=(50+zoom*(pin.dataset.x/12-50))+'%';
+     pin.style.top=(50+zoom*(pin.dataset.y/11-50))+'%';
+   }
+   pins.hidden=!marked;
+   mark.setAttribute('aria-expanded',String(marked));
+   mark.querySelector('span').textContent=marked?'Hide markers':'Mark companions';
+   const message=marked?'M32 lies below the core. M110 is above and to the right.':'';
+   if(id('identified').textContent!==message)id('identified').textContent=message;
+   id('plus').style.display=zoom===2?'none':'';
+   button.title=zoom===2?'Show the full 3.6° field':'Magnify the centre two times';
+   button.querySelector('span').textContent=zoom===2?'Full field':'2× centre';
+   const mode=dual?'split':position?'wise':'ps1';
+   if(mode!==frame.dataset.mode){
+     frame.dataset.mode=mode;
+     id('reading').textContent={
+       split:'Follow the diagonal disc through the bright centre. In infrared, the glow extends far beyond the core.',
+       wise:'AllWISE assigns blue and green to its two shortest infrared bands. Look for the faint oval above and to the right of the core.',
+       ps1:'Pan-STARRS1 combines i, r and g. Look at the patchy colours around the nucleus. Each filter had its own background estimate.'
+     }[mode];
+   }
+   label();
+   if(save){
+     try{history.replaceState(history.state,'',location.href.split('#')[0]+'#split='+position+'&zoom='+zoom+(marked?'&marks=1':''))}catch{}
+   }
+ }
+ function restore(){
+   const values=new URLSearchParams(location.hash.slice(1));
+   const v=values.get('split');
+   zoom=values.get('zoom')==='1'?1:2;
+   marked=values.get('marks')==='1';
+   apply(/^\d{1,3}$/.test(v)&&Number(v)<=100?Number(v):54,false);
+ }
+ const images=[...frame.querySelectorAll('img')];
+ const ready=el=>el.complete&&el.naturalWidth===1200&&el.naturalHeight===1100;
+ function showAvailable(){
+   const first=images.find(ready);
+   for(const el of images)el.parentElement.hidden=el!==first;
+   if(first)frame.style.setProperty('--p',first===images[0]?'100%':'0%');
+ }
+ function setup(){
+   if(!images.every(ready)){
+     showAvailable();
+     id('fallback').hidden=false;
+     id('fallback').textContent=images.some(ready)?'One image is unavailable. You can still see the other survey and read both source notes.':'The two images are unavailable. The source notes are still available below.';
+     id('reading').hidden=true;
+     id('controls').hidden=true;
+     frame.hidden=!images.some(ready);
+     frame.style.setProperty('--zoom',1);
+     return;
+   }
+   for(const el of images)el.parentElement.hidden=false;
+   frame.classList.add('active');
+   id('controls').hidden=range.hidden=false;
+   id('fallback').hidden=true;
+   restore();
+   range.addEventListener('input',()=>apply(+range.value));
+   id('infrared').onclick=()=>apply(100);
+   id('optical').onclick=()=>apply(0);
+   id('both').onclick=()=>apply(position===0||position===100?previous:50);
+   mark.onclick=()=>{marked=!marked;apply(position)};
+   button.onclick=()=>{zoom=zoom===1?2:1;apply(position)};
+   window.addEventListener('resize',label);
+   if(window.ResizeObserver)new ResizeObserver(label).observe(frame);
+   window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#split=')||!location.hash)restore()});
+ }
+ frame.classList.add('active');
+ // A script-free reader gets two stacked images. Reserve a single view as soon as
+ // enhancement starts, even if only one image has arrived.
+ if(images.every(el=>el.complete))setup();
+ else{
+   id('fallback').textContent='Preparing the comparison…';
+   frame.style.setProperty('--zoom',2);
+   showAvailable();
+   for(const el of images)if(!el.complete)el.addEventListener('load',showAvailable,{once:true});
+   window.addEventListener('load',setup,{once:true});
+ }
+})();

@@ -1,0 +1,18 @@
+#scene-return{display:inline-flex;align-items:center;min-height:44px;min-width:44px;white-space:nowrap;color:#ffe2b5}
+#scene-return:hover{text-decoration:underline;text-underline-offset:.25em}
+#scene-return:focus-visible{outline:2px solid #ffdaa5;outline-offset:2px}
+#obs-drawer a.scene-card{
+ display:grid;grid-template-columns:clamp(60px,22vw,96px) minmax(0,1fr) auto;
+ align-items:center;justify-content:stretch;gap:12px;width:100%;margin:12px 0;
+ padding:16px 0;border-block:1px solid var(--rule);text-decoration:none;text-align:left;
+}
+#obs-drawer .scene-card img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:3px}
+#obs-drawer .scene-card small{display:block;font:400 .8rem/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#b5cddc;letter-spacing:0}
+#obs-drawer .scene-card small:first-child{color:#ffdaac}
+#obs-drawer .scene-card strong{display:block;color:#fff9ee;font:500 1.18rem/1.2 Spectral,Georgia,serif;margin:3px 0}
+#obs-drawer .scene-card:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+#obs-drawer .scene-card b{font:400 1.1rem/1 system-ui}
+/* A film arrival selects Webb via its fragment. Keep the heading and return control in view. */
+.crab:has(#scene-return) #webb{scroll-margin-top:100vh}
+#scene-return:has(time){flex-direction:column;justify-content:center;gap:2px;line-height:1.12}
+#scene-return time{color:#f5f4ef;font:500 .76rem/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums}

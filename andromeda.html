@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06090e">
+
+<meta name="referrer" content="no-referrer">
+<title>Andromeda · VOID</title>
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="m31.css">
+<script defer src="m31.js"></script>
+<link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
+<script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js"></script><link rel="canonical" href="https://maximusai-alt.github.io/voidastra/andromeda.html">
+</head>
+<body>
+<header><a href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" alt="VOID" width="91" height="24"></a><nav aria-label="Explore"><a href="discover.html">Discover</a><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a></nav></header>
+<main>
+<article id="experiment">
+ <div class="intro">
+  <div class="kicker">M31 <i></i> One galaxy, two surveys</div>
+  <h1>Andromeda</h1>
+  <p class="lead">Where did the starlight go?</p>
+ </div>
+ <figure>
+  <div id="frame">
+   <div id="wise" class="layer"><img alt="A broad turquoise glow around Andromeda’s centre, stretching from upper left to lower right." src="frames/wise.jpg" width="1200" height="1100" fetchpriority="high"><span>Infrared</span></div>
+   <div id="ps1" class="layer"><img alt="A bright nucleus and dark, patchy disc among many stars. Processing has removed some of the galaxy’s light." src="frames/ps1.jpg" width="1200" height="1100" fetchpriority="high"><span>Optical</span></div>
+   <div id="companions" aria-hidden="true" hidden><span data-x="602.631" data-y="684.484"><b>M32</b></span><span data-x="747.527" data-y="410.646"><b>M110</b></span></div>
+   <div id="seam" hidden aria-hidden="true"><i><svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M9 4 4 9l5 5m10-10 5 5-5 5"/></svg></i></div>
+   <input id="split" type="range" min="0" max="100" value="54" step="1" aria-label="Infrared share on the left" aria-describedby="prompt" hidden>
+  </div>
+  <figcaption><a href="#wise-source">AllWISE · IPAC/NASA</a><a href="#ps-source">PS1 Science Consortium</a><span>HiPS © CNRS/Unistra · <a href="#sources">CDS</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></span></figcaption>
+ </figure>
+ <div class="lesson">
+  <div id="controls" hidden>
+   <div role="group" aria-label="Survey view" id="modes">
+    <button id="infrared" aria-pressed="false">Infrared</button><button id="both" aria-pressed="true">Split</button><button id="optical" aria-pressed="false">Optical</button>
+   </div>
+   <div class="hint"><p id="prompt">Drag the line or use arrow keys.</p><button id="mark" aria-expanded="false" aria-controls="identified companions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Mark companions</span></button><button id="zoom" aria-controls="frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path id="plus" d="M10 6v8"/></svg><span>2× centre</span></button></div>
+  </div>
+  <p id="fallback">The two views show the same patch of sky. Infrared comes first.</p>
+  <p id="identified" role="status"></p>
+  <p class="insight">The dark patch in the optical view is partly a processing effect. When Pan-STARRS subtracted the sky background, it took some of Andromeda’s light with it.</p>
+  <p id="reading" aria-live="polite">Follow the diagonal disc through the bright centre. In infrared, the glow extends far beyond the core.</p>
+  <a class="more" href="#explain">Read the two images ↓</a>
+ </div>
+</article>
+<section class="section" id="explain">
+ <div><p class="kicker">Reading the light</p><h2>Same sky.<br>Different signals.</h2></div>
+ <div>
+  <p>Look below Andromeda’s core for <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M+32">M32</a>, then above and to the right for <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M+110">M110</a>. Both are <a href="https://science.nasa.gov/asset/hubble/survey-of-andromedas-satellite-galaxies/">satellite galaxies of Andromeda</a>. Watch them stay in place as you move the divider.</p>
+  <p>The turquoise comes from assigning blue and green to two infrared bands. In the optical composite, each filter had its own sky estimate. Removing too much background can change both colour and brightness across the galaxy.</p>
+  <p>These are processed images from different instruments and observation dates. Use them to compare shapes and positions. You cannot measure fading or the amount of dust from the difference between these JPEGs.</p>
+  <a class="more" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812205/PS1%2BFAQ%2B-%2BFrequently%2Basked%2Bquestions">See MAST’s example of M31 sky subtraction ↗</a>
+ </div>
+</section>
+<section class="section" id="sources">
+ <div><p class="kicker">Observation records</p><h2>Sources</h2><p class="minor">Both views use the same centre, orientation and 3.6° field width. The 2× view shows the central half of each image’s width.</p></div>
+ <div>
+  <article id="wise-source"><h3>AllWISE <span>Infrared</span></h3>
+   <p>WISE · IPAC/NASA. The CDS colour layer maps W4 (22 µm) to red, W2 (4.6 µm) to green and W1 (3.4 µm) to blue.</p>
+   <a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record">CDS/P/allWISE/color ↗</a>
+   <p class="minor">WISE was a joint project of UCLA and JPL/Caltech. JPL/Caltech also ran NEOWISE. NASA funded both missions. The layer name follows CDS. Its record also references the earlier WISE All-Sky release.</p>
+   <a href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html">Mission acknowledgement ↗</a>
+   <a href="https://irsa.ipac.caltech.edu/data_use_terms.html">IRSA terms ↗</a>
+  </article>
+  <article id="ps-source"><h3>Pan-STARRS1 DR1 <span>Optical</span></h3>
+   <p>PS1 Science Consortium · Institute for Astronomy, University of Hawaiʻi. The red, green and blue channels use the i, r and g filters respectively. Their effective wavelengths are 752, 617 and 481 nm. The i band reaches into the near infrared.</p>
+   <a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&amp;fmt=html&amp;get=record">CDS/P/PanSTARRS/DR1/color-i-r-g ↗</a>
+   <p class="minor">CDS obtained the survey images through MAST at STScI with help from Clara Brasseur. The PS1 surveys and public archive received support from the University of Hawaii and its Institute for Astronomy, the Pan-STARRS Project Office, the Max Planck Society and its astronomy and extraterrestrial physics institutes in Heidelberg and Garching, Johns Hopkins University, Durham University, the University of Edinburgh, Queen’s University Belfast, Las Cumbres Observatory Global Telescope Network, National Central University of Taiwan, STScI, NASA’s Planetary Science Division (NNX08AR22G), NSF (AST-1238877), the University of Maryland, Eötvös Loránd University, Los Alamos National Laboratory and the Gordon and Betty Moore Foundation.</p>
+   <a href="https://outerspace.stsci.edu/spaces/PANSTARRS/overview">PS1 acknowledgement and citations ↗</a>
+   <a href="https://registry.opendata.aws/mast-panstarrs/">STScI display licence ↗</a>
+  </article>
+  <article><h3>How the images line up</h3>
+   <p>The centre is <a href="https://simbad.cds.unistra.fr/simbad/sim-id?Ident=M+31">M31 in SIMBAD</a>. Each request uses a tangent-plane projection with north up and east left. Both images have 1200 × 1100 pixels. In each of 16 regions, the strongest match in a five-pixel search in each direction occurred at zero shift. The companion markers use SIMBAD positions projected onto the same grid. This is a visual check of the rendered images. The surveys have different resolutions.</p>
+   <p class="minor">These cutouts use data from the two linked CDS HiPS databases, © CNRS/Université de Strasbourg, produced by T. Boch at CDS and available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence 1.0</a>. This work used <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">HiPS2FITS, a service provided by CDS</a>. VOID clips or enlarges the original JPEGs on screen without recolouring them.</p>
+  </article>
+ </div>
+</section>
+</main>
+<footer><a href="index.html">← Universe Field Guide</a><a href="#experiment">Back to Andromeda ↑</a></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#andromeda">← Read First Light · Andromeda</a></div></noscript>
+<dialog aria-labelledby="notice"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="notice">Source address</h2><p>You’re offline. Save this link for when you reconnect.</p><textarea readonly aria-label="Source address" rows="4"></textarea></dialog>
+<section id="obs-drawer" data-field="m31" aria-labelledby="obs-title">
+<div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
+<div class="obs-scroll">
+<div class="obs-choices" hidden role="group" aria-label="Choose an observation"><button data-choice="m31-ps1" type="button">Pan-STARRS</button><button data-choice="m31-wise" type="button">AllWISE</button></div>
+<div class="obs-content" aria-live="polite"><article class="obs-sheet blue" data-key="m31-ps1" aria-labelledby="title-m31-ps1">
+<div class="obs-hero"><div class="obs-kind">PS1 · i, r, g</div><h3 id="title-m31-ps1">Andromeda Galaxy (M31)</h3><p>The bright core stands out against a dark disc. Sky subtraction removed some of the galaxy’s light.</p></div>
+<div class="obs-links"><a class="obs-discover" href="discover.html#picked-m31-ps1">In Discover →</a><a class="obs-primary" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div>
+<dl><div><dt>Instrument</dt><dd>Pan-STARRS1 · camera unknown</dd></div><div><dt>Bands</dt><dd>i, r, g · 752, 617, 481 nm (red, green, blue)</dd></div><div><dt>Data</dt><dd>Processed observation · CDS colour cutout from the Pan-STARRS1 DR1 survey</dd></div><div><dt>Date</dt><dd>Unknown</dd></div><div><dt>Observation ID</dt><dd>Unknown</dd></div><div><dt>Product ID</dt><dd>CDS/P/PanSTARRS/DR1/color-i-r-g</dd></div><div><dt>Image credit</dt><dd>PS1 Science Consortium · Institute for Astronomy, University of Hawaiʻi</dd></div><div><dt>Processing</dt><dd>CDS HiPS, T. Boch, CNRS/Université de Strasbourg. Retrieved by CDS from MAST at STScI with assistance from Clara Brasseur.</dd></div></dl></article><article class="obs-sheet rose" data-key="m31-wise" aria-labelledby="title-m31-wise">
+<div class="obs-hero"><div class="obs-kind">WISE · infrared</div><h3 id="title-m31-wise">Andromeda Galaxy (M31)</h3><p>Infrared light reveals a broad glow stretching far beyond Andromeda’s core.</p></div>
+<div class="obs-links"><a class="obs-discover" href="discover.html#picked-m31-wise">In Discover →</a><a class="obs-primary" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div>
+<dl><div><dt>Instrument</dt><dd>WISE · instrument unknown</dd></div><div><dt>Bands</dt><dd>W4, W2, W1 · 22, 4.6, 3.4 µm (red, green, blue)</dd></div><div><dt>Data</dt><dd>Processed observation · CDS colour cutout. The IRSA Atlas release is unknown.</dd></div><div><dt>Date</dt><dd>Unknown</dd></div><div><dt>Observation ID</dt><dd>Unknown</dd></div><div><dt>Product ID</dt><dd>CDS/P/allWISE/color</dd></div><div><dt>Image credit</dt><dd>IPAC/NASA</dd></div><div><dt>Processing</dt><dd>CDS HiPS, T. Boch, CNRS/Université de Strasbourg · IPAC/IRSA, NASA, WISE and NEOWISE</dd></div></dl></article></div>
+<a class="obs-rights" href="#sources">Full sources and rights ↓</a>
+<a class="scene-card" href="scenes.html#andromeda" data-slot="header nav a:first-child" aria-label="First Light, Andromeda scene at 00:24, WISE · AllWISE">
+ <img loading="lazy" src="cinema/thumbs/andromeda.jpg" width="384" height="216" alt="">
+ <span><small>First Light · 00:24</small><strong>Andromeda</strong><small>WISE · AllWISE</small></span>
+ <b aria-hidden="true">↗</b></a>
+<div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
+</div></section>
+</body></html>

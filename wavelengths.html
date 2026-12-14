@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b10">
+<meta name="referrer" content="no-referrer">
+
+<title>Explore by wavelength · VOID Universe Field Guide</title>
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="guide/guide.css">
+<link rel="stylesheet" href="wavelengths.css">
+<script src="wavelengths.js" defer></script>
+<script defer src="bookmark.js"></script><link rel="canonical" href="https://maximusai-alt.github.io/voidastra/wavelengths.html">
+</head>
+<body>
+<header class="bar">
+<a href="index.html" aria-label="VOID home"><img width="96" height="26" src="atlas/assets/void.svg" alt="VOID"></a>
+<nav aria-label="Library"><a href="index.html">Field guide</a><a href="discover.html">Discover</a></nav>
+</header>
+<main>
+<div class="stage">
+<div class="intro">
+<p class="series"><span class="sky">Wavelengths</span><span class="arc">New field · Galactic Centre</span></p>
+<h1><span class="sky">Crab Nebula</span><span class="arc">The Radio Arc</span></h1>
+<nav class="modes" aria-label="Explore by wavelength">
+<a href="#pair" id="pair" aria-label="Compare the Crab Nebula in two bands">Compare</a>
+<a href="#visible" id="visible">Visible</a>
+<a href="#infrared" id="infrared">Infrared</a>
+<a href="#radio" id="radio" aria-label="Radio · switch to the Galactic Centre">Radio</a>
+</nav>
+</div>
+<figure>
+<div class="frame">
+<img class="opt" src="plates/weic2326d.jpg" width="1280" height="1115" alt="Hubble shows bright orange threads of gas around a blue centre in the Crab Nebula.">
+<img class="ir" src="plates/weic2326e.jpg" width="1280" height="1115" alt="Webb shows curling white wisps inside the Crab’s tangled pink shell.">
+<img class="arc" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" fetchpriority="low" alt="A separate view near the Galactic Centre. Gold strands of radio emission run diagonally across the field.">
+<input hidden class="duo" type="range" id="curtain" min="8" max="92" value="50" step="1" aria-label="Compare the Crab Nebula. Hubble on the left, Webb on the right.">
+<i aria-hidden="true" class="duo"></i>
+</div>
+<figcaption>
+<span class="opt">Hubble <b>·</b> Visible</span><span class="ir">Webb <b>·</b> Infrared</span><span class="arc">MeerKAT <b>·</b> 1,284 MHz</span>
+</figcaption>
+</figure>
+<div class="story" aria-live="polite" aria-atomic="true">
+<section class="duo">
+<p>Look inside the orange threads of gas. In infrared, pale wisps curl around the Crab’s pulsar.</p>
+<small>Same field · different dates · assigned colours</small>
+<a class="jump" href="crab.html">Explore the Crab Nebula</a>
+</section>
+<section class="opt-only">
+<p>Trace the bright threads of gas. Hubble picks out light from oxygen and sulphur.</p>
+<small>WFPC2 · 502, 631 and 673 nm</small>
+<a class="jump" href="crab.html#hubble">Open Hubble’s view</a>
+</section>
+<section class="ir-only">
+<p>Pale arcs trace fast particles spiralling through magnetic fields around the pulsar.</p>
+<small>NIRCam + MIRI · 1.62 to 21 µm</small>
+<a class="jump" href="crab.html#webb">Open Webb’s view</a>
+</section>
+<section class="arc">
+<p>Near the heart of the Milky Way, one golden ribbon resolves into fine strands. They glow in radio waves.</p>
+<small>Brighter gold means stronger radio emission.</small>
+<a class="jump" href="radio.html#window" data-view="arc-50">Follow the Radio Arc</a>
+</section>
+</div>
+</div>
+<div class="lower">
+<div class="records">
+<h2>Behind the image</h2>
+<div class="sky">
+<p class="opt"><a href="https://esawebb.org/images/weic2326d/">Hubble</a> · NASA, ESA, A. Loll/J. Hester (Arizona State University)</p>
+<p class="ir"><a href="https://esawebb.org/images/weic2326e/">Webb</a> · NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
+<p>Assigned colours · cropped · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p class="duo">The views share ESA/Webb’s framing. Small offsets remain between stars. Compare structure by eye.</p>
+<a class="source" href="crab.html#sources">Crab image records →</a>
+</div>
+<div class="arc">
+<p>I. Heywood et al. · <a href="https://doi.org/10.3847/1538-4357/ac449a">The 1.28 GHz MeerKAT Galactic Center Mosaic</a>, The Astrophysical Journal 925, 165 (2022), Fig. 11.</p>
+<p>© 2022 The Authors. Published by the American Astronomical Society. Cropped · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>Logarithmic brightness scale · 4″ resolution · north up, east left.</p>
+<a class="source" href="radio.html#sources">Radio image record →</a>
+</div>
+</div>
+<nav class="more" aria-label="Continue through the guide">
+<h2><span class="duo">Other skies</span><span class="opt-only">More in visible light</span><span class="ir-only">More in infrared</span><span class="arc">Back to the Crab</span></h2>
+<a class="opt" href="andromeda.html#ps1" data-view="split=0&amp;zoom=2"><strong>Andromeda</strong><span>Pan-STARRS · visible light</span></a>
+<a class="ir-only" href="andromeda.html#wise" data-view="split=100&amp;zoom=2"><strong>Andromeda</strong><span>AllWISE · infrared</span></a>
+<a class="ir" id="to-atmosphere" href="atmosphere.html"><strong>WASP-39 b</strong><span>Webb · read an atmosphere</span></a>
+<a class="ir" href="cliffs.html"><strong>Cosmic Cliffs</strong><span>Webb · near-infrared</span></a>
+<a class="ir" href="footprints.html#ring-story"><strong>COSMOS</strong><span>Webb · a ring of lensed light</span></a>
+<a class="duo" href="#radio"><strong>The Radio Arc</strong><span>MeerKAT · Galactic Centre</span></a>
+<a class="arc" href="#pair"><strong>Crab Nebula</strong><span>Hubble and Webb · Taurus</span></a>
+</nav>
+</div>
+</main>
+<dialog aria-labelledby="record-name">
+<form method="dialog"><button class="close" aria-label="Close">×</button></form>
+<h2 id="record-name">Source record</h2>
+<p>You’re offline. Save this address to read the original record when you reconnect.</p>
+<label for="address">Source address</label>
+<textarea id="address" rows="4" readonly></textarea>
+<button type="button" id="copy">Copy link</button>
+<p id="feedback" role="status"></p>
+</dialog>
+</body>
+</html>

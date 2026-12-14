@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
+<title>From ice to dust · Ringfall and HL Tauri · VOID</title>
+<link rel="stylesheet" href="screening.css">
+<style>
+body{min-height:100svh;display:grid;align-content:center}
+main{margin:auto}
+.observation{margin-block:0}
+.return-guide{display:flex;align-items:center;justify-content:center;gap:.6em;font-size:.92rem;color:#ecd7b9;padding:.6em 0;min-height:44px}
+.return-guide:focus-visible,.return-guide:hover{text-decoration:underline;text-underline-offset:.3em}
+@media(min-height:680px){.observation{border-color:#674b30}}
+a.revisit{display:none;scroll-margin-block-start:100vh}
+a.revisit:target{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:5px 14px;font:500 .93rem/1.2 Arial,sans-serif;border-radius:26px;background:#ffd2a3;color:#1c1008}
+a.revisit:target:is(:hover,:focus-visible){background:#ffe4c8}
+a.revisit:target:focus-visible{outline:3px solid #b0e5ff;outline-offset:3px}
+.disc-actions .revisit:target~#open-disc{display:none}
+@media(max-width:370px),(max-height:540px){a.revisit:target{font-size:.86rem;padding-inline:10px}}
+/* The square tracks the rendered image height, even when the caption is wider. */
+.plot{position:relative;isolation:isolate}
+.locator,.readout,.marked,.band-path{display:none}
+.observation:has(.revisit:target) .locator{display:block;position:absolute;inset:0;margin-inline:auto;height:100%;aspect-ratio:1;pointer-events:none}
+.locator i{position:absolute;left:var(--spot);top:var(--row);transform:translate(-50%,-50%);width:14px;height:14px;border:1.5px solid white;border-radius:50%;box-shadow:0 0 0 1px #350c00a6,inset 0 0 0 1px #350c00a6}
+.locator:after{content:"";position:absolute;top:calc(var(--row) + 9px);bottom:15%;left:var(--spot);width:1px;background:linear-gradient(white 65%,transparent);transform-origin:top;transform:rotate(-34deg);filter:drop-shadow(0 1px 1px #3a1108)}
+.observation:has(.revisit:target) .marked{display:inline}
+.observation:has(.revisit:target) .overview{display:none}
+.observation:has(.revisit:target) .band-path{display:flex;flex-wrap:wrap;gap:0 clamp(14px,4vw,25px);align-items:center}
+.band-path a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;font-size:.94rem;color:#ded4cd;text-decoration:none}
+.band-path a:hover{color:white;text-decoration:underline;text-underline-offset:.45em}
+.observation:has(.revisit:target) h2{margin-bottom:0}
+.observation:has(.revisit:target) .readout{color:#eadfd6;margin-top:.25em;text-wrap:pretty}
+@media(max-width:370px),(max-height:540px){
+ .band-path a{font-size:.87rem}
+ .observation:has(.revisit:target) .band-path{column-gap:14px}
+ .observation:has(.revisit:target) .image-kind{white-space:normal}
+}
+@media(prefers-reduced-motion:no-preference){
+ .locator i,.locator:after{transition:left .32s cubic-bezier(.22,.8,.33,1)}
+}
+.observation .object-name,.band-path .current{display:none}
+.observation:has(.revisit:target) .eyebrow .object-name{display:inline;color:inherit;margin:0}
+.band-path .current{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.locator:before{content:var(--band-name);position:absolute;right:4%;top:82%;font:500 clamp(12px,1.15vw,16px)/1.2 Arial,sans-serif;letter-spacing:.04em;color:#fff4e3;text-shadow:0 1px 3px #000,0 0 8px #000}
+.find-gap{display:flex;gap:.5em;align-items:center;width:fit-content;min-height:44px;color:#ffd4ad;text-decoration-color:#ffcca173;text-underline-offset:.24em}
+.find-gap:hover,.find-gap:focus-visible{text-decoration-color:currentColor}
+.overview:has(.find-gap)+.disc-actions{margin-top:4px}
+.observation:has(.revisit:target) .disc-actions{margin-top:clamp(10px,1.6svh,22px)}
+@media(max-width:370px),(max-height:540px){
+ .observation:has(.revisit:target) .eyebrow{letter-spacing:.14em}
+}
+#unmarked{scroll-margin-block-start:100vh}
+.clear-guide{display:none}
+.observation:has(.revisit:target) .clear-guide{display:inline-flex;position:absolute;top:0;right:4px;align-items:center;min-height:44px;gap:.42em;font-size:.8rem;color:#fff3e3;text-shadow:0 1px 3px #000;padding:0 10px;text-decoration:none;background:linear-gradient(#000b,transparent)}
+.clear-guide span{font-size:1.45em}
+.clear-guide:hover{text-decoration:underline;text-underline-offset:3px}
+.clear-guide:focus-visible,#unmarked:focus-visible{outline:2px solid #b0e5ff;outline-offset:-3px}
+.observation .readout{min-height:2lh}
+
+.observation:has(#inner:target) .plot{--spot:var(--inner);--band-name:"Inner ridge"}
+.observation:has(#inner:target) .pick-inner .current{display:inline}
+.observation:has(#inner:target) .read-inner{display:block}
+.observation:has(#inner:target) .pick-inner{color:#ffd3a3;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+
+.observation:has(#gap:target) .plot{--spot:var(--gap);--band-name:"Gap"}
+.observation:has(#gap:target) .pick-gap .current{display:inline}
+.observation:has(#gap:target) .read-gap{display:block}
+.observation:has(#gap:target) .pick-gap{color:#ffd3a3;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+
+.observation:has(#outer:target) .plot{--spot:var(--outer);--band-name:"Outer ridge"}
+.observation:has(#outer:target) .pick-outer .current{display:inline}
+.observation:has(#outer:target) .read-outer{display:block}
+.observation:has(#outer:target) .pick-outer{color:#ffd3a3;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+</style><link rel="canonical" href="https://maximusai-alt.github.io/voidastra/ringfall/dust.html">
+</head>
+<body><main>
+<section class="observation" id="observation" tabindex="-1" aria-labelledby="alma-title">
+<div class="ice-frame">
+<p class="eyebrow">Ringfall &nbsp; / &nbsp; Film</p>
+<p>Ice around an imagined planet</p>
+</div>
+<div class="alma-copy">
+<p class="eyebrow"><span class="object-name">HL Tauri &nbsp; / &nbsp; </span>ALMA &nbsp; / &nbsp; 1.28 mm</p>
+<h2 id="alma-title" aria-level="1">From ice to dust</h2>
+<nav class="band-path" aria-label="Trace the dust around HL Tauri"><a class="pick-inner" href="#inner">Inner ridge<span class="current">, selected</span></a><a class="pick-gap" href="#gap">Gap<span class="current">, selected</span></a><a class="pick-outer" href="#outer">Outer ridge<span class="current">, selected</span></a></nav><p class="readout read-inner">The inner ridge glows brighter than the gap beside it.</p><p class="readout read-gap">Dust still glows in this dark lane between the rings.</p><p class="readout read-outer">The outer ridge is fainter than the inner one.</p>
+<p class="overview">ALMA traced rings of dust around HL Tauri, a young star. <a class="find-gap" href="#gap">Locate the dark gap <span aria-hidden="true">→</span></a></p>
+<div class="disc-actions"><a class="revisit" id="inner" href="../tauri.html?from=dust#inner">Inspect inner ridge <span aria-hidden="true">→</span></a><a class="revisit" id="gap" href="../tauri.html?from=dust#gap">Inspect the gap <span aria-hidden="true">→</span></a><a class="revisit" id="outer" href="../tauri.html?from=dust#outer">Inspect outer ridge <span aria-hidden="true">→</span></a><a href="../tauri.html?from=dust" id="open-disc">Explore HL Tauri <span aria-hidden="true">→</span></a>
+<a href="index.html#rings" id="film-back" aria-label="Watch Ringfall from the Rings chapter">Ringfall ↗</a></div>
+</div>
+<figure id="unmarked" tabindex="-1">
+<div class="plot" style="--inner:56.2890625%;--gap:59.88281250000001%;--outer:62.0703125%;--row:50.0390625%">
+<img src="../plates-alma/eso1436a.jpg" alt="Bright gold rings and dark gaps in a tilted disc around HL Tauri." width="1280" height="1280" fetchpriority="high">
+<div class="locator" aria-hidden="true"><i></i></div>
+<a href="#unmarked" class="clear-guide">Hide guide <span aria-hidden="true">×</span></a>
+</div>
+<figcaption><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">ALMA (ESO/NAOJ/NRAO)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a><span class="image-kind">Assigned colour<span class="marked"> + guide</span></span></figcaption>
+</figure>
+</section>
+<a class="return-guide" href="../index.html#guide">← Universe Field Guide</a>
+</main></body></html>

@@ -1,0 +1,20 @@
+.bar .time-link{color:var(--gold);min-width:44px;justify-content:center}
+.bar nav a[href="#notes"]{gap:0}
+.bar nav a[href="#notes"] b{font-weight:inherit}
+.bar nav a[href="#notes"] span{margin-left:5px}
+@media(max-width:490px){
+ .bar{column-gap:8px}
+ .bar nav{column-gap:12px}
+ .bar nav a[href="#notes"] span{display:none}
+}
+@media(max-width:410px){
+ .bar nav a[href="#notes"] b{display:none}
+ .bar nav a[href="#notes"]{text-transform:capitalize}
+ .bar nav{column-gap:8px}
+ .bar nav a{min-width:44px;justify-content:center}
+}
+@media(max-width:359px){
+ .bar img{width:61px}
+ .bar nav{column-gap:6px}
+ .bar .light i{display:none}
+}

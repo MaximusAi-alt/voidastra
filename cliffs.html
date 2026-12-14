@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0f">
+<meta name="referrer" content="no-referrer">
+
+<title>Cosmic Cliffs · VOID</title>
+<meta name="description" content="Follow one star above the Cosmic Cliffs through two telescopes. Sweep between the registered Webb and Roman photographs of Carina.">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="cliffs.css">
+<script defer src="atlas/field.js"></script>
+<script defer src="cliffs.js"></script>
+<link rel="stylesheet" href="stories.css">
+<script defer src="stories.js"></script>
+<link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
+<link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
+<script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js"></script><link rel="canonical" href="https://maximusai-alt.github.io/voidastra/cliffs.html">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="light" viewBox="0 0 32 32"><path d="m16 0 1.3 12.6L28 8l-9.5 7.9L28 24l-10.7-4.6L16 32l-1.3-12.6L4 24l9.5-8.1L4 8l10.7 4.6Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-16v20m5-16v12m5-8v4"/></symbol>
+ <symbol id="open" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+</svg>
+<main>
+ <section class="scene" id="cliffs" aria-labelledby="headline">
+  <div class="stage" role="img" aria-label="Webb’s Cosmic Cliffs. Spiked stars glow above a ridge of amber dust in the Carina Nebula.">
+   <img src="atlas/assets/webb.webp" alt="" width="3000" height="1738" fetchpriority="high" id="webb" draggable="false">
+   <div id="peel" hidden><img id="roman" width="2560" height="2560" alt="" draggable="false"></div>
+  </div>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="surface" aria-hidden="true"></div>
+  <header>
+   <a class="brand" href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" width="106" height="28" alt="VOID"></a>
+   <nav aria-label="Explore"><a href="index.html"><span class="full-word">Field </span>guide</a><a href="atlas/index.html#iphone"><span class="full-word">On </span>iPhone</a></nav><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a>
+   <button id="sound" hidden aria-label="Play First Light" aria-pressed="false"><svg aria-hidden="true"><use href="#wave"/></svg><span>Sound off</span></button>
+   <audio id="score" src="atlas/assets/first-light.m4a" loop preload="none"></audio>
+  </header>
+  <button id="star" aria-label="Follow the bright star above the ridge" hidden><span></span></button>
+  <div class="intro">
+   <div class="label">Carina Nebula <i></i> 7,600 light-years away</div>
+   <h1 id="headline">Cosmic Cliffs</h1>
+   <a id="follow" class="action" href="observations.html"><span class="seal"><svg aria-hidden="true"><use href="#light"/></svg></span><span id="invitation">See both photographs</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+  <button id="back" hidden><svg aria-hidden="true"><use href="#arrow"/></svg>Back</button>
+  <div id="reveal" hidden>
+   <button id="to-map" aria-controls="context">Find in Carina<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   <input type="range" id="divide" aria-label="Roman and Webb dividing line" aria-describedby="hint" min="0" max="100" step="1" value="30">
+   <div class="seam" aria-hidden="true"><span><svg viewBox="0 0 32 16"><path d="M10 2 4 8l6 6M22 2l6 6-6 6"/></svg></span></div>
+   <div class="study">
+    <h2>One star, two mirrors</h2>
+    <p id="hint">Swipe across the star. Webb’s mirror gives it six long spikes.</p>
+   </div>
+   <div class="choice" role="group" aria-label="Choose telescope view">
+    <button id="only-roman" aria-pressed="false">Roman</button>
+    <button id="both" aria-pressed="true">Both</button>
+    <button id="only-webb" aria-pressed="false">Webb</button>
+   </div>
+  </div>
+  <div class="foot">
+   <div id="scale" hidden><span class="bar"></span><span id="distance"></span></div>
+   <a id="credit" href="atlas/sources.html#webb"><span id="scope">Webb · NIRCam</span> <svg aria-hidden="true"><use href="#open"/></svg><small id="by">NASA, ESA, CSA, and STScI</small></a>
+  </div>
+  <div class="message" role="status"></div>
+ </section>
+<div class="storybar"><nav class="route" aria-label="Sky stories"><a class="step" id="next-story" href="crab.html"><small>02</small> Crab Nebula <span aria-hidden="true">→</span></a><a class="step" id="open-discover" href="discover.html">Discover</a></nav><details id="sources"><summary>Sources <span aria-hidden="true"></span></summary>
+<div class="ledger">
+<h2>Behind the light</h2>
+<p>Four image records. Each photograph combines real observations. Colours represent the filters used by each telescope. Dates refer to the published images.</p><section><h3>Cosmic Cliffs</h3><div class="source-cards"><article data-id="weic2205a"><h4>James Webb Space Telescope</h4><a href="https://esawebb.org/images/weic2205a/">weic2205a ↗</a><dl><div><dt>Product</dt><dd>Processed observation · colour composite</dd></div><div><dt>Field</dt><dd>NGC 3324, Carina · 7.29 × 4.22 arcminutes</dd></div><div><dt>Instrument</dt><dd>Near-Infrared Camera (NIRCam)</dd></div><div><dt>Bands</dt><dd>Near-infrared · 0.90, 1.87, 2.00, 3.35, 4.44 and 4.70 µm</dd></div><div><dt>Released</dt><dd>2022-07-12</dd></div><div><dt>Credit</dt><dd>NASA, ESA, CSA, and STScI</dd></div><div><dt>Display</dt><dd>Resized and cropped. Webb retains its published orientation for the swipe and rotates into the Roman field for the pullback.</dd></div><div><dt>Rights</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://esawebb.org/copyright/">ESA/Webb terms ↗</a></dd></div></dl><a class="instrument-link" href="index.html#cosmic-cliffs-webb">What Webb revealed →</a></article><article data-id="01M8PNH1R695ME1QFH6XFKF164"><h4>Nancy Grace Roman Space Telescope</h4><a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164">01M8PNH1R695ME1QFH6XFKF164 ↗</a><dl><div><dt>Product</dt><dd>Processed observation · colour mosaic</dd></div><div><dt>Field</dt><dd>Carina Nebula Complex, including Gum 31 · about 1.4 × 0.8 degrees</dd></div><div><dt>Instrument</dt><dd>Wide Field Instrument (WFI)</dd></div><div><dt>Bands</dt><dd>Visible and near-infrared · F062, F087, F106, F129, F158, F184 and F213</dd></div><div><dt>Released</dt><dd>2026-12-07</dd></div><div><dt>Credit</dt><dd>NASA, STScI, Caltech/IPAC</dd></div><div><dt>Processing</dt><dd>Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert L. Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)</dd></div><div><dt>Display</dt><dd>Wide mosaic resized for display. A 2,560-pixel square detail was cropped and aligned to Webb for the swipe.</dd></div><div><dt>Rights</dt><dd>STScI content use policy. Third-party contributions may carry separate rights. <a href="https://www.stsci.edu/copyright">Read terms ↗</a> · <a href="https://science.nasa.gov/asset/roman/carina-nebula-complex/">NASA ↗</a></dd></div></dl><a class="instrument-link" href="index.html#cosmic-cliffs-roman">What Roman revealed →</a></article></div></section><section><h3>Crab Nebula</h3><div class="source-cards"><article data-id="weic2326d"><h4>Hubble Space Telescope</h4><a href="https://esawebb.org/images/weic2326d/">weic2326d ↗</a><dl><div><dt>Product</dt><dd>Processed observation · assigned-colour composite</dd></div><div><dt>Field</dt><dd>M1, Taurus · same displayed field in the ESA/Webb comparison</dd></div><div><dt>Instrument</dt><dd>Wide Field and Planetary Camera 2 (WFPC2)</dd></div><div><dt>Bands</dt><dd>Visible light · [O III] 502 nm, [O I] 631 nm and [S II] 673 nm</dd></div><div><dt>Released</dt><dd>2023-10-30</dd></div><div><dt>Credit</dt><dd>NASA, ESA, A. Loll/J. Hester (Arizona State University)</dd></div><div><dt>Edition</dt><dd>Optical image first released in 2005. The date above is for this comparison edition.</dd></div><div><dt>Display</dt><dd>Original 1,280 × 1,115 screen JPEG. Scaled for display with an optional centre crop. Original colours and orientation preserved.</dd></div><div><dt>Rights</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://esawebb.org/copyright/">ESA/Webb terms ↗</a></dd></div></dl><a class="instrument-link" href="index.html#crab-hubble">What Hubble revealed →</a></article><article data-id="weic2326e"><h4>James Webb Space Telescope</h4><a href="https://esawebb.org/images/weic2326e/">weic2326e ↗</a><dl><div><dt>Product</dt><dd>Processed observation · assigned-colour composite</dd></div><div><dt>Field</dt><dd>M1, Taurus · same displayed field in the ESA/Webb comparison</dd></div><div><dt>Instrument</dt><dd>Near-Infrared Camera (NIRCam) and Mid-Infrared Instrument (MIRI)</dd></div><div><dt>Bands</dt><dd>Infrared · NIRCam 1.62 and 4.8 µm · MIRI 5.6, 11, 18 and 21 µm</dd></div><div><dt>Released</dt><dd>2023-10-30</dd></div><div><dt>Credit</dt><dd>NASA, ESA, CSA, STScI, T. Temim (Princeton University)</dd></div><div><dt>Display</dt><dd>Original 1,280 × 1,115 screen JPEG. Scaled for display with an optional centre crop. Original colours and orientation preserved.</dd></div><div><dt>Rights</dt><dd><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://esawebb.org/copyright/">ESA/Webb terms ↗</a></dd></div></dl><a class="instrument-link" href="index.html#crab-webb">What Webb revealed →</a></article></div></section><p>The Crab images share ESA/Webb’s framing. Small offsets remain between stars. Use this pair to compare structures by eye. The Carina alignment is separate.</p>
+<p>VOID is independent. The organisations credited here have not endorsed it.</p></div></details></div>
+ <section class="story" id="context" aria-labelledby="second">
+  <div class="setting">
+   <div class="label">Carina Nebula <i></i> Gum 31</div>
+   <h2 id="second">At the edge <br>of a bubble</h2>
+  </div>
+  <figure id="map" hidden>
+   <div class="map-scene">
+    <img id="map-photo" alt="" width="2400" height="1492" hidden>
+    <img id="map-webb" alt="" width="3000" height="1738">
+    <svg id="footprint" aria-hidden="true" preserveAspectRatio="none"><polygon/></svg>
+    <button id="map-star" hidden aria-label="Return to the star in Webb’s view"><span></span></button>
+   </div>
+   <figcaption>
+    <a id="map-credit" href="atlas/sources.html#webb"><span>Webb · NIRCam</span><small>NASA, ESA, CSA, and STScI</small></a>
+    <span id="span"></span>
+   </figcaption>
+  </figure>
+  <div class="telling">
+   <button id="locate" class="action" hidden aria-pressed="false" aria-controls="map">
+    <span class="lens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="2"/></svg></span>
+    <span id="reach">Pull back to Carina</span>
+   </button>
+   <p>Young stars have carved a vast bubble in this cloud. The Cosmic Cliffs trace a small stretch of its lower rim.</p>
+   <p id="map-note" role="status"></p>
+   <a id="map-guide" href="atlas/index.html#guide-webb-star">Why does the star have spikes?<svg aria-hidden="true"><use href="#open"/></svg></a>
+   <a class="action" href="atlas/index.html"><span>Explore the wider nebula</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+ </section>
+ <div class="guide-route" role="navigation" aria-label="Universe Field Guide">
+<a href="index.html">← Field guide</a><a class="here" href="index.html#notes-cosmic-cliffs">Field notes · 01 / 03</a><a id="guide-next" href="crab.html">Crab Nebula →</a></div>
+<footer><a id="find" href="atlas/support.html#find"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 19.5h4"/></svg>Find in VOID</a><a href="observations.html">Side by side</a><a href="atlas/sources.html">Image sources</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#cliffs">← Read First Light · Cosmic Cliffs</a></div></noscript>
+</main>
+<dialog id="app-search" aria-labelledby="app-name" aria-describedby="app-route">
+ <div class="sheet-top">
+  <img src="atlas/assets/void.svg" alt="VOID" width="94" height="25">
+  <button id="dismiss" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ </div>
+ <div class="sheet-body">
+  <div class="label">Find in VOID <i></i> iPhone</div>
+  <h2 id="app-name">Cosmic Cliffs</h2>
+  <p id="app-route">In VOID, open <strong>Sky</strong>, tap <strong>Search</strong> and enter the name above.</p>
+  <button id="copy-name"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16H3V3h13v1"/></svg>Copy search name</button>
+  <p role="status" id="search-feedback"></p>
+  <p>Tap the name to centre the sky, or tap the thumbnail to see Roman’s photograph. In the Roman menu, choose <strong>Cosmic Cliffs · Webb</strong>.</p>
+  <a id="app-help" href="atlas/support.html#find">Help with Search <svg aria-hidden="true"><use href="#open"/></svg></a>
+ </div>
+</dialog>
+<section id="obs-drawer" data-field="cliffs" aria-labelledby="obs-title">
+<div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
+<div class="obs-scroll">
+<div class="obs-choices" hidden role="group" aria-label="Choose an observation"><button data-choice="cliffs-webb" type="button">Webb</button><button data-choice="cliffs-roman" type="button">Roman</button></div>
+<div class="obs-content" aria-live="polite"><article class="obs-sheet blue" data-key="cliffs-webb" aria-labelledby="title-cliffs-webb">
+<div class="obs-hero"><div class="obs-kind">NIRCam · infrared</div><h3 id="title-cliffs-webb">Cosmic Cliffs · NGC 3324</h3><p>Infrared light reveals young stars and jets amid the dusty ridge.</p></div>
+<div class="obs-links"><a class="obs-discover" href="discover.html#picked-cliffs-webb">In Discover →</a><a class="obs-primary" href="https://esawebb.org/images/weic2205a/" rel="noreferrer">Source record ↗</a></div>
+<dl><div><dt>Instrument</dt><dd>James Webb Space Telescope · Near-Infrared Camera (NIRCam)</dd></div><div><dt>Bands</dt><dd>Near-infrared · 0.90, 1.87, 2.00, 3.35, 4.44 and 4.70 µm</dd></div><div><dt>Data</dt><dd>Processed observation · assigned-colour composite</dd></div><div><dt>Date</dt><dd>Observation date unknown · released 2022-07-12</dd></div><div><dt>Observation ID</dt><dd>Unknown</dd></div><div><dt>Product ID</dt><dd>ESA/Webb image weic2205a</dd></div><div><dt>Image credit</dt><dd>NASA, ESA, CSA, and STScI</dd></div></dl></article><article class="obs-sheet gold" data-key="cliffs-roman" aria-labelledby="title-cliffs-roman">
+<div class="obs-hero"><div class="obs-kind">WFI · wide mosaic</div><h3 id="title-cliffs-roman">Carina Nebula · Gum 31</h3><p>A wide mosaic places the Cosmic Cliffs on the rim of Gum 31.</p></div>
+<div class="obs-links"><a class="obs-discover" href="discover.html#picked-cliffs-roman">In Discover →</a><a class="obs-primary" href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164" rel="noreferrer">Source record ↗</a></div>
+<dl><div><dt>Instrument</dt><dd>Nancy Grace Roman Space Telescope · Wide Field Instrument (WFI)</dd></div><div><dt>Bands</dt><dd>Visible and near-infrared · F062, F087, F106, F129, F158, F184 and F213</dd></div><div><dt>Data</dt><dd>Processed observation · colour mosaic</dd></div><div><dt>Date</dt><dd>Observation date unknown · released 2026-12-07</dd></div><div><dt>Observation ID</dt><dd>Unknown</dd></div><div><dt>Product ID</dt><dd>STScI image 01M8PNH1R695ME1QFH6XFKF164</dd></div><div><dt>Image credit</dt><dd>NASA, STScI, Caltech/IPAC</dd></div><div><dt>Processing</dt><dd>Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert L. Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)</dd></div></dl></article></div>
+<a class="obs-rights" href="#sources">Full sources and rights ↓</a>
+<a class="scene-card" href="scenes.html#cliffs" data-slot="#cliffs header nav a:first-child" aria-label="First Light, Cosmic Cliffs scene at 00:08, Webb · NIRCam">
+ <img loading="lazy" src="cinema/thumbs/cliffs.jpg" width="384" height="216" alt="">
+ <span><small>First Light · 00:08</small><strong>Cosmic Cliffs</strong><small>Webb · NIRCam</small></span>
+ <b aria-hidden="true">↗</b></a>
+<div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
+</div></section>
+</body>
+</html>

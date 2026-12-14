@@ -1,0 +1,9 @@
+#gallery .local-story:has(#story-lens){grid-column:1/-1}
+#gallery #story-lens{min-height:clamp(195px,62vw,300px);background:#19191f}
+#gallery #story-lens img{object-fit:contain;object-position:78% center}
+#gallery #story-lens:after{background:linear-gradient(70deg,#0c0c10,transparent 66%)}
+#gallery #story-lens span{max-width:none}
+@media(max-width:500px){
+ #gallery #story-lens img{object-fit:cover;object-position:center 46%}
+ #gallery #story-lens:after{background:linear-gradient(to top,#09090fe6,transparent 36%)}
+}

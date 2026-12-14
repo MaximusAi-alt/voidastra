@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#07090f">
+ 
+ <meta name="referrer" content="no-referrer">
+ <title>VOID — Explore the Carina Nebula</title>
+ <meta name="description" content="Zoom from Roman’s photograph of the Carina Nebula to the Cosmic Cliffs seen by Webb. A first look at VOID, an astronomy app for iPhone.">
+ <link rel="icon" href="assets/mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <script defer src="field.js"></script>
+ <script defer src="viewer.js"></script>
+<link rel="canonical" href="https://maximusai-alt.github.io/voidastra/atlas/">
+</head>
+<body>
+ <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="star" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 0c1.1 13.4 2.6 14.9 16 16-13.4 1.1-14.9 2.6-16 16C14.9 18.6 13.4 17.1 0 16 13.4 14.9 14.9 13.4 16 0Z"/><path d="m8.5 8.5 15 15m0-15-15 15" stroke-width=".85"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-3v-.2"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 .5 6M4 4v6h6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4.5 12h15M12 4.5v15"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4.5 12h15"/></symbol>
+  <symbol id="enlarge" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+  <symbol id="link-icon" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 8-1 1a4.24 4.24 0 0 1-6-6l5-5a4.24 4.24 0 0 1 6 0m4-2 1-1a4.24 4.24 0 1 1 6 6l-5 5a4.24 4.24 0 0 1-6 0" transform="translate(1 0) scale(.91)"/></symbol>
+ </svg>
+ <a class="skip" href="#guide">Skip the sky viewer</a>
+ <main>
+  <section id="explore" class="sky" aria-label="Explore the Carina Nebula" aria-describedby="how">
+   <div class="field">
+    <picture>
+     <source media="(max-width: 760px) and (orientation: portrait)" srcset="assets/sky-portrait.webp?v=3">
+     <img id="wide" src="assets/sky-wide.webp?v=3" alt="Blue light fills a cavity in the Carina Nebula. On its lower rim a dark ridge rises behind thousands of stars." fetchpriority="high">
+    </picture>
+    <canvas id="sky-image" hidden role="img" aria-label="Roman’s wide view of Gum 31 in the Carina Nebula. Webb observed a small section of the lower rim."></canvas>
+   </div>
+   <div class="shade" aria-hidden="true"></div>
+   <div class="gesture" aria-hidden="true"></div>
+   <div id="split" hidden>
+    <div class="divider" aria-hidden="true"><span><svg viewBox="0 0 36 18"><path d="M8 4 3 9l5 5M28 4l5 5-5 5"/></svg></span></div>
+    <span class="side-roman">Roman</span><span class="side-webb">Webb</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Roman and Webb dividing line" id="curtain">
+   </div>
+   <header class="mast">
+    <a href="#explore" class="brand" aria-label="VOID home"><img src="assets/void.svg" width="135" height="36" alt="VOID"></a>
+    <nav aria-label="Main">
+     <a href="#explore" class="nav-home" aria-current="location">Explore</a>
+     <a href="#guide">Field guide</a>
+     <a href="#iphone">On iPhone</a>
+     <a href="sources.html" class="nav-sources">Image sources</a>
+     <a href="support.html" class="nav-support">Support</a>
+    </nav>
+    <div class="top-actions">
+    <button class="share" id="share-view" aria-label="Copy link to this sky view" title="Copy link to this sky view" hidden><svg aria-hidden="true"><use href="#link-icon"/></svg></button>
+    <button id="sound" class="sound" aria-label="Play First Light" title="Play First Light, the VOID score" aria-pressed="false" hidden>
+     <svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4"/><path d="M7 7v10"/><path d="M12 3v18"/><path d="M17 8v8"/><path d="M22 10v4"/></svg>
+     <span>Sound off</span>
+    </button>
+    </div>
+    <audio id="score" preload="none" loop src="assets/first-light.m4a"></audio>
+   </header>
+   <div class="intro">
+    <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Stellar nursery <span>·</span> 7,600 light-years away</div>
+    <h1>Carina <br>Nebula</h1>
+    <p>Young stars have carved a vast bubble in the gas and dust. Along its rim lie the Cosmic Cliffs.</p>
+    <a class="primary" id="dive" href="sources.html#webb"><span>See the Cosmic Cliffs</span> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <button id="target" class="target interactive" aria-label="Zoom in to the Cosmic Cliffs" hidden>
+    <svg viewBox="0 0 64 64" class="reticle" aria-hidden="true">
+     <circle cx="32" cy="32" r="24" stroke-width="1" opacity=".72"/>
+     <circle cx="32" cy="32" r="15" stroke-width="1.2"/>
+     <path d="M32 3v10m0 38v10M3 32h10m38 0h10" stroke-width="1.3"/>
+     <circle cx="32" cy="32" r="3.6" fill="currentColor" stroke="none"/>
+    </svg>
+    <span class="leader" aria-hidden="true"></span><span class="pin-label">Cosmic Cliffs</span>
+   </button>
+   <div class="journey" hidden>
+    <button id="return"><svg aria-hidden="true"><use href="#arrow"/></svg>Wide view</button>
+    <button class="transfer" aria-haspopup="dialog">Find in VOID <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+   </div>
+   <button id="compare" hidden aria-pressed="false" aria-controls="split">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M5 6h3M5 6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3m8-12h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-3"/></svg>
+    <span>Compare views</span>
+   </button>
+   <div class="console">
+    <div class="credit">
+     <a href="sources.html#roman" id="source-link">
+      <svg viewBox="0 0 32 32" class="scope" aria-hidden="true"><path d="M7 16 24 6l4 7-17 9zm1 2-4 2 2 3 4-2m12-13 3 6m-11 7-4 8m7-9 5 9m-6-8v6M23 4l7 11"/></svg>
+      <span class="captions"><span><strong id="camera">Roman <span>·</span> WFI</strong><small id="exposure"></small><small id="credit-line">NASA, STScI, Caltech/IPAC</small></span></span>
+      <svg class="info" aria-hidden="true"><use href="#info"/></svg>
+     </a>
+    </div>
+    <p id="how"><svg viewBox="0 0 20 28" aria-hidden="true"><rect x="2" y="1.5" width="16" height="25" rx="8"/><path d="M10 7v5"/></svg><span>Scroll or pinch to zoom</span></p>
+    <div class="controls interactive" hidden>
+     <div class="zoom-set">
+      <button type="button" id="out" aria-label="Zoom out" title="Zoom out (−)"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+      <input type="range" id="zoom" min="0" max="1000" value="0" step="1" aria-label="Zoom towards the Cosmic Cliffs" aria-valuetext="1 times">
+      <button type="button" id="in" aria-label="Zoom in" title="Zoom in (+)"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+     </div>
+     <button type="button" id="reset" aria-label="Return to wide view" title="Return to wide view (0)"><svg aria-hidden="true"><use href="#back"/></svg></button>
+     <button type="button" id="expand" aria-label="Full screen" title="Full screen" hidden><svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+    </div>
+   </div>
+   <p class="notice" role="status"></p>
+   <div class="sr" id="description" aria-live="polite"></div>
+  </section>
+  <section id="guide" tabindex="-1" class="guide" aria-labelledby="guide-title">
+   <div class="guide-head">
+    <div>
+     <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>Field guide <span>·</span> NGC 3324</div>
+     <h2 id="guide-title">Inside the cliffs</h2>
+    </div>
+    <div id="guide-options" role="group" aria-label="Field guide mode" hidden>
+     <button id="discover" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>Explore</button>
+     <button id="measure" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 16 14-14 6 6L8 22zm4-4 2 2m1-5 3 3m0-6 2 2"/></svg>Measure</button>
+    </div>
+   </div>
+   <div class="study">
+    <figure>
+     <div id="plate">
+      <picture id="guide-picture" hidden>
+       <source media="(max-width:760px)" data-srcset="assets/webb-small.webp">
+       <img id="observation" width="3000" height="1738" loading="lazy" decoding="async" fetchpriority="low" data-src="assets/webb.webp" alt="A dark pillar on the left and spiked stars above a glowing ridge. Pale blue wisps rise through a gap near the middle.">
+      </picture>
+      <a class="text-link" href="sources.html#webb">View Webb’s photograph</a>
+      <noscript><img src="assets/webb-small.webp" width="1800" height="1043" alt="A curling pillar, spiked stars and wisps above the Cosmic Cliffs."></noscript>
+      <div id="guide-recovery" hidden>
+       <p role="status">Webb’s photograph is unavailable.</p>
+       <button id="retry-guide" type="button">Retry photograph</button>
+      </div>
+      <p id="guide-wait" role="status" hidden>Loading Webb’s photograph…</p>
+      <div id="features" hidden>
+       <div id="lens" aria-hidden="true"><canvas></canvas></div>
+       <button class="spot" data-id="pillar" data-x="0.193" data-y="0.309" aria-label="1. A tower of dust"><span>1</span></button>
+       <button class="spot" data-id="webb-star" data-x="0.4057" data-y="0.196" aria-label="2. Webb’s fingerprint"><span>2</span></button>
+       <button class="spot" data-id="mist" data-x="0.571" data-y="0.35" aria-label="3. Mist above the ridge"><span>3</span></button>
+      </div>
+      <div id="ruler" role="group" aria-label="Two movable measuring points" hidden>
+       <svg id="rule" aria-hidden="true"><line/><line/></svg>
+       <button class="pin" aria-label="Start point" aria-describedby="move-help"><span>A</span></button>
+       <button class="pin" aria-label="End point" aria-describedby="move-help"><span>B</span></button>
+      </div>
+     </div>
+     <figcaption>Webb · NIRCam <span> / </span> <a href="sources.html#webb">NASA, ESA, CSA, and STScI</a></figcaption>
+    </figure>
+    <div class="readout">
+     <div id="features-copy">
+      <div id="guide-pages" aria-live="polite" aria-atomic="true">
+       <article>
+        <div class="eyebrow">01 <i></i> 03</div>
+        <h3>A tower of dust</h3>
+        <p>Look for the dark tip curling above the ridge. Young stars beyond the top of the picture are wearing away this cloud. Dense pockets hold out longer, leaving pillars behind.</p>
+       </article>
+       <article>
+        <div class="eyebrow">02 <i></i> 03</div>
+        <h3>Webb’s fingerprint</h3>
+        <p>Count the points around this star. Six long spikes come from the shape of Webb’s mirror. The two shorter, horizontal spikes come from a support holding its smaller mirror.</p>
+       </article>
+       <article>
+        <div class="eyebrow">03 <i></i> 03</div>
+        <h3>Mist above the ridge</h3>
+        <p>Follow the pale wisps into the blue. Ultraviolet light from young stars heats the cloud, sending gas and dust streaming away from its edge.</p>
+       </article>
+      </div>
+      <div class="guide-step" hidden>
+       <button id="previous" aria-label="Previous feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <button id="next" aria-label="Next feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <button id="see-scale">How big is it? <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+     </div>
+     <div id="measurement" hidden>
+      <div class="eyebrow">Across the sky</div>
+      <h3><output id="reading" aria-live="off"></output> <span id="units">light-years</span></h3>
+      <p id="move-help">Drag either point or use the arrow keys. Tap the photograph to move the nearest point.</p>
+      <p class="method">An estimate at <a href="sources.html#scale">Carina’s distance</a> of 7,600 light-years. The photograph can’t tell us how far apart those points are in depth.</p>
+      <div class="measure-actions"><button id="across">Full width</button><button id="reset-rule">Reset</button></div>
+      <span id="spoken-distance" class="sr" role="status"></span>
+     </div>
+     <button class="share" id="share-guide" hidden><svg aria-hidden="true"><use href="#link-icon"/></svg> <span>Copy link</span></button>
+    </div>
+   </div>
+  </section>
+  <section id="iphone" tabindex="-1" class="product" aria-labelledby="app-title">
+   <div class="app-copy">
+    <div class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg>VOID on iPhone</div>
+    <h2 id="app-title">How far can<br> you see?</h2>
+    <p>We’re building VOID to take you from the sky above you to the oldest light we can see.</p>
+    <p>Point your iPhone at the sky or explore by hand. Pick a planet for a closer look, then open Universe and pinch outwards from Earth, past the Milky Way and on to the cosmic microwave background.</p>
+    <p>In this view, blue and gold show tiny differences in the temperature of that ancient light. Tap Earth to come home.</p>
+    <p class="availability">VOID is in development. The iPhone app isn’t available to download yet.</p>
+    <button class="transfer primary" hidden aria-haspopup="dialog">Find Carina in VOID <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    <a class="text-link" href="support.html#find">Find Carina on iPhone</a>
+   </div>
+   <figure>
+    <a class="capture" href="assets/universe.webp" aria-label="Open the full iPhone capture">
+     <img hidden data-src="assets/universe.webp" width="880" height="1912" loading="lazy" alt="The iPhone app at Observable universe. Earth sits at the centre of a blue and gold NASA WMAP temperature map. An Earth button returns to the start.">
+     <span class="text-link">Open the full iPhone capture</span>
+     <span id="capture-status" role="status" hidden></span>
+     <noscript><img src="assets/universe.webp" width="880" height="1912" loading="lazy" alt="The iPhone app at Observable universe. Earth sits at the centre of a blue and gold NASA WMAP temperature map. An Earth button returns to the start."></noscript>
+    </a>
+    <figcaption>iPhone capture · Development build 211<br><a href="sources.html#wmap">NASA / WMAP Science Team / LAMBDA</a></figcaption>
+   </figure>
+  </section>
+ </main>
+ <div id="share-notice" role="status"></div>
+ <dialog id="share-fallback" aria-labelledby="share-title">
+  <form method="dialog"><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+  <h2 id="share-title">Share this view</h2>
+  <p>Copy this link to reopen the same view.</p>
+  <input id="share-address" type="text" aria-label="Link to this view" readonly>
+ </dialog>
+ <dialog id="handoff" data-carina-link="search" aria-labelledby="transfer-title" aria-describedby="search-help">
+  <form method="dialog"><div class="eyebrow">VOID on iPhone</div><button class="close" aria-label="Close"><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+  <h2 id="transfer-title">Cosmic Cliffs</h2>
+  <p id="framing"></p>
+  <div class="transfer-details" hidden>
+   <div id="scan">
+    <span role="status">Preparing QR code…</span>
+    <canvas hidden width="185" height="185" id="code" role="img" aria-label="QR code for this field in a compatible build of VOID"></canvas>
+   </div>
+   <div>
+    <p id="scan-help"></p>
+    <a class="primary" id="open-app">Open in VOID <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+  <p id="search-help">Open <strong>Search</strong> in Sky. Enter <strong id="search-name">Cosmic Cliffs</strong> and tap its name.</p>
+  <button id="copy" type="button">Copy search name</button>
+  <p id="copied" role="status"></p>
+ </dialog>
+ <footer>
+  <a class="brand" href="#explore" aria-label="VOID home"><img src="assets/void.svg" alt="VOID" width="135" height="36"></a>
+  <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="sources.html">Image sources</a></nav>
+  <a class="up" href="#explore">Back to the sky <span aria-hidden="true">↑</span></a>
+ </footer>
+</body>
+</html>

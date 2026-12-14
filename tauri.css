@@ -1,0 +1,180 @@
+@font-face{font-family:Spectral;src:url(atlas/assets/Spectral-Medium.woff) format('woff');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--ink:#fff6ec;--gold:#ffbc80;--ash:#cfc3bf;--rule:#e2ad8338;--pad:max(18px,4.3vw,env(safe-area-inset-left),env(safe-area-inset-right));--page:max(var(--pad),(100vw - 1500px)/2)}
+*{box-sizing:border-box}
+body{margin:0;background:#080607;color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,p,figure{margin:0}
+h1,h2{font:500 1em/1.03 Spectral,Georgia,serif;letter-spacing:-.046em}
+a,button{color:var(--gold);font:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #9feeff;outline-offset:2px}
+a:hover{color:white}
+header,footer,header nav,figcaption,.inspection,.inspection nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 18px}
+header,footer{padding:0 var(--page);gap:0 10px}
+header{padding-top:env(safe-area-inset-top);min-height:60px;background:#030202}
+header a,footer a,.tools a,.sources a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+header a{color:var(--ink);font-size:.94rem}
+header img{width:clamp(72px,9vw,105px);height:auto}
+#disc{display:grid;grid-template-columns:minmax(0,1fr);background:#030202;scroll-margin-top:100vh;isolation:isolate}
+.title,.tools{padding-inline:var(--page)}
+.title{grid-row:2;margin-top:clamp(16px,2.6svh,28px)}
+.tag{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap;color:var(--gold);font-size:.77rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase}
+.tag i{height:1px;width:19px;background:var(--gold);opacity:.72}
+h1{font-size:clamp(2rem,10vw,4.75rem);margin:.2em 0 .42em}
+figure{grid-row:1}
+.frame{width:100%;height:min(101vw,53svh);min-height:245px;position:relative;isolation:isolate;overflow:hidden;background:#030102}
+.plane{width:min(100%,62svh);min-width:min(100%,300px);aspect-ratio:1;position:absolute;top:50%;left:50%;transform-origin:center;transform:translate(-50%,-50%) scale(1.23)}
+.plate{display:block;width:100%;height:auto}
+figcaption{color:var(--ash);padding:5px 12px;justify-content:center;font-size:.84rem;gap:0 6px;line-height:1.5}
+figcaption a{display:inline-flex;align-items:center;color:var(--ash);min-height:30px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#f4c29a70}
+.tools{grid-row:3;padding-bottom:clamp(30px,6svh,64px)}
+.start,.return{gap:10px;font-size:1rem;font-weight:500}
+.start{border-radius:40px;padding:10px 19px;background:#ffd1a4;color:#1b0f09}
+.start:hover{color:#190d06;background:#ffe1bf}
+.start svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round}
+.reading{margin-top:16px;max-width:42ch;font-size:clamp(1.04rem,4.2vw,1.24rem);color:#e7dad2;text-wrap:pretty}
+.inspection,.detail,.pin,.reading p:not(.intro){display:none}
+.inspection nav{gap:0 12px;max-width:100%}
+.inspection nav a{color:#decfc7;border-bottom:2px solid transparent;scroll-margin-top:100vh;font-weight:500}
+.inspection nav a:target{color:var(--gold);border-color:currentColor}
+.return{gap:5px}
+.return span{font-size:1.3em}
+#disc:has(.inspection :target) .start,#disc:has(.inspection :target) .intro{display:none}
+#disc:has(.inspection :target) .inspection{display:flex}
+#disc:has(.inspection :target) .detail{display:inline}
+#disc:has(#inner:target) .at-inner,#disc:has(#gap:target) .at-gap,#disc:has(#outer:target) .at-outer{display:block}
+/* The image and the open pointer transform together in the same square, with no resampling in the source. */
+#disc:has(.inspection :target) .plane{--point:var(--gap);transform-origin:var(--gap) var(--row);transform:translate(calc(-1 * var(--gap)),calc(-1 * var(--row))) scale(4)}
+#disc:has(#inner:target) .plane{--point:var(--inner)}
+#disc:has(#outer:target) .plane{--point:var(--outer)}
+#disc:has(.inspection :target) .pin{display:block;position:absolute;left:var(--point);top:var(--row);height:0;width:0;transform:scale(.25);pointer-events:none}
+.pin:before,.pin:after{content:"";width:10px;height:10px;position:absolute;left:0;border:solid white;border-width:0 2.5px 2.5px 0;transform:translateX(-50%) rotate(45deg);bottom:11px;filter:drop-shadow(0 1px 1.5px #230600)}
+.pin:after{top:11px;bottom:auto;transform:translateX(-50%) rotate(225deg)}
+.essay{display:grid;gap:24px 7%;margin:0 var(--page);border-top:1px solid var(--rule);padding-block:clamp(32px,6vw,90px)}
+h2{font-size:clamp(2rem,4.6vw,4.1rem);margin-top:.3em;text-wrap:balance}
+.copy{max-width:63ch;font-size:clamp(1rem,1.3vw,1.2rem);color:#e2d6d2}
+.copy p+p{margin-top:1.25em}
+.copy strong{display:block;color:var(--gold);font-weight:500;margin-bottom:6px}
+.conclusion{color:var(--ink);border-left:2px solid var(--gold);padding-left:16px}
+.sources{display:grid;margin-top:16px}
+.sources a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule);justify-self:start}
+footer{border-top:1px solid var(--rule);padding-block:20px max(20px,env(safe-area-inset-bottom))}
+#offline{background:#17100c;border:1px solid var(--rule);margin:auto;width:min(92%,26rem);color:var(--ink);padding:22px}
+#offline::backdrop{background:#000b}
+#offline label{display:block;margin:20px 0 10px}
+#offline textarea{width:100%;font:inherit;color:inherit;background:#201612;padding:8px}
+#offline button{background:none;border:0;width:44px;height:44px;font-size:1.7rem;position:absolute;top:8px;right:8px}
+#offline h2{font-size:1.8rem}
+@media(min-width:760px){.essay{grid-template-columns:1fr 1.25fr}}
+@media(max-width:370px),(max-height:670px){
+ header{min-height:46px}
+ header a{font-size:.88rem}
+ .title{margin-top:9px}
+ h1{margin:.12em 0 .28em}
+ .tag{font-size:.71rem}
+ figcaption{font-size:.78rem;gap:0 4px;padding:2px 4px}
+ .reading{margin-top:10px}
+ .frame{height:min(100vw,51svh)}
+}
+@media(min-width:930px),(orientation:landscape) and (min-width:550px) and (max-height:520px){
+ header{min-height:clamp(54px,7svh,88px)}
+ #disc{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:0 3vw;padding:2svh var(--page) 4svh;min-height:90svh}
+ figure{grid-area:1/1/3/2;align-self:center}
+ .frame{height:min(78svh,50vw)}
+ .plane{width:min(100%,78svh)}
+ .title{grid-area:1/2;padding:0;margin:0;align-self:end}
+ h1{font-size:clamp(2.65rem,4.62vw,5rem)}
+ .tools{grid-area:2/2;padding:0}
+ .reading{margin-top:24px}
+ .inspection{justify-content:flex-start;gap:8px 30px}
+ .inspection nav{gap:0 22px}
+}
+@media(orientation:landscape) and (min-width:550px) and (max-height:520px){
+ header{min-height:44px}
+ #disc{min-height:0;grid-template-rows:auto 1fr;gap:0 2vw;grid-template-columns:1fr 1.08fr;padding:0 var(--pad) 10px}
+ .title{align-self:start;padding-top:6px}
+ .frame{height:70svh;min-height:0}
+ .plane{min-width:0;width:min(100%,70svh)}
+ h1{font-size:clamp(1.7rem,4.6vw,2.4rem)}
+ .reading{font-size:.94rem;line-height:1.35;margin-top:6px}
+ .inspection nav{gap:0 12px}
+ .inspection{gap:0 8px;font-size:.91rem}
+ figcaption{font-size:.76rem}
+}
+@supports not selector(:has(*)){.start{display:none}}
+.small-title{display:none}
+.inspection a{min-width:44px}
+@media(max-width:390px),(max-height:680px){
+ .inspection nav a span{display:none}
+ .inspection{gap:0 8px;justify-content:space-between}
+ .inspection nav{gap:0 6px}
+ .inspection a{font-size:.94rem}
+ #disc:has(.inspection :target) h1 span:first-child{display:none}
+ #disc:has(.inspection :target) h1 .small-title{display:inline}
+ #disc:has(.inspection :target) h1{font-size:1.8rem;margin-bottom:.12em}
+ .reading{line-height:1.34;font-size:1rem}
+}
+@media(max-height:620px) and (orientation:portrait){
+ #disc:has(.inspection :target) .frame{height:49svh}
+ .reading{margin-top:6px}
+}
+
+/* The detail is an unfiltered crop. The open pointers and their captions
+   use the same coordinate system as the image, even at narrow widths. */
+.trace{margin:0 var(--page);padding:clamp(30px,5vw,78px) 0;border-top:1px solid var(--rule);display:grid;gap:22px 7%;align-items:center}
+.trace h2{margin:.25em 0 .38em}
+.trace-copy p:last-child{max-width:36ch;color:#e2d6d2;font-size:clamp(1rem,1.3vw,1.24rem)}
+.trace nav{position:relative;isolation:isolate;margin-bottom:2.5rem}
+.trace .window{position:absolute;overflow:hidden;inset:0;background:#0e0604;border-radius:4px}
+.trace img{position:absolute;display:block;left:var(--left);top:var(--top);width:var(--zoom);height:auto;max-width:none}
+.trace nav a{display:flex;justify-content:center;position:absolute;top:calc(50% - 22px);bottom:-2.4rem;left:var(--x);transform:translateX(-50%);width:22%;min-width:44px;color:#fff5e3}
+.trace a i{position:absolute;top:14px;width:16px;height:16px;border:2px solid;border-radius:50%;box-shadow:0 0 0 1px #390d05a6,inset 0 0 0 1px #390d05a6}
+.trace a i:after{position:absolute;display:block;content:"";width:1px;height:clamp(18px,6vw,52px);left:50%;top:14px;background:currentColor;box-shadow:0 0 2px #381304}
+.trace a span{white-space:nowrap;position:absolute;bottom:.13rem;font-size:1rem}
+.trace a:is([aria-current],:hover,:focus-visible) span{color:var(--gold);text-decoration:underline;text-underline-offset:.19em}
+.trace a:is([aria-current],:hover,:focus-visible) i{outline:1px solid;outline-offset:4px}
+.trace-image>p{display:flex;gap:0 12px;align-items:center;flex-wrap:wrap;justify-content:space-between;color:var(--ash);font-size:.82rem}
+.trace-image>p a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.22em}
+@media(min-width:760px){.trace{grid-template-columns:1fr 1.25fr}}
+@media(max-width:420px){.trace-image>p{margin-top:10px}.trace a span{font-size:.9rem}}
+@media(forced-colors:active){.trace a i{border-color:LinkText}}
+.trace-heading{display:flex;align-items:center;gap:clamp(10px,1.8vw,28px);margin-bottom:14px}
+.trace-heading .tag{gap:6px;letter-spacing:.13em}
+.trace-heading h2{font-size:clamp(1.65rem,6.6vw,2.9rem);margin:.25em 0 0;text-wrap:balance}
+.finder{position:relative;flex:none;width:clamp(76px,24vw,132px);isolation:isolate}
+.finder img{position:static;display:block;width:100%;height:auto}
+.finder i{position:absolute;outline:1.5px solid white;box-shadow:0 0 0 2.5px #320b02}
+.trace nav{container-type:inline-size}
+@media(min-width:760px){.trace-heading h2{font-size:clamp(1.8rem,3.1vw,3.4rem)}}
+@media(min-width:760px) and (max-width:1080px){.finder{width:90px}}
+@media(max-width:760px) and (orientation:landscape){.trace{grid-template-columns:1fr 1.15fr;gap:16px}.finder{width:76px}.trace-heading h2{font-size:1.7rem}.trace-copy p:last-child{font-size:.93rem}.trace-image>p{margin-top:.5rem}}
+@container(max-width:21rem){.trace nav a span{font-size:clamp(.84rem,4.8cqi,1rem)}}
+@container(max-width:14rem){
+ .trace nav a span{font-size:min(.83rem,7.4cqi)}
+ .trace nav a:first-of-type span{left:-.15em}
+ .trace nav a:last-of-type span{left:18%}
+}
+
+/* The full-disc view has one primary action and a native shortcut to its key. */
+.disc-paths{display:flex;align-items:center;flex-wrap:wrap;gap:4px 22px}
+#disc:has(.inspection :target) .disc-paths{display:none}
+.to-glow{gap:.36em;font-size:.94rem;color:#ffd1a4}
+.to-glow span{font-size:1.2em}
+.to-glow:hover,.to-glow:focus-visible{text-decoration:underline;text-underline-offset:.26em}
+#glow:focus-visible{outline:2px solid #9feeff;outline-offset:4px}
+@media(max-width:369px),(orientation:landscape) and (min-width:550px) and (max-height:520px){
+ .disc-paths{column-gap:14px}
+ .disc-paths .start{font-size:.94rem;padding-inline:13px;gap:7px}
+ .to-glow{font-size:.875rem}
+}
+@media(orientation:landscape) and (min-width:550px) and (max-height:520px){
+ #disc figcaption{margin-inline:-10px;padding-inline:0;column-gap:3px;font-size:.75rem}
+}
+
+/* Static returns carry exactly one existing inspection fragment. */
+header nav noscript:has(a),footer noscript:has(a){display:contents}
+header a.point-return,footer a.point-return,footer a.library-return{display:none}
+body:has(.inspection :target) header nav:has(.point-return) a[href="discover.html"],
+body:has(.inspection :target) footer a[href="ringfall/dust.html"]{display:none}
+body:has(.inspection :target) footer a.library-return{display:inline-flex}
+body:has(.inspection #inner:target) a.point-return.to-inner{display:inline-flex}
+body:has(.inspection #gap:target) a.point-return.to-gap{display:inline-flex}
+body:has(.inspection #outer:target) a.point-return.to-outer{display:inline-flex}

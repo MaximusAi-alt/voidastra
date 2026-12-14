@@ -1,0 +1,8 @@
+#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gallery .local-story:last-child{grid-column:auto}
+#gallery .local-story:not([hidden]):only-child,#gallery .local-story[hidden]+.local-story:not([hidden]):last-child{grid-column:1/-1}
+#gallery #story-radio img{transform:scale(1.38);transform-origin:50% 46%}
+#gallery #story-radio span{max-width:none}
+@media(min-width:1140px){#gallery{grid-template-columns:repeat(4,minmax(0,1fr))}#gallery .photo{font-size:clamp(1.45rem,2vw,2.45rem)}}
+@media(max-width:430px){#gallery #story-m31 span{font-size:.86em;letter-spacing:-.04em}}
+@media(max-width:365px){#gallery{grid-template-columns:minmax(0,1fr)}}

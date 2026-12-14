@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the films · VOID Cinema</title><style>
+@font-face{font-family:Spectral;src:url(atlas/assets/Spectral-Medium.woff) format('woff');font-weight:500;font-display:swap}
+:root{color-scheme:dark;background:#070b10;color:#f7f4ed;font:100%/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;--line:#32404e;--tone:#f8cd96;--soft:#b1c0cf;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{width:min(90%,54rem);margin:auto}h1,h2,h3,p,figure{margin:0}
+a{display:inline-flex;align-items:center;min-height:44px;color:var(--tone);text-underline-offset:.28em;text-decoration-thickness:1px}
+a:hover{color:white}a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+header,footer,.line,.links,nav{display:flex;align-items:center;justify-content:space-between;gap:0 1em;flex-wrap:wrap}
+header,footer{padding:.55rem 0;font-size:.9rem}header{border-bottom:1px solid var(--line)}
+h1,.line span,.range,small,strong{font-weight:500;text-transform:uppercase;letter-spacing:.11em;font-size:.75rem}
+section{padding:clamp(.8rem,3vw,2.5rem) 0 2rem}#ringfall{--tone:#a5dcf8}
+.line,.back,.links,.range,figcaption,small{color:var(--soft);font-size:.875rem}
+h2,h3{font:500 clamp(2.7rem,9vw,6rem)/1.08 Spectral,Georgia,serif;letter-spacing:-.045em}
+h2{margin:.17em 0 .22em}h3{font-size:clamp(2rem,4.4vw,3.35rem)}
+p{max-width:59ch}.lead{font-size:clamp(1rem,1.6vw,1.23rem);color:#d5dce4}
+figure{margin:1.25rem 0 .65rem}svg{width:100%;height:clamp(5rem,12vw,9rem);display:block;color:var(--tone);background:radial-gradient(ellipse,#29384a66,transparent 73%)}
+figcaption{margin-top:.65rem;font-size:.82rem}
+nav{gap:.32rem;margin:1rem 0 1.5rem}nav a{flex:1 0 3rem;justify-content:center;background:#131d28;font-variant-numeric:tabular-nums;font-size:.88rem;text-decoration:none;border-bottom:2px solid var(--tone)}
+nav a:hover{background:#294056}
+article{padding:1.4rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28% 1fr;gap:1rem}
+article:target{border-color:var(--tone)}article:focus,section:focus{outline:0}article:target h3,section:target h2{color:var(--tone)}
+.range{font-variant-numeric:tabular-nums;letter-spacing:.035em}small{display:block;color:var(--tone);font-size:.77rem;margin:.45rem 0 .9rem}
+.sound{color:#ced8e0;padding-left:1em;border-left:2px solid var(--tone);margin:1.1em 0 .45em}strong{color:var(--tone);margin-right:.5em}
+.links{justify-content:flex-start;gap:0 1.6rem}footer{border-top:1px solid var(--line)}
+@media(max-width:46rem){article{display:block;padding:.65rem 0 1rem}article>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 .5em;margin-bottom:.5em}.range,.back{font-size:.8rem}}
+@media print{*{color:black!important;background:white!important}article{break-inside:avoid;display:block}#ringfall{break-before:page}header a,footer,nav,.back,.links,.line a{display:none}}
+
+
+/* Only the open passage requests its photograph. All the prose stays in HTML. */
+.plate{position:relative;container:plate / inline-size;border-block:1px solid var(--line);margin:.65rem 0 .85rem;--blue:#bce3f0}
+.plate summary,.plate .visit{display:flex;align-items:center;min-height:48px;gap:.5em;cursor:pointer;font-size:.94rem;line-height:1.3;font-weight:500}
+.plate summary{width:fit-content;max-width:55%;color:var(--blue);list-style:none}
+.plate summary::-webkit-details-marker{display:none}
+.plate summary:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.plate summary::before{content:"";display:block;flex:none;width:16px;height:16px;background:linear-gradient(currentColor,currentColor) center/100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center/1.6px 100% no-repeat}
+.plate details[open] summary::before{background-size:100% 1.6px,0 0}
+.plate summary:hover,.plate a:hover{color:white}
+.plate .visit{position:absolute;inset:0 0 auto auto;max-width:44%;text-decoration:none;text-align:end;justify-content:flex-end}
+.plate figure{margin:0 0 .8em}
+.exposure{width:100%;background-position:center;background-repeat:no-repeat;background-size:contain}
+.plate figcaption{line-height:1.4;color:#bfd0dc;font-size:.79rem;display:grid;gap:.55em}
+.plate .look{color:var(--ink,#fff5dc);font:500 1.16rem/1.3 Spectral,Georgia,serif;letter-spacing:-.012em}
+.plate .by{display:flex;justify-content:space-between;align-items:center;gap:0 .75em;flex-wrap:wrap}
+.plate .by span{flex:1 1 16em}
+.plate .by a{font-size:.85rem}
+.plate .show,.plate details[open] .hide{display:inline}
+.plate .hide,.plate details[open] .show{display:none}
+@container plate (max-width:16.9rem){
+ .plate .visit{position:static;justify-content:start;max-width:100%;text-align:left}
+ .plate summary{max-width:100%}
+}
+@media(max-width:46rem){
+ .plate{margin-top:0}
+ .plate summary,.plate .visit{font-size:.9rem}
+ .plate figure{margin-inline:-5.55%}
+ .plate figcaption{margin-inline:5%}
+}
+@media print{.plate{display:none}}
+@media(forced-colors:active){.plate summary:before{forced-color-adjust:none}.plate summary{color:ButtonText}}
+.plate .context{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+@media(orientation:landscape) and (max-height:490px) and (min-width:510px){
+ article:has(.plate){display:block;padding-top:0}
+ article:has(.plate)>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0}
+ article:has(.plate) h3{display:inline-block;font-size:1.72rem;vertical-align:middle;line-height:1.32}
+ article:has(.plate) small{display:inline-block;margin:0 0 0 .8em;vertical-align:middle;font-size:.72rem}
+ .plate{margin-top:2px}
+ .plate figure{margin-inline:0;display:grid;grid-template-columns:54% 1fr;align-items:start;gap:1rem}
+ .plate figcaption{margin:0;gap:6px;font-size:.75rem}
+ .plate .look{font-size:1.02rem;line-height:1.24}
+ .plate .exposure{max-height:calc(100svh - 142px);background-position:0 0}
+ .plate .by{gap:0}
+ .plate .by span{flex-basis:100%}
+ .plate summary,.plate .visit{min-height:44px}
+}
+#cliffs details[open] .exposure{aspect-ratio:1800/1043;background-image:url("atlas/assets/webb-small.webp")}
+#crab details[open] .exposure{aspect-ratio:1280/1115;background-image:url("plates/weic2326e.jpg")}
+#andromeda details[open] .exposure{aspect-ratio:1200/1100;background-image:url("frames/wise.jpg")}
+.source-open,.source-sheet{display:none}
+@supports selector(:popover-open){
+ .legacy-source{display:none}
+ .source-open,.dismiss{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;cursor:pointer;font:inherit;color:var(--tone);background:none;border:none;padding:0;text-decoration:underline;text-underline-offset:.28em}
+ .source-open:focus-visible,.dismiss:focus-visible{outline:2px solid currentColor;outline-offset:1px}
+ .by .source-open{font-size:.86rem}
+ .source-sheet:popover-open{display:block}
+ .source-sheet{--near:#9cdef9;--mid:#ffcd93;inset:0;margin:auto;width:min(31rem,100% - 22px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:0 clamp(15px,4vw,26px) 8px;overflow:auto;overscroll-behavior:contain;scroll-padding:56px 0 6px;background:#0e1721;color:#eff4fa;border:1px solid #45596a;border-radius:12px;font-size:.9rem;line-height:1.42;box-shadow:0 24px 64px #0009}
+ .source-sheet::backdrop{background:#02060ace}
+ .sheet-bar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;gap:5px;padding:3px 0;background:#0e1721;border-bottom:1px solid var(--line);font-size:.87rem}
+ .sheet-bar span{font-variant-numeric:tabular-nums;color:var(--soft)}
+ .dismiss{color:var(--near);text-decoration:none}
+ .source-sheet h4{font:500 clamp(1.75rem,6vw,2.4rem)/1.1 Spectral,Georgia,serif;letter-spacing:-.035em;margin:.4em 0 .12em}
+ .sheet-meta,.ruler-label,.sheet-date{color:#becddb;font-size:.83rem}
+ .ruler-label{margin-top:1em}
+ .rail{position:relative;height:22px;margin:6px 4px 1.68em;background:linear-gradient(90deg,#709da122,#f9c48822);border-bottom:1px solid #91a2b4}
+ .rail i{position:absolute;bottom:0;width:2px;height:100%;background:currentColor;box-shadow:0 0 8px currentColor}
+ .rail span{position:absolute;top:100%;transform:translateX(-50%);font-size:.8rem;color:#bdcddd}
+ .near{color:var(--near)}.mid{color:var(--mid)}
+ .band{margin:.22em 0;font-variant-numeric:tabular-nums}
+ .band b{font-weight:500;display:inline-block;margin-right:.45em}
+ .sheet-date{margin-top:.8em;padding-top:.75em;border-top:1px solid var(--line)}
+ .sheet-credit{margin-top:.38em}
+ .source-links{display:flex;gap:0 1.3em;flex-wrap:wrap;align-items:center;font-size:.875rem}
+ .source-links a{max-width:100%}
+ .source-sheet summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--near);list-style:none}
+ .source-sheet summary::-webkit-details-marker{display:none}
+ .source-sheet summary::before{content:'+';margin-right:.5em}
+ .source-sheet details[open] summary::before{content:'−'}
+ .source-sheet code{display:block;padding:10px;background:#060b10;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere;margin-bottom:10px}
+ @media(max-width:22rem){.sheet-bar span{font-size:.76rem}}
+ @media(max-height:24rem) and (max-width:20rem){.sheet-bar{position:static}}
+ @media(forced-colors:active){.rail i{background:CanvasText}}
+}
+@media print{.source-open,.source-sheet:popover-open{display:none}}
+.source-sheet{container-type:inline-size}
+.rail span{white-space:nowrap}
+@container (max-width:12rem){
+ .source-sheet h4{font-size:1.36rem}
+ .sheet-bar{flex-wrap:wrap}
+ .sheet-bar span{font-size:.7rem}
+ .dismiss{font-size:.78rem}
+ .rail{margin-inline:9px}
+ .rail span{font-size:.69rem}
+ .source-sheet .band b{display:block}
+}
+</style><link rel="canonical" href="https://maximusai-alt.github.io/voidastra/read-film.html">
+</head><body>
+<header><a href="index.html">← VOID</a><h1>Read the films</h1></header><main>
+
+<section id="first-light" tabindex="-1" aria-labelledby="first-light-title">
+    <div class="line"><span>Film 01 &nbsp; / &nbsp; 00:40</span><a href="#ringfall">Ringfall ↓</a></div>
+    <h2 id="first-light-title">First Light</h2><p class="lead">An illustrated sunrise frames three separate infrared views. The colours are assigned. Each camera move travels across a still image at its own scale.</p>
+    <figure><svg viewBox="0 0 320 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.35" d="M1 45.04v9.92M3 40.80v18.40M5 36.63v26.74M7 32.97v34.06M9 31.31v37.38M11 34.60v30.80M13 35.75v28.50M15 36.17v27.66M17 29.94v40.12M19 35.40v29.20M21 38.25v23.50M23 41.31v17.38M25 38.44v23.12M27 37.27v25.46M29 35.93v28.14M31 31.41v37.18M33 33.79v32.42M35 33.67v32.66M37 34.94v30.12M39 34.72v30.56M41 35.23v29.54M43 40.16v19.68M45 36.79v26.42M47 30.01v39.98M49 31.93v36.14M51 32.96v34.08M53 33.19v33.62M55 32.52v34.96M57 30.94v38.12M59 28.59v42.82M61 29.13v41.74M63 30.60v38.80M65 21.93v56.14M67 27.09v45.82M69 22.82v54.36M71 24.41v51.18M73 23.74v52.52M75 24.20v51.60M77 25.64v48.72M79 27.82v44.36M81 24.28v51.44M83 25.97v48.06M85 30.00v40.00M87 31.01v37.98M89 28.12v43.76M91 28.44v43.12M93 28.43v43.14M95 25.63v48.74M97 27.74v44.52M99 29.95v40.10M101 29.82v40.36M103 28.36v43.28M105 26.48v47.04M107 28.66v42.68M109 31.42v37.16M111 24.76v50.48M113 25.06v49.88M115 21.22v57.56M117 22.32v55.36M119 21.53v56.94M121 18.48v63.04M123 23.20v53.60M125 23.40v53.20M127 25.22v49.56M129 10.44v79.12M131 25.77v48.46M133 29.63v40.74M135 32.02v35.96M137 19.87v60.26M139 30.30v39.40M141 33.79v32.42M143 35.21v29.58M145 23.04v53.92M147 30.48v39.04M149 27.46v45.08M151 27.93v44.14M153 28.51v42.98M155 30.55v38.90M157 25.99v48.02M159 27.05v45.90M161 24.40v51.20M163 29.33v41.34M165 23.95v52.10M167 25.44v49.12M169 31.07v37.86M171 23.53v52.94M173 27.56v44.88M175 25.99v48.02M177 26.52v46.96M179 19.83v60.34M181 26.32v47.36M183 31.48v37.04M185 25.01v49.98M187 17.92v64.16M189 23.20v53.60M191 27.50v45.00M193 7.49v85.02M195 8.83v82.34M197 3.05v93.90M199 4.85v90.30M201 6.59v86.82M203 2.00v96.00M205 5.23v89.54M207 9.03v81.94M209 12.30v75.40M211 13.52v72.96M213 13.45v73.10M215 18.60v62.80M217 12.55v74.90M219 15.90v68.20M221 17.67v64.66M223 16.17v67.66M225 10.32v79.36M227 11.02v77.96M229 13.48v73.04M231 17.65v64.70M233 17.41v65.18M235 9.39v81.22M237 17.19v65.62M239 11.11v77.78M241 10.68v78.64M243 10.93v78.14M245 13.96v72.08M247 17.20v65.60M249 17.52v64.96M251 10.84v78.32M253 14.22v71.56M255 12.53v74.94M257 12.97v74.06M259 16.13v67.74M261 13.77v72.46M263 13.18v73.64M265 14.71v70.58M267 11.78v76.44M269 12.16v75.68M271 14.68v70.64M273 16.31v67.38M275 17.64v64.72M277 21.89v56.22M279 27.21v45.58M281 23.83v52.34M283 23.09v53.82M285 23.19v53.62M287 23.55v52.90M289 21.32v57.36M291 24.38v51.24M293 23.50v53.00M295 22.49v55.02M297 23.98v52.04M299 23.66v52.68M301 30.80v38.40M303 28.35v43.30M305 28.79v42.42M307 30.49v39.02M309 32.04v35.92M311 35.78v28.44M313 40.52v18.96M315 45.08v9.84M317 48.68v2.64M319 49.91v0.18"/></svg>
+    <figcaption>VOID score · No dialogue<br>Taller bars mean a stronger signal. Each bar spans ¼ second.</figcaption></figure>
+    <nav aria-label="First Light scene times">
+<a href="#dawn" aria-label="00:00 · Orbital dawn">00:00</a>
+<a href="#cliffs" aria-label="00:08 · Cosmic Cliffs">00:08</a>
+<a href="#crab" aria-label="00:16 · Crab Nebula">00:16</a>
+<a href="#andromeda" aria-label="00:24 · Andromeda">00:24</a>
+<a href="#return" aria-label="00:32 · The last light">00:32</a>
+</nav>
+<article id="dawn" tabindex="-1" aria-labelledby="dawn-title">
+        <div><a class="back" href="#first-light" aria-label="Back to First Light scene times">First Light ↑</a>
+        <div class="range">00:00 – 00:08</div></div>
+        <div><h3 id="dawn-title">Orbital dawn</h3><small>3D illustration</small>
+        <p>A thread of electric blue traces a dark planet. A gold point breaks through the curve, spreading light along the rim. Above it, widely spaced letters spell “First Light”.</p><p class="sound"><strong>Music</strong> Four glassy notes climb over a low, sustained chord. A rush of air swells towards the cut.</p>
+        <div class="links"><a href="scenes.html#dawn" aria-label="Open scene · Orbital dawn">Open scene ↗</a><a href="index.html#film-notes" aria-label="Credits · Orbital dawn">Credits</a></div></div></article>
+<article id="cliffs" tabindex="-1" aria-labelledby="cliffs-title">
+        <div><a class="back" href="#first-light" aria-label="Back to First Light scene times">First Light ↑</a>
+        <div class="range">00:08 – 00:16</div></div>
+        <div><h3 id="cliffs-title">Cosmic Cliffs</h3><small>Webb · NIRCam</small>
+        <div class="plate">
+ <details>
+  <summary><span class="show">Show image</span><span class="hide">Hide image</span><span class="context"> of Cosmic Cliffs</span></summary>
+  <figure><div class="exposure" role="img" aria-label="Webb infrared image in assigned colour. A blue cavity above a serrated ridge of amber dust, with bright stars along its edge."></div>
+  <figcaption><p class="look">Follow the amber ridge beneath the blue field of stars.</p><p>Infrared · Assigned colour</p><div class="by"><span>NASA, ESA, CSA, and STScI · CC BY 4.0</span><a class="legacy-source" href="index.html#credit-cliffs" aria-label="Source and credit for Cosmic Cliffs">Source ↗</a><button type="button" class="source-open" popovertarget="source-cliffs" aria-label="Source and credit for Cosmic Cliffs">Source</button></div></figcaption></figure>
+ </details>
+ <a class="visit" aria-label="Explore Cosmic Cliffs in infrared" href="cliffs.html?from=reader">Explore <span aria-hidden="true">→</span></a>
+</div>
+        <p>The curve gives way to a ragged amber ridge. Stars with long spikes shine in the blue above it. The view moves in towards the dust. The title calls this “A nursery for stars”.</p><p class="sound"><strong>Music</strong> A low strike marks the change. Short, bright notes begin to fill the spaces between the longer ones.</p>
+        <div class="links"><a href="scenes.html#cliffs" aria-label="Open scene · Cosmic Cliffs">Open scene ↗</a><a class="legacy-source" href="index.html#credit-cliffs" aria-label="Credits · Cosmic Cliffs">Credits</a><button type="button" class="source-open" popovertarget="source-cliffs" aria-label="Credits · Cosmic Cliffs">Credits</button></div></div></article>
+<article id="crab" tabindex="-1" aria-labelledby="crab-title">
+        <div><a class="back" href="#first-light" aria-label="Back to First Light scene times">First Light ↑</a>
+        <div class="range">00:16 – 00:24</div></div>
+        <div><h3 id="crab-title">Crab Nebula</h3><small>Webb · NIRCam and MIRI</small>
+        <div class="plate">
+ <details>
+  <summary><span class="show">Show image</span><span class="hide">Hide image</span><span class="context"> of Crab Nebula</span></summary>
+  <figure><div class="exposure" role="img" aria-label="Webb infrared image in assigned colour. A pale blue centre threaded with wisps and surrounded by orange filaments."></div>
+  <figcaption><p class="look">Look between the orange filaments for pale wisps around the pulsar.</p><p>Infrared · Assigned colour</p><div class="by"><span>NASA, ESA, CSA, STScI, T. Temim (Princeton University) · CC BY 4.0</span><a class="legacy-source" href="index.html#credit-crab" aria-label="Source and credit for Crab Nebula">Source ↗</a><button type="button" class="source-open" popovertarget="source-crab" aria-label="Source and credit for Crab Nebula">Source</button></div></figcaption></figure>
+ </details>
+ <a class="visit" aria-label="Explore Crab Nebula in infrared" href="crab.html?from=reader#webb">Explore <span aria-hidden="true">→</span></a>
+</div>
+        <p>Pale blue wisps curl through the centre. As the frame widens, orange threads appear around them like torn lace. The words read “The remains of an exploded star”.</p><p class="sound"><strong>Music</strong> The bass breaks into a repeating pulse. High plucked tones answer it, with a deeper accent halfway through.</p>
+        <div class="links"><a href="scenes.html#crab" aria-label="Open scene · Crab Nebula">Open scene ↗</a><a class="legacy-source" href="index.html#credit-crab" aria-label="Credits · Crab Nebula">Credits</a><button type="button" class="source-open" popovertarget="source-crab" aria-label="Credits · Crab Nebula">Credits</button></div></div></article>
+<article id="andromeda" tabindex="-1" aria-labelledby="andromeda-title">
+        <div><a class="back" href="#first-light" aria-label="Back to First Light scene times">First Light ↑</a>
+        <div class="range">00:24 – 00:32</div></div>
+        <div><h3 id="andromeda-title">Andromeda</h3><small>WISE · AllWISE</small>
+        <div class="plate">
+ <details>
+  <summary><span class="show">Show image</span><span class="hide">Hide image</span><span class="context"> of Andromeda</span></summary>
+  <figure><div class="exposure" role="img" aria-label="WISE infrared image in assigned colour. A bright turquoise core and a faint disc stretching from upper left to lower right."></div>
+  <figcaption><p class="look">Trace the diagonal glow beyond the bright centre of the galaxy.</p><p>Infrared · Assigned colour</p><div class="by"><span>IPAC/NASA · CDS HiPS © CNRS/Université de Strasbourg, T. Boch · ODbL 1.0</span><a class="legacy-source" href="index.html#credit-andromeda" aria-label="Source and credit for Andromeda">Source ↗</a><button type="button" class="source-open" popovertarget="source-andromeda" aria-label="Source and credit for Andromeda">Source</button></div></figcaption></figure>
+ </details>
+ <a class="visit" aria-label="Explore Andromeda in infrared" href="andromeda.html?from=reader#split=100&amp;zoom=2">Explore <span aria-hidden="true">→</span></a>
+</div>
+        <p>A turquoise core glows against black. Pulling back reveals a faint disc running diagonally through the light. The caption reads “A galaxy beyond our own”.</p><p class="sound"><strong>Music</strong> A deep impact opens into broad chords. The melody climbs again, now doubled an octave lower.</p>
+        <div class="links"><a href="scenes.html#andromeda" aria-label="Open scene · Andromeda">Open scene ↗</a><a class="legacy-source" href="index.html#credit-andromeda" aria-label="Credits · Andromeda">Credits</a><button type="button" class="source-open" popovertarget="source-andromeda" aria-label="Credits · Andromeda">Credits</button></div></div></article>
+<article id="return" tabindex="-1" aria-labelledby="return-title">
+        <div><a class="back" href="#first-light" aria-label="Back to First Light scene times">First Light ↑</a>
+        <div class="range">00:32 – 00:40</div></div>
+        <div><h3 id="return-title">The last light</h3><small>3D illustration</small>
+        <p>The blue horizon returns. The opening runs in reverse as the sun slips behind the planet. The VOID mark appears, then “First Light” below it. The frame fades to black.</p><p class="sound"><strong>Music</strong> The high line steps down. A final bell rings out over the fading chord.</p>
+        <div class="links"><a href="scenes.html#return" aria-label="Open scene · The last light">Open scene ↗</a><a href="index.html#film-notes" aria-label="Credits · The last light">Credits</a></div></div></article>
+</section>
+<section id="ringfall" tabindex="-1" aria-labelledby="ringfall-title">
+    <div class="line"><span>Film 02 &nbsp; / &nbsp; 00:15.75</span><a href="#first-light">First Light ↑</a></div>
+    <h2 id="ringfall-title">Ringfall</h2><p class="lead">An imagined flight through planetary rings, created with Seedance 2.5. These cues follow the finished HD and 4K score. The 480p cut has an earlier mix.</p>
+    <figure><svg viewBox="0 0 252 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path stroke="currentColor" stroke-width="1.35" d="M1 49.76v0.48M3 45.60v8.80M5 46.41v7.18M7 46.70v6.60M9 46.41v7.18M11 45.31v9.38M13 45.18v9.64M15 44.29v11.42M17 43.12v13.76M19 42.36v15.28M21 41.93v16.14M23 41.17v17.66M25 40.43v19.14M27 39.59v20.82M29 39.09v21.82M31 38.76v22.48M33 38.29v23.42M35 37.90v24.20M37 37.17v25.66M39 36.92v26.16M41 36.35v27.30M43 35.80v28.40M45 35.27v29.46M47 34.89v30.22M49 35.45v29.10M51 35.87v28.26M53 37.25v25.50M55 37.72v24.56M57 38.47v23.06M59 38.74v22.52M61 38.94v22.12M63 39.48v21.04M65 39.12v21.76M67 38.81v22.38M69 37.68v24.64M71 37.01v25.98M73 35.54v28.92M75 34.47v31.06M77 32.95v34.10M79 31.48v37.04M81 31.12v37.76M83 29.58v40.84M85 29.48v41.04M87 29.06v41.88M89 28.05v43.90M91 27.65v44.70M93 26.43v47.14M95 26.35v47.30M97 24.37v51.26M99 24.57v50.86M101 23.53v52.94M103 22.98v54.04M105 23.15v53.70M107 23.65v52.70M109 25.00v50.00M111 26.37v47.26M113 30.47v39.06M115 34.42v31.16M117 38.97v22.06M119 44.01v11.98M121 48.34v3.32M123 49.86v0.28M137 49.92v0.16M139 49.19v1.62M141 47.74v4.52M143 46.16v7.68M145 45.39v9.22M147 29.67v40.66M149 14.49v71.02M151 6.71v86.58M153 5.54v88.92M155 6.09v87.82M157 8.18v83.64M159 3.56v92.88M161 5.56v88.88M163 2.00v96.00M165 2.36v95.28M167 2.21v95.58M169 2.83v94.34M171 3.03v93.94M173 4.63v90.74M175 3.96v92.08M177 6.56v86.88M179 7.36v85.28M181 7.60v84.80M183 7.08v85.84M185 5.62v88.76M187 8.50v83.00M189 7.25v85.50M191 10.52v78.96M193 10.14v79.72M195 14.36v71.28M197 19.14v61.72M199 22.90v54.20M201 28.09v43.82M203 32.93v34.14M205 32.46v35.08M207 23.54v52.92M209 15.63v68.74M211 12.26v75.48M213 12.43v75.14M215 11.50v77.00M217 13.35v73.30M219 14.74v70.52M221 15.18v69.64M223 17.18v65.64M225 19.16v61.68M227 23.39v53.22M229 26.28v47.44M231 29.67v40.66M233 33.74v32.52M235 37.94v24.12M237 42.28v15.44M239 45.17v9.66M241 47.74v4.52M243 49.16v1.68M245 49.79v0.42M247 49.97v0.06"/></svg>
+    <figcaption>VOID score · No dialogue<br>Taller bars mean a stronger signal. Each bar spans ⅛ second.</figcaption></figure>
+    <nav aria-label="Ringfall scene times">
+<a href="#ice" aria-label="00:00 · Ice">00:00</a>
+<a href="#shadow" aria-label="00:06 · Shadow">00:06</a>
+<a href="#sun" aria-label="00:09 · Sunlight">00:09</a>
+<a href="#rings" aria-label="00:12 · Rings">00:12</a>
+</nav>
+<article id="ice" tabindex="-1" aria-labelledby="ice-title">
+        <div><a class="back" href="#ringfall" aria-label="Back to Ringfall scene times">Ringfall ↑</a>
+        <div class="range">00:00 – 00:06</div></div>
+        <div><h3 id="ice-title">Ice</h3><small>Illustration</small>
+        <p>A glint flashes across rough blue ice. Beyond the dark edges of the nearest blocks, a ringed planet comes into view.</p><p class="sound"><strong>Music</strong> Brittle glass strikes and a fine rustle give way to bowed tones. Bass builds underneath, then a horn enters.</p>
+        <div class="links"><a href="ringfall/index.html#ice" aria-label="Open scene · Ice">Open scene ↗</a><a href="ringfall/index.html#making" aria-label="Credits · Ice">Credits</a></div></div></article>
+<article id="shadow" tabindex="-1" aria-labelledby="shadow-title">
+        <div><a class="back" href="#ringfall" aria-label="Back to Ringfall scene times">Ringfall ↑</a>
+        <div class="range">00:06 – 00:09</div></div>
+        <div><h3 id="shadow-title">Shadow</h3><small>Illustration</small>
+        <p>Ice takes over the frame until almost all light disappears. At 7.75 seconds the shot changes in the dark.</p><p class="sound"><strong>Music</strong> The music drops to silence from 7.75 to 8.54 seconds. A soft bowed note and a whisper of texture return before the light.</p>
+        <div class="links"><a href="ringfall/index.html#shadow" aria-label="Open scene · Shadow">Open scene ↗</a><a href="ringfall/light.html?from=shadow">Explore the score ↗</a><a href="ringfall/index.html#making" aria-label="Credits · Shadow">Credits</a></div></div></article>
+<article id="sun" tabindex="-1" aria-labelledby="sun-title">
+        <div><a class="back" href="#ringfall" aria-label="Back to Ringfall scene times">Ringfall ↑</a>
+        <div class="range">00:09 – 00:12</div></div>
+        <div><h3 id="sun-title">Sunlight</h3><small>Illustration</small>
+        <p>A brilliant sun breaks past the edge of the ice. Small fragments pick up the light. Through the gaps, the planet and its rings emerge again.</p><p class="sound"><strong>Music</strong> A drum and a glass strike land together as the sun appears, 9.21 seconds in. Rising notes unfold above a horn and a sustained chord.</p>
+        <div class="links"><a href="ringfall/index.html#sun" aria-label="Open scene · Sunlight">Open scene ↗</a><a href="ringfall/light.html?from=sun">Explore the score ↗</a><a href="ringfall/index.html#making" aria-label="Credits · Sunlight">Credits</a></div></div></article>
+<article id="rings" tabindex="-1" aria-labelledby="rings-title">
+        <div><a class="back" href="#ringfall" aria-label="Back to Ringfall scene times">Ringfall ↑</a>
+        <div class="range">00:12 – 00:15.75</div></div>
+        <div><h3 id="rings-title">Rings</h3><small>Illustration</small>
+        <p>The close fragments give way to a wide view. Luminous rings sweep across a dark blue planet, with tiny pieces of ice scattered below.</p><p class="sound"><strong>Music</strong> At 12.73 seconds the harmony settles. A few glass notes linger, then fade to silence.</p>
+        <div class="links"><a href="ringfall/index.html#rings" aria-label="Open scene · Rings">Open scene ↗</a><a href="ringfall/dust.html">See ALMA’s dust rings ↗</a><a href="ringfall/index.html#making" aria-label="Credits · Rings">Credits</a></div></div></article>
+</section>
+</main><footer><a href="#first-light">First Light ↑</a><a href="#ringfall">Ringfall ↑</a><a href="index.html">VOID home</a></footer><div class="source-sheet" id="source-cliffs" role="dialog" aria-labelledby="source-cliffs-title" popover="auto">
+<div class="sheet-bar"><span>00:08 · NGC 3324</span><button type="button" class="dismiss" autofocus popovertarget="source-cliffs" popovertargetaction="hide">← Back to text</button></div>
+<h4 id="source-cliffs-title">Cosmic Cliffs</h4><p class="sheet-meta">Webb · Processed infrared · Assigned colour</p>
+<p class="ruler-label">Infrared bands · Log scale (µm)</p><div class="rail" aria-hidden="true"><span style="left:6.4829%">1</span><span style="left:26.6207%">2</span><span style="left:53.2415%">5</span><span style="left:73.3793%">10</span><span style="left:93.5171%">20</span><i class="near" style="left:3.4219%"></i><i class="near" style="left:24.6681%"></i><i class="near" style="left:26.6207%"></i><i class="near" style="left:41.6065%"></i><i class="near" style="left:49.7905%"></i><i class="near" style="left:51.4438%"></i></div>
+<p class="band"><b class="near">NIRCam</b>0.90, 1.87, 2.00, 3.35, 4.44, 4.70 µm</p>
+<p class="sheet-date">Released 12 July 2022 · Observation date unknown</p><p class="sheet-credit">NASA, ESA, CSA, and STScI</p>
+<div class="source-links"><a rel="noreferrer" href="https://esawebb.org/images/weic2205a/">weic2205a ↗</a><a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><a class="full-credit" href="index.html#credit-cliffs">Full credits</a></div>
+<details><summary>Source address</summary><code>https://esawebb.org/images/weic2205a/</code></details></div>
+<div class="source-sheet" id="source-crab" role="dialog" aria-labelledby="source-crab-title" popover="auto">
+<div class="sheet-bar"><span>00:16 · M1</span><button type="button" class="dismiss" autofocus popovertarget="source-crab" popovertargetaction="hide">← Back to text</button></div>
+<h4 id="source-crab-title">Crab Nebula</h4><p class="sheet-meta">Webb · Processed infrared · Assigned colour</p>
+<p class="ruler-label">Infrared bands · Log scale (µm)</p><div class="rail" aria-hidden="true"><span style="left:6.4829%">1</span><span style="left:26.6207%">2</span><span style="left:53.2415%">5</span><span style="left:73.3793%">10</span><span style="left:93.5171%">20</span><i class="near" style="left:20.4987%"></i><i class="near" style="left:52.0555%"></i><i class="mid" style="left:56.5340%"></i><i class="mid" style="left:76.1483%"></i><i class="mid" style="left:90.4561%"></i><i class="mid" style="left:94.9346%"></i></div>
+<p class="band"><b class="near">NIRCam</b>1.62, 4.8 µm</p><p class="band"><b class="mid">MIRI</b>5.6, 11, 18, 21 µm</p>
+<p class="sheet-date">Released 30 October 2023 · Observation date unknown</p><p class="sheet-credit">NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
+<div class="source-links"><a rel="noreferrer" href="https://esawebb.org/images/weic2326e/">weic2326e ↗</a><a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><a class="full-credit" href="index.html#credit-crab">Full credits</a></div>
+<details><summary>Source address</summary><code>https://esawebb.org/images/weic2326e/</code></details></div>
+<div class="source-sheet" id="source-andromeda" role="dialog" aria-labelledby="source-andromeda-title" popover="auto">
+<div class="sheet-bar"><span>00:24 · M31</span><button type="button" class="dismiss" autofocus popovertarget="source-andromeda" popovertargetaction="hide">← Back to text</button></div>
+<h4 id="source-andromeda-title">Andromeda</h4><p class="sheet-meta">AllWISE · CDS HiPS2FITS colour cutout</p>
+<p class="ruler-label">Infrared bands · Log scale (µm)</p><div class="rail" aria-hidden="true"><span style="left:6.4829%">1</span><span style="left:26.6207%">2</span><span style="left:53.2415%">5</span><span style="left:73.3793%">10</span><span style="left:93.5171%">20</span><i class="near" style="left:42.0369%"></i><i class="near" style="left:50.8190%"></i><i class="near" style="left:96.2861%"></i></div>
+<p class="band"><b class="near">WISE</b>W1 3.4 µm → blue · W2 4.6 µm → green · W4 22 µm → red</p>
+<p class="sheet-date">Cutout date, observation ID and Atlas release unknown</p><p class="sheet-credit">IPAC/NASA · CDS HiPS © CNRS/Université de Strasbourg, T. Boch</p>
+<div class="source-links"><a rel="noreferrer" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record">CDS/P/allWISE/color ↗</a><a rel="noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0 ↗</a><a class="full-credit" href="index.html#credit-andromeda">Full credits</a></div>
+<details><summary>Source address</summary><code>https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record</code></details></div></body></html>
