@@ -63,7 +63,7 @@
    // Only a viewer action loads the existing HD film. The fragment also
    // bounds the clip in engines that support temporal media fragments.
    film.preload='auto';
-   film.src='Ringfall-1080p.mp4#t='+at+','+end;
+   film.src='Ringfall-1080p.mp4?v=sunward1#t='+at+','+end;
   }else if(!film.readyState)pending=at;
   else if(Math.abs(film.currentTime-at)>.001)film.currentTime=at;
   paint(at);

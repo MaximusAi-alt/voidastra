@@ -140,13 +140,13 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  addEventListener('pagehide',pause);
  q('.transport').hidden=false;
- const levels=[[-17.8,-17.2,-17.3,-17.1,-17.5,-17.2,-16.8,-16.8,-16.9,-17.0,-17.1,-17.1,-16.7,-17.2,-16.9,-17.1,-17.8,-17.6,-18.1,-18.3,-18.9,-19.9,-21.2,-21.3,-22.3,-23.7,-25.2,-27.0,-29.2,-32.5,-38.1,-44.2,-54.0,-66.8,-86.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-112.9,-70.2,-57.6,-49.9,-44.7,-40.8,-37.9,-35.9,-34.2,-32.8,-32.2,-32.2,-32.1,-31.9,-15.5,-14.5,-14.4,-13.5,-13.2,-12.4,-12.2,-12.8,-12.8,-12.9,-12.4,-12.9,-13.3,-12.6,-11.9,-12.4,-13.1,-12.2,-11.9,-11.4,-12.5,-12.7,-11.5,-11.6,-11.8,-12.0,-12.4,-11.7,-12.0,-12.2,-11.9,-12.3,-12.4,-12.3,-12.4,-12.0,-12.8,-12.6,-12.9,-12.7,-13.2,-12.9,-13.1,-12.9,-12.3,-13.4,-13.1,-12.4,-12.2,-12.8,-13.9,-13.4,-12.3,-13.5,-13.8,-13.3],[-22.6,-23.6,-25.5,-26.8,-27.9,-28.8,-31.4,-34.2,-35.7,-37.7,-38.7,-40.4,-42.0,-43.3,-44.2,-45.4,-46.7,-48.7,-51.4,-53.3,-54.5,-56.9,-57.6,-59.0,-60.6,-55.2,-48.5,-44.1,-40.7,-39.5,-39.1,-39.5,-41.3,-44.4,-51.3,-62.7,-66.5,-67.6,-71.5,-78.4,-80.7,-81.5,-82.5,-77.1,-63.1,-54.8,-49.3,-45.3,-42.0,-39.6,-37.5,-35.8,-34.4,-32.9,-32.0,-31.2,-30.4,-30.1,-29.6,-29.1,-28.6,-28.7,-31.1,-37.9,-18.2,-15.9,-15.2,-14.5,-14.6,-13.1,-12.7,-12.7,-12.9,-13.2,-13.1,-13.3,-13.0,-13.5,-13.2,-13.4,-13.2,-13.1,-13.8,-13.3,-13.4,-14.0,-13.4,-13.3,-14.0,-13.6,-13.8,-14.0,-13.8,-14.3,-14.1,-13.9,-14.2,-14.5,-14.2,-14.0,-14.0,-14.4,-14.4,-13.9,-14.6,-15.0,-14.9,-15.2,-16.5,-17.0,-17.7,-18.4,-19.5,-20.8,-22.0,-22.9,-24.4,-26.6,-28.4,-30.2]], reader=q('#reader'), slider=q('#when'), keys=[...reader.querySelectorAll('button')];
+ const levels=[[-16.8,-13.0,-14.7,-16.4,-17.3,-17.9,-17.5,-18.0,-19.6,-18.0,-16.1,-17.1,-17.8,-17.4,-17.8,-15.5,-16.5,-17.9,-11.7,-13.4,-18.1,-17.0,-15.6,-15.5,-16.1,-17.2,-16.8,-15.5,-15.9,-16.6,-16.6,-18.3,-18.2,-20.1,-30.5,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-36.8,-17.5,-19.2,-19.8,-21.4,-20.3,-16.9,-16.2,-15.3,-14.7,-15.2,-15.4,-16.8,-18.1,-11.0,-10.2,-12.5,-13.0,-13.6,-13.9,-14.0,-14.5,-14.5,-14.2,-14.6,-13.6,-11.4,-14.8,-14.9,-16.4,-18.6,-16.9,-14.4,-15.5,-16.3,-16.6,-18.4,-12.1,-11.5,-14.7,-14.5,-14.9,-16.0,-15.7,-16.6,-16.8,-18.2,-20.3,-15.4,-12.4,-14.4,-16.3,-16.4,-16.9,-15.5,-14.4,-15.3,-16.7,-17.5,-18.7,-11.6,-10.6,-11.6,-13.7,-15.0,-14.9,-13.8,-14.1,-14.5,-14.6],[-17.8,-12.3,-14.3,-15.9,-17.1,-18.3,-18.5,-17.8,-18.5,-16.9,-14.5,-15.3,-16.4,-16.7,-17.5,-18.8,-20.0,-20.8,-12.2,-12.5,-14.2,-14.7,-14.8,-15.4,-15.5,-16.8,-16.7,-13.8,-14.8,-16.6,-17.3,-17.6,-17.9,-19.2,-19.5,-19.2,-17.4,-17.6,-17.7,-18.6,-21.1,-18.4,-18.7,-18.0,-18.2,-18.6,-18.8,-14.7,-18.8,-19.7,-21.1,-16.7,-16.7,-16.6,-17.8,-18.4,-15.8,-14.0,-14.3,-15.0,-14.2,-15.0,-16.6,-18.5,-11.8,-11.3,-12.8,-13.7,-14.9,-15.9,-15.6,-16.4,-16.8,-16.3,-16.5,-17.4,-18.0,-18.6,-18.6,-20.3,-22.9,-17.0,-13.7,-13.9,-15.5,-16.6,-18.9,-16.5,-16.7,-17.7,-15.4,-16.6,-18.1,-14.4,-15.9,-17.7,-19.4,-21.1,-17.3,-14.2,-14.0,-14.9,-15.2,-16.1,-15.2,-14.1,-14.7,-16.1,-17.1,-18.5,-12.6,-11.8,-12.8,-13.7,-15.5,-15.3,-14.6,-15.4,-16.4,-17.6]], reader=q('#reader'), slider=q('#when'), keys=[...reader.querySelectorAll('button')];
  const caption=film.getAttribute('aria-label'), poster=film.getAttribute('poster');
  const notes={
-  35:'The shot changes. The finished mix cuts to silence.',
-  42:'Both bars vanish. Only A is silent. B falls below the chart’s scale.',
-  51:'The bowed note returns in A. The first mix has already risen.',
-  64:'Sunlight breaks through. A drum and glass strike together in the finished mix.'
+  35:'The shot changes. Sunward cuts to silence.',
+  42:'A is silent. In B, high notes carry on through the shadow.',
+  51:'The keys return in A. The melody in B never stopped.',
+  64:'Sunlight breaks through. A bright chord lands on the beat in Sunward.'
  };
  const reading=db=>db===null?'Digital silence':db.toFixed(1).replace('-','−')+' dBFS';
  const seconds=i=>(start+i/20).toFixed(2);
@@ -158,10 +158,10 @@
   reader.style.setProperty('--progress',(i+.5)/120*100+'%');
   q('#db0').textContent=ab[0];q('#db1').textContent=ab[1];
   q('#window').textContent=seconds(i)+'–'+seconds(i+1)+' s';
-  slider.setAttribute('aria-valuetext',seconds(i)+' to '+seconds(i+1)+' seconds. Finished mix, '+ab[0]+'. First mix, '+ab[1]+'.');
+  slider.setAttribute('aria-valuetext',seconds(i)+' to '+seconds(i+1)+' seconds. Sunward, '+ab[0]+'. Current, '+ab[1]+'.');
   for(const key of keys)key.setAttribute('aria-pressed',String(+key.dataset.bin===i));
-  const next=notes[i]||(levels[0][i]===null?'The finished mix is silent. A signal remains in B.':
-    i===50?'The first trace of sound in A falls below the chart’s scale.':'Each bar measures 0.05 seconds. Taller bars mean a stronger signal.');
+  const next=notes[i]||(levels[0][i]===null?'Sunward is silent. A signal remains in B.':
+    i===50?'The keys begin to return in A.':'Each bar measures 0.05 seconds. Taller bars mean a stronger signal.');
   if(q('#note').textContent!==next)q('#note').textContent=next;
   seek();
  }

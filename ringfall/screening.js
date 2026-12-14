@@ -12,9 +12,9 @@
   selector.parentElement.hidden = false;
   label.querySelector('.static-res').hidden = true;
   const versions = {
-    uhd: {src:'Ringfall-4K.mp4', title:'Finished film', quality:'4K UHD'},
-    finished: {src:'Ringfall-1080p.mp4', title:'Finished film', quality:'1080P'},
-    tight: {src:'Ringfall-Tight-480p.mp4', title:'First mix', quality:'480P'}
+    uhd: {src:'Ringfall-4K.mp4?v=sunward1', title:'Finished film', quality:'4K UHD'},
+    finished: {src:'Ringfall-1080p.mp4?v=sunward1', title:'Finished film', quality:'1080P'},
+    tight: {src:'Ringfall-Tight-480p.mp4?v=sunward1', title:'Current', quality:'480P'}
   };
   let preferred='finished', selected = 'finished', pending = null, sequence = 0;
   let failed = false, chapterAt = 0;
