@@ -320,6 +320,55 @@
   selector.addEventListener('change',()=>change(selector.value));
   choices.forEach(button=>button.addEventListener('click',()=>change(button.dataset.version==='finished'?preferred:'tight')));
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(pending)pending.running=false;movie.pause()}});
+  // Use the same paused cue as the film-to-observation return path.
+  const send=document.querySelector('#send-film');
+  const panel=document.querySelector('#film-link');
+  if (send && panel && typeof panel.showModal==='function' && isSecureContext &&
+      (location.protocol==='https:' || location.hostname==='127.0.0.1')) {
+    const part=selector=>panel.querySelector(selector);
+    const check=part('#send-choice input'), field=part('#send-url'), info=part('#send-status');
+    const native=part('#send-native');
+    const home=new URL(location.pathname,location.origin);
+    let point=null;
+    function updateLink(){
+      const cue=check.checked?point:null;
+      const scene=cue?chapter(cue):null;
+      part('.moment-frame img').src=scene?scene.querySelector('img').src:movie.poster;
+      part('.moment-frame span').textContent=scene?scene.querySelector('span').textContent+' chapter':'Full film';
+      part('#send-note').textContent=cue?'Opens paused in '+versions[cue.edition].quality+' with the same soundtrack.':'Opens at the beginning in 1080p.';
+      field.value=home.href+(cue?cue.token:'');
+      info.textContent='';
+    }
+    send.hidden=false;
+    native.hidden=typeof navigator.share!=='function';
+    send.addEventListener('click',()=>{
+      pauseForDisc();
+      point=movie.ended?null:snapshot();
+      check.checked=!!point && point.at>0;
+      part('#send-choice').hidden=!check.checked;
+      part('time').textContent=point?.stamp||'';
+      updateLink();
+      panel.showModal();
+    });
+    check.addEventListener('change',updateLink);
+    field.addEventListener('click',()=>field.select());
+    function manual(){
+      field.focus();field.select();
+      info.textContent='The link is selected. Use Copy on your device.';
+    }
+    part('#send-copy').addEventListener('click',async()=>{
+      const url=field.value;
+      try{
+        await navigator.clipboard.writeText(url);
+        if(panel.open&&field.value===url)info.textContent='Link copied.';
+      }catch{if(panel.open&&field.value===url)manual()}
+    });
+    native.addEventListener('click',async()=>{
+      try{await navigator.share({title:'Ringfall · VOID Astra',url:field.value})}
+      catch(err){if(panel.open&&err.name!=='AbortError')manual()}
+    });
+    panel.addEventListener('close',()=>send.focus({preventScroll:true}));
+  }
   overlay(true);
   if(location.hash||history.state?.ringfallCue)arrival();
 })();

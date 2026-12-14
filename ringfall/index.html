@@ -2,11 +2,31 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark">
-<title>Ringfall · VOID</title><link rel="stylesheet" href="screening.css"><script defer src="screening.js?v=sunward1"></script>
+<title>Ringfall · VOID</title><link rel="stylesheet" href="screening.css?v=moment1"><script defer src="screening.js?v=moment1"></script>
 <link rel="canonical" href="https://www.voidastra.com/ringfall/">
+<meta property="og:title" content="Ringfall · VOID Astra">
+<meta property="og:description" content="An imagined flight from a shard of ice to a planet’s rings. Watch the film, then see the rings of dust ALMA observed around HL Tauri.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.voidastra.com/ringfall/">
+<meta property="og:image" content="https://www.voidastra.com/ringfall/Ringfall-Poster.jpg">
+<meta property="og:image:alt" content="An imagined ringed planet lit by a distant sun">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../atlas/assets/mark.svg">
 </head>
 <body>
-<header class="masthead"><a class="brand" href="../index.html" aria-label="VOID home"><img src="../atlas/assets/void.svg" width="91" height="25" alt="VOID"></a><a class="back" href="../index.html">← <span>Back to VOID</span></a></header>
+<header class="masthead"><a class="brand" href="../index.html" aria-label="VOID home"><img src="../atlas/assets/void.svg" width="91" height="25" alt="VOID"></a><a class="back" href="../index.html">← <span>Back to VOID</span></a><button id="send-film" type="button" hidden aria-haspopup="dialog" aria-label="Share Ringfall"><svg aria-hidden="true" width="17" height="19" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M10 14V2M5.5 6.5 10 2l4.5 4.5M5 9H2v11h16V9h-3"/></svg>Share</button>
+<dialog id="film-link" aria-labelledby="send-title">
+<form method="dialog"><button aria-label="Close share options" autofocus>×</button></form>
+<p class="eyebrow">VOID CINEMA &nbsp; / &nbsp; 02</p>
+<h2 id="send-title">Share Ringfall</h2>
+<div class="moment-frame"><img src="Ringfall-Poster.jpg" alt=""><span></span></div>
+<label id="send-choice"><input type="checkbox"> <span>Start at <time></time></span></label>
+<p id="send-note"></p>
+<input id="send-url" type="text" aria-label="Ringfall link" readonly spellcheck="false">
+<div class="send-actions"><button id="send-copy" type="button">Copy link</button><button id="send-native" type="button" hidden>Share…</button></div>
+<p id="send-status" role="status"></p>
+</dialog>
+</header>
 <main>
 <div class="heading"><div><p class="eyebrow">VOID CINEMA <span> / </span> FILM 02</p><h1>Ringfall</h1></div><div class="flight-entry"><p class="heading-note">An imagined flight</p><a id="four" href="flight.html">Four frames <span aria-hidden="true">↗</span></a></div></div>
 <section class="screening" aria-label="Ringfall screening room">
