@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Long Light · A Solar System flight in 4K · VOID Astra</title>
+  <link rel="icon" href="atlas/assets/mark.svg">
+  <link rel="stylesheet" href="cinema/solar.css">
+  <script defer src="cinema/solar.js"></script>
+  <link rel="canonical" href="https://www.voidastra.com/solar.html">
+  <meta name="description" content="Fly past the International Space Station, skim the rings of Saturn and look back at the Sun from Neptune. Eight planets in one minute with an original score.">
+  <meta property="og:title" content="The Long Light · VOID Astra">
+  <meta property="og:description" content="Eight planets in one minute. A cinematic flight through the Solar System in 4K.">
+  <meta property="og:image" content="https://www.voidastra.com/cinema/solar.jpg">
+  <meta property="og:image:alt" content="Mercury silhouetted against the Sun in The Long Light">
+  <meta property="og:url" content="https://www.voidastra.com/solar.html">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body id="top">
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" width="91" height="25" alt="VOID"></a>
+    <a class="back" href="discover.html#cinema">More films ↗</a>
+  </header>
+  <main>
+    <section class="screening" aria-labelledby="film-title">
+      <div class="screen">
+        <div class="heading">
+          <p class="eyebrow">Solar System &nbsp; / &nbsp; 01:00 &nbsp; / &nbsp; 4K film</p>
+          <h1 id="film-title">The Long Light</h1>
+        </div>
+        <video id="movie" controls playsinline preload="none" poster="cinema/solar.jpg" src="cinema/The-Long-Light-4K.mp4" aria-label="The Long Light with original instrumental score" aria-describedby="film-credit"></video>
+        <button id="start" class="start" hidden type="button" aria-label="Play The Long Light with sound"><span class="play-icon" aria-hidden="true">▶</span><span>Play film</span></button>
+      </div>
+      <div class="film-meta">
+        <div class="quality">
+          <div class="choices" role="group" aria-label="Playback quality" hidden>
+            <button type="button" data-quality="4K" aria-pressed="true">4K <span>93 MB</span></button>
+            <button type="button" data-quality="HD" aria-pressed="false">HD <span>33 MB</span></button>
+          </div>
+          <span role="status" id="quality-note"></span>
+          <a href="#scene-guide">Scene guide ↓</a>
+        </div>
+        <p id="film-credit">AI illustration · Upscaled from 720p · Music by VOID Astra</p>
+        <noscript><a href="cinema/The-Long-Light-HD.mp4">Watch in HD · 33 MB</a></noscript>
+      </div>
+
+      <div class="recovery" id="recovery" role="status" hidden>
+        <p>The film is unavailable. You can still read the scene guide.</p>
+        <button id="retry" type="button">Retry film</button>
+        <a href="#scene-guide">Scene guide ↓</a>
+      </div>
+
+      <nav class="chapter-panel" aria-label="Jump to a scene">
+        <div class="panel-head"><p>Jump to a scene</p><p id="chapter-name" hidden></p></div>
+        <div class="chapters">
+          <a href="#sun" data-at="0" style="--planet:#ffc17a" aria-label="Sun and Mercury, 00:00"><span class="disc" aria-hidden="true"></span><span>Sun &amp; Mercury</span><time datetime="PT0S">00:00</time></a>
+          <a href="#venus" data-at="6" style="--planet:#e8c695" aria-label="Venus, 00:06"><span class="disc" aria-hidden="true"></span><span>Venus</span><time datetime="PT6S">00:06</time></a>
+          <a href="#earth" data-at="12" style="--planet:#83bbf0" aria-label="Earth, 00:12"><span class="disc" aria-hidden="true"></span><span>Earth</span><time datetime="PT12S">00:12</time></a>
+          <a href="#mars" data-at="20" style="--planet:#df947a" aria-label="Mars, 00:20"><span class="disc" aria-hidden="true"></span><span>Mars</span><time datetime="PT20S">00:20</time></a>
+          <a href="#jupiter" data-at="26" style="--planet:#e4b49b" aria-label="Jupiter, 00:26"><span class="disc" aria-hidden="true"></span><span>Jupiter</span><time datetime="PT26S">00:26</time></a>
+          <a href="#saturn" data-at="34" style="--planet:#dfc893" aria-label="Saturn, 00:34"><span class="disc" aria-hidden="true"></span><span>Saturn</span><time datetime="PT34S">00:34</time></a>
+          <a href="#uranus" data-at="44" style="--planet:#9edade" aria-label="Uranus, 00:44"><span class="disc" aria-hidden="true"></span><span>Uranus</span><time datetime="PT44S">00:44</time></a>
+          <a href="#neptune" data-at="50" style="--planet:#8eaeff" aria-label="Neptune, 00:50"><span class="disc" aria-hidden="true"></span><span>Neptune</span><time datetime="PT50S">00:50</time></a>
+          <a href="#sunlight" data-at="56" style="--planet:#bfcce5" aria-label="Distant sunlight, 00:56"><span class="disc" aria-hidden="true"></span><span>Distant sunlight</span><time datetime="PT56S">00:56</time></a>
+        </div>
+      </nav>
+      <p class="announcement" role="status" id="selection-status"></p>
+    </section>
+    <section class="reading" id="scene-guide" aria-labelledby="guide-title">
+      <div>
+        <p class="eyebrow">About the film</p>
+        <h2 id="guide-title">From the Sun outward</h2>
+        <p>Five shots created with Dreamina Seedance 2.5 carry you through eight worlds in one minute. Both versions are upscaled from 720p. The flight compresses time and distance. The planet sizes, alignment, station and river are artistic interpretations. The original instrumental score plays throughout.</p>
+        <div class="watch-files"><a href="cinema/The-Long-Light-4K.mp4">Open 4K file ↗</a><a href="cinema/The-Long-Light-HD.mp4">Open HD file ↗</a></div>
+      </div>
+      <ol class="transcript">
+        <li id="sun"><time datetime="PT0S">00:00</time><div><h3>Sun and Mercury</h3><p>A dark speck against the Sun grows into Mercury. Crater rims sweep past the lens.</p></div></li>
+        <li id="venus"><time datetime="PT6S">00:06</time><div><h3>Venus</h3><p>Pale cloud layers stream beneath the camera. A thread of sunlight marks the horizon.</p></div></li>
+        <li id="earth"><time datetime="PT12S">00:12</time><div><h3>Earth</h3><p>The camera passes the gold solar arrays of the International Space Station above an imagined view of Egypt. The Nile is exaggerated and the spacecraft is simplified.</p></div></li>
+        <li id="mars"><time datetime="PT20S">00:20</time><div><h3>Mars</h3><p>A canyon wall drops away. Across the rust-coloured plains, Jupiter rises into view.</p></div></li>
+        <li id="jupiter"><time datetime="PT26S">00:26</time><div><h3>Jupiter</h3><p>The camera sweeps past an immense oval storm and follows bands of cream and ochre cloud.</p></div></li>
+        <li id="saturn"><time datetime="PT34S">00:34</time><div><h3>Saturn</h3><p>The camera skims past pieces of ice and banks above the rings. Their shadows stripe the globe.</p></div></li>
+        <li id="uranus"><time datetime="PT44S">00:44</time><div><h3>Uranus</h3><p>The camera banks along the pale blue-green limb of Uranus. The rings are exaggerated for the film.</p></div></li>
+        <li id="neptune"><time datetime="PT50S">00:50</time><div><h3>Neptune</h3><p>Neptune grows from a pinprick of blue. A bright streak of cloud slips past as the camera crosses into shadow.</p></div></li>
+        <li id="sunlight"><time datetime="PT56S">00:56</time><div><h3>Distant sunlight</h3><p>As the last blue rim falls away, the Sun reappears as a single distant light.</p></div></li>
+      </ol>
+    </section>
+    <footer><a href="#top">Return to film ↑</a><a href="index.html#guide">Universe Field Guide ↗</a></footer>
+  </main>
+</body>
+</html>
