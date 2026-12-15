@@ -7,8 +7,8 @@
 <meta name="description" content="Turn a three-dimensional illustration of a spiral galaxy. See where the arms go as its disc tilts towards you.">
 <meta name="theme-color" content="#03060d">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="universe/galaxy.css">
-<script defer src="universe/galaxy.js"></script>
+<link rel="stylesheet" href="universe/galaxy.css?v=lens1">
+<script defer src="universe/galaxy.js?v=lens1"></script>
 <link rel="canonical" href="https://www.voidastra.com/galaxy.html">
 <meta property="og:site_name" content="VOID Astra">
 <meta property="og:title" content="Turn a galaxy · VOID Astra">
@@ -31,7 +31,11 @@
 <a href="universe.html">← Universe</a></header>
 <main>
 <div class="copy"><p class="kicker">3D illustration &nbsp;/&nbsp; Spiral galaxy</p><h1>Where do the arms go?</h1>
-<p id="insight">The bright centre sits in a thin disc. Tilt the disc to see how easily its spiral pattern disappears.</p></div>
+<p id="insight">The bright centre sits in a thin disc. Tilt the disc to see how easily its spiral pattern disappears.</p>
+<div class="guide" hidden>
+ <button id="turn" type="button" aria-describedby="turn-status"><span class="turn-icon" aria-hidden="true"></span><span id="turn-label">Turn the disc</span></button>
+ <span id="turn-status" role="status">Face-on to edge-on</span>
+</div></div>
 <div class="view">
 <picture><img class="poster" src="universe/galaxy-poster.jpg" width="1600" height="800" alt="Illustration of a glowing central bulge and two sweeping arms of a spiral galaxy seen at an angle."></picture>
 <canvas id="disc" hidden tabindex="0" aria-label="Rotate the illustrated spiral galaxy. Drag or use the arrow keys. Zoom with plus and minus. Home resets the view." aria-describedby="insight"></canvas>
@@ -39,7 +43,7 @@
 <div class="tools" hidden>
  <div class="zoom"><button aria-label="Zoom out" id="out">−</button><button id="reset" aria-label="Reset the view">Reset</button><button aria-label="Zoom in" id="in">+</button></div>
  <p class="hint">Drag to turn <span>·</span> Pinch or scroll to zoom</p>
- <div class="tilt"><button id="face">Face-on</button><input id="angle" aria-label="Tilt from face-on" type="range" min="0" max="90" value="54"><button id="edge">Edge-on</button><output for="angle">54°</output></div>
+ <div class="tilt"><button id="face">Face-on</button><input id="angle" aria-label="Tilt from face-on" aria-valuetext="54 degrees from face-on" type="range" min="0" max="90" value="54"><button id="edge">Edge-on</button><output for="angle" aria-live="off">54°</output></div>
 </div>
 </main>
 <footer><a href="universe.html#andromeda">See Andromeda in infrared &nbsp; ↗</a>

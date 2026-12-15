@@ -7,8 +7,9 @@
   <meta name="description" content="Travel from Apollo’s Earthrise to a galaxy whose light travelled for about 12.7 billion years. Four observations, each with its original source.">
   <meta name="theme-color" content="#090e16">
   <link rel="icon" href="atlas/assets/mark.svg">
-  <link rel="stylesheet" href="universe/style.css">
-  <script defer src="universe/journey.js"></script>
+  <link rel="stylesheet" href="universe/style.css?v=lens1">
+  <script defer src="universe/journey.js?v=lens1"></script>
+  <script defer src="universe/lens.js?v=lens1"></script>
 <link rel="canonical" href="https://www.voidastra.com/universe.html">
 <meta property="og:site_name" content="VOID Astra">
 <meta property="og:title" content="Into the Universe · VOID Astra">
@@ -41,6 +42,9 @@
           <span id="earth" class="legacy-anchor" aria-hidden="true"></span>
           <img class="plate" src="universe/earthrise.jpg" alt="A bright blue Earth rises above the grey lunar surface." width="3000" height="3000" fetchpriority="high" draggable="false">
           <div class="shade"></div>
+          <button class="inspect" hidden type="button" aria-haspopup="dialog" aria-controls="lens">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5M7 18H2v-5"/><circle cx="10" cy="10" r="3"/></svg> Inspect
+          </button>
           <div class="scene-info">
             <p class="domain"><span></span> The Solar System</p>
             <h1 id="earth-title">Earthrise</h1>
@@ -52,6 +56,9 @@
         <article id="carina" class="scene carina" aria-labelledby="carina-title">
           <img class="plate" src="atlas/assets/webb.webp" alt="A ridge of orange dust edged with young blue stars, as seen in infrared by Webb." width="3000" height="1738" loading="lazy" draggable="false">
           <div class="shade"></div>
+          <button class="inspect" hidden type="button" aria-haspopup="dialog" aria-controls="lens">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5M7 18H2v-5"/><circle cx="10" cy="10" r="3"/></svg> Inspect
+          </button>
           <div class="scene-info">
             <p class="domain"><span></span> The Milky Way</p>
             <h2 id="carina-title">Cosmic Cliffs</h2>
@@ -63,6 +70,9 @@
         <article id="andromeda" class="scene andromeda" aria-labelledby="andromeda-title">
           <img class="plate" src="frames/wise.jpg" alt="The sloping disc of Andromeda, glowing blue and gold around its bright centre in an assigned-colour infrared view." width="1200" height="1100" loading="lazy" draggable="false">
           <div class="shade"></div>
+          <button class="inspect" hidden type="button" aria-haspopup="dialog" aria-controls="lens">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5M7 18H2v-5"/><circle cx="10" cy="10" r="3"/></svg> Inspect
+          </button>
           <div class="scene-info">
             <p class="domain"><span></span> The Local Group</p>
             <h2 id="andromeda-title">Andromeda</h2>
@@ -74,6 +84,9 @@
         <article id="cosmos" class="scene cosmos" aria-labelledby="cosmos-title">
           <img class="plate" src="guide/potm2509d.jpg" alt="A nearly complete ring of lensed light around a bright foreground galaxy." width="1280" height="1280" loading="lazy" draggable="false">
           <div class="shade"></div>
+          <button class="inspect" hidden type="button" aria-haspopup="dialog" aria-controls="lens">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5M7 18H2v-5"/><circle cx="10" cy="10" r="3"/></svg> Inspect
+          </button>
           <div class="scene-info">
             <p class="domain"><span></span> The distant Universe</p>
             <h2 id="cosmos-title">Gravity’s ring</h2>
@@ -117,5 +130,31 @@
       <a href="discover.html">Discover the observations <span aria-hidden="true">↗</span></a>
     </footer>
   </main>
+  <dialog id="lens" aria-labelledby="lens-title" aria-describedby="lens-note">
+    <header class="lens-heading">
+      <div><span id="lens-source"></span><h2 id="lens-title"></h2></div>
+      <button id="lens-close" type="button" autofocus aria-label="Close image viewer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+    </header>
+    <div id="lens-field" tabindex="0" role="group" aria-label="Explore image. Use plus or minus to zoom, arrow keys to pan and Home for the full frame.">
+      <img id="lens-image" draggable="false" alt="">
+      <div id="lens-map" aria-hidden="true"><img alt="" draggable="false"><i></i></div>
+    </div>
+    <div class="lens-caption">
+      <div class="lens-choices">
+        <button id="lens-fit" type="button">Full frame</button>
+        <button id="lens-detail" type="button"></button>
+      </div>
+      <p id="lens-note"></p>
+      <div id="lens-locator"><p>Drag the frame to explore</p></div>
+      <div class="lens-bottom">
+        <small>Drag to pan <span>·</span> <span id="lens-gesture">Pinch</span> to zoom</small>
+        <div class="lens-zoom">
+          <button id="lens-out" type="button" aria-label="Zoom out">−</button>
+          <output id="lens-scale" aria-label="Zoom relative to full frame"></output>
+          <button id="lens-in" type="button" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

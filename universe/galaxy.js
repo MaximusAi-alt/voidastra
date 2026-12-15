@@ -2,7 +2,10 @@
 (() => {
  const q=s=>document.querySelector(s), canvas=q('#disc'), ctx=canvas.getContext('2d',{alpha:false});
  if(!ctx)return;
- const tilt=q('#angle'),output=q('output'),zoomIn=q('#in'),zoomOut=q('#out');
+ const tilt=q('#angle'),output=q('output'),zoomIn=q('#in'),zoomOut=q('#out'),insight=q('#insight');
+ const turn=q('#turn'),turnLabel=q('#turn-label'),turnStatus=q('#turn-status');
+ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ q('.guide').hidden=false;
  q('.tools').hidden=false;
  canvas.hidden=false;
  q('.poster').parentElement.hidden=true;
@@ -34,7 +37,6 @@
  });
  let pitch=54,yaw=.65,zoom=1,request=0,moving=false,settle;
  function paint(){
-   request=0;
    const w=canvas.width,h=canvas.height;
    const unit=Math.min(w,h)*.49*zoom,cx=w*.5,cy=h*.49,rad=pitch*tau/360;
    const cp=Math.cos(rad),sp=Math.sin(rad),ca=Math.cos(yaw),sa=Math.sin(yaw),bank=-.24*sp,co=Math.cos(bank),si=Math.sin(bank);
@@ -42,21 +44,29 @@
    ctx.fillStyle='#e3eaff';
    for(const [x,y,a] of stars){ctx.globalAlpha=a*.8;ctx.fillRect(x*w,y*h,1.5,1.5)}
    ctx.globalCompositeOperation='lighter';
-   const step=moving?2:1,px=limit(Math.min(w,h)/540,1,2.35),gain=limit(Math.min(w,h)/1110,.29,.92);
-   for(let i=0;i<N;i+=step){
+   // Render a deterministic subset in motion. Every stop restores the entire model.
+   const step=moving?7:1,px=limit(Math.min(w,h)/540,1,2.35),gain=limit(Math.min(w,h)/1110,.29,.92);
+   const dotScale=px*zoom**.4;
+   // Keep every halo at its real model position, size and brightness during the turn.
+   // Merge the two sorted sets so shared points need only one projection.
+   for(let i=0,star=0,halo=0;i<N;i=Math.min(star,halo)){
+    const glow=i===halo,dotPoint=i===star;
+    if(glow)halo+=53;
+    if(dotPoint)star+=step;
     const j=i*5,X=points[j],Y=points[j+1],Z=points[j+2],x=X*ca-Y*sa,b=X*sa+Y*ca;
     const y=b*cp-Z*sp,depth=3.3-b*sp-Z*cp,scale=3.3/depth;
     const sx=cx+unit*scale*(x*co-y*si),sy=cy+unit*scale*(y*co+x*si);
     if(sx<-80||sy<-80||sx>w+80||sy>h+80)continue;
-    const col=points[j+3],light=points[j+4]*gain,sz=scale*px*zoom**.4;
-    if(i%53===0){
+    const col=points[j+3],light=points[j+4]*gain,sz=scale*dotScale;
+    if(glow){
       const r=sz*(col===0?34:18);
-      ctx.globalAlpha=Math.min(1,light*.16*step);
+      ctx.globalAlpha=Math.min(1,light*.16);
       ctx.drawImage(sprite[col],sx-r,sy-r,r*2,r*2);
     }
+    if(!dotPoint)continue;
     ctx.fillStyle=colours[col];
-    ctx.globalAlpha=Math.min(1,light*(moving?.79:.42));
-    const dot=sz*(.58+light*.53);
+    ctx.globalAlpha=Math.min(1,light*(moving?1.29:.42));
+    const dot=sz*(.58+light*.53)*(moving?1.68:1);
     ctx.fillRect(sx,sy,dot,dot);
    }
    ctx.globalAlpha=.7;
@@ -64,34 +74,123 @@
    ctx.drawImage(sprite[0],cx-core,cy-core,core*2,core*2);
    ctx.globalAlpha=1;
  }
- function refresh(quick=false){
-   moving=quick;
-   clearTimeout(settle);
-   if(quick)settle=setTimeout(()=>refresh(),100);
-   if(!request)request=requestAnimationFrame(paint);
-   tilt.value=Math.round(pitch);output.textContent=tilt.value+'°';
-   tilt.setAttribute('aria-valuetext',tilt.value+' degrees from face-on');
-   zoomIn.disabled=zoom>=3.5;zoomOut.disabled=zoom<=.55;
-   q('#insight').textContent=pitch>78?'Seen edge-on, the arms overlap. Look for the central bulge rising above the thin disc.':pitch<19?'Look down on the disc. Follow either arm as it sweeps out from the bright centre.':'The bright centre sits in a thin disc. Tilt the disc to see how easily its spiral pattern disappears.';
+ const stops=[
+   {pitch:0,label:'Face-on',duration:750,hold:950},
+   {pitch:48,label:'Tilted',duration:1450,hold:950},
+   {pitch:90,label:'Edge-on',duration:1450,hold:0}
+ ];
+ let guideState='idle',step=0,leg=null,dirty=true;
+ function updateGuide(label,status){
+   if(turnLabel.textContent!==label)turnLabel.textContent=label;
+   if(status&&turnStatus.textContent!==status)turnStatus.textContent=status;
  }
+ function schedule(){if(!request)request=requestAnimationFrame(frame)}
+ function refresh(quick=false){
+   moving=quick;dirty=true;
+   clearTimeout(settle);
+   if(quick&&guideState!=='playing')settle=setTimeout(()=>refresh(),100);
+   schedule();
+ }
+ function syncControls(){
+   const angle=Math.round(pitch),value=String(angle);
+   if(output.value!==value+'°'){
+     tilt.value=value;output.value=value+'°';
+     tilt.setAttribute('aria-valuetext',value+' degrees from face-on');
+   }
+   zoomIn.disabled=zoom>=3.5;zoomOut.disabled=zoom<=.55;
+   const description=angle>78?'Seen edge-on, the arms overlap. Look for the central bulge rising above the thin disc.':angle<19?'Look down on the disc. Follow either arm as it sweeps out from the bright centre.':'The bright centre sits in a thin disc. Tilt the disc to see how easily its spiral pattern disappears.';
+   if(insight.textContent!==description)insight.textContent=description;
+ }
+ function makeLeg(){return {from:pitch,zoom,elapsed:0,last:null,arrived:false}}
+ function advance(now){
+   const stop=stops[step];
+   if(leg.last!==null)leg.elapsed+=Math.min(40,now-leg.last);
+   leg.last=now;
+   const fraction=limit(leg.elapsed/stop.duration,0,1);
+   if(fraction<1){
+     const eased=fraction*fraction*(3-2*fraction);
+     pitch=leg.from+(stop.pitch-leg.from)*eased;
+     zoom=leg.zoom+(1-leg.zoom)*eased;
+     moving=true;dirty=true;
+     return;
+   }
+   if(!leg.arrived){
+     pitch=stop.pitch;zoom=1;
+     moving=false;dirty=true;
+     leg.arrived=true;
+     updateGuide('Pause turn',stop.label+' · '+stop.pitch+'°');
+   }
+   if(leg.elapsed<stop.duration+stop.hold)return;
+   if(step===stops.length-1){
+     guideState='complete';
+     updateGuide('Replay turn','Edge-on · 90°');
+     return;
+   }
+   step++;
+   leg=makeLeg();
+ }
+ function frame(now){
+   request=0;
+   if(guideState==='playing')advance(now);
+   if(dirty){dirty=false;syncControls();paint()}
+   if(guideState==='playing')schedule();
+ }
+ function manualControl(){
+   if(guideState==='idle')return;
+   guideState='idle';step=0;leg=null;
+   updateGuide('Turn the disc','Face-on to edge-on');
+ }
+ function pauseGuide(){
+   guideState='paused';
+   updateGuide('Continue turn','Paused at '+Math.round(pitch)+'°');
+   refresh();
+ }
+ turn.addEventListener('click',()=>{
+   if(reduceMotion.matches){
+     if(guideState==='complete')step=0;
+     if(guideState==='paused'&&leg?.arrived)step=Math.min(step+1,stops.length-1);
+     const stop=stops[step];
+     pitch=stop.pitch;zoom=1;
+     step++;
+     guideState=step===stops.length?'complete':'manual';
+     updateGuide(guideState==='complete'?'Replay turn':'Next · '+stops[step].label,stop.label+' · '+stop.pitch+'°');
+     refresh();
+     return;
+   }
+   if(guideState==='playing'){pauseGuide();return}
+   if(guideState==='paused'&&leg)leg.last=null;
+   else {
+     if(guideState!=='manual')step=0;
+     leg=makeLeg();
+   }
+   guideState='playing';
+   updateGuide('Pause turn',leg.arrived?stops[step].label+' · '+stops[step].pitch+'°':'Turning to '+stops[step].label.toLowerCase());
+   schedule();
+ });
+ reduceMotion.addEventListener('change',()=>{
+   if(reduceMotion.matches&&guideState==='playing')pauseGuide();
+ });
+ q('main').addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&guideState==='playing'){event.preventDefault();pauseGuide()}
+ });
  function resize(){
    const d=Math.min(Math.max(devicePixelRatio,1.45),3,3840/Math.max(canvas.clientWidth,canvas.clientHeight));
    canvas.width=Math.round(d*canvas.clientWidth);canvas.height=Math.round(d*canvas.clientHeight);refresh()
  }
- function reset(){pitch=54;yaw=.65;zoom=1;refresh()}
- function setZoom(n,fast=false){zoom=limit(n,.55,3.5);refresh(fast)}
- tilt.oninput=()=>{pitch=Number(tilt.value);refresh(true)};
- q('#edge').onclick=()=>{pitch=90;refresh()};
- q('#face').onclick=()=>{pitch=0;refresh()};
+ function reset(){manualControl();pitch=54;yaw=.65;zoom=1;refresh()}
+ function setZoom(n,fast=false){manualControl();zoom=limit(n,.55,3.5);refresh(fast)}
+ tilt.oninput=()=>{manualControl();pitch=Number(tilt.value);refresh(true)};
+ q('#edge').onclick=()=>{manualControl();pitch=90;refresh()};
+ q('#face').onclick=()=>{manualControl();pitch=0;refresh()};
  zoomIn.onclick=()=>setZoom(zoom*1.3);zoomOut.onclick=()=>setZoom(zoom/1.3);
  q('#reset').onclick=reset;
  canvas.onkeydown=e=>{
    if(e.ctrlKey||e.metaKey||e.altKey)return;
    switch(e.key){
-    case 'ArrowUp':pitch=limit(pitch-5,0,90);break;
-    case 'ArrowDown':pitch=limit(pitch+5,0,90);break;
-    case 'ArrowRight':yaw+=.14;break;
-    case 'ArrowLeft':yaw-=.14;break;
+    case 'ArrowUp':manualControl();pitch=limit(pitch-5,0,90);break;
+    case 'ArrowDown':manualControl();pitch=limit(pitch+5,0,90);break;
+    case 'ArrowRight':manualControl();yaw+=.14;break;
+    case 'ArrowLeft':manualControl();yaw-=.14;break;
     case 'Home':reset();break;
     case '+':case '=':setZoom(zoom*1.2);break;
     case '-':setZoom(zoom/1.2);break;
@@ -107,7 +206,7 @@
  },{passive:false});
  const active=new Map();
  function distance(){const [a,b]=active.values();return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
- canvas.onpointerdown=e=>{if(e.button!==0)return;canvas.setPointerCapture(e.pointerId);active.set(e.pointerId,e)};
+ canvas.onpointerdown=e=>{if(e.button!==0)return;manualControl();refresh();canvas.setPointerCapture(e.pointerId);active.set(e.pointerId,e)};
  canvas.onpointermove=e=>{
    const last=active.get(e.pointerId);if(!last)return;
    const d=active.size===2?distance():0;active.set(e.pointerId,e);

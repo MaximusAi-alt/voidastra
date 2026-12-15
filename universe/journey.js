@@ -14,6 +14,26 @@ const space = canvas.getContext("2d");
 let current = 0;
 let frame = 0;
 let gesture;
+let pending = null;
+let requestId = 0;
+const failedPlates = new WeakSet();
+const feedback = document.createElement("p");
+feedback.setAttribute("aria-hidden", "true");
+feedback.className = "travel-notice";
+feedback.hidden = true;
+windowFrame.append(feedback);
+
+function notice(message) {
+  feedback.textContent = message;
+  feedback.hidden = !message;
+  if (message) announcement.textContent = message;
+}
+function cancelPending() {
+  requestId++;
+  if (pending) clearTimeout(pending.delay);
+  pending = null;
+  notice("");
+}
 
 function readStop() {
   const requested = location.hash === "#earth" ? "#earthrise" : location.hash;
@@ -101,16 +121,67 @@ function show(index, announce = false) {
     announcement.textContent = `${title}, observation ${index + 1} of ${sceneList.length}`;
     transit(sceneList[index], direction);
   }
+  document.dispatchEvent(new CustomEvent("scenechange", {detail: {index, id: sceneList[index].id}}));
 }
 
-function go(index) {
-  if (index < 0 || index >= sceneList.length || index === current) return;
-  history.pushState(null, "", "#" + sceneList[index].id);
-  show(index, true);
+async function requestScene(index, fromHistory = false) {
+  if (index < 0 || index >= sceneList.length) return;
+  cancelPending();
+  if (index === current && !failedPlates.has(sceneList[index].querySelector(".plate"))) return;
+  const id = requestId;
+  const scene = sceneList[index];
+  const plate = scene.querySelector(".plate");
+  const title = scene.querySelector("h1,h2").textContent;
+  const delay = setTimeout(() => {
+    if (id === requestId) notice(`Loading ${title}…`);
+  }, 400);
+  pending = {index, delay};
+  plate.loading = "eager";
+  if (failedPlates.has(plate)) {
+    failedPlates.delete(plate);
+    plate.src = plate.src;
+  }
+  try {
+    // A bounded wait lets visitors recover even when a connection stalls indefinitely.
+    let timeout;
+    try {
+      await Promise.race([
+        plate.decode(),
+        new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error("timeout")), 12000); })
+      ]);
+    } finally { clearTimeout(timeout); }
+    if (!plate.naturalWidth) throw new Error("image unavailable");
+    if (id !== requestId) return;
+    cancelPending();
+    if (index !== current) {
+      if (!fromHistory) history.pushState(history.state, "", "#" + scene.id);
+      show(index, true);
+    } else announcement.textContent = title + " loaded";
+  } catch (_) {
+    if (id !== requestId) return;
+    cancelPending();
+    failedPlates.add(plate);
+    if (fromHistory) history.replaceState(history.state, "", "#" + sceneList[current].id);
+    notice(`${title} could not load. Choose an observation to try again.`);
+  }
 }
+function go(index) { requestScene(index); }
 
+document.addEventListener("lensopen", () => {
+  if (pending && readStop() !== current) history.replaceState(history.state, "", "#" + sceneList[current].id);
+  cancelPending();
+});
 windowFrame.dataset.interactive = "";
-show(readStop());
+const initial = readStop();
+// A shared link opens on its own caption immediately, even on a slow connection.
+show(initial);
+const firstPlate = sceneList[initial].querySelector(".plate");
+function missingFirstPlate() {
+  failedPlates.add(firstPlate);
+  if (initial === current && !pending) notice("Image unavailable. Choose this observation again to retry.");
+}
+if (firstPlate.complete && !firstPlate.naturalWidth) missingFirstPlate();
+else firstPlate.addEventListener("error", missingFirstPlate, {once:true});
 document.querySelector(".arrows").hidden = false;
 document.querySelector(".counts").hidden = false;
 stops.forEach((stop, index) => {
@@ -120,24 +191,24 @@ stops.forEach((stop, index) => {
     go(index);
   });
 });
-previous.addEventListener("click", () => go(current - 1));
-next.addEventListener("click", () => go(current + 1));
+previous.addEventListener("click", () => go((pending?.index ?? current) - 1));
+next.addEventListener("click", () => go((pending?.index ?? current) + 1));
 window.addEventListener("hashchange", () => {
   const index = readStop();
-  if (index !== current) show(index, true);
+  requestScene(index, true);
 });
 window.addEventListener("keydown", event => {
-  if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || document.querySelector("dialog:modal")) return;
   if (event.target !== document.body && !viewer.contains(event.target)) return;
   const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
   if (!delta) return;
   const focused = viewer.querySelector(":focus");
   if (focused?.closest(".scene")) (delta === 1 ? next : previous).focus();
   event.preventDefault();
-  go(current + delta);
+  go((pending?.index ?? current) + delta);
 });
 windowFrame.addEventListener("pointerdown", event => {
-  if (event.pointerType !== "touch" || !event.isPrimary || event.target.closest("a")) return;
+  if (event.pointerType !== "touch" || !event.isPrimary || event.target.closest("a, button, input, select, textarea, [role=button]")) return;
   gesture = {x: event.clientX, y: event.clientY, id: event.pointerId};
 });
 windowFrame.addEventListener("pointerup", event => {
@@ -145,6 +216,6 @@ windowFrame.addEventListener("pointerup", event => {
   const dx = event.clientX - gesture.x;
   const dy = event.clientY - gesture.y;
   gesture = null;
-  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.65) go(current + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.65) go((pending?.index ?? current) + (dx < 0 ? 1 : -1));
 });
 windowFrame.addEventListener("pointercancel", () => { gesture = null; });
