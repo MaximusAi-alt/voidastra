@@ -114,3 +114,14 @@ dialog h2{font-size:30px}
 .sources{flex-wrap:wrap;gap:1px 15px}
 #choices button:focus-visible{outline-offset:-2px}
 @media(orientation:landscape) and (max-height:599px){#track{top:12px}}
+
+.orbit-link{color:#ffdbac;gap:7px;font-weight:600}
+@media(max-width:460px),(orientation:landscape) and (max-height:599px){
+ header:has(.orbit-link){gap:5px;padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right));font-size:12px}
+ .orbit-link{gap:4px}
+ header:has(.orbit-link) .brand img{width:59px}
+ header:has(.orbit-link) #exit{gap:4px}
+}
+@media(max-width:334px),(max-width:590px) and (orientation:landscape){
+ header:has(.orbit-link) #exit span{display:none}
+}
