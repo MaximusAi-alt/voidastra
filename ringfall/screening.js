@@ -5,6 +5,11 @@
   const label = document.querySelector('#edition-label');
   const recovery = document.querySelector('#film-recovery');
   const retry = document.querySelector('#retry-film');
+  const smaller=document.querySelector('#switch-small');
+  smaller.addEventListener('click',()=>{
+    if(!failed||selected!=='finished')return;
+    change('mobile');
+  });
   const readFailed = document.querySelector('#read-failed');
   const choices = [...document.querySelectorAll('[data-version]')];
   const scenes = [...document.querySelectorAll('[data-scene]')];
@@ -134,14 +139,16 @@
       status.textContent='4K playback is unavailable here. Switched to 1080p.';
       return;
     }
-    const at = pending?.at ?? chapterAt;
+    const at = pending?.at ?? (movie.currentTime>0 && movie.currentTime<15.75 ? movie.currentTime : chapterAt);
     sequence++;
     failed=true; pending={at, running:false}; mark(at);
     const active = document.activeElement;
     movie.pause(); overlay(false);
+    smaller.hidden=selected!=='finished';
+    recovery.querySelector('p').textContent=smaller.hidden?'Try again or read this chapter.':'Keep the same score in a smaller file, or retry in 1080p.';
     recovery.hidden=false;
     if(active===movie || active===start || active===document.body)retry.focus({preventScroll:true});
-    status.textContent='Film unavailable. Retry or read this chapter.';
+    status.textContent=smaller.hidden?'Film unavailable. Retry or read this chapter.':'Film unavailable. Try 720p, retry or read this chapter.';
   });
   retry.addEventListener('click',()=>{
     sequence++;
