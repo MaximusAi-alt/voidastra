@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <title>The Long Light · A Solar System flight in 4K · VOID Astra</title>
   <link rel="icon" href="atlas/assets/mark.svg">
-  <link rel="stylesheet" href="cinema/solar.css?v=tour1">
-  <script defer src="cinema/solar.js?v=tour3"></script>
+  <link rel="stylesheet" href="cinema/solar.css?v=passage1">
+  <script defer src="cinema/solar.js?v=passage1"></script>
   <link rel="canonical" href="https://www.voidastra.com/solar.html">
   <meta name="description" content="Fly past the International Space Station, skim the rings of Saturn and look back at the Sun from Neptune. Eight planets in one minute with an original score.">
   <meta property="og:title" content="The Long Light · VOID Astra">
@@ -31,6 +31,14 @@
         </div>
         <video id="movie" controls playsinline preload="none" poster="cinema/solar.jpg" src="cinema/The-Long-Light-4K-stream.mp4" aria-label="The Long Light with original instrumental score" aria-describedby="film-credit"></video>
         <button id="start" class="start" hidden type="button" aria-label="Play The Long Light with sound"><span class="play-icon" aria-hidden="true">▶</span><span>Play film</span></button>
+        <div class="arrival" hidden>
+          <img alt="" src="universe/earthrise.jpg" loading="lazy" width="3000" height="3000">
+          <div class="after-text">
+            <p>Apollo 8 · NASA / Bill Anders</p>
+            <a href="universe.html#earthrise">Into the Universe <span aria-hidden="true">↗</span></a>
+            <button id="replay" type="button">↺ Replay film</button>
+          </div>
+        </div>
       </div>
       <div class="film-meta">
         <div class="quality">
@@ -81,9 +89,19 @@
           <a href="#neptune" data-at="50" style="--planet:#8eaeff" aria-label="Neptune, 00:50"><span class="disc" aria-hidden="true"></span><span>Neptune</span><time datetime="PT50S">00:50</time></a>
           <a href="#sunlight" data-at="56" style="--planet:#bfcce5" aria-label="Distant sunlight, 00:56"><span class="disc" aria-hidden="true"></span><span>Distant sunlight</span><time datetime="PT56S">00:56</time></a>
         </div>
+        <div class="copy-scene"><button id="copy-scene" type="button" hidden>Copy scene link</button>
+          <span id="scene-response" role="status"></span>
+          <input id="manual-scene" readonly aria-label="Selected scene link" hidden>
+        </div>
       </nav>
       <p class="announcement" role="status" id="selection-status"></p>
     </section>
+    <a class="beyond" href="universe.html#carina">
+      <img src="atlas/assets/webb.webp" loading="lazy" alt="" width="3000" height="1738">
+      <span><small>Webb · Infrared observation</small><strong>Beyond the Sun</strong>
+        <span class="distance">See where stars form in the Cosmic Cliffs ↗</span></span>
+      <span class="image-credit">NASA, ESA, CSA, and STScI</span>
+    </a>
     <section class="reading" id="scene-guide" aria-labelledby="guide-title">
       <div>
         <p class="eyebrow">About the film</p>
@@ -103,7 +121,7 @@
         <li id="sunlight"><time datetime="PT56S">00:56</time><div><h3>Distant sunlight</h3><p>As the last blue rim falls away, the Sun reappears as a single distant light.</p></div></li>
       </ol>
     </section>
-    <footer><a href="#top">Return to film ↑</a><a href="index.html#guide">Universe Field Guide ↗</a></footer>
+    <footer><a href="#top">Return to film ↑</a><a href="universe.html#earthrise">Into the Universe ↗</a></footer>
   </main>
 </body>
 </html>

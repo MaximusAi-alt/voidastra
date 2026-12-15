@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universe · VOID Astra</title>
+  <meta name="description" content="Travel from Apollo’s Earthrise to a galaxy whose light travelled for about 12.7 billion years. Four observations, each with its original source.">
+  <meta name="theme-color" content="#090e16">
+  <link rel="icon" href="atlas/assets/mark.svg">
+  <link rel="stylesheet" href="universe/style.css">
+  <script defer src="universe/journey.js"></script>
+<link rel="canonical" href="https://www.voidastra.com/universe.html">
+<meta property="og:site_name" content="VOID Astra">
+<meta property="og:title" content="Into the Universe · VOID Astra">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Travel from Earthrise to a distant galaxy through four telescope and spacecraft observations.">
+<meta property="og:url" content="https://www.voidastra.com/universe.html">
+<meta property="og:image" content="https://www.voidastra.com/universe/earthrise.jpg">
+<meta property="og:image:width" content="3000">
+<meta property="og:image:height" content="3000">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Earthrise photographed by Bill Anders on Apollo 8">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Into the Universe · VOID Astra">
+<meta name="twitter:description" content="Travel from Earthrise to a distant galaxy through four telescope and spacecraft observations.">
+<meta name="twitter:image" content="https://www.voidastra.com/universe/earthrise.jpg">
+<meta name="twitter:image:alt" content="Earthrise photographed by Bill Anders on Apollo 8">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" width="92" height="25" alt="VOID"></a>
+    <a class="model" href="galaxy.html"><span aria-hidden="true">◎</span> 3D galaxy</a>
+
+    <a class="guide" href="index.html#guide">Field guide <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <noscript><a class="no-script-link" href="#destinations">Choose an observation ↓</a></noscript>
+    <section class="viewer" aria-label="Journey through the Universe">
+      <div class="observations">
+        <article id="earthrise" class="scene earth" aria-labelledby="earth-title">
+          <span id="earth" class="legacy-anchor" aria-hidden="true"></span>
+          <img class="plate" src="universe/earthrise.jpg" alt="A bright blue Earth rises above the grey lunar surface." width="3000" height="3000" fetchpriority="high" draggable="false">
+          <div class="shade"></div>
+          <div class="scene-info">
+            <p class="domain"><span></span> The Solar System</p>
+            <h1 id="earth-title">Earthrise</h1>
+            <p class="thought">Apollo 8 looked back from lunar orbit. Earth rose above the lunar horizon.</p>
+            <a class="read" href="looking-back.html">See the Earthrise story <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="record"><span>Apollo 8 · 24 Dec 1968</span><a href="https://www.nasa.gov/image-article/apollo-8-earthrise/">NASA · Photo record <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article id="carina" class="scene carina" aria-labelledby="carina-title">
+          <img class="plate" src="atlas/assets/webb.webp" alt="A ridge of orange dust edged with young blue stars, as seen in infrared by Webb." width="3000" height="1738" loading="lazy" draggable="false">
+          <div class="shade"></div>
+          <div class="scene-info">
+            <p class="domain"><span></span> The Milky Way</p>
+            <h2 id="carina-title">Cosmic Cliffs</h2>
+            <p class="thought">Webb’s infrared camera peers through dust along a sculpted ridge where stars are forming.</p>
+            <a class="read" href="cliffs.html">Explore the ridge <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="record"><span>Webb · NIRCam</span><a href="https://esawebb.org/images/weic2205a/">NASA, ESA, CSA, and STScI <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article id="andromeda" class="scene andromeda" aria-labelledby="andromeda-title">
+          <img class="plate" src="frames/wise.jpg" alt="The sloping disc of Andromeda, glowing blue and gold around its bright centre in an assigned-colour infrared view." width="1200" height="1100" loading="lazy" draggable="false">
+          <div class="shade"></div>
+          <div class="scene-info">
+            <p class="domain"><span></span> The Local Group</p>
+            <h2 id="andromeda-title">Andromeda</h2>
+            <p class="thought">Light from this neighbouring spiral galaxy takes about 2.5 million years to reach us.</p>
+            <a class="read" href="andromeda.html#split=100&amp;zoom=2">Compare optical and infrared <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="record"><span>WISE · AllWISE</span><a href="andromeda.html#wise-source">IPAC/NASA · CDS HiPS <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <article id="cosmos" class="scene cosmos" aria-labelledby="cosmos-title">
+          <img class="plate" src="guide/potm2509d.jpg" alt="A nearly complete ring of lensed light around a bright foreground galaxy." width="1280" height="1280" loading="lazy" draggable="false">
+          <div class="shade"></div>
+          <div class="scene-info">
+            <p class="domain"><span></span> The distant Universe</p>
+            <h2 id="cosmos-title">Gravity’s ring</h2>
+            <p class="thought">The ring is the distorted light of a galaxy behind the bright centre. Its light travelled for about 12.7 billion years.</p>
+            <a class="read" href="lighttime.html#ring">Follow the ring’s light <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="record"><span>Webb · COSMOS-Web</span><a href="https://esawebb.org/images/potm2509d/">ESA/Webb · Photo record <span aria-hidden="true">↗</span></a></p>
+        </article>
+        <canvas class="flight" aria-hidden="true"></canvas>
+      </div>
+      <div class="controls" id="destinations">
+        <div class="control-top">
+          <p class="route-label">Choose an observation</p>
+          <p class="counts" aria-hidden="true" hidden><span id="progress">01</span> <span class="divider"></span> 04</p>
+          <div class="arrows" hidden>
+            <button id="previous" type="button" aria-label="Previous observation"><span aria-hidden="true">←</span></button>
+            <button id="next" type="button" aria-label="Next observation"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <nav class="stops" aria-label="Observations">
+          <a data-stop href="#earthrise"><span class="node"></span><span class="stop-text">Earthrise</span></a>
+          <a data-stop href="#carina"><span class="node"></span><span class="stop-text">Cosmic Cliffs</span></a>
+          <a data-stop href="#andromeda"><span class="node"></span><span class="stop-text">Andromeda</span></a>
+          <a data-stop href="#cosmos"><span class="node"></span><span class="stop-text">COSMOS</span></a>
+        </nav>
+        <p class="scale">Four separate observations with an illustrated flight between them. The route has no distance scale.</p>
+        <p class="announcement" role="status"></p>
+      </div>
+    </section>
+    <footer class="references">
+      <details>
+        <summary id="sources-title">Image sources and distance estimates</summary>
+        <ul>
+          <li><strong>Earthrise</strong> · NASA, photographed by Bill Anders on Apollo 8. Responsive crop of the <a href="https://science.nasa.gov/resource/the-rising-earth-as-seen-by-apollo-8/">NASA Science scan of AS08-14-2383</a>. <a href="https://www.nasa.gov/image-article/apollo-8-earthrise/">NASA record</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media guidelines</a></li>
+          <li><strong>Cosmic Cliffs</strong> · NASA, ESA, CSA, and STScI. Webb NIRCam assigned-colour composite, resized and responsively cropped. <a href="https://esawebb.org/images/weic2205a/">Image weic2205a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+          <li><strong>Andromeda</strong> · IPAC/NASA, WISE and NEOWISE. The infrared cutout uses CDS HiPS data © CNRS/Université de Strasbourg, produced by T. Boch at CDS. Display cropped. <a href="andromeda.html#sources">Data, processing and full credits</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · <a href="https://arxiv.org/abs/2107.08029">Cepheid distance study</a></li>
+          <li><strong>COSJ100024+015334</strong> · ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco. Webb processed observation, responsively cropped. The lookback time is a cosmological estimate for the background galaxy alone. <a href="https://arxiv.org/abs/2502.20136">Spectroscopic study</a>. <a href="https://esawebb.org/images/potm2509d/">Image potm2509d</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="lighttime.html#expansion">Distance and time model</a></li>
+        </ul>
+      </details>
+      <a href="solar.html">Return to the Solar System <span aria-hidden="true">↗</span></a>
+      <a href="discover.html">Discover the observations <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+</body>
+</html>

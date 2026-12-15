@@ -1,0 +1,73 @@
+#top .to-universe{color:#ffe5ba}
+@media(max-width:940px){#top .bar nav a[href="#notes"],#top .bar nav a.phone-link{display:none}}
+@media(max-width:520px){#top .bar nav{gap:clamp(8px,3vw,15px)}#top .bar nav a{min-width:0}}
+@media(max-width:374px){#top .bar nav{gap:9px}#top .bar .light i{display:none}#top .bar img{width:58px}}
+.crossing{background:#050814;isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;min-height:clamp(260px,33vw,530px);padding:3rem var(--space);border-bottom:1px solid var(--line);outline-offset:-5px}
+.crossing img{position:absolute;right:0;top:0;z-index:-2;height:100%;width:100%;object-fit:cover;object-position:68% 48%}
+.crossing:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040711dd,transparent 64%)}
+.crossing small{font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:#ffdaaa}
+.crossing strong{display:block;font:var(--title);font-size:clamp(2.6rem,5.5vw,6rem);letter-spacing:-.055em;margin:12px 0 8px;color:#fff6e7}
+.crossing span span{color:#f4e4cd;line-height:1.6}
+.crossing b{margin-left:6px;font-size:1.35em;font-weight:400}
+.crossing:hover b,.crossing:focus-visible b{color:var(--ice)}
+@media(max-width:700px){
+ .crossing{min-height:clamp(280px,80vw,420px);align-items:flex-end;padding-block:7rem 1.35rem}
+ .crossing img{object-position:93% 50%;top:-14%}
+ .crossing:after{background:linear-gradient(0deg,#060910 13%,#060910dc 31%,transparent 67%)}
+ .crossing strong{font-size:clamp(2.1rem,10vw,4.1rem);margin:5px 0}
+ .crossing span span{font-size:.9rem}
+}
+.shelves{margin:clamp(1rem,4vw,5rem) auto 2rem;width:min(1240px,100% - 2*var(--space))}
+.shelves #notes{width:100%;padding:0}
+.shelves .shelf{border-bottom:1px solid var(--line)}
+.shelf>summary{display:grid;grid-template-columns:minmax(12em,1fr) minmax(0,1fr) 30px;align-items:center;gap:.22em 20px;min-height:80px;cursor:pointer;padding-block:1.12rem;list-style:none;color:var(--ink)}
+.shelf>summary::-webkit-details-marker{display:none}
+.shelf>summary span{font:var(--title);font-size:clamp(1.5rem,2.65vw,2.6rem);letter-spacing:-.035em}
+.shelf>summary small{color:#c2c8d1;font-size:.94rem}
+.shelf>summary:after{content:'+';grid-column:3;grid-row:1/2;font:300 1.7rem/1 system-ui;color:var(--gold);justify-self:center}
+.shelf[open]>summary:after{content:'−'}
+.shelf>summary:hover,.shelf[open]>summary{color:var(--gold)}
+.shelf[open]>summary{border-bottom:1px solid var(--line)}
+.shelf[open]>:nth-child(2){margin-top:1.6rem}
+.shelf .further{border:0}
+.shelf-links{display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:space-between;margin:1.1rem auto}
+.shelf-links a{color:var(--ice);display:inline-flex;gap:.5rem;align-items:center;min-height:44px}
+.shelves .terms{padding:0;font-size:.84rem;line-height:1.55;margin:.6rem 0;color:var(--linen)}
+.shelves #screen-notes,.shelves #film-notes{padding:1rem 0 2.5rem;border:0}
+@media(max-width:700px){
+ .shelf>summary{grid-template-columns:1fr 30px;gap:4px 12px}
+ .shelf>summary small{grid-row:2;font-size:.86rem}
+ .shelf>summary:after{grid-column:2;grid-row:1/3}
+}
+
+#eventide, #dark-star {scroll-margin-top:100svh}
+.ev-dark, .ev-films .ev-back {display:none}
+#eventide:has(.ev-dark:target) .ev-main:not(.ev-dark),
+#eventide:has(.ev-dark:target) .ev-image,
+#eventide:has(.ev-dark:target) .ev-films a[href="#dark-star"] {display:none}
+#eventide:has(.ev-dark:target) .ev-back {display:flex}
+.ev-dark:target {display:block}
+.ev-dark:target::before {
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(180deg,#03050ce6,#03050c80 9%,transparent 26%,#03060a24 46%,#05070bed 81%,#03070d 95%),url(../cinema/dark-uhd.jpg) 50% 32% / cover no-repeat;
+}
+#ds-title {
+ font:500 clamp(3.4rem,min(11.1vw,15svh),11rem)/1.06 Spectral,Georgia,serif;
+ letter-spacing:-.062em;margin:.074em .055em 0 0;color:#fff6eb;
+}
+@media (orientation:portrait) {
+ #ds-title {font-size:clamp(3rem,18vw,8rem)}
+}
+
+
+#eventide .ev-films .ev-back {display:none}
+#eventide:has(.ev-dark:target) .ev-films .ev-back {display:flex}
+@media(max-width:350px){#top .bar nav{gap:7px}#top .bar nav a{font-size:12px}}
+@media(max-height:550px) and (orientation:landscape){#ds-title{font-size:clamp(2.7rem,13svh,4.6rem)}}
+
+@media(min-resolution:1.5dppx), (min-width:1921px){
+ #eventide .ev-image{background-image:linear-gradient(180deg,#0103095c,transparent 25%,transparent 40%,#02061261 56%,#02050cea 92%,#03070d),url(../cinema/rise-uhd.jpg)}
+ @media (orientation:portrait){#eventide .ev-image{background-image:linear-gradient(#0004,transparent 22%,transparent 39%,#01061070 55%,#04070d),url(../cinema/rise-tall-uhd.jpg)}}
+ @media (orientation:landscape) and (max-height:550px){#eventide .ev-image{background-image:linear-gradient(90deg,#020611ed,transparent 80%),url(../cinema/rise-uhd.jpg)}}
+}
+html:is([data-cinema-cover="dark"],[data-cinema-cover="first"]) #eventide .ev-image{background-image:none}

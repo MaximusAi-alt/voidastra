@@ -7,9 +7,7 @@
 <meta name="referrer" content="no-referrer">
 
 <title>VOID Astra · Universe Field Guide</title>
-<meta name="description" content="Follow a star above the Cosmic Cliffs, examine a pulsar’s surroundings in the Crab Nebula and explore mapped galaxy surveys in COSMOS.">
-<link rel="preload" as="image" fetchpriority="high" media="(orientation:portrait)" href="cinema/rise-tall.jpg">
-<link rel="preload" as="image" fetchpriority="high" media="(orientation:landscape)" href="cinema/rise.jpg">
+<meta name="description" content="Watch Eventide, travel from Earth into deep space and compare real telescope views of stars and galaxies with VOID Astra.">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="guide/guide.css">
 <script defer src="guide/guide.js"></script>
@@ -26,8 +24,13 @@
 <link rel="stylesheet" href="guide/night.css">
 <link rel="stylesheet" href="arrival.css">
 <link rel="stylesheet" href="cinema/flight.css">
-<script defer src="cinema/flight.js"></script>
+<script defer src="cinema/flight.js?v=passage"></script>
 <link rel="stylesheet" href="cinema/long-light.css">
+<link rel="stylesheet" href="guide/shelf.css">
+<script src="guide/shelf.js" defer></script>
+<script>
+(()=>{const cover=()=>{document.documentElement.dataset.cinemaCover=location.hash==='#dark-star'?'dark':location.hash==='#first-light'?'first':'eventide'};cover();addEventListener('hashchange',cover)})();
+</script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -40,7 +43,7 @@
 <span id="first-light" tabindex="-1"></span>
 <div class="sunrise" role="img" aria-label="An illustrated sunrise above the blue rim of a dark planet."></div>
 <header><div class="bar"><a href="index.html" aria-label="VOID home"><img width="96" height="26" src="atlas/assets/void.svg" alt="VOID"></a>
-<nav aria-label="Library"><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
+<nav aria-label="Library"><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
 </header>
 <div id="eventide">
  <div class="ev-image" role="img" aria-label="Sunrise above Earth, a still from the illustrated flight Eventide"></div>
@@ -54,12 +57,22 @@
   </div>
   <div id="ev-resume"></div>
  </div>
+ <div class="ev-main ev-dark" id="dark-star">
+  <p class="ev-kicker">VOID Cinema &nbsp; / &nbsp; Illustrated flight</p>
+  <h1 id="ds-title">Dark Star</h1>
+  <p class="ev-line">A bright arc emerges from shadow</p>
+  <div class="ev-cta">
+   <a class="ev-play" data-film="Dark-Star" href="cinema/Dark-Star-1080p.mp4" aria-label="Play Dark Star with sound, 8 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg>Play film <time datetime="PT8S">00:08</time></a>
+   <a class="ev-real" href="gravity.html#ring">See our black hole <span aria-hidden="true">↗</span></a>
+  </div>
+ </div>
  <div class="ev-footer">
   <nav class="ev-films" aria-label="More films">
     <a class="new-flight" href="solar.html" aria-label="The Long Light, 4K, one minute"><img alt="" src="cinema/solar-small.jpg"><span>The Long Light<small>4K · 01:00</small></span></a>
     <a href="#first-light"><img alt="" src="cinema/thumbs/dawn.jpg"><span>First Light<small>00:40</small></span></a>
     <a href="ringfall/index.html"><img alt="" src="ringfall/scene-rings.jpg"><span>Ringfall<small>00:16</small></span></a>
-    <a href="cinema/Dark-Star-1080p.mp4" data-film="Dark-Star" aria-label="Play Dark Star with sound, 8 seconds"><img alt="" src="cinema/dark.jpg"><span>Dark Star<small>00:08</small></span></a>
+    <a class="ev-back" href="#eventide"><img loading="lazy" alt="" src="cinema/rise.jpg"><span>Eventide<small>00:20</small></span></a>
+    <a href="#dark-star" data-film="Dark-Star" aria-label="Play Dark Star with sound, 8 seconds"><img alt="" src="cinema/dark.jpg"><span>Dark Star<small>00:08</small></span></a>
   </nav>
   <nav class="ev-more" aria-label="Explore VOID"><a href="telescope.html">Telescope <span aria-hidden="true">↗</span></a><a href="#guide">Field guide <span aria-hidden="true">↓</span></a><a href="#screen-notes">Films &amp; 4K</a></nav>
  </div>
@@ -202,7 +215,15 @@
 <p class="credit"><a rel="noreferrer" href="https://esawebb.org/images/potm2509d/">ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco</a> <span class="licence">· <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></p>
 </section></nav>
 </div>
-<section id="notes" aria-labelledby="notes-title">
+<a class="crossing" href="universe.html">
+ <img alt="" src="guide/spiral.jpg" width="1280" height="640" loading="lazy" decoding="async">
+ <span><small>Explore four observations</small><strong>Into the Universe</strong>
+ <span>Follow light from Earthrise to a distant galaxy. <b aria-hidden="true">→</b></span></span>
+</a>
+<div class="shelves">
+<section id="notes" aria-label="Field notes and further reading">
+<details class="shelf"><summary><span>Field notes</span><small>Three observations up close</small></summary>
+
 <div class="chapter-head"><h2 id="notes-title">Field notes</h2><p>Follow one star across two telescopes, look inside a supernova remnant and find a galaxy bent into a ring.</p></div>
 <article class="chapter" id="notes-cosmic-cliffs"><figure class="window"><a class="look" href="telescope.html?field=carina&amp;focus=star">
 <picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img alt="" loading="lazy" decoding="async" src="atlas/assets/webb-small.webp"></picture>
@@ -225,6 +246,8 @@
 </a><figcaption><a rel="noreferrer" href="https://esawebb.org/images/potm2509d/">ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco</a> <span class="licence">· <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></figcaption></figure><div><p class="eyebrow">03 &nbsp; / &nbsp; Deep galaxy surveys</p><h3>COSMOS</h3><p class="copy">Look at the circle around the bright galaxy. The galaxy’s gravity bends light from a more distant galaxy into the COSMOS-Web Ring. The map opens on a wider field containing galaxies at many distances.</p><p class="meta">Map width · 1.5° on the sky<br><a href="footprints.html#method">How we mapped the sky →</a></p>
 <div class="navlinks"><a href="footprints.html">Open COSMOS →</a><a hidden id="ring-map" href="footprints.html#layer=both&amp;date=all&amp;x=412&amp;y=545">Locate the picture centre →</a></div></div>
 <div><section class="instrument" tabindex="-1" id="cosmos-webb" data-record="CDS/P/COSMOS-Web/DR1/NIRCam/color"><h4>Webb · Near-Infrared Camera (NIRCam)</h4><p>This CDS registry layer combines three infrared filters to show faint galaxies in COSMOS. The blue, green and red channels represent F115W, F150W and F277W.</p><a rel="noreferrer" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FCOSMOS-Web%2FDR1%2FNIRCam%2Fcolor&amp;fmt=html&amp;get=record">Original record ↗</a></section><section class="instrument" tabindex="-1" id="cosmos-roman" data-record="PID 1049 · CAR-198.1 / CAR-198.2"><h4>Roman · Wide Field Instrument (WFI)</h4><p>Roman imaged the same two COSMOS pointings 19 days apart in F062 and F158. The repeat visits tested how well subtracting one image from another could reveal changes.</p><a rel="noreferrer" href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/image-mosaics-datasets#ImageMosaicsDatasets-DatasetG%E2%80%93RAPIDProcessingTestDataG">Original record ↗</a></section><section class="instrument" id="cosmos-ring" tabindex="-1" data-record="potm2509d"><h4>Webb · COSMOS-Web Ring</h4><p>COSJ100024+015334 is a lens seen through four NIRCam filters. The cover uses a crop of ESA/Webb’s image. Its published frame is 0.34 arcminutes wide. Locate the nearest map sample to that frame’s centre. A footprint alone cannot establish a detection.</p><a href="footprints.html#ring-story">See the full photograph →</a><br><a rel="noreferrer" href="https://esawebb.org/images/potm2509d/">Lens image and coordinates ↗</a></section></div></article>
+</details>
+<details class="shelf"><summary><span>VOID on iPhone</span><small>A look inside the app</small></summary>
 <section id="iphone" class="in-hand" aria-labelledby="phone-title">
   <div class="invitation">
     <p class="eyebrow">VOID on iPhone</p>
@@ -242,6 +265,8 @@
     <figcaption>Earlier iPhone preview · Build 211<br><a href="atlas/sources.html#wmap">NASA / WMAP Science Team / LAMBDA</a></figcaption>
   </figure>
 </section>
+</details>
+<details class="shelf"><summary><span>Further afield</span><small>Black holes, galaxies and young stars</small></summary>
 <div class="further"><h2>Further afield</h2><a href="discover.html">Discover all stories →</a></div>
 <article class="heart" id="galactic-centre">
  <figure><a class="hole-picture" href="gravity.html" aria-label="Open Sagittarius A* in radio light"><img loading="lazy" decoding="async" width="1280" height="1280" src="gravity/eso2208-eht-mwa.jpg" alt="A radio image of a bright ring around a dark centre"></a><figcaption><a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
@@ -252,8 +277,9 @@
  </div>
 </article>
 <div class="features"><article class="feature m31"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="frames/wise.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="andromeda.html#wise-source">IPAC/NASA · CDS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></figcaption></figure><div><p class="eyebrow">Another way to see</p><h3>Andromeda</h3><p class="copy">How can an image lose a galaxy’s light? Slide between two surveys of M31 to see what happens when a telescope’s processing removes too much sky.</p><div class="navlinks"><a id="m31" href="andromeda.html">Compare the two views →</a><a href="panorama.html">Zoom into Hubble’s mosaic →</a></div></div></article><article class="feature radio"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-radio/apjac449af11_hr.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="radio.html#sources">I. Heywood et al. · Fig. 11 · crop</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><div><p class="eyebrow">Galactic Centre · Radio</p><h3>The Radio Arc</h3><p class="copy">Trace a golden ribbon through MeerKAT’s map of the Milky Way. Look closer and the ribbon separates into many fine strands.</p><div class="navlinks"><a id="radio" href="radio.html">Follow the arc →</a></div></div></article><article class="feature light"><div class="illustration light" aria-hidden="true"><i></i></div><div><p class="eyebrow">Explore by wavelength</p><h3>Beyond visible light</h3><p class="copy">See the Crab in visible light and infrared. Then travel to the centre of our galaxy to follow a ribbon of radio emission.</p><div class="navlinks"><a href="wavelengths.html">Compare wavelengths →</a></div></div></article><article class="feature hl"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-alma/eso1436a.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">ALMA (ESO/NAOJ/NRAO)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · Crop</figcaption></figure><div><p class="eyebrow">HL Tauri · Millimetre</p><h3>A Planetary System in the Making</h3><p class="copy">Step across a dark gap in the rings of dust around a young star. What can ALMA tell us about the planets that might be forming there?</p><div class="navlinks"><a id="tauri" href="tauri.html">Inspect the disc →</a></div></div></article><article class="feature lens"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="euclid/ring.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505">Close-up of the Einstein ring around galaxy NGC 6505</a> · ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li. Responsive crop · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption></figure><div><p class="eyebrow">Euclid · NGC 6505</p><h3>Gravity bends light</h3><p class="copy">How can we see a galaxy hidden behind another? Find four bright arcs in Euclid’s Einstein ring, then follow the light from the side.</p><div class="navlinks"><a href="lens.html" id="lens-route">Explore the ring →</a></div></div></article><article class="feature time"><div class="illustration time" aria-hidden="true"><i></i></div><div><p class="eyebrow">Light travel time</p><h3>How far back are we looking?</h3><p class="copy">Start in the Milky Way. Follow light from Andromeda and then from the galaxy behind the COSMOS-Web Ring.</p><div class="navlinks"><a href="lighttime.html" id="time-route">Travel back in time →</a></div></div></article></div>
-<p class="terms" id="local-note">Resume keeps one reading place in this browser when local storage is available. Use the × beside Resume to forget it. Opening another story saves a new place.</p><p class="terms">The cover uses cropped, resized Webb images with colours assigned to infrared filters. Credits link to the original images. <a href="https://esawebb.org/copyright/" rel="noreferrer">ESA/Webb terms</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. VOID is independent of the organisations credited.</p>
+</details>
 </section>
+<details class="shelf"><summary><span>Films &amp; 4K</span><small>Watch, read and see how the films were made</small></summary>
 <section id="screen-notes" tabindex="-1">
  <p class="eyebrow">VOID Cinema</p><h2>Behind the flights</h2>
  <p>The films open in HD. Choose 4K in the player or open a film file below. These are upscales. The flights compress distance and time.</p>
@@ -272,6 +298,8 @@
  <p><a href="ringfall/index.html">Ringfall and credits</a> · <a href="ringfall/Ringfall-4K.mp4?v=sunward1">Ringfall 4K</a></p>
  <a href="#top">Back to the films ↑</a>
 </section>
+</details>
+<details class="shelf"><summary><span>First Light credits</span><small>Image records and licences</small></summary>
 <section id="film-notes" tabindex="-1"><p class="eyebrow">Film credits</p><h2>First Light</h2>
 <a href="scenes.html#dawn">Watch by scene →</a> &nbsp; <a href="read-film.html#first-light">Read the film →</a><p id="film-summary">A sun rises over a blue horizon. The camera moves from the golden ridge of the Cosmic Cliffs to the Crab’s pale filaments, then draws back from Andromeda’s bright centre. The horizon returns as the final note fades.</p>
 <p>The dawn and closing view are original 3D illustrations. Between them are three separate infrared fields in assigned colours. We cropped, resized and moved across still images. The motion is editorial. The scenes share no common scale or observing time.</p>
@@ -285,7 +313,12 @@
  <p><a rel="noreferrer" href="https://esawebb.org/images/weic2326e/">NASA, ESA, CSA, STScI, T. Temim (Princeton University) ↗</a> · <a rel="noreferrer" href="https://esawebb.org/copyright/">Image terms ↗</a></p><a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a><p><a href="crab.html#webb">Explore Crab Nebula →</a></p></section><section id="credit-andromeda" tabindex="-1"><h3>00:24 · Andromeda Galaxy, M31</h3><a class="read-return" style="display:inline-flex;align-items:center;min-height:44px" href="read-film.html#andromeda">← Read at 00:24</a>
  <p>WISE / AllWISE colour HiPS · <a rel="noreferrer" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record">CDS/P/allWISE/color ↗</a></p>
  <p>CDS HiPS2FITS colour cutout: W4, W2 and W1 mapped to red, green and blue. The galaxy is diagonal; date of this cutout and precise Atlas release are unknown.</p>
- <p><a rel="noreferrer" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record">IPAC/NASA · CDS HiPS © CNRS/Université de Strasbourg, T. Boch ↗</a> · <a rel="noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0 ↗</a></p><p>This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, and NEOWISE, which is a project of the Jet Propulsion Laboratory/California Institute of Technology. WISE and NEOWISE are funded by the National Aeronautics and Space Administration. This work used HiPS2FITS, a service provided by CDS.</p><p><a rel="noreferrer" href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html">WISE documentation ↗</a> · <a rel="noreferrer" href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">HiPS2FITS ↗</a> · <a rel="noreferrer" href="https://irsa.ipac.caltech.edu/data_use_terms.html">IRSA data terms ↗</a></p><p><a href="andromeda.html#split=100&amp;zoom=2">Explore Andromeda →</a></p></section><a href="#top">Back to the film ↑</a></section></main>
+ <p><a rel="noreferrer" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record">IPAC/NASA · CDS HiPS © CNRS/Université de Strasbourg, T. Boch ↗</a> · <a rel="noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0 ↗</a></p><p>This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, and NEOWISE, which is a project of the Jet Propulsion Laboratory/California Institute of Technology. WISE and NEOWISE are funded by the National Aeronautics and Space Administration. This work used HiPS2FITS, a service provided by CDS.</p><p><a rel="noreferrer" href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html">WISE documentation ↗</a> · <a rel="noreferrer" href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">HiPS2FITS ↗</a> · <a rel="noreferrer" href="https://irsa.ipac.caltech.edu/data_use_terms.html">IRSA data terms ↗</a></p><p><a href="andromeda.html#split=100&amp;zoom=2">Explore Andromeda →</a></p></section><a href="#top">Back to the film ↑</a></section>
+</details>
+<div class="shelf-links"><a href="discover.html">Discover all stories <span aria-hidden="true">↗</span></a><a href="atlas/sources.html">Image sources</a></div>
+<p class="terms" id="local-note">Resume keeps one reading place in this browser when local storage is available. Use the × beside Resume to forget it. Opening another story saves a new place.</p><p class="terms">The cover uses cropped, resized Webb images with colours assigned to infrared filters. Credits link to the original images. <a href="https://esawebb.org/copyright/" rel="noreferrer">ESA/Webb terms</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. VOID is independent of the organisations credited.</p>
+</div>
+</main>
 <footer><a href="#iphone">On iPhone</a><a href="#screen-notes">Film credits</a><a href="#top">Back to top ↑</a><a href="discover.html">Discover</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer>
 <dialog id="share" aria-labelledby="share-title">
 <form method="dialog"><button class="close" value="close" autofocus aria-label="Close">×</button></form>

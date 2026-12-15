@@ -16,6 +16,10 @@ let requested = false;
 
 function showChapter(index, announce = false) {
   current = index;
+  if(!requested) previewStop(index);
+  const responseBox=document.querySelector('#scene-response');
+  if(responseBox)responseBox.textContent='';
+  document.querySelector('#manual-scene').hidden=true;
   chapters.forEach((chapter, i) => {
     if (i === index) chapter.setAttribute("aria-current", "step");
     else chapter.removeAttribute("aria-current");
@@ -55,6 +59,8 @@ function select(index, announce = false) {
   if (!guide.hidden) { inspect(index); return; }
   showChapter(index, announce);
   targetTime = times[index];
+  if (!requested) return;
+  dismissEnd();
   if (recovery.hidden) {
     prepare();
     applyPendingTime();
@@ -144,6 +150,7 @@ function markQuality(key) {
 }
 function switchQuality(key, automatic=false) {
   if (key===currentFormat && !movie.error) return;
+  dismissEnd();
   const time=targetTime??(automatic?lastGood:movie.currentTime);
   const playing=(!movie.paused && !movie.ended)||(automatic && continueOnLoad && !movie.ended);
   const loaded=requested || screen.classList.contains('has-played');
@@ -191,6 +198,7 @@ const note=document.querySelector('#world-note');
 const sourceLink=document.querySelector('#world-source');
 function inspect(index,changeHash=false) {
   cancelRead();
+  dismissEnd();
   const [at,name,delay,text,source]=stops[index];
   movie.pause();
   continueOnLoad=false;
@@ -314,3 +322,54 @@ function watchStream(){
 for(const event of ['waiting','stalled'])movie.addEventListener(event,watchStream);
 for(const event of ['pause','playing','seeking','ended'])movie.addEventListener(event,stopRescue);
 movie.addEventListener('playing',()=>{if(notice.textContent==='Reconnecting…')notice.textContent='';});
+
+function previewStop(index) {
+  const cue=chapters[index];
+  const label=cue.getAttribute('aria-label').split(',')[0];
+  movie.poster=index?'cinema/stops/'+cue.hash.slice(1)+'.jpg':'cinema/solar.jpg';
+  const text=index?'Play from '+label:'Play film';
+  start.lastElementChild.textContent=text;
+  start.setAttribute('aria-label',text+' with sound');
+}
+function dismissEnd() {
+  const end=document.querySelector('.arrival');
+  if(!end || end.hidden)return;
+  const active=end.contains(document.activeElement);
+  end.hidden=true;
+  movie.controls=true;
+  if(active) movie.focus({preventScroll:true});
+}
+const finale=document.querySelector('.arrival');
+movie.addEventListener('ended',()=>{
+  const active=document.activeElement===movie;
+  movie.controls=false;
+  finale.hidden=false;
+  if(active) finale.querySelector('a').focus({preventScroll:true});
+});
+movie.addEventListener('play',dismissEnd);
+movie.addEventListener('seeking',()=>{if(!movie.ended)dismissEnd()});
+document.querySelector('#replay').addEventListener('click',()=>{
+  dismissEnd();
+  history.replaceState(null,'',location.pathname+location.search);
+  showChapter(0);
+  movie.currentTime=0;
+  play();
+});
+const copier=document.querySelector('#copy-scene');
+const manual=document.querySelector('#manual-scene');
+const response=document.querySelector('#scene-response');
+copier.hidden=false;
+copier.addEventListener('click',async()=>{
+  const selected=chapters[current];
+  const label=selected.getAttribute('aria-label').split(',')[0];
+  const link=new URL(selected.hash,document.querySelector('link[rel=canonical]').href);
+  manual.hidden=true;
+  try {
+    await navigator.clipboard.writeText(link.href);
+    response.textContent='Link copied for '+label;
+  } catch {
+    response.textContent='Copy the link for '+label;
+    manual.value=link.href;
+    manual.hidden=false;manual.focus();manual.select();
+  }
+});

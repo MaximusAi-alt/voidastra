@@ -210,3 +210,5 @@ h4{font-size:1em;font-weight:500;margin:8px 0 3px}
 .cut a:hover{text-decoration:underline}
 @media(max-width:379px){.frames a{font-size:.72rem}.cut-main strong{font-size:2rem}}
 @media(forced-colors:active){.cut-main{border:1px solid LinkText}}
+
+.cinema-note{color:var(--sub);font-size:.85rem;margin:-4px 0 14px}

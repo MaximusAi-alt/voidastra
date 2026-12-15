@@ -5,7 +5,7 @@
  function cover(){
   const first=location.hash==='#first-light';
   (first?original:q('#ev-resume')).append(bookmark);
-  top.setAttribute('aria-labelledby',first?'film-title':'ev-title');
+  top.setAttribute('aria-labelledby',first?'film-title':location.hash==='#dark-star'?'ds-title':'ev-title');
  }
  cover();addEventListener('hashchange',cover);
  if(typeof modal.showModal!=='function')return;

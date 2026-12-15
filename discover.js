@@ -10,7 +10,7 @@
   }));
   const cinema = byId('cinema');
   if(typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
-    const launch=cinema.querySelector('.cut-main');
+    const launch=cinema.querySelector('#film-first-light .cut-main');
     launch.href='index.html#film=00&mute=0';
     for(const a of cinema.querySelectorAll('[data-cue]'))a.href=navigator.connection?.saveData===true?a.dataset.cue.replace('.finished.0','.mobile.0'):a.dataset.cue;
   }
@@ -140,7 +140,10 @@
     if(event.key!=='Enter'||event.isComposing)return;
     event.preventDefault();
     const hits=cinema.querySelectorAll('.cut:not([hidden]) .match');
-    const row=(hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
+    const exactFilm=films.find(({node})=>!node.hidden && fold(node.querySelector('.cut-main strong').textContent)===fold(query.value));
+    const sceneNames=films.filter(({node})=>!node.hidden).flatMap(({scenes})=>scenes.filter(({words})=>words.split(' ').includes(fold(query.value))).map(({a})=>a));
+    const uniqueScene=sceneNames.length===1&&byId('stories').hidden?sceneNames[0]:null;
+    const row=uniqueScene || exactFilm?.node.querySelector('.cut-main') || (hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
     row.focus({preventScroll:true});
     row.scrollIntoView({block:'center'});
   });
