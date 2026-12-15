@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fly through space · VOID Astra</title>
+<meta name="description" content="Steer through an illustrated universe, then open the real observations behind eight destinations, from Apollo 8 to a distant ring of light.">
+<meta name="theme-color" content="#03060e">
+<link rel="canonical" href="https://www.voidastra.com/flight.html">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="universe/flight.css">
+<script defer src="universe/sky.js"></script>
+<script defer src="universe/objects.js"></script>
+<script defer src="universe/flight.js"></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><img width="79" height="23" src="atlas/assets/void.svg" alt="VOID home"></a>
+ <button id="how" hidden aria-label="How to fly">?</button>
+ <a href="universe.html" id="exit">Exit flight <span aria-hidden="true">↗</span></a>
+</header>
+<main id="cockpit" hidden>
+ <div id="space" role="group" tabindex="0" aria-label="Illustrated space. Drag or use the arrow keys to steer. Press Space to start or stop cruising.">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="near" aria-hidden="true"></canvas>
+  <div id="beacons"></div>
+  <div id="hint">Drag to steer</div>
+  <button id="locate" aria-label="Turn towards the selected destination" hidden><span aria-hidden="true">↑</span> Locate</button>
+ </div>
+ <section class="helm" aria-label="Flight controls">
+  <div id="track" hidden aria-hidden="true"><i></i></div>
+  <div class="course">
+   <button id="prev" aria-label="Previous destination">←</button>
+   <div><p id="status">Destination</p><h1 id="target"></h1></div>
+   <button id="next" aria-label="Next destination">→</button>
+  </div>
+  <div class="actions">
+   <button id="fly" class="gold"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 11l7.3 2.7L13 21zM10.3 13.7 21 3" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg><span>Fly there</span></button>
+   <button id="observe" aria-haspopup="dialog">Observation <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="tools">
+   <button id="route" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.6"><path d="m5 16 5-9 9 5-9 6"/><circle cx="5" cy="17" r="2.6" fill="#070d18"/><circle cx="10" cy="6" r="2.6" fill="#070d18"/><circle cx="19" cy="12" r="2.6" fill="#070d18"/></svg>8 stops</button>
+   <button id="cruise"><span aria-hidden="true">▷</span> <b>Cruise</b></button>
+   <button id="speed" aria-label="Change cruise speed">1×</button>
+   <button id="home" aria-label="Reset flight" title="Reset flight">↺</button>
+  </div>
+  <p id="disclosure">Illustrated flight · Positions and distances are fictional</p>
+ </section>
+ <div class="sr" role="status" id="announcement"></div>
+</main>
+<section class="fallback" id="fallback">
+ <p class="eyebrow">The Universe</p><h1>Eight windows into space</h1>
+ <p>Open a story to explore the observations and their sources.</p>
+ <nav><a href="looking-back.html">Earthrise ↗</a><a href="tauri.html">HL Tauri ↗</a><a href="cliffs.html">Cosmic Cliffs ↗</a><a href="crab.html#webb">Crab Nebula ↗</a><a href="gravity.html#ring">Sagittarius A* ↗</a><a href="andromeda.html#wise">Andromeda ↗</a><a href="lens.html">NGC 6505 ↗</a><a href="footprints.html#ring-story">COSMOS-Web Ring ↗</a></nav>
+</section>
+<dialog id="chart" aria-labelledby="chart-title">
+ <div class="bar"><h2 id="chart-title">Choose a destination</h2><button class="close" aria-label="Close destinations">×</button></div>
+ <p id="log">Select a stop to face it. Then choose Fly there.</p>
+ <button class="gold" id="tour">Fly all eight · Guided tour</button>
+ <div id="choices"></div>
+</dialog>
+<dialog id="record" aria-labelledby="record-title">
+ <div class="bar"><p class="eyebrow">Observation</p><button class="close" aria-label="Close observation">×</button></div>
+ <figure><img id="photo" alt=""><figcaption id="photo-status" hidden>Image unavailable. The observation and credit are below.</figcaption></figure>
+ <div class="facts"><p id="scope" class="eyebrow"></p><h2 id="record-title"></h2><p id="caption"></p>
+ <div class="facts-actions"><a id="story" class="gold">Explore the story ↗</a><button id="return">Back to flight</button></div>
+ <p class="credit" id="credit"></p><div class="sources"><a id="source">Original record ↗</a><a id="licence"></a><a href="https://irsa.ipac.caltech.edu/data_use_terms.html" id="irsa" hidden>IRSA terms ↗</a></div></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manual-title">
+ <div class="bar"><h2 id="manual-title">How to fly</h2><button class="close" aria-label="Close instructions">×</button></div>
+ <p><strong>Set a course.</strong> Tap a named light or choose from 8 stops. Fly there takes you in for a closer look. For a hands-free tour, choose Fly all eight. Pause at any time.</p>
+ <p><strong>Take the controls.</strong> Drag the sky or use the arrow keys to look around. Cruise moves you forward. Tap the speed to change it. Stop with the same button or the space bar.</p>
+ <p><strong>Find your way.</strong> Locate faces your target. The circular arrow takes you back to the starting view.</p>
+ <p><strong>See the evidence.</strong> The sky and objects are illustrations with invented positions, sizes and routes. Observation opens a separate image from a telescope or spacecraft, with its source.</p>
+ <p>With reduced motion, Go there skips the flight and Step moves one increment at a time.</p>
+</dialog>
+<script id="records" type="application/json">[{"id":"earthrise","name":"Earthrise","kicker":"Apollo 8 · visible light","image":"homeward/earthrise.jpg","alt":"A blue and white Earth hangs above the grey lunar horizon.","caption":"Look for Earth above the lunar horizon. Bill Anders photographed this view from lunar orbit.","story":"looking-back.html","credit":"NASA","source":"https://www.nasa.gov/image-article/apollo-8-earthrise/","licence":"","terms":"https://www.nasa.gov/nasa-brand-center/images-and-media/"},{"id":"tauri","name":"HL Tauri","kicker":"ALMA · millimetre","image":"plates-alma/eso1436a.jpg","alt":"Bright rings and dark gaps surround the young star HL Tauri.","caption":"Follow a dark gap between the bright rings of dust. No planet is directly visible in this image.","story":"tauri.html","credit":"ALMA (ESO/NAOJ/NRAO)","source":"https://www.eso.org/public/images/eso1436a/","licence":"CC BY 4.0","terms":"https://creativecommons.org/licenses/by/4.0/"},{"id":"carina","name":"Cosmic Cliffs","kicker":"Webb NIRCam · infrared","image":"atlas/assets/webb.webp","alt":"Spiked stars glow above a ridge of amber dust in the Carina Nebula.","caption":"Find the star with long spikes above the dusty ridge.","story":"cliffs.html","credit":"NASA, ESA, CSA, and STScI","source":"https://esawebb.org/images/weic2205a/","licence":"CC BY 4.0","terms":"https://creativecommons.org/licenses/by/4.0/"},{"id":"crab","name":"Crab Nebula","kicker":"Webb NIRCam + MIRI · infrared","image":"plates/weic2326e.jpg","alt":"Webb reveals pale wisps and filaments in the Crab Nebula.","caption":"Look for the pale wisps around the pulsar inside the branching shell.","story":"crab.html#webb","credit":"NASA, ESA, CSA, STScI, T. Temim (Princeton University)","source":"https://esawebb.org/images/weic2326e/","licence":"CC BY 4.0","terms":"https://creativecommons.org/licenses/by/4.0/"},{"id":"blackhole","name":"Sagittarius A*","kicker":"EHT · radio","image":"gravity/eso2208-eht-mwa.jpg","alt":"A reconstructed radio image of a thick orange ring with bright patches around a dark centre.","caption":"Find the bright patches around the dark centre. This image is an average reconstruction.","story":"gravity.html#ring","credit":"EHT Collaboration","source":"https://www.eso.org/public/images/eso2208-eht-mwa/","licence":"CC BY 4.0","terms":"https://creativecommons.org/licenses/by/4.0/"},{"id":"andromeda","name":"Andromeda","kicker":"WISE · infrared","image":"frames/wise.jpg","alt":"Andromeda’s sloping disc surrounds a bright core in the AllWISE infrared view.","caption":"Follow the sloping disc around Andromeda’s bright core.","story":"andromeda.html#wise","credit":"IPAC/NASA · CDS HiPS © CNRS/Université de Strasbourg, T. Boch. This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, and NEOWISE, which is a project of the Jet Propulsion Laboratory/California Institute of Technology. WISE and NEOWISE are funded by the National Aeronautics and Space Administration. This work used HiPS2FITS, a service provided by CDS.","source":"https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&fmt=html&get=record","licence":"ODbL 1.0","terms":"https://opendatacommons.org/licenses/odbl/1-0/"},{"id":"euclid","name":"NGC 6505","kicker":"Euclid · imaging","image":"euclid/ring.jpg","alt":"Four bright arcs trace a thin ring around the white nucleus of NGC 6505.","caption":"Find four bright patches along the faint circle around the foreground galaxy.","story":"lens.html","credit":"ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li.","source":"https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505","licence":"CC BY-SA 3.0 IGO","terms":"https://creativecommons.org/licenses/by-sa/3.0/igo/"},{"id":"cosmos","name":"COSMOS-Web Ring","kicker":"Webb NIRCam · infrared","image":"guide/potm2509d.jpg","alt":"A distant galaxy’s light forms a ring around a nearer bright galaxy.","caption":"Look for the circle of light around the bright galaxy.","story":"footprints.html#ring-story","credit":"ESA/Webb, NASA & CSA, G. Gozaliasl, A. Koekemoer, M. Franco","source":"https://esawebb.org/images/potm2509d/","licence":"CC BY 4.0","terms":"https://creativecommons.org/licenses/by/4.0/"}]</script>
+</body>
+</html>

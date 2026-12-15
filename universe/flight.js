@@ -1,0 +1,319 @@
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id),canvas=$('near'),sky=$('sky'),space=$('space');
+ const ctx=canvas.getContext('2d');
+ if(!ctx||!window.makeObjects||!$('chart').showModal)return;
+ const records=JSON.parse($('records').textContent);
+ const layout=[[60,12,-112,11],[-75,9,33,12],[-32,50,170,16],[29,-57,206,15],[0,0,105,11],[118,14,116,19],[-70,-39,-82,11],[158,52,-43,12]];
+ const {sin,cos,hypot,atan2,PI}=Math, clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+ const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
+ const motion=matchMedia('(prefers-reduced-motion:reduce)');
+ const camera={p:[0,0,0],yaw:0,pitch:0};
+ const input=new Set(),visited=new Set();
+ let tour=0,dwell=0,afterClose=null;
+ let selected=4, mode='idle',speed=1,leg=null,drag=null,raf=0,clock=0;
+ let W,H,dpr,fov,focal,turn=null,skyDraw=null,skyLast=[],statusText='',arrived=false;
+ const paintObject=window.makeObjects(ctx);
+ const labels=['Earthrise','HL Tauri','Cosmic Cliffs','Crab Nebula','Sgr A*','Andromeda','NGC 6505','COSMOS'];
+ const pins=records.map((record,i)=>{
+   const b=document.createElement('button');
+   b.className='pin';b.setAttribute('aria-label','Face '+record.name);
+   b.innerHTML='<i aria-hidden="true"></i><small>'+labels[i]+'</small>';
+   b.tabIndex=-1;b.onclick=()=>select(i);$('beacons').appendChild(b);
+   const pick=document.createElement('button');
+   pick.innerHTML='<small>0'+(i+1)+'</small>'+record.name+'<em></em>';
+   pick.onclick=()=>closeDialog(()=>select(i));
+   $('choices').appendChild(pick);
+   return b;
+ });
+ let seed=257;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ // Wrap a deterministic local volume as the observer translates. Rotation alone never shifts the points.
+ const stars=new Float32Array(6200*4);
+ for(let i=0;i<stars.length;i+=4){
+   stars[i]=rand()*116;stars[i+1]=rand()*116;stars[i+2]=rand()*116;stars[i+3]=rand()**4;
+ }
+ const wrap=v=>v-116*Math.floor(v/116+.5);
+ const direction=()=>[sin(camera.yaw)*cos(camera.pitch),sin(camera.pitch),cos(camera.yaw)*cos(camera.pitch)];
+ function bearing(v) {return [atan2(v[0],v[2]),atan2(v[1],hypot(v[0],v[2]))]}
+ function face(i){return bearing(sub(layout[i],camera.p))}
+ function orient(a,b,t){
+   camera.yaw=a[0]+atan2(sin(b[0]-a[0]),cos(b[0]-a[0]))*t;
+   camera.pitch=a[1]+(b[1]-a[1])*t;
+ }
+ function announce(text){$('announcement').textContent=text}
+ function draw(travel=0) {
+   const {p,yaw,pitch}=camera;
+   const forward=direction(),right=[cos(yaw),0,-sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)];
+   if(skyDraw&&(skyLast[0]!==yaw||skyLast[1]!==pitch)){
+     skyDraw(yaw,pitch,fov);skyLast=[yaw,pitch];
+   }
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+   const objects=layout.map((where,i)=>{
+     const delta=sub(where,p),depth=dot(delta,forward);
+     const a=dot(delta,right),b=dot(delta,up),s=focal/Math.max(.01,depth);
+     return {i,depth,x:W/2+a*s,y:H/2-b*s,r:where[3]*s,bearing:atan2(a,b),angle:atan2(delta[0],delta[2]),distance:hypot(...delta)};
+   });
+   const order=[...objects].sort((a,b)=>b.depth-a.depth);
+   for(const o of order){
+     const {x,y,r,depth,i,distance}=o;
+     if(depth<=.4 || x<-4*r || y<-3*r || x>W+4*r || y>H+3*r)continue;
+     const fade=clamp((depth/layout[i][3]-.5)*1.6,0,1);
+     if(!fade)continue;
+     paintObject(i,x,y,r,o.angle,fade);
+   }
+   const streak=motion.matches?0:Math.min(travel,.95);
+   const center=objects[selected],mask=center.depth>0&&selected===4;
+   ctx.lineCap='round';
+   for(let j=0;j<stars.length;j+=4){
+     const x=wrap(stars[j]-p[0]),y=wrap(stars[j+1]-p[1]),z=wrap(stars[j+2]-p[2]);
+     const depth=x*forward[0]+y*forward[1]+z*forward[2];
+     if(depth<.7||depth>57)continue;
+     const m=focal/depth;
+     const dx=(x*right[0]+z*right[2])*m,dy=-(x*up[0]+y*up[1]+z*up[2])*m;
+     if(Math.abs(dx)>W*.52||Math.abs(dy)>H*.52)continue;
+     if(mask&&dx*dx+dy*dy<center.r*center.r*.95&&depth>center.depth)continue;
+     const mag=stars[j+3],alpha=clamp((56-hypot(x,y,z))*.065,0,1)*(.26+.74*mag);
+     if(alpha<=0)continue;
+     const r=Math.min(2.1,(.43+mag)*(.54+9/depth));
+     const sx=W/2+dx,sy=H/2+dy;
+     ctx.globalAlpha=alpha;
+     ctx.fillStyle=j%7<2?'#ffe5bd':j%5<2?'#a4c5ff':'#f7faff';
+     if(streak>.015){
+       const tail=Math.min(.2,streak/depth);
+       ctx.lineWidth=r;ctx.strokeStyle=ctx.fillStyle;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-dx*tail,sy-dy*tail);ctx.stroke();
+     }else ctx.fillRect(sx-r/2,sy-r/2,r,r);
+   }
+   ctx.globalAlpha=1;
+   const visible=[];
+   for(const o of order.reverse()){
+     const {i,x,y,depth}=o,b=pins[i];
+     const flip=x>W*.57,px=flip?x-109:x-14;
+     const show=i!==selected&&depth>3&&x>15&&x<W-15&&y>(H<400?63:85)&&y<H-66&&
+       !visible.some(v=>Math.abs(v[0]-px)<116&&Math.abs(v[1]-y)<44)&&
+       !(center.depth>0&&Math.abs(x-center.x)<center.r*1.35+40&&Math.abs(y-center.y)<center.r*1.35+16);
+     b.hidden=!show;
+     if(show){
+       visible.push([px,y]);b.style.flexDirection=flip?'row-reverse':'row';
+       b.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px) translate('+(flip?'calc(-100% + 14px)':'-14px')+',-50%)';
+     }
+   }
+   const away=center.depth<=0||Math.abs(center.x-W/2)>W*.36||Math.abs(center.y-H/2)>H*.37;
+   $('locate').hidden=!away||mode==='flying'||!!turn;
+   $('hint').hidden=!$('locate').hidden;
+   if(away)$('locate').firstElementChild.style.transform='rotate('+center.bearing+'rad)';
+ }
+ function resize(){
+   W=space.clientWidth;H=space.clientHeight;
+   if(!(W&&H))return;
+   dpr=Math.min(2.5,devicePixelRatio||1,2800/Math.max(W,H));
+   for(const c of [canvas,sky]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+   fov=W<H?1.10:.94;focal=H/(2*Math.tan(fov/2));skyLast=[];draw();
+ }
+ function ui(){
+   const running=mode==='flying'||mode==='dwell',paused=mode==='paused',free=mode==='cruise',reduced=motion.matches;
+   const n=records[selected];
+   $('tour').hidden=reduced;
+   $('track').hidden=!running&&!paused;
+   if(!running&&!paused)$('track').firstElementChild.style.transform='scaleX(0)';
+   $('target').textContent=n.name;
+   statusText=tour&&running?'Tour':running?'In flight':paused?'Flight paused':free?'Free flight':arrived?'Arrived':'Destination';
+   $('status').textContent=statusText+'  ·  0'+(selected+1)+' / 08';
+   $('fly').lastElementChild.textContent=running?'Pause':paused?'Resume':arrived?'Next stop':reduced?'Go there':'Fly there';
+   $('fly').firstElementChild.style.display=running||paused?'none':'';
+   $('hint').textContent=mode==='dwell'?'Tour · Continuing shortly':running?'Drag to take control':arrived?'Open the observation below':free?'Drag to steer · Tap Stop to brake':'Drag to steer · Tap a name to turn';
+   $('cruise').setAttribute('aria-pressed',free);
+   $('cruise').firstElementChild.textContent=free?'Ⅱ':'▷';
+   $('cruise').lastElementChild.textContent=free?'Stop':reduced?'Step':'Cruise';
+   $('speed').textContent=speed+'×';
+   $('speed').setAttribute('aria-label','Cruise speed '+speed+' times. Change speed');
+ }
+ function wake(){if(!raf&&!document.hidden)raf=requestAnimationFrame(tick)}
+ function stop(){
+   turn=null;mode='idle';leg=null;arrived=false;input.clear();tour=0;dwell=0;
+ }
+ function aim(){
+   stop();
+   if(motion.matches)orient([0,0],face(selected),1);
+   else turn={start:[camera.yaw,camera.pitch],end:face(selected),time:0};
+   ui();wake();
+ }
+ function select(index){
+   selected=(index+records.length)%records.length;
+   history.replaceState(null,'','#'+records[selected].id);
+   aim();announce(records[selected].name+' selected');
+ }
+ function start(remaining=0){
+   const target=layout[selected],v=sub(target,camera.p);
+   const d=hypot(...v),u=d>.01?v.map(x=>x/d):[0,0,1];
+   const endRadius=target[3]*focal/(Math.min(W,H)*(selected===4?.24:.32));
+   const end=u.map((c,i)=>target[i]-c*endRadius);
+   const theta=atan2(u[0],u[2]);
+   const bend=Math.min(32,hypot(...sub(end,camera.p))*.18);
+   const startAngle=[camera.yaw,camera.pitch];
+   stop();
+   tour=remaining;
+   leg={from:camera.p.slice(),to:end,startAngle,arc:[bend*cos(theta),.26*bend,-bend*sin(theta)],elapsed:0,duration:clamp(2.3+d*.011,3,5.6)};
+   mode='flying';
+   if(motion.matches)finish();
+   ui();wake();
+ }
+ function finish(){
+   camera.p=leg.to;orient([0,0],face(selected),1);
+   visited.add(selected);
+   if(tour>1&&!motion.matches){mode='dwell';dwell=2.7}else stop();
+   arrived=true;
+   announce('Arrived at '+records[selected].name+'. Observation available.');ui();
+ }
+ function fly(){
+   if(mode==='flying'||mode==='dwell'){mode='paused';ui();draw();return}
+   if(mode==='paused'){mode=dwell>0?'dwell':'flying';ui();wake();return}
+   if(arrived)select(selected+1);
+   start();
+ }
+ function advance(distance){
+   const f=direction();camera.p=camera.p.map((v,i)=>v+f[i]*distance);
+ }
+ function cruise(){
+   const active=mode==='cruise';stop();
+   if(!active){
+     if(motion.matches)advance(9*speed);
+     else mode='cruise';
+   }
+   ui();wake();
+ }
+ function brake(){
+   input.clear();turn=null;drag=null;
+   if(mode==='flying'||mode==='dwell')mode='paused';
+   if(mode==='cruise')mode='idle';
+   ui();wake();
+ }
+ function rotate(dx,dy){
+   if(mode!=='cruise'&&(mode!=='idle'||arrived)){stop();ui()}
+   turn=null;
+   camera.yaw+=dx;camera.pitch=clamp(camera.pitch+dy,-1.53,1.53);wake();
+ }
+ function tick(now){
+   raf=0;
+   const dt=clock?clamp((now-clock)*.001,0,.055):0;clock=now;
+   const before=camera.p;
+   if(turn){
+     turn.time+=dt;const t=clamp(turn.time/.78,0,1);
+     orient(turn.start,turn.end,t*t*(3-2*t));if(t>=1)turn=null;
+   }
+   if(mode==='dwell'){
+     dwell-=dt;
+     if(dwell<=0){
+       const remaining=tour-1;
+       select(selected+1);start(remaining);
+     }
+   }
+   if(mode==='flying'){
+     leg.elapsed+=dt;
+     const t=clamp(leg.elapsed/leg.duration,0,1),s=t*t*(3-2*t);
+     $('track').firstElementChild.style.transform='scaleX('+t+')';
+     camera.p=leg.from.map((v,j)=>v+(leg.to[j]-v)*s+leg.arc[j]*sin(s*PI));
+     const m=Math.min(1,t*4);orient(leg.startAngle,face(selected),m*m*(3-2*m));
+     if(t===1)finish();
+   }else if(mode==='cruise')advance(dt*25*speed);
+   if(input.size){
+     const dx=Number(input.has('ArrowRight'))-Number(input.has('ArrowLeft')),dy=Number(input.has('ArrowUp'))-Number(input.has('ArrowDown'));
+     rotate(dx*dt*1.2,dy*dt);
+   }
+   draw(hypot(...sub(camera.p,before)));
+   if(turn||mode==='cruise'||mode==='flying'||mode==='dwell'||input.size)wake();else clock=0;
+ }
+ function home(){
+   stop();Object.assign(camera,{p:[0,0,0],yaw:0,pitch:0});selected=4;speed=1;history.replaceState(null,'',location.pathname+location.search);
+   ui();wake();announce('Back at the starting view');
+ }
+ function openDialog(id){
+   brake();const panel=$(id);
+   if(!history.state?.flightPanel)history.pushState({flightPanel:id},'');
+   panel.showModal();panel.scrollTop=0;panel.querySelector('.close').focus({preventScroll:true});
+ }
+ function closeDialog(then){
+   afterClose=typeof then==='function'?then:null;
+   if(history.state?.flightPanel)history.back();
+   else dismiss();
+ }
+ function dismiss(){
+   document.querySelector('dialog[open]')?.close();
+   const fn=afterClose;afterClose=null;fn?.();
+ }
+ for(const panel of document.querySelectorAll('dialog'))panel.oncancel=e=>{e.preventDefault();closeDialog()};
+ window.addEventListener('popstate',()=>{
+   const id=history.state?.flightPanel;
+   if(!id)dismiss();
+   else if(id==='record')observe();
+   else if(id==='chart')$('route').click();
+   else if(id==='manual')openDialog(id);
+ });
+ $('tour').onclick=()=>closeDialog(()=>{select(0);start(8)});
+
+ function observe(){
+   const r=records[selected];
+   $('scope').textContent=r.kicker;$('record-title').textContent=r.name;
+   $('caption').textContent=r.caption;$('story').href=r.story;
+   $('credit').textContent=r.credit;$('source').href=r.source;
+   $('irsa').hidden=r.id!=='andromeda';
+   $('licence').href=r.terms;$('licence').textContent=r.licence||'Image use';
+   $('photo-status').hidden=true;$('photo').hidden=false;
+   $('photo').setAttribute('aria-busy','true');
+   $('photo').onload=()=>$('photo').removeAttribute('aria-busy');
+   $('photo').onerror=()=>{$('photo').removeAttribute('aria-busy');$('photo').hidden=true;$('photo-status').hidden=false};
+   $('photo').alt=r.alt;$('photo').src=r.image;
+   openDialog('record');
+ }
+ $('route').onclick=()=>{
+   [...$('choices').children].forEach((b,i)=>{
+     if(i===selected)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+     b.lastElementChild.textContent=i===selected?'Selected':visited.has(i)?'Visited':'↗';
+   });
+   $('log').textContent=visited.size+' of 8 reached · Select a stop to face it.';
+   openDialog('chart');
+ };
+ $('fly').onclick=fly;$('observe').onclick=observe;$('how').onclick=()=>openDialog('manual');
+ $('cruise').onclick=cruise;$('locate').onclick=aim;$('home').onclick=home;
+ $('prev').onclick=()=>select(selected-1);$('next').onclick=()=>select(selected+1);
+ $('speed').onclick=()=>{speed=speed===1?3:speed===3?6:1;ui();announce('Cruise speed '+speed+' times')};
+ for(const b of document.querySelectorAll('.close,#return'))b.onclick=closeDialog;
+ space.onpointerdown=e=>{
+   if(!e.isPrimary||e.button!==0||e.target.closest('button'))return;
+   space.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};
+ };
+ space.onpointermove=e=>{
+   if(!drag||e.pointerId!==drag.id)return;
+   const dx=drag.x-e.clientX,dy=e.clientY-drag.y;
+   if(dx||dy)rotate(dx/focal*1.45,dy/focal*1.45);
+   drag.x=e.clientX;drag.y=e.clientY;
+ };
+ space.onpointercancel=space.onlostpointercapture=space.onpointerup=()=>{drag=null};
+ window.addEventListener('keydown',e=>{
+   if(document.querySelector('dialog[open]')||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('button,a')&&e.key===' ')return;
+   if(e.key.startsWith('Arrow')){
+     e.preventDefault();
+     if(!e.repeat)rotate((e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.065,(e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0)*.065);
+     if(!motion.matches)input.add(e.key);wake();
+   }else if(!e.repeat&&e.key===' '){e.preventDefault();if(mode==='flying'||mode==='paused'||mode==='dwell')fly();else cruise()}
+   else if(e.key==='Escape')brake();
+ });
+ window.addEventListener('keyup',e=>input.delete(e.key));
+ window.addEventListener('blur',brake);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;clock=0;brake()}else wake()});
+ motion.addEventListener('change',()=>{brake();if(motion.matches&&leg){tour=0;finish()};ui();wake()});
+ function route(){
+   const requested=records.findIndex(r=>'#'+r.id===location.hash);
+   if(requested<0){stop();selected=4;ui();wake();return}
+   stop();selected=requested;orient([0,0],face(selected),1);ui();wake();
+ }
+ window.addEventListener('hashchange',route);
+ $('cockpit').hidden=false;$('how').hidden=false;$('fallback').hidden=true;
+ route();resize();
+ if(history.state?.flightPanel)window.dispatchEvent(new Event('popstate'));
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(space);else addEventListener('resize',resize);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   try{skyDraw=window.makeSky?.(sky);skyLast=[];wake()}catch{sky.hidden=true}
+ }));
+})();
