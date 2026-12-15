@@ -119,3 +119,34 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .film-meta p{padding:8px 0 4px}
 @media(max-width:425px){.quality{gap:5px}.choices button{padding:0 11px}.quality>a{font-size:12px}}
 @media(max-width:365px){.choices button{padding:0 9px}.choices span{font-size:10px}.film-meta p{font-size:11px}}
+.tour-bar,.stop-footer,.stop-heading{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.tour-bar{border-top:1px solid #303540;margin-top:7px}
+.tour-bar a,.stop-footer a{color:#cad3dd}
+.tour-bar button,.stop-footer button,.stop-controls button{border:0;background:none;color:#ffdbab;min-height:44px;padding:0;cursor:pointer;font-size:14px}
+#explore-light::before{content:"＋";display:inline-block;width:1.45em;text-align:left}
+#explore-light[aria-expanded=true]::before{content:"−"}
+#light-tour{border-block:1px solid #594936;background:linear-gradient(145deg,#201d1c,#0e141d 74%);padding:10px 15px 0}
+.stop-controls{display:grid;grid-template-columns:44px auto 44px;align-items:center;gap:14px}
+.stop-controls button{font-size:22px;background:#ffffff0a;border:1px solid #ffffff26;border-radius:50%}
+.stop-controls button[aria-disabled=true]{opacity:.4;cursor:default}
+.stop-heading h3{font:500 clamp(23px,4vw,36px)/1.15 Spectral,Georgia,serif;margin:0;color:#fff5e7;letter-spacing:-.035em}
+.number{color:#babdc5;font-variant-numeric:tabular-nums}
+.solar-lag{color:#c6cad3;line-height:1.32}.lag{color:#ffdbab;font-weight:600;white-space:nowrap}
+#world-note{font-size:clamp(14px,1.4vw,17px);line-height:1.45;color:#f3f1eb;max-width:72ch;padding:12px 0 5px}
+#light-tour small{font-size:12px;color:#b3bdcc}
+.stop-footer{margin-top:5px;border-top:1px solid #ffffff1a}
+@media(max-width:490px){#light-tour{padding:10px 10px 0}.stop-controls{gap:8px}.lag{display:block}.stop-heading h3{font-size:22px}.number{font-size:11px}}
+.screening:has(#light-tour:not([hidden])) .quality{display:none}
+.screening:has(#light-tour:not([hidden])) .heading{display:none}
+.screening:has(#light-tour:not([hidden])) .tour-bar{margin-top:0;border-top:none}
+@media(min-width:1024px){
+ .screening:has(#light-tour:not([hidden])){grid-template-rows:auto auto auto}
+ .screening:has(#light-tour:not([hidden])) .screen video{max-height:max(315px,calc(100svh - 275px))}
+}
+@media(max-height:510px) and (orientation:landscape) and (min-width:650px){
+ .screening:has(#light-tour:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(288px,40%);gap:12px;align-items:start}
+ .screening:has(#light-tour:not([hidden])) .film-meta{margin:0}
+ .screening:has(#light-tour:not([hidden])) .chapter-panel{grid-column:1/-1;margin:0}
+ .screening:has(#light-tour:not([hidden])) .screen{position:sticky;top:0}
+ .screening:has(#light-tour:not([hidden])) .screen video{max-height:80svh}
+}

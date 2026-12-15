@@ -51,6 +51,7 @@ function prepare() {
 }
 
 function select(index, announce = false) {
+  if (!guide.hidden) { inspect(index); return; }
   showChapter(index, announce);
   targetTime = times[index];
   if (recovery.hidden) {
@@ -132,7 +133,7 @@ retry.addEventListener("click", () => {
 document.querySelector(".choices").hidden=false;
 const options = [...document.querySelectorAll('[data-quality]')];
 const notice = document.querySelector('#quality-note');
-const files = { '4K':'cinema/The-Long-Light-4K.mp4', HD:'cinema/The-Long-Light-HD.mp4' };
+const files = { '4K':'cinema/The-Long-Light-4K-stream.mp4', HD:'cinema/The-Long-Light-HD.mp4' };
 let currentFormat = '4K';
 let lastGood = 0;
 let continueOnLoad = false;
@@ -167,3 +168,75 @@ movie.addEventListener('error',()=>{
 });
 for(const opt of options)opt.addEventListener('click',()=>switchQuality(opt.dataset.quality));
 if(navigator.connection?.saveData) switchQuality('HD');
+
+// Each stop is a frame in the illustration. Times are rounded at average orbital distance.
+const stops = [
+ [3.6,'Mercury','3.2 min','Watch the crater rims catch the light. Near Mercury’s poles, some crater floors stay in shadow and may shelter water ice.','mercury/facts'],
+ [8.5,'Venus','6 min','That smooth horizon belongs to the clouds. A thick veil of sulphuric acid droplets hides the ground below.','venus/venus-facts'],
+ [15.4,'Earth','8 min','Look past the solar panels for the Nile. The film widens the river. Ocean covers about 71% of Earth’s surface.','earth/facts'],
+ [21.7,'Mars','13 min','Follow the edge of the canyon. The real Valles Marineris stretches about 3,870 km. This landscape is imagined.','mars/facts'],
+ [29.3,'Jupiter','43 min','See the oval storm? Juno measured the pull of Jupiter’s Great Red Spot and traced it roughly 500 km below the cloud tops.','jupiter/jupiter-facts'],
+ [35.8,'Saturn','80 min','Look between the streaks. Rings that seem solid from afar are billions of pieces of ice and rock.','saturn/facts'],
+ [45.8,'Uranus','2 h 40 min','The film exaggerates these rings. Most of the inner rings around Uranus are narrow and dark.','uranus/facts'],
+ [53.4,'Neptune','4 h','Find the white streak of cloud. Winds on Neptune can sweep clouds of frozen methane along at over 2,000 km/h.','neptune/neptune-facts'],
+ [58.2,'Looking back','4 h','That point of light is the Sun. At Neptune’s average distance, the light reaching you now left the Sun about four hours ago.','neptune/neptune-facts']
+];
+const guide=document.querySelector('#light-tour');
+const tour=document.querySelector('#explore-light');
+const prev=document.querySelector('#previous-world');
+const next=document.querySelector('#next-world');
+const note=document.querySelector('#world-note');
+const sourceLink=document.querySelector('#world-source');
+function inspect(index,changeHash=false) {
+  const [at,name,delay,text,source]=stops[index];
+  movie.pause();
+  continueOnLoad=false;
+  if(changeHash && location.hash!==chapters[index].hash) history.pushState(null,'',chapters[index].hash);
+  showChapter(index);
+  guide.querySelector('h3').textContent=name;
+  note.textContent=text;
+  guide.querySelector('.lag').textContent='≈ '+delay;
+  sourceLink.href='https://science.nasa.gov/'+source+'/';
+  sourceLink.setAttribute('aria-label','NASA source for '+name);
+  guide.querySelector('.number').textContent=(index+1)+' / '+stops.length;
+  prev.setAttribute('aria-disabled',String(index===0));
+  next.setAttribute('aria-disabled',String(index===stops.length-1));
+  targetTime=at;
+  if(recovery.hidden){
+    movie.controls=false;
+    screen.classList.add('has-played');
+    start.hidden=true;
+    prepare();
+    applyPendingTime();
+  }
+}
+function leaveTour() {
+  if(recovery.hidden) movie.controls=true;
+  guide.hidden=true;
+  tour.setAttribute('aria-expanded','false');
+  tour.textContent='Explore the planets';
+}
+tour.addEventListener('click',()=>{
+  if(!guide.hidden){leaveTour();return}
+  guide.hidden=false;
+  tour.setAttribute('aria-expanded','true');
+  tour.textContent='Close explorer';
+  inspect(current);
+  if (screen.getBoundingClientRect().top<0 || guide.getBoundingClientRect().bottom>innerHeight)
+    screen.scrollIntoView({block:'start'});
+});
+prev.addEventListener('click',()=>{if(current>0)inspect(current-1,true)});
+next.addEventListener('click',()=>{if(current<stops.length-1)inspect(current+1,true)});
+document.querySelector('#continue-film').addEventListener('click',()=>{
+  leaveTour();
+  movie.focus({preventScroll:true});
+  play();
+});
+movie.addEventListener('play',()=>{if(!guide.hidden)leaveTour()});
+movie.addEventListener('seeked',()=>{
+ if(!guide.hidden && targetTime===null && Math.abs(movie.currentTime-stops[current][0])>.2)leaveTour();
+});
+document.addEventListener('keydown',e=>{
+  if(!guide.hidden && e.key==='Escape'){leaveTour();tour.focus({preventScroll:true})}
+});
+tour.hidden=false;
