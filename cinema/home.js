@@ -230,15 +230,119 @@
   id('movie-notes').href='scenes.html#'+chapterIds[at];
  }
  function play(){v.play().catch(e=>{if(e.name!=='AbortError'&&v.error)unavailable()})}
- const source=()=>matchMedia('(orientation:portrait)').matches?'cinema/first-light-portrait.mp4':watch.getAttribute('href');
+ const wideFile=watch.getAttribute('href');
+ const source=()=>matchMedia('(orientation:portrait)').matches?'cinema/first-light-portrait.mp4':wideFile;
+ let coverAt=0;
+ function prepareCover(){
+  const top=id('top'),controls=top.querySelector('.cover-control');
+  if(!controls)return;
+  const title=id('film-title'),tag=top.querySelector('.titles p'),cue=id('observation-cue');
+  const status=top.querySelector('.cover-status'),markers=top.querySelector('.cover-index');
+  const readLink=id('read-first'),guide=id('about-film'),sky=top.querySelector('.sunrise');
+  const choices=[
+   {name:title.textContent,caption:cue.textContent,tag:tag.textContent},
+   {name:'Cosmic Cliffs',image:'atlas/assets/webb-small.webp',alt:'A golden ridge of dust beneath blue light and bright stars in Webb’s infrared view.'},
+   {name:'Crab Nebula',image:'plates/weic2326e.jpg',alt:'Orange filaments surround a pale blue centre in Webb’s infrared view.'},
+   {name:'Andromeda',image:'frames/wise.jpg',alt:'Infrared light traces a turquoise disc around Andromeda’s bright centre in the WISE image.'}
+  ];
+  const previous=id('cover-prev'),next=id('cover-next');
+  let requested=0,serial=0,photo=null;
+  function show(i,image){
+   status.classList.remove('problem');
+   const item=choices[i],slug=chapterIds[i],at=i*8,clock='0'+time(at);
+   coverAt=at;
+   photo?.remove();
+   photo=image;
+   if(photo){
+    top.dataset.cover=slug;
+    top.insertBefore(photo,sky);
+    const link=document.createElement('a');
+    link.href=['','cliffs.html','crab.html#webb','andromeda.html#split=100&zoom=2'][i];
+    const credit=document.createElement('a');
+    credit.href='#credit-'+slug;
+    credit.textContent=origins[i];
+    credit.setAttribute('aria-label',origins[i]+' · Image credit and source');
+    link.textContent='Explore →';
+    link.setAttribute('aria-label','Explore '+item.name+' · '+origins[i]);
+    cue.replaceChildren(credit,link);
+   }else{
+    delete top.dataset.cover;
+    cue.textContent=item.caption;
+   }
+   title.textContent=item.name;
+   tag.textContent=i?'First Light · '+clock:item.tag;
+   watch.href=wideFile+(at?'#t='+at:'');
+   watch.querySelector('b').textContent=i?'Play from':'Watch film';
+   watch.querySelector('span').textContent=i?clock:'00:40';
+   watch.setAttribute('aria-label',i?'Play from '+clock+' · '+item.name+' · First Light':'Watch film · First Light · 40 seconds');
+   readLink.href='read-film.html#'+(i?slug:'first-light');
+   readLink.setAttribute('aria-label','Read '+item.name);
+   guide.href='scenes.html#'+slug;
+   Array.from(markers.children).forEach((m,n)=>m.classList.toggle('current',i===n));
+   previous.setAttribute('aria-label','Previous scene · '+choices[(i+3)%4].name);
+   next.setAttribute('aria-label','Next scene · '+choices[(i+1)%4].name);
+   if(serial)status.textContent=(i+1)+' of 4. '+item.name+'. '+(i?origins[i]+', '+at+' seconds.':item.caption);
+  }
+  // Only commit a new title and its actions once the corresponding image is ready.
+  async function choose(i){
+   requested=(i+choices.length)%choices.length;
+   const target=requested,item=choices[target],job=++serial;
+   if(!target){show(0,null);return}
+   const photo=new Image();
+   photo.className='cover-photo';photo.alt=item.alt;
+   status.classList.remove('problem');
+   status.textContent='Loading '+item.name;
+   try{
+    photo.src=item.image;
+    await photo.decode();
+    if(job===serial)show(target,photo);
+   }catch{
+    if(job!==serial)return;
+    status.classList.add('problem');
+    status.textContent=item.name+' unavailable. Try the scene guide.';
+   }
+  }
+  watch.addEventListener('click',()=>{
+   // Keep the scene that was visible at the instant Play was pressed.
+   serial++;requested=coverAt/8;
+   status.textContent='';status.classList.remove('problem');
+  });
+  previous.onclick=()=>choose(requested-1);
+  next.onclick=()=>choose(requested+1);
+  controls.addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+   const targets={ArrowLeft:requested-1,ArrowRight:requested+1,Home:0,End:3};
+   if(!Object.hasOwn(targets,e.key))return;
+   e.preventDefault();choose(targets[e.key]);
+  });
+  // Leave browser edge gestures, scrolling, pinch zoom and links alone.
+  let start=null;
+  top.addEventListener('touchstart',e=>{
+   const t=e.touches[0];
+   start=e.touches.length===1&&!e.target.closest('header,a,button,.deck')&&
+    t.clientX>28&&t.clientX<innerWidth-28?[t.clientX,t.clientY]:null;
+  },{passive:true});
+  top.addEventListener('touchcancel',()=>{start=null},{passive:true});
+  top.addEventListener('touchend',e=>{
+   if(!start)return;
+   const t=e.changedTouches[0],dx=t.clientX-start[0],dy=t.clientY-start[1];
+   start=null;
+   if(Math.abs(dx)>48&&Math.abs(dx)>2*Math.abs(dy))choose(requested+(dx<0?1:-1));
+  },{passive:true});
+  show(0,null);controls.hidden=markers.hidden=false;
+ }
+ prepareCover();
  watch.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
   e.preventDefault();recovery.clear();
   resetPlayer();modal.showModal();leave.focus();
-  const file=source();
+  const file=source()+(coverAt?'#t='+coverAt:'');
   v.preload='none';
-  if(v.getAttribute('src')!==file||v.error)v.src=file;
-  else v.currentTime=0;
+  returning=null;
+  if(v.getAttribute('src')!==file||v.error||!v.readyState){
+   if(coverAt)returning=coverAt;
+   v.src=file;
+  }else v.currentTime=coverAt;
   update();showOpening();play();
  });
  cues.forEach((btn,i)=>btn.onclick=()=>{

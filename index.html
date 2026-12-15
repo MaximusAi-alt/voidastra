@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="guide/guide.css">
 <script defer src="guide/guide.js"></script>
 <link rel="stylesheet" href="entry.css">
-<link rel="stylesheet" href="time-entry.css"><script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/home.css"><script defer src="cinema/home.js?v=film-start1"></script><link rel="stylesheet" href="ringfall/entry.css"><meta property="og:title" content="VOID Astra · Universe Field Guide">
+<link rel="stylesheet" href="time-entry.css"><script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/home.css?v=chapters1"><script defer src="cinema/home.js?v=chapters1"></script><link rel="stylesheet" href="ringfall/entry.css"><meta property="og:title" content="VOID Astra · Universe Field Guide">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Watch First Light, dive into the Cosmic Cliffs and explore the Universe through real telescope images.">
 <meta property="og:image" content="https://www.voidastra.com/cinema/horizon.jpg">
@@ -35,8 +35,14 @@
 <header><div class="bar"><a href="index.html" aria-label="VOID home"><img width="96" height="26" src="atlas/assets/void.svg" alt="VOID"></a>
 <nav aria-label="Library"><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
 </header>
-<div class="titles"><p>Film 01 · Illustrated dawn</p><h1 id="film-title">First Light</h1><div id="observation-cue">Three infrared images from Webb and WISE</div></div>
-<div class="actions"><div class="first-options"><a id="watch" aria-label="Watch film · First Light · 40 seconds" aria-describedby="observation-cue" href="cinema/first-light.mp4"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 26 16 11 26Z"/></svg></i>Watch film <span>00:40</span></a><a class="film-read" id="read-first" href="read-film.html#first-light" aria-label="Read First Light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4.8V19c3.7-.9 7-.8 10 1 3-1.8 6.3-1.9 10-1V4.8C18 4 15 4 12 6v14"/></svg>Read</a></div><div class="bookmark" hidden>
+<div class="cover-control" role="group" aria-label="Preview First Light scenes" hidden>
+<button type="button" id="cover-prev" aria-label="Previous scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<button type="button" id="cover-next" aria-label="Next scene"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+<div class="titles"><p>Film 01 · Illustrated dawn</p><h1 id="film-title">First Light</h1><div id="observation-cue">Three infrared images from Webb and WISE</div>
+<div class="cover-index" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+<div class="cover-status" role="status" aria-atomic="true"></div></div>
+<div class="actions"><div class="first-options"><a id="watch" aria-label="Watch film · First Light · 40 seconds" aria-describedby="observation-cue" href="cinema/first-light.mp4"><i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 6 26 16 11 26Z"/></svg></i><b>Watch film</b> <span>00:40</span></a><a class="film-read" id="read-first" href="read-film.html#first-light" aria-label="Read First Light"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 4.8V19c3.7-.9 7-.8 10 1 3-1.8 6.3-1.9 10-1V4.8C18 4 15 4 12 6v14"/></svg>Read</a></div><div class="bookmark" hidden>
 <a id="resume" aria-describedby="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4-6 4Z"/></svg><span>Resume <strong></strong></span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <button id="forget" type="button" title="Forget this place on this browser" aria-label="Forget this place on this browser"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 </div></div>

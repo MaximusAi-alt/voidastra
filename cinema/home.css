@@ -422,3 +422,65 @@ dialog.interrupted #notice,dialog.interrupted #screen-error{
 }
 #reload-held:focus-visible{outline:2px solid white;outline-offset:4px}
 .interrupted .recovery-info{font-variant-numeric:tabular-nums}
+
+/* Explore the film's three separate fields without starting a download of the film. */
+#watch b{font-weight:inherit}
+.cover-control{position:absolute;inset-inline:var(--space);top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:1}
+.cover-control button{pointer-events:auto;display:grid;place-items:center;width:clamp(44px,4vw,60px);aspect-ratio:1;border-radius:50%;border:1px solid #fff5da5e;background:#05091580;color:#fff7e9;touch-action:manipulation}
+.cover-control button:is(:focus-visible,:hover){background:#fff3de;color:#13151c}
+.cover-control svg{width:56%;height:auto;aspect-ratio:1}
+#cover-prev svg{transform:rotate(180deg)}
+.cover-index{display:flex;gap:6px;justify-content:center;margin-top:clamp(8px,1.65svh,22px)}
+.cover-index i{width:16px;height:2px;background:#fff8}
+.cover-index i.current{background:#ffe2ad;width:32px}
+.cover-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.premiere .cover-photo,.premiere[data-cover]::before{position:absolute;inset:0;height:100%;width:100%;z-index:-2;object-fit:cover;pointer-events:none}
+.premiere[data-cover]::before{content:'';z-index:-1;background:linear-gradient(#030711ed,rgba(3,6,13,.65) 28%,transparent 46%,transparent 53%,#030610a8 69%,#03060dfc 95%)}
+.premiere[data-cover] .sunrise{visibility:hidden}
+.premiere[data-cover] .titles h1{font-size:clamp(2.5rem,min(11.5vw,15svh),11rem);text-shadow:0 .04em .35em #02040caa}
+.premiere[data-cover] #observation-cue{margin-top:0}
+#observation-cue a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#fff4df;gap:.5em;font-weight:500}
+#observation-cue a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.26em}
+.premiere[data-cover] .cover-index{margin-top:0}
+.premiere[data-cover] .actions{text-shadow:0 1px 6px #000}
+.premiere[data-cover=cliffs] .cover-photo{object-position:51% 45%}
+@media(prefers-reduced-motion:no-preference){
+ .cover-photo{animation:cover-arrival .42s ease-out both}
+ .cover-control button{transition:background .18s,color .18s}
+ .cover-index i{transition:width .22s}
+ @keyframes cover-arrival{from{opacity:.4}to{opacity:1}}
+}
+@media(max-width:720px){
+ .premiere[data-cover] .titles h1{font-size:min(15.3vw,6rem)}
+ .cover-control{inset-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+}
+@media(max-height:650px) and (orientation:portrait){
+ .cover-index{display:none}
+ .premiere[data-cover] .titles{padding-top:0}
+ .premiere[data-cover]::before{background:linear-gradient(#030710f5,#0308139c 31%,transparent 44%,transparent 53%,#040812c9 64%,#02060c 94%)}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .premiere[data-cover] .titles h1{font-size:min(7.5vw,13svh)}
+ .cover-index{display:none}
+ .cover-control{top:62%}
+ .premiere[data-cover]::before{background:linear-gradient(#02040ff2,#060913a8 38%,transparent 56%,#0002 64%,#020710f2 86%)}
+}
+@container opening (max-width:18.5rem){
+ .cover-control{position:static;transform:none;grid-row:3;inset:auto;margin:0 var(--space)}
+ .cover-control:not([hidden])~.actions{padding-block:1rem}
+ .cover-control{min-height:25svh}
+ #observation-cue a+a{margin-inline:0}
+ #observation-cue a+a::before{display:none}
+ .premiere[data-cover] .titles{background:linear-gradient(transparent,#03070a78 60%,transparent)}
+}
+
+#observation-cue a+a{margin-left:10px;color:var(--ice)}
+#observation-cue a+a::before{content:'';width:1px;height:1em;background:#fff7;margin-right:2px}
+.cover-status.problem{clip-path:none;width:fit-content;height:auto;max-width:75%;margin:4px auto;padding:4px 10px;inset-inline:0;color:#fff;background:#080c15;font-size:.88rem}
+@media(orientation:landscape) and (min-height:561px){
+ .premiere[data-cover] .titles{padding-top:0}
+ .premiere[data-cover=cliffs] .cover-photo{top:10%;object-position:50% 0;mask-image:linear-gradient(transparent,#000 18%)}
+}
+@media(max-width:18.5rem){
+ .premiere:has(.cover-control:not([hidden])){grid-template-rows:auto 1fr auto 1fr auto}
+}
