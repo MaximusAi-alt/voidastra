@@ -145,7 +145,7 @@ function markQuality(key) {
 function switchQuality(key, automatic=false) {
   if (key===currentFormat && !movie.error) return;
   const time=targetTime??(automatic?lastGood:movie.currentTime);
-  const playing=(!movie.paused && !movie.ended)||continueOnLoad;
+  const playing=(!movie.paused && !movie.ended)||(automatic && continueOnLoad && !movie.ended);
   const loaded=requested || screen.classList.contains('has-played');
   cancelRead();
   markQuality(key);
