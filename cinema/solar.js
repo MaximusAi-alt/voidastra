@@ -51,6 +51,7 @@ function prepare() {
 }
 
 function select(index, announce = false) {
+  cancelRead();
   if (!guide.hidden) { inspect(index); return; }
   showChapter(index, announce);
   targetTime = times[index];
@@ -123,7 +124,7 @@ movie.addEventListener("timeupdate", () => {
   if (index >= 0 && index !== current) showChapter(index);
 });
 
-start.addEventListener("click", play);
+
 retry.addEventListener("click", () => {
   start.hidden = false;
   start.focus({preventScroll: true});
@@ -146,6 +147,7 @@ function switchQuality(key, automatic=false) {
   const time=targetTime??(automatic?lastGood:movie.currentTime);
   const playing=(!movie.paused && !movie.ended)||continueOnLoad;
   const loaded=requested || screen.classList.contains('has-played');
+  cancelRead();
   markQuality(key);
   notice.textContent=automatic?'4K unavailable. Switching to HD.':'';
   if (!recovery.hidden) { recovery.hidden=true; start.hidden=false; }
@@ -188,6 +190,7 @@ const next=document.querySelector('#next-world');
 const note=document.querySelector('#world-note');
 const sourceLink=document.querySelector('#world-source');
 function inspect(index,changeHash=false) {
+  cancelRead();
   const [at,name,delay,text,source]=stops[index];
   movie.pause();
   continueOnLoad=false;
@@ -240,3 +243,74 @@ document.addEventListener('keydown',e=>{
   if(!guide.hidden && e.key==='Escape'){leaveTour();tour.focus({preventScroll:true})}
 });
 tour.hidden=false;
+
+// Some Chromium connections suspend a long byte-range response until the server times out.
+// On a fast desktop connection, read the selected file once after Play. All other paths
+// retain native streaming, including mobile, data saver, chapters and the HD fallback.
+let pendingRead=null;
+let bufferedUrl=null;
+function cancelRead() {
+  if(!pendingRead)return;
+  pendingRead.abort();
+  pendingRead=null;
+  start.removeAttribute('aria-busy');
+  start.lastElementChild.textContent='Play film';
+}
+async function startFilm(){
+  if(pendingRead){cancelRead();play();return;}
+  const connection=navigator.connection;
+  const desktopChrome=navigator.userAgentData?.brands?.some(b=>b.brand==='Chromium')&&!navigator.userAgentData.mobile;
+  if(requested||currentFormat!=='4K'||targetTime>0||!desktopChrome||connection?.saveData||
+     (connection?.effectiveType&&connection.effectiveType!=='4g')||location.protocol==='file:'){
+    play();return;
+  }
+  const read=new AbortController();
+  pendingRead=read;
+  start.setAttribute('aria-busy','true');
+  start.lastElementChild.textContent='Loading 4K…';
+  const timeout=setTimeout(()=>read.abort(),2200);
+  try {
+    const response=await fetch(files['4K'],{signal:read.signal});
+    if(!response.ok||response.headers.get('content-type')?.split(';')[0]!=='video/mp4')throw Error();
+    const file=await response.blob();
+    if(read!==pendingRead)return;
+    if(file.size===49504420){
+      bufferedUrl=URL.createObjectURL(file);
+      movie.src=bufferedUrl;
+    }
+  } catch { /* Continue with the native player below. */ }
+  finally { clearTimeout(timeout); }
+  if(read!==pendingRead)return;
+  cancelRead();
+  play();
+}
+start.addEventListener('click',startFilm);
+movie.addEventListener('loadstart',()=>{
+  if(bufferedUrl&&movie.src!==bufferedUrl){
+    URL.revokeObjectURL(bufferedUrl);bufferedUrl=null;
+  }
+});
+// A stalled transfer can report several seconds buffered while playback has already stopped.
+// Retry a stalled native stream once at the current frame, only if it has stopped progressing.
+let rescue=null;
+let rescued=false;
+function stopRescue(){clearTimeout(rescue);rescue=null;}
+function watchStream(){
+  if(rescue||movie.paused||movie.ended||rescued||!movie.currentTime||bufferedUrl)return;
+  const at=movie.currentTime;
+  rescue=setTimeout(()=>{
+    rescue=null;
+    if(movie.paused||movie.ended||movie.error||movie.seeking||Math.abs(movie.currentTime-at)>.05||!guide.hidden)return;
+    rescued=true;
+    targetTime=at;
+    notice.textContent='Reconnecting…';
+    const retryFile=new URL(files[currentFormat],location.href);
+    retryFile.searchParams.set('resume','1');
+    movie.src=retryFile.href;
+    movie.load();
+    play();
+  },1400);
+}
+for(const event of ['waiting','stalled'])movie.addEventListener(event,watchStream);
+for(const event of ['pause','playing','seeking','ended'])movie.addEventListener(event,stopRescue);
+movie.addEventListener('playing',()=>{if(notice.textContent==='Reconnecting…')notice.textContent='';});
