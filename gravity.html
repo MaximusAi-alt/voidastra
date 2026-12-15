@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080505">
+<meta name="referrer" content="no-referrer">
+<title>Sagittarius A* · The heart of the Milky Way · VOID Astra</title>
+<meta name="description" content="Compare four ways of seeing our black hole, watch stars turn around it, then slow down the closest pass of the star S2.">
+<link rel="canonical" href="https://www.voidastra.com/gravity.html">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="gravity.css">
+<script defer src="kepler.js"></script>
+<script defer src="path.js"></script><script defer src="gravity.js"></script>
+<script defer src="sweep.js"></script>
+<script defer src="bookmark.js?v=sgra"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-3.2v-.1"/></symbol>
+ <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8Q6 2.2 7.5 3L21 11Q22.6 12 21 13L7.5 21Q6 21.8 6 20.2Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><path d="M8 10H4v11h16V10h-4M12 14V2m-4 4 4-4 4 4"/></symbol>
+</svg>
+<main>
+<div id="stage">
+<header>
+ <a class="home" href="index.html" aria-label="VOID home"><img width="94" height="26" src="atlas/assets/void.svg" alt="VOID"></a>
+ <a class="discover" href="discover.html">Discover</a>
+ <a id="notes-trigger" href="#records"><svg aria-hidden="true"><use href="#info"/></svg>Sources</a>
+ <button id="copy-view" class="only-js" type="button" aria-label="Share this view" title="Share this view" hidden><svg aria-hidden="true"><use href="#share"/></svg></button>
+</header>
+<div class="headline">
+ <p class="overline"><i></i> The Milky Way’s black hole</p>
+ <h1 id="title">Sagittarius A<span>*</span></h1>
+</div>
+<nav class="chapters" aria-label="Three views of Sagittarius A*">
+ <a href="#ring" aria-current="step"><b>01</b>The ring</a>
+ <a href="#stars"><b>02</b>The stars</a>
+ <a href="#orbit"><b>03</b>S2’s orbit</a>
+</nav>
+<section class="act" id="ring" aria-labelledby="radio-title">
+ <figure class="scene">
+  <div class="picture">
+   <div class="square eht">
+    <img id="mean" width="1280" height="1280" src="gravity/eso2208-eht-mwa.jpg" alt="Radio image of a thick orange ring with bright patches around a dark centre." fetchpriority="high">
+    <div id="cluster" class="part" hidden><img alt="" width="3203" height="4000" data-file="gravity/eso2208-eht-mwb-hd.jpg"></div>
+   </div>
+   <span class="instrument">EHT <i></i> Radio · 2017</span>
+   <span class="view-type" id="group-label">Average</span>
+  </div>
+  <figcaption><a id="ring-credit" href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span id="ring-method">Reconstruction</span></figcaption>
+ </figure>
+ <div class="workbench">
+  <div class="explain" aria-live="polite" aria-atomic="true">
+   <h2 id="radio-title">How certain is the ring?</h2>
+   <p id="radio-answer">Thousands of images fit the same radio data. Try group 4. Can you still see a ring?</p>
+   <a class="static-step" href="#groups">Compare all four groups ↓</a>
+  </div>
+  <div class="switches" role="group" aria-label="Choose an average reconstruction" hidden>
+   <button data-family="0" aria-pressed="true"><span class="tile"><img alt="" width="1280" height="1280" src="gravity/eso2208-eht-mwa.jpg"></span>All</button>
+   <button data-family="1" aria-pressed="false" aria-label="Group 1"><span class="tile part" style="--col:0"></span>1</button>
+   <button data-family="2" aria-pressed="false" aria-label="Group 2"><span class="tile part" style="--col:1"></span>2</button>
+   <button data-family="3" aria-pressed="false" aria-label="Group 3"><span class="tile part" style="--col:2"></span>3</button>
+   <button data-family="4" aria-pressed="false" aria-label="Group 4"><span class="tile part" style="--col:3"></span>4</button>
+  </div>
+  <p class="media-error" id="eht-status" role="status" hidden></p>
+  <a class="next" href="#stars">Watch the stars turn <svg aria-hidden="true"><use href="#right"/></svg></a>
+ </div>
+</section>
+<section class="act" id="stars" aria-labelledby="stars-title">
+ <figure class="scene">
+  <div class="picture">
+   <div class="square stellar">
+    <img class="standin" src="gravity/naco-0.jpg" width="720" height="720" loading="lazy" alt="Infrared stars at the Galactic Centre. A dense group of faint points lies between brighter stars.">
+    <video muted playsinline preload="none" aria-label="A silent infrared time-lapse of stars moving around a common centre" aria-describedby="vlt-answer" hidden></video>
+    <img class="first-frame" src="gravity/naco-0.jpg" width="720" height="720" loading="lazy" alt="First frame for comparison" hidden>
+   </div>
+   <span class="instrument">VLT <i></i> Infrared</span>
+   <span class="view-type" id="sequence-label">Time-lapse</span>
+  </div>
+  <figcaption><a href="https://www.eso.org/public/videos/eso1825e/">ESO/MPE</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <span>One pass · Cropped &amp; slowed</span></figcaption>
+ </figure>
+ <div class="workbench">
+  <div class="explain">
+   <h2 id="stars-title">What are they circling?</h2>
+   <p id="vlt-answer">Watch the faint stars near the middle change direction. Nearly 20 years of images reveal the pull of something invisible.</p>
+   <a class="static-step" href="#still-sequence">Read three frames side by side ↓</a>
+  </div>
+  <div id="vlt-controls" class="control-set" hidden>
+   <div class="transport">
+    <button class="play" id="vlt-play" aria-label="Play the time-lapse"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+    <input type="range" id="vlt-time" min="1" max="102" value="1" step="1" aria-label="Time-lapse frame" aria-describedby="frame-position">
+    <button class="minor" type="button" aria-pressed="false" id="compare" title="Compare with the first frame">See start</button>
+   </div>
+   <div class="ticks" id="frame-position"><span>Frame <span id="frame-index">1</span> of 102</span><span id="scrub-context">Frame order only</span></div>
+  </div>
+  <p class="media-error" id="vlt-status" role="status" hidden></p>
+  <a class="next" href="#orbit">Follow one orbit <svg aria-hidden="true"><use href="#right"/></svg></a>
+ </div>
+</section>
+<section class="act" id="orbit" aria-labelledby="orbit-title">
+ <figure class="scene">
+  <div class="picture">
+   <div class="square plane">
+    <svg id="model" role="img" viewBox="0 0 640 540" aria-labelledby="model-title model-description">
+     <title id="model-title">The orbit of S2, seen face-on in a model</title>
+     <desc id="model-description">The star travels along a long ellipse with the black hole at one focus. It goes fastest at the near end.</desc>
+     <defs>
+      <radialGradient id="s2-halo"><stop stop-color="#fcfbec"/><stop offset=".14" stop-color="#fdc07e" stop-opacity=".9"/><stop offset=".42" stop-color="#f8823e" stop-opacity=".28"/><stop offset="1" stop-color="#f86124" stop-opacity="0"/></radialGradient>
+      <radialGradient id="mass-halo"><stop stop-color="#b2dbff" stop-opacity=".35"/><stop offset=".32" stop-color="#86bfe3" stop-opacity=".16"/><stop offset="1" stop-color="#75acff" stop-opacity="0"/></radialGradient>
+     </defs>
+     <g id="geometry"></g>
+    </svg>
+    <div class="no-model"><b>120 AU</b> at closest approach<br><b>1,950 AU</b> at the far end</div>
+   </div>
+   <span class="instrument">S2 <i></i> Face-on model</span>
+   <span class="view-type" id="orbit-clock">16-year orbit</span>
+  </div>
+  <figcaption><a href="https://arxiv.org/pdf/2101.12098#page=12">GRAVITY Collaboration · Table 2</a> <span>Symbols enlarged</span></figcaption>
+ </figure>
+ <div class="workbench">
+  <div class="explain">
+   <h2 id="orbit-title">Where is S2 fastest?</h2>
+   <p id="orbit-copy">Move S2 along its orbit. Compare its speed at the far end with its speed as it sweeps past the black hole.</p>
+   <a class="static-step" href="#numbers">Compare the speeds ↓</a>
+  </div>
+  <div id="orbit-controls" class="control-set" hidden>
+   <div class="numbers"><div><span>Separation</span><strong id="distance">1,950</strong> AU</div><div><span>Speed</span><strong id="speed">476</strong> km/s</div></div>
+   <div class="transport">
+    <button class="play" id="orbit-play" aria-label="Play orbit"><svg aria-hidden="true"><use href="#triangle"/></svg></button>
+    <input id="phase" type="range" aria-label="Time from closest approach" aria-describedby="model-description" min="-10000" max="10000" value="-10000" step="1">
+   </div>
+   <div class="presets" role="group" aria-label="Compare points or slow down the close pass">
+    <button data-place="far" aria-pressed="true">Farthest</button>
+    <button data-place="near" aria-pressed="false">Closest</button>
+    <button data-place="pass">60 days</button>
+   </div>
+  </div>
+  <a class="next" href="#sweep">Compare a year at each end <svg aria-hidden="true"><use href="#right"/></svg></a>
+ </div>
+</section>
+</div>
+<section id="sweep" class="essay" tabindex="-1" aria-labelledby="sweep-title">
+ <div class="lesson">
+  <p class="overline"><i></i> S2 · Orbital model</p>
+  <h2 id="sweep-title">A race against itself.</h2>
+  <p>Take the same stretch of time at opposite ends of S2’s orbit. How much farther does the star travel near the black hole?</p>
+ </div>
+ <figure class="comparison">
+  <div class="keyline"><span>S2’s path</span><strong id="span-time">1 year</strong><span>at each end</span></div>
+  <svg id="sectors" viewBox="0 0 800 400" role="img" aria-labelledby="sector-title sector-text">
+   <title id="sector-title">Two equal times on a single orbit</title>
+   <desc id="sector-text">On the left, a short blue arc forms a long, thin wedge to the black hole. On the right a longer gold arc curls around the black hole. Both shaded regions have equal area.</desc>
+   <defs>
+    <linearGradient id="wedge-blue"><stop stop-color="#5bcaff" stop-opacity=".55"/><stop offset="1" stop-color="#65beff" stop-opacity=".12"/></linearGradient>
+    <linearGradient id="wedge-fire"><stop stop-color="#ff995e" stop-opacity=".24"/><stop offset="1" stop-color="#ffb472" stop-opacity=".56"/></linearGradient>
+   </defs>
+   <ellipse cx="400" cy="200" rx="370" ry="172.82" stroke="#71889e" stroke-width="2" fill="none"/>
+   <path id="far-sweep" d="M32.00,217.94L31.88,217.38L31.76,216.82L31.64,216.26L31.53,215.70L31.42,215.14L31.32,214.58L31.22,214.02L31.12,213.46L31.03,212.90L30.94,212.34L30.86,211.78L30.78,211.22L30.70,210.66L30.63,210.10L30.56,209.54L30.50,208.98L30.44,208.42L30.38,207.86L30.33,207.29L30.28,206.73L30.24,206.17L30.20,205.61L30.16,205.05L30.12,204.49L30.10,203.93L30.07,203.37L30.05,202.81L30.03,202.24L30.02,201.68L30.01,201.12L30.00,200.56L30.00,200.00L30.00,199.44L30.01,198.88L30.02,198.32L30.03,197.76L30.05,197.19L30.07,196.63L30.10,196.07L30.12,195.51L30.16,194.95L30.20,194.39L30.24,193.83L30.28,193.27L30.33,192.71L30.38,192.14L30.44,191.58L30.50,191.02L30.56,190.46L30.63,189.90L30.70,189.34L30.78,188.78L30.86,188.22L30.94,187.66L31.03,187.10L31.12,186.54L31.22,185.98L31.32,185.42L31.42,184.86L31.53,184.30L31.64,183.74L31.76,183.18L31.88,182.62L32.00,182.06L727.16 200Z" fill="url(#wedge-blue)" stroke="#9bdcff" stroke-width="1.6"/>
+   <path id="near-sweep" d="M637.52,67.49L641.56,69.09L645.63,70.76L649.76,72.49L653.92,74.30L658.13,76.19L662.39,78.15L666.69,80.21L671.04,82.36L675.44,84.61L679.89,86.97L684.38,89.44L688.93,92.04L693.52,94.78L698.16,97.67L702.85,100.71L707.57,103.94L712.34,107.36L717.14,110.99L721.97,114.85L726.82,118.98L731.66,123.39L736.48,128.13L741.26,133.22L745.95,138.71L750.51,144.65L754.86,151.07L758.91,158.01L762.55,165.49L765.63,173.51L767.99,182.02L769.49,190.90L770.00,200.00L769.49,209.10L767.99,217.98L765.63,226.49L762.55,234.51L758.91,241.99L754.86,248.93L750.51,255.35L745.95,261.29L741.26,266.78L736.48,271.87L731.66,276.61L726.82,281.02L721.97,285.15L717.14,289.01L712.34,292.64L707.57,296.06L702.85,299.29L698.16,302.33L693.52,305.22L688.93,307.96L684.38,310.56L679.89,313.03L675.44,315.39L671.04,317.64L666.69,319.79L662.39,321.85L658.13,323.81L653.92,325.70L649.76,327.51L645.63,329.24L641.56,330.91L637.52,332.51L727.16 200Z" fill="url(#wedge-fire)" stroke="#ffc49e" stroke-width="1.6"/>
+   <path id="far-line" d="M32.00,217.94L31.88,217.38L31.76,216.82L31.64,216.26L31.53,215.70L31.42,215.14L31.32,214.58L31.22,214.02L31.12,213.46L31.03,212.90L30.94,212.34L30.86,211.78L30.78,211.22L30.70,210.66L30.63,210.10L30.56,209.54L30.50,208.98L30.44,208.42L30.38,207.86L30.33,207.29L30.28,206.73L30.24,206.17L30.20,205.61L30.16,205.05L30.12,204.49L30.10,203.93L30.07,203.37L30.05,202.81L30.03,202.24L30.02,201.68L30.01,201.12L30.00,200.56L30.00,200.00L30.00,199.44L30.01,198.88L30.02,198.32L30.03,197.76L30.05,197.19L30.07,196.63L30.10,196.07L30.12,195.51L30.16,194.95L30.20,194.39L30.24,193.83L30.28,193.27L30.33,192.71L30.38,192.14L30.44,191.58L30.50,191.02L30.56,190.46L30.63,189.90L30.70,189.34L30.78,188.78L30.86,188.22L30.94,187.66L31.03,187.10L31.12,186.54L31.22,185.98L31.32,185.42L31.42,184.86L31.53,184.30L31.64,183.74L31.76,183.18L31.88,182.62L32.00,182.06" fill="none" stroke="#b5ebff" stroke-linecap="round" stroke-width="8"/>
+   <path id="near-line" d="M637.52,67.49L641.56,69.09L645.63,70.76L649.76,72.49L653.92,74.30L658.13,76.19L662.39,78.15L666.69,80.21L671.04,82.36L675.44,84.61L679.89,86.97L684.38,89.44L688.93,92.04L693.52,94.78L698.16,97.67L702.85,100.71L707.57,103.94L712.34,107.36L717.14,110.99L721.97,114.85L726.82,118.98L731.66,123.39L736.48,128.13L741.26,133.22L745.95,138.71L750.51,144.65L754.86,151.07L758.91,158.01L762.55,165.49L765.63,173.51L767.99,182.02L769.49,190.90L770.00,200.00L769.49,209.10L767.99,217.98L765.63,226.49L762.55,234.51L758.91,241.99L754.86,248.93L750.51,255.35L745.95,261.29L741.26,266.78L736.48,271.87L731.66,276.61L726.82,281.02L721.97,285.15L717.14,289.01L712.34,292.64L707.57,296.06L702.85,299.29L698.16,302.33L693.52,305.22L688.93,307.96L684.38,310.56L679.89,313.03L675.44,315.39L671.04,317.64L666.69,319.79L662.39,321.85L658.13,323.81L653.92,325.70L649.76,327.51L645.63,329.24L641.56,330.91L637.52,332.51" fill="none" stroke="#ffce91" stroke-linecap="round" stroke-width="8"/>
+   <circle cx="727.16" cy="200" r="11" fill="#05060a" stroke="#fff4de" stroke-width="2.8"/>
+  </svg>
+  <div class="compare-values">
+   <div>Far end<strong id="far-travel">101 AU</strong></div>
+   <div>Close pass<strong id="near-travel">1,110 AU</strong></div>
+  </div>
+  <div id="sweep-panel" hidden>
+   <input id="months" type="range" min="1" max="24" step="1" value="12" aria-label="Time interval at both ends, in months" aria-describedby="sweep-reading">
+   <div class="presets" role="group" aria-label="Choose a duration">
+    <button data-span="3">3 months</button><button data-span="12">1 year</button><button data-span="24">2 years</button>
+   </div>
+   <span class="sr" id="sweep-reading"></span>
+   <span class="sr" role="status" id="sweep-summary"></span>
+  </div>
+  <figcaption>Distance along each arc in astronomical units (AU). One AU is roughly the Earth–Sun distance.</figcaption>
+ </figure>
+ <div class="lesson answer">
+  <p>In that time S2 travels about <strong><span id="times">11</span> times as far</strong> on the close pass. See the thin blue wedge? It covers the same area as the gold fan.</p>
+  <details><summary>Why the same area?</summary>
+   <p>Imagine a line from the black hole to S2. Near the black hole the line is short, but the star moves fast. Farther out the line is longer and the star moves more slowly. In equal times the line sweeps out equal areas.</p>
+   <p>This is <a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/">Kepler’s second law</a>. The two intervals are about eight years apart at their centres. Each month here is one twelfth of a 365.25-day year. Distances are rounded.</p>
+   <a href="#record-orbit">See the measurements behind the model →</a>
+  </details>
+  <a class="next" href="#measure">How close is close? <svg aria-hidden="true"><use href="#right"/></svg></a>
+ </div>
+</section>
+<section class="essay" id="measure" tabindex="-1">
+ <div>
+  <p class="overline"><i></i> The scale of the encounter</p>
+  <h2>Room for<br>280 rings.</h2>
+  <p>Even at its closest, S2 is about 120 times the Earth–Sun distance from the black hole. Roughly 280 bright radio rings would fit across that gap.</p>
+  <p class="quiet">One astronomical unit (AU) is about the average Earth–Sun distance. The comparison uses the diameter of the bright ring around the shadow.</p>
+ </div>
+ <figure class="ruler">
+  <div class="scale-label"><span>One ring diameter</span><span>× 280</span></div>
+  <div class="marks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <figcaption>Each row counts 20 diameters. This is a way of counting the distance, not a picture of the sky.</figcaption>
+ </figure>
+</section>
+<section class="essay" id="read">
+ <div>
+  <p class="overline">Reading the evidence</p>
+  <h2>One centre.<br>Two clues.</h2>
+  <p>The orbits tell us how much mass is packed into a tiny space. The radio image shows a dark centre the size we’d expect for the shadow of that black hole.</p>
+ </div>
+ <div class="text">
+  <h3>Does the black hole glow?</h3>
+  <p>Hot gas around it emits radio waves. Gravity bends the light and captures some of it, leaving a darker region called the shadow. The orange colour represents radio brightness. The event horizon itself is invisible.</p>
+  <details id="groups"><summary>See all four groups</summary>
+   <img src="gravity/eso2208-eht-mwb.jpg" loading="lazy" width="1280" height="1599" alt="The full average above four group averages. Three have rings. The smallest group shows a looser patch of light.">
+   <p class="credit"><a href="https://www.eso.org/public/images/eso2208-eht-mwb/">EHT Collaboration</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+   <p>The bars show the relative number of reconstructions in each group. The four images are alternatives from the same observations. Reading them as a time sequence would give a false sense of motion.</p>
+  </details>
+  <h3>Why do the stars turn?</h3>
+  <p>At a much wider scale, infrared telescopes followed stars moving around a common centre. Their paths point to a mass of about four million Suns. The radio and infrared views have different scales and orientations.</p>
+  <details id="still-sequence"><summary>Read the time-lapse in three frames</summary>
+   <div class="stills">
+    <figure><img width="720" height="720" loading="lazy" src="gravity/naco-0.jpg" alt="A chain of faint stars runs down the middle between brighter stars."><figcaption>First</figcaption></figure>
+    <figure><img width="720" height="720" loading="lazy" src="gravity/naco-51.jpg" alt="The pattern near the centre changes as stars pass close together."><figcaption>Middle</figcaption></figure>
+    <figure><img width="720" height="720" loading="lazy" src="gravity/naco-101.jpg" alt="The central stars have changed position relative to the bright outer points."><figcaption>Last</figcaption></figure>
+   </div>
+   <p class="credit"><a href="https://www.eso.org/public/videos/eso1825e/">ESO/MPE</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Cropped video frames</p>
+   <p>Fainter stars near the centre change direction while the wider pattern remains recognisable. The images also change sharpness. The frames do not carry individual observation dates.</p>
+  </details>
+  <h3>One star, sixteen years</h3>
+  <p>S2 accelerates as it falls towards Sagittarius A*. At its closest it moves about 16 times as fast as it does at the far end of the orbit. The diagram turns the orbit face-on to show the shape clearly. It does not identify S2 in the film.</p>
+  <details id="numbers"><summary>Compare the two ends</summary>
+   <table><caption>Rounded values from the model</caption><thead><tr><th scope="col">Point</th><th scope="col">Distance</th><th scope="col">Speed</th></tr></thead><tbody><tr><th scope="row">Closest</th><td>120 AU</td><td>7,740 km/s</td></tr><tr><th scope="row">Farthest</th><td>1,950 AU</td><td>476 km/s</td></tr></tbody></table>
+   <p>In a year centred on the closest pass, S2 covers about 1,110 AU along its path. In a year centred on the far end, it covers about 101 AU.</p>
+  </details>
+ </div>
+</section>
+<section id="records" class="essay" tabindex="-1">
+ <div><p class="overline">Observation details</p><h2>Sources</h2></div>
+ <div id="sources-list" class="text">
+  <article id="record-ring">
+   <p class="overline">01 / Radio · April 2017</p><h3>The ring</h3>
+   <p>Event Horizon Telescope · 1.3 mm. Processed radio data. The team averaged many reconstructions. Three of the four group averages show a ring with different bright patches. The smallest group has no clear ring.</p>
+   <p><a href="https://www.eso.org/public/images/eso2208-eht-mwa/">Average · eso2208-eht-mwa</a><br><a href="https://www.eso.org/public/images/eso2208-eht-mwb/">Four groups · eso2208-eht-mwb</a></p>
+   <p>EHT Collaboration · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Individual groups cropped from the published panel. <a href="https://www.eso.org/public/copyright/">ESO terms</a>.</p>
+   <p><a href="https://doi.org/10.3847/2041-8213/ac6736">EHT results IV</a> reports a ring diameter of 51.8 ± 2.3 microarcseconds. <a href="https://doi.org/10.3847/2041-8213/ac6674">EHT results I</a> compares it with the mass inferred from stellar orbits.</p>
+  </article>
+  <article id="record-stars">
+   <p class="overline">02 / Infrared · Released 2018</p><h3>Stars in motion</h3>
+   <p>ESO Very Large Telescope · NACO. Processed infrared time-lapse spanning nearly twenty years. Observation dates for individual frames are unknown here.</p>
+   <p><a href="https://www.eso.org/public/videos/eso1825e/">ESO/MPE · eso1825e video</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. One 102-frame pass, side borders removed and shown silently at 12 frames per second. Slider steps are movie frames.</p>
+   <p><a href="https://www.eso.org/public/news/eso1825/">The 2018 close passage of S2 ↗</a></p>
+  </article>
+  <article id="record-orbit">
+   <p class="overline">03 / Calculated orbit</p><h3>S2 around Sagittarius A*</h3>
+   <p>VOID’s face-on model uses <a href="https://arxiv.org/pdf/2101.12098#page=12">GRAVITY Collaboration (2021), Table 2</a>. Period 16.0458 years, eccentricity 0.884215, semimajor axis 124.982 milliarcseconds and adopted distance 8,274.9 parsecs.</p>
+   <p>We solve Kepler’s equation for an ellipse and derive speed along the path. Time is relative to the closest pass. Symbol sizes are exaggerated. This simple orbit omits light travel and the <a href="https://www.eso.org/public/news/eso2006/">relativistic turning of the orbit</a>. It cannot predict a sky position.</p>
+   <p>For the scale comparison, divide 124.982 × (1 − 0.884215) milliarcseconds by 0.0518 milliarcseconds. The result is about 280 ring diameters using the true model separation at the Galactic Centre distance.</p>
+  </article>
+ </div>
+</section>
+<footer>
+ <a href="#stage">Back to the views ↑</a><a href="looking-back.html">Look back at Earth →</a><a href="radio.html">Explore the Radio Arc →</a><a href="lens.html">Gravity bends light →</a>
+</footer>
+</main>
+<dialog id="notes" aria-labelledby="sheet-title">
+ <div class="sheet-head"><h2 id="sheet-title">Sources</h2><button id="close-notes" type="button" aria-label="Close sources">×</button></div>
+ <div id="record-content" class="text"></div>
+ <a class="read-all" href="#records">All sources and methods ↓</a>
+</dialog>
+<dialog id="share-sheet" aria-labelledby="share-title">
+ <div class="sheet-head"><h2 id="share-title">This view</h2><button id="close-share" type="button" aria-label="Close">×</button></div>
+ <p id="share-text"></p>
+ <label for="address">View address</label>
+ <input type="text" id="address" readonly>
+ <button id="copy" type="button">Copy</button><span id="copied" role="status"></span>
+</dialog>
+</body></html>

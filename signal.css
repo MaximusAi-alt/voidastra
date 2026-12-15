@@ -1,0 +1,14 @@
+#gallery .ear{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;color:var(--ivory);min-height:48px;font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--edge)}
+#gallery .ear:is(:focus-visible,:hover){text-decoration:underline;text-underline-offset:4px}
+#gallery #story-gravity img{object-position:center 45%}
+@media(min-width:961px){
+ #gallery[data-visible="8"] figure.local-story{grid-column:span 3}
+ #gallery figure:has(#story-gravity):nth-last-child(1 of :not([hidden])):nth-child(odd of :not([hidden])){grid-column:1/-1}
+}
+#gallery #story-homeward img{object-position:50% 38%}
+@media(min-width:901px){
+ #gallery[data-visible="9"] figure.local-story{grid-column:span 2}
+ #gallery[data-visible="9"] figure.local-story:nth-child(-n+2),#gallery[data-visible="9"] figure.local-story:nth-child(n+6){grid-column:span 3}
+ #gallery[data-visible="7"] figure.local-story:nth-child(n of :not([hidden])){grid-column:span 2}
+ #gallery[data-visible="7"] figure.local-story:nth-child(-n+2 of :not([hidden])),#gallery[data-visible="7"] figure.local-story:nth-last-child(-n+2 of :not([hidden])){grid-column:span 3}
+}

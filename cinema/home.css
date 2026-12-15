@@ -484,3 +484,9 @@ dialog.interrupted #notice,dialog.interrupted #screen-error{
 @media(max-width:18.5rem){
  .premiere:has(.cover-control:not([hidden])){grid-template-rows:auto 1fr auto 1fr auto}
 }
+
+/* Resolution is an explicit choice; the film remains 1080p by default. */
+#film-quality{min-height:44px;padding:0 .75rem;border:1px solid #a5dbdf75;border-radius:24px;color:#d4eced;background:#101a20;font:inherit;font-size:.82rem;cursor:pointer}
+#film-quality:focus-visible{outline:2px solid #e8cc92;outline-offset:3px}
+#quality-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cinema .follow{flex-wrap:wrap}

@@ -231,7 +231,15 @@
  }
  function play(){v.play().catch(e=>{if(e.name!=='AbortError'&&v.error)unavailable()})}
  const wideFile=watch.getAttribute('href');
- const source=()=>matchMedia('(orientation:portrait)').matches?'cinema/first-light-portrait.mp4':wideFile;
+ let quality='1080p';
+ const qualityButton=id('film-quality'),qualityStatus=id('quality-status');
+ const withQuality=(file,q)=>file.replace(/(?:-4k)?\.mp4$/,q==='4K'?'-4k.mp4':'.mp4');
+ const source=()=>withQuality(matchMedia('(orientation:portrait)').matches?'cinema/first-light-portrait.mp4':wideFile,quality);
+ function qualityLabel(){
+  qualityButton.textContent=swap?.kind==='quality'?'Cancel loading '+swap.targetQuality:quality+' · Switch to '+(quality==='4K'?'1080p':'4K');
+  qualityButton.setAttribute('aria-label',swap?.kind==='quality'?'Cancel loading '+swap.targetQuality:'Current resolution '+quality+'. Switch to '+(quality==='4K'?'1080p':'4K'));
+ }
+
  let coverAt=0;
  function prepareCover(){
   const top=id('top'),controls=top.querySelector('.cover-control');
@@ -246,11 +254,31 @@
    {name:'Andromeda',image:'frames/wise.jpg',alt:'Infrared light traces a turquoise disc around Andromeda’s bright centre in the WISE image.'}
   ];
   const previous=id('cover-prev'),next=id('cover-next');
-  let requested=0,serial=0,photo=null;
+  let requested=0,serial=0,photo=null,outgoing=null;
+  const motion=matchMedia('(prefers-reduced-motion: no-preference)');
+  function dissolve(last,i){
+   outgoing?.remove();outgoing=null;
+   if(!motion.matches||!top.animate||!serial)return;
+   const copy=last.cloneNode(false);
+   copy.removeAttribute('id');copy.setAttribute('aria-hidden','true');
+   copy.className='departing'+(last===sky?' sunrise':'');
+   if(last!==sky){
+    copy.style.objectPosition=getComputedStyle(last).objectPosition;
+    copy.alt='';
+   }
+   outgoing=copy;top.insertBefore(copy,sky);
+   const fade=copy.animate([{opacity:1},{opacity:0}],{duration:620,easing:'cubic-bezier(.26,.6,.21,1)'});
+   fade.onfinish=fade.oncancel=()=>{copy.remove();if(outgoing===copy)outgoing=null};
+  }
   function show(i,image){
    status.classList.remove('problem');
    const item=choices[i],slug=chapterIds[i],at=i*8,clock='0'+time(at);
    coverAt=at;
+   if(photo||image)dissolve(photo||sky,i);
+   const optics=id('optics');
+   const field=i===1?'carina':i===2?'crab':i===3?'m31':'';
+   optics.href='telescope.html'+(field?'?field='+field:'');
+   optics.setAttribute('aria-label',field?'Open telescope · '+item.name:'Open telescope · Compare observations');
    photo?.remove();
    photo=image;
    if(photo){
@@ -319,7 +347,7 @@
   let start=null;
   top.addEventListener('touchstart',e=>{
    const t=e.touches[0];
-   start=e.touches.length===1&&!e.target.closest('header,a,button,.deck')&&
+   start=location.hash==="#first-light"&&e.touches.length===1&&!e.target.closest('header,a,button,.deck')&&
     t.clientX>28&&t.clientX<innerWidth-28?[t.clientX,t.clientY]:null;
   },{passive:true});
   top.addEventListener('touchcancel',()=>{start=null},{passive:true});
@@ -335,6 +363,7 @@
  watch.addEventListener('click',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
   e.preventDefault();recovery.clear();
+  quality='1080p';qualityStatus.textContent='';qualityLabel();
   resetPlayer();modal.showModal();leave.focus();
   const file=source()+(coverAt?'#t='+coverAt:'');
   v.preload='none';
@@ -539,7 +568,9 @@
   const last=swap;swap=null;
   clearTimeout(last.timer);
   last.stop();dispose(last.movie);
-  notice.textContent=message;
+  if(last.kind==='quality')qualityStatus.textContent=message||'Resolution change cancelled';
+  else notice.textContent=message;
+  qualityLabel();
   if(resume&&last.running&&modal.open&&!document.hidden&&!v.error&&!v.ended)play();
   offerFrame();
  }
@@ -550,6 +581,7 @@
   change.hidden=true;
  }
  function offerFrame(){
+  if(swap?.kind==='quality'){change.hidden=true;return}
   if(!modal.open||player.hidden||!warning.hidden||!curtain.hidden||!preview.hidden||
     !v.videoWidth||v.error||v.ended||v.seeking||document.hidden){dismissFrame();return}
   const file=source(),tall=file.includes('portrait'),box=v.getBoundingClientRect();
@@ -574,11 +606,21 @@
  }
  change.onclick=()=>{
   if(swap){abortFrame(true);return}
-  if(change.hidden||v.seeking||v.error||v.ended)return;
-  const file=source(),at=v.currentTime,movie=document.createElement('video');
+  if(change.hidden)return;
+  startSwap(source(),'frame');
+ };
+ qualityButton.onclick=()=>{
+  if(swap){abortFrame(true);return}
+  if(!modal.open||player.hidden||!warning.hidden||v.seeking||v.error||v.ended||!v.readyState)return;
+  const target=quality==='4K'?'1080p':'4K';
+  startSwap(withQuality(v.getAttribute('src').split('#')[0],target),'quality',target);
+ };
+ function startSwap(file,kind,targetQuality){
+  if(v.seeking||v.error||v.ended)return;
+  const at=v.currentTime,movie=document.createElement('video');
   if(file===v.getAttribute('src')?.split('#')[0])return;
-  const job=swap={movie,running:!v.paused};
-  const failure=(file.includes('portrait')?'Portrait':'Widescreen')+' unavailable';
+  const job=swap={movie,running:!v.paused,kind,targetQuality};
+  const failure=kind==='quality'?targetQuality+' unavailable; continuing at '+quality:(file.includes('portrait')?'Portrait':'Widescreen')+' unavailable';
   v.pause();clearBuffer();
   for(const key of ['playsinline','aria-label','aria-describedby'])movie.setAttribute(key,v.getAttribute(key));
   movie.muted=true;movie.preload='auto';
@@ -589,7 +631,7 @@
    if(!movie.readyState||movie.seeking)return;
    if(Math.abs(movie.currentTime-at)>.012){movie.currentTime=at;return}
    if(movie.readyState<2)return;
-   if(!modal.open||document.hidden||source()!==file||v.error||v.seeking||!v.paused){
+   if(!modal.open||document.hidden||(kind==='frame'&&source()!==file)||v.error||v.seeking||!v.paused){
     abortFrame(false);return;
    }
    job.stop();clearTimeout(job.timer);swap=null;
@@ -600,15 +642,18 @@
    previous.replaceWith(movie);v=movie;
    for(const [type,fn] of handlers)v.addEventListener(type,fn);
    dispose(previous);sizeObserver?.observe(v);
+   if(kind==='quality'){quality=targetQuality;qualityStatus.textContent=quality+' selected';qualityLabel()}
    dismissFrame();update();sync();
    if(job.running)play();
   }
   job.stop=()=>events.forEach(name=>movie.removeEventListener(name,ready));
   events.forEach(name=>movie.addEventListener(name,ready));
   job.timer=setTimeout(()=>{if(swap===job)abortFrame(true,failure)},12000);
-  notice.textContent='Loading film…';offerFrame();
+  if(kind==='quality'){qualityStatus.textContent='Loading '+targetQuality+'…';qualityLabel()}
+  else notice.textContent='Loading film…';
+  offerFrame();
   if(swap===job)movie.src=file+'#t='+at;
- };
+ }
  sizeObserver?.observe(v);
  window.addEventListener('resize',offerFrame);
  for(const type of ['loadeddata','seeked','canplay','playing'])listen(type,offerFrame);
@@ -651,7 +696,7 @@
   }
   function reload(switchFrame){
    if(!requested)return;
-   if(switchFrame)requested.file=requested.file.includes('portrait')?'cinema/first-light.mp4':'cinema/first-light-portrait.mp4';
+   if(switchFrame)requested.file=withQuality(requested.file.includes('portrait')?'cinema/first-light.mp4':'cinema/first-light-portrait.mp4',quality);
    loading=true;describe();
    v.pause();v.preload='auto';
    v.dataset.film=requested.file;

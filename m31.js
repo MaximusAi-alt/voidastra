@@ -8,7 +8,7 @@
    ev.preventDefault();address.value=a.href;note.showModal();address.focus();address.select();
  });
  if(!CSS.supports('clip-path','inset(0 50% 0 0)'))return;
- let position=54,zoom=2,previous=54,marked=false;
+ let position=54,zoom=2,previous=54,marked=false,target='';
  const pins=id('companions'),mark=id('mark');
  const labels=['wise','ps1'].map(k=>id(k).querySelector('span'));
  function label(){
@@ -30,22 +30,40 @@
    for(const [key,active] of [['both',dual],['infrared',position===100],['optical',!position]])id(key).setAttribute('aria-pressed',String(active));
    id('wise').setAttribute('aria-hidden',String(!position));
    id('ps1').setAttribute('aria-hidden',String(position===100));
+   const focus=target?id('pin-'+target):null;
+   const centreX=focus?Number(focus.dataset.x)/12:50;
+   const centreY=focus?Number(focus.dataset.y)/11:50;
+   frame.style.setProperty('--shift-x',(50-centreX)*zoom+'%');
+   frame.style.setProperty('--shift-y',(50-centreY)*zoom+'%');
+   for(const choice of id('tour').querySelectorAll('button')){
+     choice.setAttribute('aria-pressed',String(choice.dataset.target===target));
+   }
+   const description=target==='m32'?'M32 · Centred on the companion below Andromeda’s nucleus. Switch surveys to compare its outline.':target==='m110'?'M110 · Centred on the companion above and to the right of Andromeda’s nucleus. Follow its oval outline across the two surveys.':'';
+   const tourNote=id('tour-note');
+   tourNote.hidden=!description;
+   if(tourNote.textContent!==description)tourNote.textContent=description;
    for(const pin of pins.children){
-     pin.style.left=(50+zoom*(pin.dataset.x/12-50))+'%';
-     pin.style.top=(50+zoom*(pin.dataset.y/11-50))+'%';
+     pin.style.left=(50+zoom*(pin.dataset.x/12-centreX))+'%';
+     pin.style.top=(50+zoom*(pin.dataset.y/11-centreY))+'%';
    }
    pins.hidden=!marked;
    mark.setAttribute('aria-expanded',String(marked));
    mark.querySelector('span').textContent=marked?'Hide markers':'Mark companions';
-   const message=marked?'M32 lies below the core. M110 is above and to the right.':'';
+   const message=marked&&target?'Marker centred on '+target.toUpperCase()+'.':marked?'M32 lies below the core. M110 is above and to the right.':'';
    if(id('identified').textContent!==message)id('identified').textContent=message;
    id('plus').style.display=zoom===2?'none':'';
    button.title=zoom===2?'Show the full 3.6° field':'Magnify the centre two times';
    button.querySelector('span').textContent=zoom===2?'Full field':'2× centre';
    const mode=dual?'split':position?'wise':'ps1';
-   if(mode!==frame.dataset.mode){
+   if(mode!==frame.dataset.mode||target!==frame.dataset.target){
+     frame.dataset.target=target;
+     const hubble=document.querySelector('.panorama-entry');
+     if(hubble){
+       hubble.href=target==='m32'?'panorama.html#island':'panorama.html';
+       hubble.querySelector('span').textContent=target==='m32'?'M32 in detail':'Into Andromeda';
+     }
      frame.dataset.mode=mode;
-     id('reading').textContent={
+     id('reading').textContent=target?{split:'The two images share a sky grid. Slide the divider across the companion at the centre to inspect its outline.',wise:'Blue and green represent infrared light at 3.4 and 4.6 micrometres. The turquoise is an assigned colour.',ps1:'The optical colours combine three filters. Background subtraction can change how much of the diffuse light survives.'}[mode]:{
        split:'Follow the diagonal disc through the bright centre. In infrared, the glow extends far beyond the core.',
        wise:'AllWISE assigns blue and green to its two shortest infrared bands. Look for the faint oval above and to the right of the core.',
        ps1:'Pan-STARRS1 combines i, r and g. Look at the patchy colours around the nucleus. Each filter had its own background estimate.'
@@ -53,13 +71,14 @@
    }
    label();
    if(save){
-     try{history.replaceState(history.state,'',location.href.split('#')[0]+'#split='+position+'&zoom='+zoom+(marked?'&marks=1':''))}catch{}
+     try{history.replaceState(history.state,'',location.href.split('#')[0]+'#split='+position+'&zoom='+zoom+(target?'&target='+target:'')+(marked?'&marks=1':''))}catch{}
    }
  }
  function restore(){
    const values=new URLSearchParams(location.hash.slice(1));
    const v=values.get('split');
    zoom=values.get('zoom')==='1'?1:2;
+   target=zoom===2&&['m32','m110'].includes(values.get('target'))?values.get('target'):'';
    marked=values.get('marks')==='1';
    apply(/^\d{1,3}$/.test(v)&&Number(v)<=100?Number(v):54,false);
  }
@@ -85,13 +104,17 @@
    frame.classList.add('active');
    id('controls').hidden=range.hidden=false;
    id('fallback').hidden=true;
+   id('tour').hidden=false;
+   for(const choice of id('tour').querySelectorAll('button')){
+     choice.onclick=()=>{target=choice.dataset.target;zoom=2;apply(position)};
+   }
    restore();
    range.addEventListener('input',()=>apply(+range.value));
    id('infrared').onclick=()=>apply(100);
    id('optical').onclick=()=>apply(0);
    id('both').onclick=()=>apply(position===0||position===100?previous:50);
    mark.onclick=()=>{marked=!marked;apply(position)};
-   button.onclick=()=>{zoom=zoom===1?2:1;apply(position)};
+   button.onclick=()=>{zoom=zoom===1?2:1;target='';apply(position)};
    window.addEventListener('resize',label);
    if(window.ResizeObserver)new ResizeObserver(label).observe(frame);
    window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#split=')||!location.hash)restore()});

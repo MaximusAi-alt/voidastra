@@ -19,6 +19,7 @@
     const scenes = Array.from(node.querySelectorAll('[data-keys]'),a => ({a,words:fold(a.dataset.keys)}));
     return {node,title,scenes,words:[title,...scenes.map(x=>x.words)].join(' ')};
   });
+  const gallery=byId('gallery');
   const entries = cards.filter(c => c.category !== 'Story');
   const chart = byId('comparison');
   const options = () => new URLSearchParams(location.hash.slice(1));
@@ -42,18 +43,47 @@
     for(const item of picks) item.hidden = item !== picked;
     byId('stories-label').firstChild.nodeValue=picked?'Related story ':'Sky stories ';
     byId('collections-label').firstChild.nodeValue=picked?'Related collections ':'Collections ';
-    const terms = fold(query.value).split(' ');
+    // Normalise common catalogue spacing without merging unrelated terms.
+    const normal=fold(query.value).replace(/\b(?:messier|m) +(\d+)\b/g,'m$1').replace(/\bngc(\d+)\b/g,'ngc $1');
+    const terms = normal.split(' ');
+    const companion=terms.includes('m32')||normal.includes('ngc 221')?'m32':terms.includes('m110')||normal.includes('ngc 205')?'m110':'';
+    const main=byId('story-m31'),detail=byId('mosaic-link');
+    if(main&&detail){
+      const title=main.querySelector('span'),lens=main.parentElement.querySelector('[href*="focus=m110"]');
+      if(title)title.lastChild.nodeValue=companion?'Find '+companion.toUpperCase():'Andromeda';
+      if(lens)lens.hidden=companion==='m32';
+      detail.childNodes[1].nodeValue=companion==='m32'?'M32 in detail · Hubble ':'Into Andromeda · Hubble ';
+      main.href=companion?'andromeda.html#split=100&zoom=2&target='+companion:'andromeda.html';
+      detail.href='panorama.html'+(companion==='m32'?'#island':terms.includes('dust')?'#dust':terms.includes('blue')?'#blue':'');
+    }
+    // Select a chapter only when the query is specific. Restore on clearing.
+    const gravity=byId('story-gravity'),alma=byId('story-hl');
+    const homeward=byId('story-homeward');
+    const probe=terms.some(t=>['voyager','blue','dot','pale','pia23645','1990'].includes(t));
+    homeward.href=probe?'looking-back.html#voyager':'looking-back.html';
+    homeward.querySelector('span').lastChild.nodeValue=probe?'Find Earth':'Looking back';
+
+    const sweep=terms.some(t=>['kepler','sweep','areas','equal','velocity','speed'].includes(t));
+    const orbit=terms.includes('s2')||terms.includes('orbit')||normal==='s 2';
+    const stars=terms.includes('stars')||terms.includes('naco')||terms.includes('vlt')||band.value==='Infrared';
+    gravity.href=sweep?'gravity.html#sweep':orbit?'gravity.html#orbit':stars?'gravity.html#stars':'gravity.html';
+    gravity.querySelector('span').lastChild.nodeValue=sweep?'S2 · Equal times':orbit?'S2’s orbit':stars?'Orbiting stars':'Sagittarius A*';
+    gravity.querySelector('b').textContent=sweep||orbit?'Sgr A* · Model':stars?'Sgr A* · VLT':'Milky Way · EHT';
+    const hear=terms.some(t=>['hear','listen','audio','sonification','sound','glow'].includes(t));
+    alma.href=hear?'tauri.html#hear-glow':'tauri.html';
+    const matches=(words,t)=>/^m\d+$/.test(t)?words.split(' ').includes(t):words.includes(t);
     let stories = 0, records = 0;
     for (const {node,category,bands,words} of cards) {
       const related = !picked || picked.dataset.show.split(' ').some(id=>node.contains(byId(id)));
       node.hidden = !!(!related || (kind.value && category !== kind.value) || (band.value && !bands.includes(band.value))
-        || !terms.every(term => words.includes(term)));
+        || !terms.every(term => matches(words,term)));
       if (category !== 'Story') node.open = !node.hidden && open.includes(node.dataset.key);
       if (!node.hidden) category === 'Story' ? stories++ : records++;
     }
+    gallery.dataset.visible=String(stories);
     let filmCount = 0;
     for (const {node,title,scenes,words} of films) {
-      node.hidden=!!(picked || band.value || (kind.value && kind.value!=='Film') || !terms.every(t=>words.includes(t)));
+      node.hidden=!!(picked || band.value || (kind.value && kind.value!=='Film') || !terms.every(t=>matches(words,t)));
       if (!node.hidden) filmCount++;
       const specific=terms.filter(t=>t.length>1 && !title.includes(t));
       for(const {a,words:keys} of scenes) {

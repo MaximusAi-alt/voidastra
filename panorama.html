@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608">
+<meta name="referrer" content="no-referrer">
+<title>Into Andromeda · VOID Astra</title>
+<meta name="description" content="Travel through Hubble’s Andromeda mosaic. Pick out a companion galaxy, follow a lane of dust and see a patch of blue light resolve into stars.">
+<link rel="canonical" href="https://www.voidastra.com/panorama.html">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="panorama.css">
+<script defer src="panorama.js"></script>
+<script defer src="bookmark.js?v=galaxy"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></symbol>
+ <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+ <symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
+ <symbol id="wide" viewBox="0 0 24 24"><path d="M9 4H3v5M15 4h6v5M9 20H3v-5m12 5h6v-5"/></symbol>
+</svg>
+<main>
+<section id="voyage" aria-labelledby="title">
+ <header>
+  <a class="home" href="index.html"><img src="atlas/assets/void.svg" width="92" height="25" alt="VOID home"></a>
+  <a class="survey" href="andromeda.html"><svg aria-hidden="true"><use href="#back"/></svg><span>Two surveys</span></a>
+  <a class="about" aria-label="Colours · why these colours?" href="#colours"><i aria-hidden="true"></i>Colours</a>
+ </header>
+ <div class="mast">
+  <div><p class="eyebrow"><span></span>Hubble <b> / </b> Messier 31</p>
+  <h1 id="title">Into Andromeda</h1></div>
+  <div class="locator" hidden aria-hidden="true">
+    <img alt="" src="andromeda/overview.jpg" width="1280" height="299" fetchpriority="high">
+    <div class="finder"><i></i></div>
+  </div>
+ </div>
+ <figure>
+  <div id="view">
+   <button type="button" id="immerse" aria-pressed="false" title="Expand image" aria-label="Expand image" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+   <img id="vista" src="andromeda/heic2501a.jpg" width="4000" height="935" alt="Hubble’s mosaic of Andromeda. A brilliant amber centre, swept by dark dust and edged with blue, spans an irregular strip of sky.">
+   <canvas id="sky" hidden aria-label="Andromeda in Hubble’s mosaic" role="img"></canvas>
+   <div id="pin" hidden aria-hidden="true"><i></i><b></b></div>
+   <div id="readout" aria-hidden="true" hidden></div>
+   <div id="loading" hidden role="status"></div>
+   <button type="button" id="retry" hidden>Retry detail</button>
+  </div>
+  <figcaption><a href="https://esahubble.org/images/heic2501a/" rel="noreferrer">NASA, ESA, B. Williams (University of Washington)</a><span> · </span><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></figcaption>
+ </figure>
+ <div id="console" hidden>
+  <div id="routes" role="group" aria-label="Choose a destination">
+   <button type="button" data-stop="blue" aria-pressed="true"><i></i>Blue stars</button>
+   <button type="button" data-stop="dust" aria-pressed="false"><i></i>Dust lane</button>
+   <button type="button" data-stop="island" aria-pressed="false"><i></i>M32</button>
+  </div>
+  <div id="transport">
+   <button type="button" id="all" aria-label="Show the whole mosaic" title="Show the whole mosaic"><svg aria-hidden="true"><use href="#wide"/></svg></button>
+   <label class="track"><input id="depth" type="range" min="0" max="1000" step="1" value="0" aria-label="Zoom into the selected detail" aria-describedby="scale"></label>
+   <button type="button" id="travel"><svg aria-hidden="true"><use href="#aim"/></svg><span>Zoom in</span></button>
+  </div>
+  <div class="story" role="status" aria-atomic="true"><p id="question"></p><p id="answer"></p></div>
+ </div>
+ <div id="simple"><p>Look for the little golden oval above and to the left of the bright centre. That’s M32, a galaxy in its own right.</p><a href="#details">See the three close-ups ↓</a></div>
+</section>
+<section class="journal" id="notes" tabindex="-1">
+ <div class="heading"><p class="eyebrow">Inside the image</p><h2>How the glow<br>becomes stars</h2></div>
+ <div class="prose">
+  <p>At first the light looks smooth. Look closer and the glow breaks into points. Hubble could distinguish about 200 million stars across the full project, a fraction of the stars in Andromeda. Some points in the foreground belong to our own Milky Way.</p>
+  <p id="scale">The number on the viewer tells you how far you’ve zoomed in compared with fitting the whole mosaic on this screen. Use the slider, pinch the image or choose Zoom in. Tap again to pause. Only the framing changes as you travel through the image.</p>
+  <details>
+   <summary>Why are the edges jagged?</summary>
+   <p>The team assembled more than 600 Hubble snapshots collected over more than a decade. The steps trace the edges of the combined images. Black space outside the mosaic marks missing coverage.</p>
+  </details>
+  <details id="colours" open>
+   <summary>Why these colours?</summary>
+   <div id="colour-key">
+    <p>Each filter gives Hubble a picture in shades of grey. The team gave each picture a colour, then combined them.</p>
+    <div class="chips">
+     <div><i></i><span>Blue</span><strong>475 nm</strong><small>Visible · F475W</small></div>
+     <div><i></i><span>Yellow</span><strong>817 nm</strong><small>Near infrared · F814W</small></div>
+    </div>
+    <p>Yellow represents light beyond human vision. The colours show how the mix of light varies across the galaxy.</p>
+    <p class="smallprint">Wavelengths in nanometres from <a href="https://esahubble.org/images/heic2501a/">ESA/Hubble</a>. Filter colours from <a href="https://science.nasa.gov/asset/hubble/hubble-m31-phatphast-mosaic/">NASA’s mosaic record</a>.</p>
+   </div>
+  </details>
+  <details id="record">
+   <summary>Observation and image credit</summary>
+   <dl>
+    <div><dt>Subject</dt><dd>Andromeda galaxy, M31, and its companion M32</dd></div>
+    <div><dt>Telescope</dt><dd>NASA/ESA Hubble Space Telescope</dd></div>
+    <div><dt>Surveys</dt><dd>PHAT and PHAST · Hubble observations from July 2010 to December 2022. <a href="https://science.nasa.gov/asset/hubble/hubble-m31-phatphast-mosaic/">NASA’s programme and filter list ↗</a></dd></div>
+    <div><dt>Filters</dt><dd>F475W and F814W. ESA lists WFC3 for these bands, while NASA credits ACS for the composite.</dd></div>
+    <div><dt>Image</dt><dd><a href="https://esahubble.org/images/heic2501a/" rel="noreferrer">heic2501a ↗</a> · processed observation, released 16 January 2025</dd></div>
+    <div><dt>Credit</dt><dd>NASA, ESA, B. Williams (University of Washington)</dd></div>
+    <div><dt>Use</dt><dd>The source grid is 42,208 × 9,870 pixels. VOID uses a 4,000 × 935 overview and selected crops from the same release. Edges blend into the lower-resolution view as you zoom. <a href="https://esahubble.org/copyright/" rel="noreferrer">ESA/Hubble terms</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></dd></div>
+   </dl>
+   <p><a href="https://esahubble.org/news/heic2501/" rel="noreferrer">The Hubble survey story ↗</a> · <a href="https://science.nasa.gov/mission/hubble/overview/faqs/" rel="noreferrer">Hubble colour processing ↗</a></p>
+  </details>
+ </div>
+</section>
+<section id="details" aria-labelledby="details-title">
+ <div class="section-head"><h2 id="details-title">Three places to look</h2><a class="top" href="#voyage">Back to the mosaic ↑</a></div>
+ <div class="prints">
+  <article data-go="blue"><a class="jump" href="andromeda/8-100-9.jpg"><img width="256" height="256" loading="lazy" src="andromeda/8-100-9.jpg" alt="A bright point with fine spikes against a densely speckled blue field."><h3>Blue stars <span aria-hidden="true">↗</span></h3></a><p>Look past the bright point. The deep blue around it breaks into a crowd of tiny blue and gold lights.</p></article>
+  <article data-go="dust"><a class="jump" href="andromeda/8-34-20.jpg"><img width="256" height="256" loading="lazy" src="andromeda/8-34-20.jpg" alt="A mottled dark lane cuts across many small points of light."><h3>Dust lane <span aria-hidden="true">↗</span></h3></a><p>Follow the dark streaks crossing the disc. Dust between us and the stars blocks some of their light.</p></article>
+  <article data-go="island"><a class="jump" href="andromeda/8-43-9.jpg"><img width="256" height="256" loading="lazy" src="andromeda/8-43-9.jpg" alt="A soft concentration of golden light that brightens along the edge of M32."><h3>M32 <span aria-hidden="true">↗</span></h3></a><p>This small golden oval is a satellite galaxy. Find it again in <a href="andromeda.html#split=100&amp;zoom=2&amp;target=m32">two other surveys</a>. Their framing and orientation differ.</p></article>
+ </div>
+ <p class="credit"><a href="https://esahubble.org/images/heic2501a/">NASA, ESA, B. Williams (University of Washington)</a> · Detail crops · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</section>
+<dialog aria-labelledby="key-title" id="palette">
+ <div class="bar"><p class="eyebrow">Hubble · M31</p><button type="button" id="dismiss" aria-label="Close colour key" autofocus>×</button></div>
+ <h2 id="key-title">Why these colours?</h2>
+ <div class="content"></div>
+ <a href="#record" class="record-link">Full image notes ↓</a>
+</dialog>
+<footer><a href="andromeda.html">← Compare Andromeda</a><a href="scenes.html#andromeda">First Light · 00:24 →</a></footer>
+</main>
+</body>
+</html>

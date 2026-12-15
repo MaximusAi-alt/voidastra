@@ -45,6 +45,28 @@
   observer.observe(guide);
  }
  prepareGuide();
+// Keep the opening image budget independent of browser lazy-loading distances.
+// The real photos are the default when scripting is unavailable.
+function revealNotes(){
+ const candidates=document.querySelectorAll('#notes picture[data-defer]');
+ if(!candidates.length)return;
+ const revealPicture=picture=>{
+  const image=picture.querySelector('img');
+  image.loading='eager';
+  picture.querySelector('source')?.remove();
+ };
+ if(!('IntersectionObserver' in window)){candidates.forEach(revealPicture);return}
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   observer.unobserve(entry.target);
+   revealPicture(entry.target.closest('picture'));
+  }
+ },{rootMargin:'260px 0px'});
+ for(const picture of candidates)observer.observe(picture.querySelector('img'));
+ document.querySelector('#notes').setAttribute('data-observed','');
+}
+revealNotes();
+
  id('ring-map').hidden=false;
  const dialog=id('share'), address=id('destination'), status=id('feedback'), button=id('copy');
  if(typeof dialog.showModal!=='function')return;
@@ -64,7 +86,7 @@
    btn.addEventListener('click',()=>{
      const target=document.querySelector('#'+btn.dataset.story+' .enter');
      const local=!['https:','http:'].includes(here);
-     show(btn.dataset.title,local?'VOID/'+target.getAttribute('href'):target.href,local);
+     show(btn.dataset.title,local?'VOID Astra/'+target.getAttribute('href'):target.href,local);
    });
  }
  document.addEventListener('click',e=>{

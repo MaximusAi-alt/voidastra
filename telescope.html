@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05090f">
+<meta name="referrer" content="no-referrer">
+<title>Through the telescope · VOID Astra</title>
+<meta name="description" content="Compare observations of the Crab Nebula, the Cosmic Cliffs and Andromeda through a movable lens.">
+<link rel="canonical" href="https://www.voidastra.com/telescope.html">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="telescope.css">
+<script defer src="atlas/field.js"></script>
+<script defer src="telescope.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrows" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+ <symbol id="home" viewBox="0 0 24 24"><path d="M21 12H3l7-7M3 12l7 7"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol>
+</svg>
+<main id="observatory" tabindex="-1">
+ <div id="glass" role="group" aria-label="Crab Nebula photograph" aria-describedby="help">
+  <div id="field"><picture><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates/weic2326d.jpg" alt="Orange strands and blue haze in Hubble’s visible-light view of the Crab Nebula" fetchpriority="high" draggable="false"></picture></div>
+  <div id="inside" hidden></div>
+  <div id="ring" hidden aria-hidden="true"><b></b><i></i><span></span></div>
+ </div>
+ <header>
+  <a class="brand" href="index.html" aria-label="Back to VOID home"><svg aria-hidden="true"><use href="#home"/></svg><img width="89" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
+  <nav aria-label="Choose a field" hidden>
+   <button id="crab" aria-pressed="true"><small aria-hidden="true">01</small> Crab</button>
+   <button id="carina" aria-pressed="false"><small aria-hidden="true">02</small> Carina</button>
+   <button id="m31" aria-pressed="false" aria-label="Andromeda, M31"><small aria-hidden="true">03</small> <span class="long-name">Andromeda</span><span class="catalogue">M31</span></button>
+  </nav>
+  <a href="#notes" id="details"><span aria-hidden="true">i</span> Image notes</a>
+ </header>
+ <section class="caption">
+  <div class="label" id="context">M1 &nbsp; / &nbsp; Taurus</div>
+  <h1 id="title">Crab Nebula</h1>
+  <p id="lede">Follow the orange filaments towards the pale wisps around the pulsar.</p>
+ </section>
+ <div class="desk" hidden>
+  <div class="bands" role="group" aria-label="Telescope comparison">
+   <button id="swap"><span><small>Outside</small><strong>Hubble</strong></span><svg aria-hidden="true"><use href="#arrows"/></svg><span><small>Lens</small><strong>Webb</strong></span></button>
+   <button id="expand" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg><span>Fill view</span></button>
+  </div>
+  <button id="target"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span>Find wisps</span></button>
+  <div class="controls" role="group" aria-label="Zoom and detail">
+   <button id="out" aria-label="Zoom out"><svg aria-hidden="true"><use href="#minus"/></svg></button>
+   <output id="zoom" aria-live="off" aria-label="Magnification">1×</output>
+   <button id="in" aria-label="Zoom in"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+   <button id="resetView" aria-label="Reset view" title="Reset view"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+   <button id="hd" aria-label="Load both 4,000 pixel photographs, 9.7 MB" title="Load 4,000 px photographs · 9.7 MB">HD <small>9.7 MB</small></button>
+  </div>
+ </div>
+ <p id="help">Explore the images and their sources below.</p>
+ <p id="keys" class="visually-hidden" hidden>Use arrow keys to move the lens, Shift with an arrow to pan, plus and minus to zoom, and zero to reset. In the full image, arrow keys pan and Escape returns to the lens.</p>
+ <div id="plates">
+   <p id="crab-credit"><a href="https://esawebb.org/images/weic2326d/">Hubble</a> · NASA, ESA, A. Loll/J. Hester (Arizona State University) <span></span><a href="https://esawebb.org/images/weic2326e/">Webb</a> · NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
+   <p id="carina-credit" hidden><a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164">Roman</a> · NASA, STScI, Caltech/IPAC <span></span><a href="https://esawebb.org/images/weic2205a/">Webb</a> · NASA, ESA, CSA, and STScI</p>
+   <p id="m31-credit" hidden><a href="andromeda.html#ps-source">PS1 Science Consortium</a> · <a href="andromeda.html#wise-source">WISE / IPAC / NASA</a> <span></span><a href="andromeda.html#sources">CDS HiPS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+  </div>
+ <div id="notice" role="status" aria-atomic="true"></div>
+</main>
+<section id="notes" aria-labelledby="notesTitle">
+ <div class="reading">
+ <a id="back" href="#observatory"><svg aria-hidden="true"><use href="#close"/></svg> Return to the sky</a>
+ <p class="label">The observatory &nbsp; / &nbsp; VOID Astra</p>
+ <h2 id="notesTitle">Two views of the same sky</h2>
+ <p>Each telescope measures a different range of light. Astronomers assign colours to the filters to bring out structure. Look for features that change between images. Differences in dates, resolution and processing matter too.</p>
+ <div id="directions" hidden><h3>Move the lens</h3>
+ <p>Drag the circle or tap a new spot. Pinch or use + and − to zoom. A scroll wheel zooms over the image when the sky fits the window. When zoomed in, drag outside the circle to move the field. Swap telescopes to reverse the comparison. Fill view shows the lens image across the entire field.</p>
+ <p>With the image focused, use the arrow keys to move the lens. Hold Shift with an arrow to pan when zoomed in. Press 0 to reset, or Escape to leave the full image.</p></div>
+ <article id="m1">
+ <h3>The Crab Nebula</h3>
+ <p>Look at the pale curls near the middle in Webb’s image. They trace light from fast particles spiralling in magnetic fields. In Hubble’s visible light, the tangled gas filaments stand out. These images use the <a href="https://esawebb.org/images/comparisons/weic2326a/">ESA/Webb comparison framing</a>. The two images cannot be used here to measure expansion.</p>
+ <p><a href="https://esawebb.org/images/weic2326d/">Hubble · WFPC2 · visible light</a><br>NASA, ESA, A. Loll/J. Hester (Arizona State University)</p>
+ <p><a href="https://esawebb.org/images/weic2326e/">Webb · NIRCam and MIRI · infrared</a><br>NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
+ <p>Both photographs are shown cropped and scaled under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. HD loads the 4,000-pixel publication editions on request.</p>
+ <a class="story" href="crab.html">Explore the shell of a star ↗</a>
+ </article>
+ <article id="ngc3324">
+ <h3>The Cosmic Cliffs</h3>
+ <p>Find a bright star above the ridge and switch instruments. The spikes are signatures of the telescope optics. Count the rays in Roman’s image, then look for Webb’s six long spikes and two faint ones.</p>
+ <p><a href="https://science.nasa.gov/asset/roman/carina-nebula-complex/">Nancy Grace Roman · WFI · visible and near-infrared</a><br>23 October 2026 · Proposal 1059<br>NASA, STScI, Caltech/IPAC. Image processing by Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert L. Hurt (Caltech/IPAC), Dario Fadda (STScI) and Maxime Rizzo (NASA-GSFC).</p>
+ <p><a href="https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/">Webb · NIRCam · near-infrared</a><br>3 June 2022 · Proposal 2731<br>NASA, ESA, CSA, and STScI. <a href="https://esawebb.org/images/weic2205a/">Image record</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+ <p>We rotate and scale a crop of Roman’s mosaic to match Webb’s orientation. Only the common area appears here. The alignment is approximate. <a href="atlas/sources.html">Image processing and credits</a></p>
+ <a class="story" href="atlas/index.html">Pull back to Roman’s wide field ↗</a>
+ </article>
+ <article id="andromeda">
+ <h3>Andromeda and M110</h3>
+ <p>In the infrared image, look above and to the right of Andromeda’s bright centre. The faint oval is <a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/">Messier 110</a>, a satellite galaxy. Use Find M110 to centre the lens there.</p>
+ <p>The original 3.6° survey cutouts share a 1,200 × 1,100 grid, with north up and east to the left. The camera crops both. Colour, resolution and background processing affect how much of the faint disc you can see.</p>
+ <p><a href="andromeda.html#ps-source">Pan-STARRS1 DR1 · Optical</a><br>PS1 Science Consortium · Institute for Astronomy, University of Hawaiʻi.</p>
+ <p><a href="andromeda.html#wise-source">AllWISE · Infrared</a><br>IPAC/NASA · WISE and NEOWISE. <a href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html">Mission acknowledgement</a>.</p>
+ <p>Both cutouts use HiPS2FITS and CDS HiPS layers © CNRS/Université de Strasbourg, T. Boch. <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. <a href="andromeda.html#sources">Survey records, acknowledgements and alignment</a>.</p>
+ <a class="story" href="andromeda.html">Compare the wider field ↗</a>
+ </article>
+ <p>VOID Astra is independent of the observatories and their partners.</p>
+ <footer><a href="index.html">First Light</a><a href="discover.html">Discover</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer>
+ </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const view=document.getElementById('observatory');
+ if(view.matches('.opening,.ready,.still'))return;
+ view.classList.add('still');
+ view.querySelector('#field source')?.remove();
+ document.getElementById('help').textContent='Still photograph · Reload to try the interactive lens again.';
+});
+</script>
+</body>
+</html>

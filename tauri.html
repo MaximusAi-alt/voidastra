@@ -10,6 +10,8 @@
 <meta name="description" content="Inspect a dark gap between two bright rings in ALMA’s millimetre image of the young star HL Tauri.">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="tauri.css">
+<link rel="stylesheet" href="tauri-ears.css">
+<script src="tauri-ears.js" defer></script>
 <link rel="stylesheet" href="observation.css">
 <link rel="stylesheet" href="cinema/return.css">
 <script src="tauri.js?v=mobile1" defer></script>
@@ -38,6 +40,7 @@
 <div class="disc-paths">
 <a class="start" href="#gap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg>Inspect a gap</a>
 <a class="to-glow" href="#glow">Follow the glow <span aria-hidden="true">↓</span></a>
+<a class="to-ears" href="#hear-glow">Hear the glow <span aria-hidden="true">↓</span></a>
 </div>
 <div class="inspection">
 <nav aria-label="Inspect the dust bands">
@@ -71,6 +74,49 @@
 <a href="#outer" data-ridge="outer" style="--x:78.333333333%" aria-label="Inspect outer ridge"><i></i><span>Outer</span></a>
 </nav>
 <p>ALMA (ESO/NAOJ/NRAO) · Enlarged detail <a href="#sources">Source &amp; licence</a></p>
+</div>
+</section>
+<section id="hear-glow" tabindex="-1" aria-labelledby="hear-glow-title">
+<div class="ears-intro">
+<p class="tag">HL Tauri · Sound from the image</p>
+<h2 id="hear-glow-title">Hear the glow</h2>
+<p>Follow a thin strip across two dust ridges. The tone gets quieter in the gap, then grows louder on the other side.</p>
+</div>
+<div class="ears-panel">
+<div class="ears-graph" aria-hidden="true">
+<span>Brighter</span>
+<svg viewBox="0 0 360 104" preserveAspectRatio="none" focusable="false">
+<path d="M0 24H360 M0 58H360 M0 92H360" class="ears-grid"/>
+<path d="M0.00 34.98 L6.10 31.97 L12.20 29.25 L18.31 27.03 L24.41 23.82 L30.51 21.65 L36.61 19.08 L42.71 18.48 L48.81 18.32 L54.92 17.77 L61.02 18.13 L67.12 18.17 L73.22 18.48 L79.32 19.67 L85.42 20.92 L91.53 22.10 L97.63 23.96 L103.73 25.24 L109.83 28.22 L115.93 31.09 L122.03 34.36 L128.14 37.58 L134.24 41.17 L140.34 45.12 L146.44 49.62 L152.54 54.42 L158.64 58.78 L164.75 63.20 L170.85 66.16 L176.95 68.90 L183.05 70.47 L189.15 71.96 L195.25 72.72 L201.36 72.81 L207.46 72.61 L213.56 71.28 L219.66 70.17 L225.76 68.89 L231.86 66.87 L237.97 64.35 L244.07 62.21 L250.17 59.41 L256.27 56.65 L262.37 55.20 L268.47 54.40 L274.58 54.02 L280.68 53.97 L286.78 53.70 L292.88 54.13 L298.98 54.56 L305.08 55.84 L311.19 56.95 L317.29 58.46 L323.39 59.50 L329.49 59.86 L335.59 60.39 L341.69 61.38 L347.80 61.98 L353.90 62.26 L360.00 62.97 L360 104H0Z" class="ears-area"/>
+<path d="M0.00 34.98 L6.10 31.97 L12.20 29.25 L18.31 27.03 L24.41 23.82 L30.51 21.65 L36.61 19.08 L42.71 18.48 L48.81 18.32 L54.92 17.77 L61.02 18.13 L67.12 18.17 L73.22 18.48 L79.32 19.67 L85.42 20.92 L91.53 22.10 L97.63 23.96 L103.73 25.24 L109.83 28.22 L115.93 31.09 L122.03 34.36 L128.14 37.58 L134.24 41.17 L140.34 45.12 L146.44 49.62 L152.54 54.42 L158.64 58.78 L164.75 63.20 L170.85 66.16 L176.95 68.90 L183.05 70.47 L189.15 71.96 L195.25 72.72 L201.36 72.81 L207.46 72.61 L213.56 71.28 L219.66 70.17 L225.76 68.89 L231.86 66.87 L237.97 64.35 L244.07 62.21 L250.17 59.41 L256.27 56.65 L262.37 55.20 L268.47 54.40 L274.58 54.02 L280.68 53.97 L286.78 53.70 L292.88 54.13 L298.98 54.56 L305.08 55.84 L311.19 56.95 L317.29 58.46 L323.39 59.50 L329.49 59.86 L335.59 60.39 L341.69 61.38 L347.80 61.98 L353.90 62.26 L360.00 62.97" class="ears-line"/>
+<circle cx="61.02" cy="18.13" r="4"/>
+<circle cx="201.36" cy="72.81" r="4"/>
+<circle cx="286.78" cy="53.70" r="4"/>
+</svg>
+<span>Dimmer</span>
+<i class="ears-cursor"></i>
+</div>
+<dl class="ears-reading">
+<div><dt>Inner ridge</dt><dd>Brightest of the three points</dd></div>
+<div><dt>Gap</dt><dd>Dimmer, with some glow</dd></div>
+<div><dt>Outer ridge</dt><dd>Brighter again</dd></div>
+</dl>
+<div class="ears-controls" hidden>
+<label for="ears-position">Position across the strip</label>
+<input id="ears-position" type="range" min="0" max="59" step="1" value="0">
+<div class="ears-points" role="group" aria-label="Jump to a point">
+<button type="button" data-index="10" aria-pressed="false">Inner ridge</button>
+<button type="button" data-index="33" aria-pressed="false">Gap</button>
+<button type="button" data-index="47" aria-pressed="false">Outer ridge</button>
+</div>
+<div class="ears-transport">
+<button type="button" data-scan>Play scan</button>
+<button type="button" data-point>Hear point</button>
+</div>
+<p class="ears-status" role="status">&nbsp;</p>
+</div>
+<p class="ears-key">Louder means brighter in this published image. The sound is generated from the picture.</p>
+<p class="ears-source"><a href="https://www.eso.org/public/images/eso1436a/">ALMA (ESO/NAOJ/NRAO)</a><span>·</span><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span>·</span><span>Cropped sample, translated to sound</span></p>
 </div>
 </section>
 <section class="essay" aria-labelledby="question">

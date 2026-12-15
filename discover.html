@@ -10,12 +10,19 @@
 <link rel="icon" href="atlas/assets/mark.svg">
 <title>Discover · VOID</title>
 <link rel="stylesheet" href="discover.css?v=find1">
-<script src="discover.js?v=mobile1" defer></script>
-<link rel="stylesheet" href="discover-m31.css"><link rel="stylesheet" href="discover-radio.css"><link rel="stylesheet" href="observation.css"><link rel="stylesheet" href="discover-tauri.css"><link rel="stylesheet" href="discover-spectrum.css"><link rel="stylesheet" href="discover-lens.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
+<script src="discover.js?v=sgra" defer></script>
+<link rel="stylesheet" href="observation.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
+<link rel="stylesheet" href="discover-night.css">
+<style>
+#mosaic-link{min-height:48px;display:flex;align-items:center;gap:.55em;color:var(--ivory);font-size:.95rem;text-decoration:none;border-bottom:1px solid var(--edge);line-height:1.3;padding:6px 0}
+#mosaic-link i{font-size:1.32em;width:19px;text-align:center;color:#f9d19a;font-style:normal}
+#mosaic-link span{margin-left:auto}
+#mosaic-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+</style><link rel="stylesheet" href="signal.css">
 </head>
 <body>
 <header><a class="brand" href="index.html" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
-<a href="#collections" id="jump">Collections <span aria-hidden="true">↓</span></a></header>
+<nav aria-label="Quick links"><a class="scope" href="telescope.html"><i aria-hidden="true"></i>Telescope</a><a href="#collections" id="jump">Collections <span aria-hidden="true">↓</span></a></nav></header>
 <main>
 <div class="lead"><h1>Discover</h1><p id="count" role="status">7 stories · 2 films · 15 collections</p></div>
 <div class="picked" id="picked-cliffs-webb" data-show="story-cliffs"><p>From the guide · Webb</p><h2>Cosmic Cliffs · NGC 3324</h2><p>ESA/Webb image weic2205a</p><div><a href="cliffs.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2205a/" rel="noreferrer">Source record ↗</a></div></div>
@@ -34,28 +41,34 @@
 <div role="search" aria-label="Explore VOID" id="filters" hidden>
 <label class="search"><span class="reader">Search by film, scene, mission, object or ID</span>
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Try Ringfall or M31" enterkeyhint="search" spellcheck="false"></label>
+<input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Search the sky" enterkeyhint="search" spellcheck="false"></label>
 <label class="select"><span class="reader">Wavelength</span><select id="band"><option value="">All bands</option><option>Radio</option><option>Millimetre</option><option>Infrared</option><option>Visible</option><option>Ultraviolet</option><option>X-ray</option><option>Gamma ray</option></select></label>
 <label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Film</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
 <button type="button" id="clear">Clear</button>
 </div>
 <noscript><p>All entries are shown. Open a question for its details or use Find on Page to search.</p></noscript>
 <section id="stories" aria-labelledby="stories-label">
-<h2 id="stories-label">Sky stories <small>Play offline</small></h2>
-<div id="gallery"><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Cosmic Cliffs NGC 3324 Carina Roman Webb WFI JWST NIRCam dust stars">
-<a class="photo" id="story-cliffs" href="cliffs.html"><img src="atlas/assets/webb-small.webp" loading="lazy" alt=""><span>Cosmic Cliffs</span><i aria-hidden="true">→</i></a>
-<figcaption><a href="https://esawebb.org/images/weic2205a/" rel="noreferrer">NASA, ESA, CSA, and STScI <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Crab Nebula M1 NGC 1952 Taurus pulsar Hubble Webb WFPC2 JWST NIRCam MIRI supernova">
-<a class="photo" id="story-crab" href="crab.html"><img src="plates/weic2326e.jpg" loading="lazy" alt=""><span>Crab Nebula</span><i aria-hidden="true">→</i></a>
-<figcaption><a href="https://esawebb.org/images/weic2326e/" rel="noreferrer">NASA, ESA, CSA, STScI, T. Temim (Princeton University) <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Andromeda M31 M 31 PS1 Pan-STARRS PanSTARRS AllWISE WISE infrared visible optical sky background galaxy starlight image processing CDS"><a class="photo" id="story-m31" href="andromeda.html"><img src="frames/wise.jpg" loading="lazy" alt=""><span>Andromeda</span><i aria-hidden="true">→</i></a><figcaption><a href="andromeda.html#wise-source">IPAC/NASA · CDS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Radio" data-search="The Radio Arc Galactic Centre Galactic Center Milky Way MeerKAT SARAO Sagittarius A Sgr A 1284 MHz 1.28 GHz filaments synchrotron nonthermal magnetic field Heywood">
-<a class="photo" id="story-radio" href="radio.html"><img src="plates-radio/apjac449af11_hr.jpg" loading="lazy" alt=""><span>The Radio Arc</span><i aria-hidden="true">→</i></a>
-<figcaption><a href="radio.html#sources">I. Heywood et al. · Fig. 11 · crop</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Millimetre" data-search="HL Tauri HL Tau Taurus A Planetary System in the Making ALMA ESO NAOJ NRAO eso1436a dust rings gaps protoplanetary disc disk 1.28 mm millimeter">
-<a class="photo" id="story-hl" href="tauri.html"><img src="plates-alma/eso1436a.jpg" alt="" loading="lazy"><span>HL Tauri</span><i aria-hidden="true">→</i></a>
+<h2 id="stories-label">Sky stories <small>Explore offline</small></h2>
+<div id="gallery"><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Cosmic Cliffs NGC 3324 NGC3324 Carina Nancy Grace Roman telescope compare star Webb WFI JWST NIRCam dust stars">
+<a class="photo" id="story-cliffs" href="cliffs.html"><img src="atlas/assets/webb-small.webp" loading="lazy" alt=""><span><b>Carina · Webb</b>Cosmic Cliffs</span><i aria-hidden="true">→</i></a>
+<a class="pair" href="telescope.html?field=carina"><i aria-hidden="true"></i>Compare Roman and Webb <span aria-hidden="true">↗</span></a><figcaption><a href="https://esawebb.org/images/weic2205a/" rel="noreferrer">NASA, ESA, CSA, and STScI <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Crab Nebula M1 M 1 Messier 1 wisps telescope compare NGC 1952 NGC1952 Taurus pulsar Hubble Webb WFPC2 JWST NIRCam MIRI supernova">
+<a class="photo" id="story-crab" href="crab.html"><img src="plates/weic2326e.jpg" loading="lazy" alt=""><span><b>Taurus · Webb</b>Crab Nebula</span><i aria-hidden="true">→</i></a>
+<a class="pair" href="telescope.html?field=crab"><i aria-hidden="true"></i>Compare Hubble and Webb <span aria-hidden="true">↗</span></a><figcaption><a href="https://esawebb.org/images/weic2326e/" rel="noreferrer">NASA, ESA, CSA, STScI, T. Temim (Princeton University) <span aria-hidden="true">↗</span></a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Andromeda M31 M 31 Messier 31 Hubble PHAT PHAST panorama mosaic blue stars dust M32 M110 NGC 221 NGC 205 satellite galaxies companions telescope compare PS1 Pan-STARRS PanSTARRS AllWISE WISE infrared visible optical sky background galaxy starlight image processing CDS"><a class="photo" id="story-m31" href="andromeda.html"><img src="frames/wise.jpg" loading="lazy" alt=""><span><b>M31 · WISE</b>Andromeda</span><i aria-hidden="true">→</i></a><a class="pair" href="telescope.html?field=m31&amp;focus=m110"><i aria-hidden="true"></i>Find M110 <span aria-hidden="true">↗</span></a><a id="mosaic-link" href="panorama.html"><i aria-hidden="true">✦</i>Into Andromeda · Hubble <span aria-hidden="true">↗</span></a><figcaption><a href="andromeda.html#wise-source">IPAC/NASA · CDS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Visible" data-search="Looking back home Earth moon Apollo 8 Earthrise Christmas 1968 lunar orbit Voyager 1 Pale blue dot light NASA space solar system photo PIA23645 planet camera visible 1990 Earth light time">
+<a class="photo" id="story-homeward" href="looking-back.html"><img loading="lazy" alt="" src="homeward/earthrise.jpg"><span><b>Apollo 8 · Earthrise</b>Looking back</span><i aria-hidden="true">→</i></a>
+<a class="ear" href="looking-back.html#voyager">Find the Pale Blue Dot <span aria-hidden="true">↗</span></a>
+<figcaption><a href="https://www.nasa.gov/image-article/apollo-8-earthrise/">NASA · Bill Anders</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Radio|Infrared|Millimetre" data-search="Milky Way Sagittarius A Sgr A SagittariusA SgrA galaxy Galactic Centre Center black hole blackhole shadow event horizon EHT radio 2017 1.3 mm NACO VLT ESO stars orbit gravity S2 S 2 infrared movement model kepler equal areas compare sweep velocity speed supermassive central dark ring">
+<a class="photo" id="story-gravity" href="gravity.html"><img loading="lazy" alt="" src="gravity/eso2208-eht-mwa.jpg"><span><b>Milky Way · EHT</b>Sagittarius A*</span><i aria-hidden="true">→</i></a>
+<a class="ear" href="gravity.html#orbit">Follow S2’s orbit <span aria-hidden="true">↗</span></a>
+<figcaption><a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Radio" data-search="The Radio Arc Galactic Centre Galactic Center Milky Way MeerKAT SARAO Sagittarius A Sgr A 1284 MHz 1.28 GHz filaments synchrotron nonthermal magnetic field Heywood">
+<a class="photo" id="story-radio" href="radio.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-radio/apjac449af11_hr.jpg" loading="lazy" alt=""></picture><span><b>Milky Way · MeerKAT</b>The Radio Arc</span><i aria-hidden="true">→</i></a>
+<figcaption><a href="radio.html#sources">I. Heywood et al. · Fig. 11 · crop</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Millimetre" data-search="HL Tauri HL Tau Taurus A Planetary System in the Making ALMA ESO NAOJ NRAO eso1436a dust rings gaps protoplanetary disc disk 1.28 mm millimeter sound sonification hearing hear the glow audio listen">
+<a class="photo" id="story-hl" href="tauri.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-alma/eso1436a.jpg" alt="" loading="lazy"></picture><span><b>Taurus · ALMA</b>HL Tauri</span><i aria-hidden="true">→</i></a><a class="ear" href="tauri.html#hear-glow">Hear the glow <span aria-hidden="true">↗</span></a>
 <figcaption><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">ALMA (ESO/NAOJ/NRAO)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · Crop</figcaption></figure>
 <figure class="local-story" data-kind="Story" data-bands="Infrared" data-search="WASP-39 b WASP39b 1366 exoplanet transit spectrum transmission JWST Webb NIRSpec PRISM how to read an atmosphere CO2 carbon dioxide weic2213b 4.3">
-<a class="photo" id="story-wasp" href="atmosphere.html"><img src="spectra/weic2213b.jpg" loading="lazy" alt=""><span>WASP-39 b</span><i aria-hidden="true">→</i></a>
+<a class="photo" id="story-wasp" href="atmosphere.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="spectra/weic2213b.jpg" loading="lazy" alt=""></picture><span><b>Exoplanet · Webb</b>WASP-39 b</span><i aria-hidden="true">→</i></a>
 <figcaption><a href="https://esawebb.org/images/weic2213b/">NASA, ESA, CSA, and L. Hustak (STScI). Science: The JWST Transiting Exoplanet Community Early Release Science Team</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Spectrum detail with illustrative background</figcaption></figure>
 <figure class="local-story" data-kind="Story" data-bands="" data-search="NGC 6505 NGC6505 Einstein ring gravitational lensing gravity bends light ESA Euclid galaxy 506346 source">
-<a class="photo" id="story-lens" href="lens.html"><img src="euclid/ring.jpg" loading="lazy" alt=""><span>NGC 6505</span><i aria-hidden="true">→</i></a>
+<a class="photo" id="story-lens" href="lens.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="euclid/ring.jpg" loading="lazy" alt=""></picture><span><b>Einstein ring · Euclid</b>NGC 6505</span><i aria-hidden="true">→</i></a>
 <figcaption><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505">Close-up of the Einstein ring around galaxy NGC 6505</a> · ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li. Responsive crop · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption></figure></div>
 <p class="rights">Cropped Webb images of Cosmic Cliffs and the Crab · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></p>
 </section>
@@ -166,12 +179,29 @@
 </section>
 <section id="empty" hidden><h2>No matches</h2><p>Try a shorter search or clear the filters to see everything.</p><button type="button" id="reset">Show everything</button></section>
 </main>
-<footer><p>Observations come from telescopes. Simulations model the sky. “Registry only” means VOID has reviewed the catalogue entry alone.</p><p>Read the notes offline. Follow the links online for data, licences and credits from each provider.</p><a href="cliffs.html">← Cosmic Cliffs</a><a href="cliffs.html#sources">Image sources</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a><a href="index.html">Universe Field Guide</a><a href="#top">Back to top ↑</a></footer>
+<footer><p>Observations come from telescopes. Simulations model the sky. “Registry only” means VOID has reviewed the catalogue entry alone.</p><p>Read the notes offline. Follow the links online for data, licences and credits from each provider.</p><a href="cliffs.html">← Cosmic Cliffs</a><a href="cliffs.html#sources">Image sources</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a><a href="index.html#guide">Universe Field Guide</a><a href="#top">Back to top ↑</a></footer>
 <dialog id="offline" aria-labelledby="offline-title">
 <h2 id="offline-title">You’re offline</h2><p>Keep exploring here, or copy the source address for later.</p>
 <label>Source address<textarea readonly rows="4" id="address" spellcheck="false"></textarea></label>
 <form method="dialog"><button value="close" autofocus>Close</button><button type="button" id="copy">Copy link</button></form>
 <p id="notice" role="status"></p>
 </dialog>
+<script>
+(function(){
+ const rows=document.querySelectorAll('picture[data-row] img');
+ function reveal(image){
+  image.loading='eager';
+  image.closest('picture').querySelector('source')?.remove();
+ }
+ if(!('IntersectionObserver' in window)){rows.forEach(reveal);return}
+ const watcher=new IntersectionObserver(items=>{
+  for(const item of items)if(item.isIntersecting){
+   watcher.unobserve(item.target);
+   reveal(item.target);
+  }
+ },{rootMargin:'280px 0px'});
+ rows.forEach(image=>watcher.observe(image));
+})();
+</script>
 </body>
 </html>
