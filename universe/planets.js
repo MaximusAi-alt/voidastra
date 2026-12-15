@@ -177,7 +177,7 @@
    if(mode==='fly'||mode==='hold'){brake();return}
    if(mode==='pause'){mode=paused;last=0;update();return}
    if(motion.matches){reset((active+1)%8);return}
-   depart(0,8);
+   depart(0,8);scene.prepareTour();
  }
  function brake(){
    points.clear();held.clear();
