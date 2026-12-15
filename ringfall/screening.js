@@ -12,8 +12,9 @@
   selector.parentElement.hidden = false;
   label.querySelector('.static-res').hidden = true;
   const versions = {
-    uhd: {src:'Ringfall-4K.mp4?v=sunward1', title:'Finished film', quality:'4K UHD'},
-    finished: {src:'Ringfall-1080p.mp4?v=sunward1', title:'Finished film', quality:'1080P'},
+    uhd: {src:'Ringfall-4K.mp4?v=sunward1', title:'Sunward', quality:'4K UHD'},
+    finished: {src:'Ringfall-1080p.mp4?v=sunward1', title:'Sunward', quality:'1080P'},
+    mobile: {src:'Ringfall-720p.mp4?v=sunward1', title:'Sunward', quality:'720p'},
     tight: {src:'Ringfall-Tight-480p.mp4?v=sunward1', title:'Current', quality:'480P'}
   };
   let preferred='finished', selected = 'finished', pending = null, sequence = 0;
@@ -39,7 +40,12 @@
     else if(movie.paused)play();
     else movie.pause();
   });
-  flight.addEventListener('click',e=>{if(primary(e))leaveFilm()});
+  flight.addEventListener('click',e=>{
+    if(!primary(e))return;
+    const cue=leaveFilm();
+    const token=cue?.token || '#rf=0.'+selected+'.'+Number(movie.muted);
+    flight.search='?cue='+encodeURIComponent(token.slice(4));
+  });
   document.querySelector('.version-buttons').hidden = false;
   function overlay(visible){
     const ended = visible && movie.ended;
@@ -53,7 +59,7 @@
   function mark(t){
     const current = scenes.filter(a=>Number(a.dataset.at)<=t).pop() || scenes[0];
     chapterAt = Number(current.dataset.at);
-    const frame='flight.html#'+current.dataset.scene;
+    const frame=(selected==='mobile'?'flight.html?quality=mobile#':'flight.html#')+current.dataset.scene;
     if(flight.getAttribute('href')!==frame)flight.href=frame;
     const href = '../read-film.html#' + current.dataset.scene;
     if(readFailed.getAttribute('href')!==href){
@@ -171,7 +177,7 @@
   // Ringfall has a 15.75 s cut in each edition. A fragment can only carry
   // a position, an existing edition and the mute flag, never a destination.
   function movieCue(token){
-    const match=typeof token==='string' && /^#rf=(\d{1,5})\.(finished|tight|uhd)\.([01])$/.exec(token);
+    const match=typeof token==='string' && /^#rf=(\d{1,5})\.(finished|tight|uhd|mobile)\.([01])$/.exec(token);
     if(!match || Number(match[1])>=15750)return null;
     const ms=Number(match[1]), at=ms/1000;
     const stamp='0:'+String(Math.floor(at)).padStart(2,'0')+'.'+String(Math.floor(ms%1000/10)).padStart(2,'0');
@@ -301,6 +307,7 @@
     failed=false; recovery.hidden=true;
     sequence++;
     selected=next;
+    mark(at);
     const version=versions[next];
     const speed=movie.playbackRate;
     movie.pause();movie.preload=fresh?'none':'auto';movie.src=version.src;
@@ -308,7 +315,7 @@
     movie.setAttribute('aria-label','Ringfall, '+version.title+', with original score');
     choices.forEach(choice=>choice.setAttribute('aria-pressed',String(choice.dataset.version===(next==='tight'?'tight':'finished'))));
     label.innerHTML='<span class="dot"></span> '+version.title.toUpperCase();
-    choices[0].querySelector('small').textContent = preferred==='uhd'?'4K UHD':'1080p';
+    choices[0].querySelector('small').textContent = preferred==='uhd'?'4K UHD':preferred==='mobile'?'720p':'1080p';
     overlay(fresh);
     if(!fresh)position(at,running);
     status.textContent=version.quality+' selected.';
@@ -335,8 +342,8 @@
       const scene=cue?chapter(cue):null;
       part('.moment-frame img').src=scene?scene.querySelector('img').src:movie.poster;
       part('.moment-frame span').textContent=scene?scene.querySelector('span').textContent+' chapter':'Full film';
-      part('#send-note').textContent=cue?'Opens paused in '+versions[cue.edition].quality+' with the same soundtrack.':'Opens at the beginning in 1080p.';
-      field.value=home.href+(cue?cue.token:'');
+      part('#send-note').textContent=cue?'Opens paused in '+versions[cue.edition].quality+' with the same soundtrack.':selected==='mobile'?'Opens at the beginning in 720p.':'Opens at the beginning.';
+      field.value=home.href+(cue?cue.token:selected==='mobile'?'#mobile':'');
       info.textContent='';
     }
     send.hidden=false;
@@ -369,6 +376,8 @@
     });
     panel.addEventListener('close',()=>send.focus({preventScroll:true}));
   }
+  const lite=location.hash==='#mobile'||navigator.connection?.saveData===true;
+  if(lite&&!movieCue(location.hash)&&!movieCue(history.state?.ringfallCue))change('mobile',true);
   overlay(true);
   if(location.hash||history.state?.ringfallCue)arrival();
 })();

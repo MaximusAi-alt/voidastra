@@ -4,7 +4,7 @@
   // Ringfall has a 15.75 s cut in each edition. A fragment can only carry
   // a position, an existing edition and the mute flag, never a destination.
   function movieCue(token){
-    const match=typeof token==='string' && /^#rf=(\d{1,5})\.(finished|tight|uhd)\.([01])$/.exec(token);
+    const match=typeof token==='string' && /^#rf=(\d{1,5})\.(finished|tight|uhd|mobile)\.([01])$/.exec(token);
     if(!match || Number(match[1])>=15750)return null;
     const ms=Number(match[1]), at=ms/1000;
     const stamp='0:'+String(Math.floor(at)).padStart(2,'0')+'.'+String(Math.floor(ms%1000/10)).padStart(2,'0');
@@ -21,7 +21,7 @@
   const url=direct?location.href.split('#')[0]:location.href;
   if(direct||history.state?.filmOrigin!==origin.token)
    history.replaceState({...history.state,filmOrigin:origin.token},'',url);
-  const name={finished:'1080p',tight:'480p',uhd:'4K'}[origin.edition];
+  const name={finished:'1080p',tight:'480p',uhd:'4K',mobile:'720p'}[origin.edition];
   const time=document.createElement('time');
   time.dateTime='PT'+origin.at+'S';
   time.textContent=origin.stamp;

@@ -46,9 +46,17 @@
   fit.title=active?'Show text':'Show full frame';
   notice.textContent=active?articles[at].querySelector('img').alt:articles[at].querySelector('.line').textContent;
  }
+ const ticket=new URLSearchParams(location.search).get('cue')||'';
+ const parsed=/^(\d{1,5})\.(finished|tight|uhd|mobile)\.([01])$/.exec(ticket);
+ const origin=parsed&&Number(parsed[1])<15750?parsed:null;
+ const mode=origin?origin[2]:location.search==='?quality=mobile'||navigator.connection?.saveData===true?'mobile':'finished';
+ const suffix='.'+mode+'.'+(origin?origin[3]:'0');
+ const close=document.querySelector('header a.exit');
+ if(origin)close.href='index.html#rf='+origin[1]+suffix;
+ else if(mode==='mobile')close.href='index.html#mobile';
  articles.forEach((a,i)=>{
   const jump=a.querySelector('.jump');
-  jump.href='index.html#rf='+a.dataset.ms+'.finished.0';
+  jump.href='index.html#rf='+a.dataset.ms+suffix;
   links[i].addEventListener('click',e=>{
    if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
    e.preventDefault();move(i);
