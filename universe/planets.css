@@ -141,3 +141,10 @@ button:disabled{opacity:.42}
  .pilot{left:auto;right:var(--g);transform:none}
  #cockpit.local #target{font-size:clamp(42px,5.7vw,83px)}
 }
+
+#compare{color:var(--gold);font-weight:550}
+@media(max-width:375px),(orientation:landscape) and (max-height:599px){
+ header:has(#compare){gap:2px;padding-inline:10px;font-size:12px}
+ header:has(#compare) .brand img{width:60px}
+ header:has(#compare) #exit{gap:4px}
+}

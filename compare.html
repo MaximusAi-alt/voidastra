@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Worlds to scale · VOID Astra</title>
+<meta name="theme-color" content="#04080f">
+<meta name="description" content="Choose any two of eight planets and thirteen moons. Slide their discs together at a common scale and fly to either world.">
+<link rel="canonical" href="https://www.voidastra.com/compare.html">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="universe/compare.css">
+<script defer src="universe/globe.js"></script>
+<script defer src="universe/compare.js"></script>
+</head>
+<body>
+<header><a href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" width="77" height="23" alt="VOID"></a>
+<a id="back" href="planets.html"><span aria-hidden="true">←</span> Flight</a>
+<button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg> Share</button></header>
+<main id="viewer" hidden>
+ <section class="story" aria-label="Featured comparisons">
+  <div class="title">
+   <button id="prev" aria-label="Previous featured pair">‹</button>
+   <div><p class="eyebrow">Worlds to scale <span id="index"></span></p>
+   <h1 id="headline"></h1></div>
+   <button id="next" aria-label="Next featured pair">›</button>
+  </div>
+  <p id="fact" aria-live="polite" aria-atomic="true"></p>
+ </section>
+ <div id="stage" role="img" aria-label="Worlds at a shared diameter scale">
+   <div class="disc" id="da"><canvas></canvas></div>
+   <div class="disc" id="db"><canvas></canvas></div>
+   <div id="ruler" aria-hidden="true"></div>
+   <div id="locator" hidden></div>
+   <div id="ka" class="tag"></div><div id="kb" class="tag"></div>
+   <p id="small" hidden></p>
+ </div>
+ <section class="tools" aria-label="Compare two worlds">
+  <div class="align">
+    <button id="apart" aria-pressed="true">Separate</button>
+    <input id="align" type="range" aria-label="Slide the worlds together" min="0" max="100" step="1" value="0">
+    <button id="together" aria-pressed="false">Overlay</button>
+  </div>
+  <div class="pair">
+    <div class="option a">
+     <label><span id="na"></span><span aria-hidden="true">⌄</span><select id="a" aria-label="First world"><optgroup label="Planets"><option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth">Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option></optgroup><optgroup label="Earth moons"><option value="moon">The Moon</option></optgroup><optgroup label="Mars moons"><option value="phobos">Phobos</option><option value="deimos">Deimos</option></optgroup><optgroup label="Jupiter moons"><option value="io">Io</option><option value="europa">Europa</option><option value="ganymede">Ganymede</option><option value="callisto">Callisto</option></optgroup><optgroup label="Saturn moons"><option value="titan">Titan</option><option value="enceladus">Enceladus</option><option value="mimas">Mimas</option></optgroup><optgroup label="Uranus moons"><option value="miranda">Miranda</option><option value="ariel">Ariel</option></optgroup><optgroup label="Neptune moons"><option value="triton">Triton</option></optgroup></select></label>
+     <span id="wa" class="number"></span><a id="flya" href="planets.html">Fly here ↗</a>
+    </div>
+    <div class="option b">
+     <label><span id="nb"></span><span aria-hidden="true">⌄</span><select id="b" aria-label="Second world"><optgroup label="Planets"><option value="mercury">Mercury</option><option value="venus">Venus</option><option value="earth">Earth</option><option value="mars">Mars</option><option value="jupiter">Jupiter</option><option value="saturn">Saturn</option><option value="uranus">Uranus</option><option value="neptune">Neptune</option></optgroup><optgroup label="Earth moons"><option value="moon">The Moon</option></optgroup><optgroup label="Mars moons"><option value="phobos">Phobos</option><option value="deimos">Deimos</option></optgroup><optgroup label="Jupiter moons"><option value="io">Io</option><option value="europa">Europa</option><option value="ganymede">Ganymede</option><option value="callisto">Callisto</option></optgroup><optgroup label="Saturn moons"><option value="titan">Titan</option><option value="enceladus">Enceladus</option><option value="mimas">Mimas</option></optgroup><optgroup label="Uranus moons"><option value="miranda">Miranda</option><option value="ariel">Ariel</option></optgroup><optgroup label="Neptune moons"><option value="triton">Triton</option></optgroup></select></label>
+     <span id="wb" class="number"></span><a id="flyb" href="planets.html">Fly here ↗</a>
+    </div>
+  </div>
+  <div class="notes"><span>Mean diameters · Illustrated</span><button id="info" aria-haspopup="dialog">How measured?</button></div>
+ </section>
+</main>
+<section id="static">
+ <h1>Worlds to scale</h1>
+ <p>Choose a world to visit it in Flight. Each mean diameter is twice the radius of a sphere with the same volume as that world. Rings are excluded.</p>
+ <table><thead><tr><th>World</th><th>Mean diameter</th></tr></thead><tbody><tr><td><a href="planets.html#mercury">Mercury ↗</a></td><td>4,878.8 km</td></tr><tr><td><a href="planets.html#venus">Venus ↗</a></td><td>12,103.6 km</td></tr><tr><td><a href="planets.html#earth">Earth ↗</a></td><td>12,742.0 km</td></tr><tr><td><a href="planets.html#mars">Mars ↗</a></td><td>6,779.0 km</td></tr><tr><td><a href="planets.html#jupiter">Jupiter ↗</a></td><td>139,822.0 km</td></tr><tr><td><a href="planets.html#saturn">Saturn ↗</a></td><td>116,464.0 km</td></tr><tr><td><a href="planets.html#uranus">Uranus ↗</a></td><td>50,724.0 km</td></tr><tr><td><a href="planets.html#neptune">Neptune ↗</a></td><td>49,244.0 km</td></tr><tr><td><a href="planets.html#moon">The Moon ↗</a></td><td>3,474.8 km</td></tr><tr><td><a href="planets.html#phobos">Phobos ↗</a></td><td>22.2 km</td></tr><tr><td><a href="planets.html#deimos">Deimos ↗</a></td><td>12.4 km</td></tr><tr><td><a href="planets.html#io">Io ↗</a></td><td>3,643.0 km</td></tr><tr><td><a href="planets.html#europa">Europa ↗</a></td><td>3,121.6 km</td></tr><tr><td><a href="planets.html#ganymede">Ganymede ↗</a></td><td>5,262.4 km</td></tr><tr><td><a href="planets.html#callisto">Callisto ↗</a></td><td>4,820.6 km</td></tr><tr><td><a href="planets.html#titan">Titan ↗</a></td><td>5,149.5 km</td></tr><tr><td><a href="planets.html#enceladus">Enceladus ↗</a></td><td>504.2 km</td></tr><tr><td><a href="planets.html#mimas">Mimas ↗</a></td><td>396.4 km</td></tr><tr><td><a href="planets.html#miranda">Miranda ↗</a></td><td>471.6 km</td></tr><tr><td><a href="planets.html#ariel">Ariel ↗</a></td><td>1,157.8 km</td></tr><tr><td><a href="planets.html#triton">Triton ↗</a></td><td>2,705.2 km</td></tr></tbody></table>
+ <p>NASA JPL data for <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">planets</a> and <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">moons</a>.</p>
+</section>
+<dialog id="about" aria-labelledby="method">
+ <form method="dialog"><button aria-label="Close">×</button></form>
+ <p class="eyebrow">Behind the view</p><h2 id="method">One scale for both worlds</h2>
+ <p>Each circle is as wide as a sphere with the same volume as that world. We double the mean radius published by NASA’s Jet Propulsion Laboratory and round only for display.</p>
+ <p>Drag either world towards the other, move the slider or tap Overlay to align their centres. The smaller world moves in front. Both diameters use the same scale, even when they overlap.</p>
+ <p>The artwork, lighting and spacing are illustrative. We leave out rings and simplify irregular shapes. A dashed marker locates tiny worlds without enlarging them. For some pairs, Overlay repeats the smaller diameter in a row across the larger disc. The ends of the row are clipped at the rim.</p>
+ <p>Flight changes the scale so you can explore the surface of each world.</p>
+ <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">JPL · Planet radii ↗</a>
+ <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL · Moon radii ↗</a>
+</dialog>
+<dialog id="link" aria-labelledby="lt"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="lt">Share this pair</h2><input readonly aria-label="Link to this comparison"></dialog>
+<div role="status" id="notice" hidden></div>
+<script id="worlds" type="application/json">[{"id":"mercury","name":"Mercury","parent":null,"r":2439.4,"u":0.435},{"id":"venus","name":"Venus","parent":null,"r":6051.8,"u":0.54},{"id":"earth","name":"Earth","parent":null,"r":6371.0084,"u":0.551},{"id":"mars","name":"Mars","parent":null,"r":3389.5,"u":0.298},{"id":"jupiter","name":"Jupiter","parent":null,"r":69911,"u":0.66},{"id":"saturn","name":"Saturn","parent":null,"r":58232,"u":0.49},{"id":"uranus","name":"Uranus","parent":null,"r":25362,"u":0.32},{"id":"neptune","name":"Neptune","parent":null,"r":24622,"u":0.47},{"id":"moon","name":"The Moon","parent":"earth","r":1737.4,"u":0.5},{"id":"phobos","name":"Phobos","parent":"mars","r":11.08,"u":0.5},{"id":"deimos","name":"Deimos","parent":"mars","r":6.2,"u":0.5},{"id":"io","name":"Io","parent":"jupiter","r":1821.49,"u":0.5},{"id":"europa","name":"Europa","parent":"jupiter","r":1560.8,"u":0.5},{"id":"ganymede","name":"Ganymede","parent":"jupiter","r":2631.2,"u":0.5},{"id":"callisto","name":"Callisto","parent":"jupiter","r":2410.3,"u":0.5},{"id":"titan","name":"Titan","parent":"saturn","r":2574.76,"u":0.5},{"id":"enceladus","name":"Enceladus","parent":"saturn","r":252.1,"u":0.5},{"id":"mimas","name":"Mimas","parent":"saturn","r":198.2,"u":0.5},{"id":"miranda","name":"Miranda","parent":"uranus","r":235.8,"u":0.5},{"id":"ariel","name":"Ariel","parent":"uranus","r":578.9,"u":0.5},{"id":"triton","name":"Triton","parent":"neptune","r":1352.6,"u":0.5}]</script>
+</body>
+</html>

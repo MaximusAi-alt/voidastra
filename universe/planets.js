@@ -222,6 +222,8 @@
  }
  function setTarget(i){
    active=i;magnification=1;orbiting=false;
+   $('compare').href='compare.html?a='+worlds[i].id;
+   $('compare').setAttribute('aria-label','Compare the size of '+worlds[i].name);
    space.dataset.surface='loading';
    if(location.hash!=='#'+worlds[i].id)history.replaceState(history.state,'','#'+worlds[i].id);
  }
@@ -405,15 +407,17 @@
      const moon=active>=8,host=worlds[homeOf(active)];
      $('title').textContent=v.name;$('class').textContent=moon?'Moon of '+host.name:v.kind+' · 0'+(active+1)+' / 08';
      for(const k of ['feature','caption'])$(k).textContent=v[k];
+     $('reading').href='read-'+v.id+'.html';
+     $('reading').textContent='Read about '+v.name+' ↗';
      const days=moon?parseFloat(v.period):0;
      $('year').textContent=moon?(days<1?(days*24).toFixed(1)+' hours':Number(days.toPrecision(2))+' Earth days'):v.year;
-     $('radius').textContent=v.radius.toLocaleString('en-GB')+' km';
+     $('radius').textContent=v.radius.toLocaleString('en-GB',{maximumFractionDigits:v.radius<50?2:1})+' km';
      $('reference').textContent=moon?'Orbits':'Mean distance from Sun';
      $('duration').textContent=moon?'One orbit, approx.':'One orbit';
      $('au').textContent=moon?host.name:v.au+' AU';
      $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
      $('source').href=v.source;$('radii').href=v.secondary;
-     $('radii').textContent=moon?'JPL sizes ↗':'NASA sizes ↗';$('periodLink').hidden=!moon;
+     $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
      $('film').hidden=$('filmCredit').hidden=moon;
      if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);
    }

@@ -1,0 +1,196 @@
+'use strict';
+(()=>{
+ const $=id=>document.getElementById(id),all=JSON.parse($('worlds').textContent);
+ if(!window.renderDisc||!$('about').showModal)return;
+ const worlds=new Map(all.map(w=>[w.id,w]));
+ const presets=[
+   ['ganymede','mercury','A moon wider than a planet'],
+   ['earth','jupiter','Eleven Earths across'],
+   ['moon','europa','Two moons, two skies'],
+   ['venus','earth','Earth’s near twin'],
+   ['titan','mercury','Saturn’s giant moon'],
+   ['neptune','triton','The ice giant and its moon']
+ ];
+ const suggestions={moon:'europa',mercury:'ganymede',mars:'earth',saturn:'jupiter',jupiter:'earth',uranus:'neptune',europa:'moon',io:'moon',callisto:'mercury',phobos:'deimos',deimos:'phobos',triton:'neptune'};
+ const narrow=matchMedia('(prefers-reduced-motion: reduce)');
+ const fmt=(n,p=0)=>n.toLocaleString('en-GB',{maximumFractionDigits:p});
+ const name=w=>w.id==='moon'?'the Moon':w.name;
+ const width=w=>fmt(w.r*2,w.r<50?1:0)+' km';
+ const stage=$('stage'),discs=[$('da'),$('db')],tags=[$('ka'),$('kb')];
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+ let pair=[],index=0,align=0,animation=0,origin,notice,drag=null;
+ function layout(){
+   const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+   const largest=Math.max(...pair.map(w=>w.r)),ratios=pair.map(w=>w.r/largest);
+   const t=align/100,wide=W>H*1.32,slant=wide?0:W>H*.91?.48:.95;
+   const vx=Math.cos(slant),vy=Math.sin(slant),gap=clamp(Math.min(W,H)*.075,14,36);
+   const tiny=ratios.some(n=>n<.10);
+   const availW=W-12,availH=H-(tiny?76:50);
+   // Solve for the largest common linear scale with space for the labels.
+   const bounds=(d,f)=>{
+     const r=ratios.map(n=>d*n/2),distance=(r[0]+r[1]+gap)*(1-f);
+     const dx=distance*vx,dy=distance*vy;
+     const left=Math.min(-r[0],dx-r[1]),top=Math.min(-r[0],dy-r[1]);
+     const right=Math.max(r[0],dx+r[1]),bottom=Math.max(r[0],dy+r[1]);
+     return {r,dx,dy,left,top,width:right-left,height:bottom-top};
+   };
+   let lo=0,hi=Math.min(availW,availH);
+   for(let k=0;k<17;k++){const test=(lo+hi)/2,b=bounds(test,t);if(b.height>availH||b.width>availW)hi=test;else lo=test}
+   const box=bounds(lo,t),x=(W-box.width)/2-box.left,y=(H-box.height-(tiny?18:12*t))/2-box.top;
+   const small=ratios[0]<ratios[1]?0:1;
+   const mark=box.r[small]*2<12;
+   stage.classList.toggle('over',t>.02);
+   const ruler=$('ruler'),factor=1/ratios[small];
+   const count=Math.min(15,Math.floor((factor+1)/2));
+   const measure=t>.995&&!mark&&factor>=2.8&&factor<30;
+   ruler.style.opacity=measure?'1':'0';
+   if(measure){
+     const key=pair.map(w=>w.id).join('-');
+     if(ruler.dataset.pair!==key){
+       ruler.replaceChildren();ruler.dataset.pair=key;
+       for(let j=-count;j<=count;j++){
+         if(!j)continue;
+         const ring=document.createElement('i');
+         ring.style.width=(100/factor)+'%';ring.style.left=(50+100*j/factor)+'%';
+         ruler.append(ring);
+       }
+     }
+     ruler.style.width=ruler.style.height=lo+'px';
+     ruler.style.left=(x+(1-small)*box.dx-lo/2)+'px';
+     ruler.style.top=(y+(1-small)*box.dy-lo/2)+'px';
+   }
+   discs.forEach((el,i)=>{
+     const X=x+i*box.dx,Y=y+i*box.dy,D=2*box.r[i];
+     el.style.width=D+'px';el.style.height=D+'px';el.style.left=(X-D/2)+'px';el.style.top=(Y-D/2)+'px';el.style.zIndex=i===small?'2':'1';
+     el.dataset.diameter=D;
+     if(i===small){
+       $('locator').hidden=!mark;
+       $('locator').style.left=X+'px';$('locator').style.top=Y+'px';
+       $('locator').style.borderColor=i?'var(--blue)':'var(--gold)';
+       $('small').hidden=!mark;
+       if(mark)$('small').textContent=pair[i].name+(D<1?' spans less than one screen pixel.':' is inside the dashed marker.');
+     }
+     const tag=tags[i],tw=tag.offsetWidth;
+     const morph=clamp(t*4,0,1),pad=mark&&i===small?12:0;
+     const tx=X*(1-morph)+((i?.75:.25)*W)*morph;
+     const edge=wide||i?Y+box.r[i]+4+pad:Y-box.r[i]-19-pad;
+     const ty=edge*(1-morph)+morph;
+     tag.style.left=clamp(tx,tw/2+3,W-tw/2-3)+'px';
+     tag.style.top=clamp(ty,1,H-(mark?36:16))+'px';
+   });
+   if(t===1&&!mark){
+     const n=pair[small].id==='moon'?'lunar':pair[small].name;
+     $('small').hidden=false;
+     const gap=2*Math.abs(pair[0].r-pair[1].r);
+     $('small').textContent=measure?'Each outline is one '+n+' diameter.':'Difference in diameter · about '+fmt(gap,gap<50?1:0)+' km';
+   }
+   $('align').style.setProperty('--value',align+'%');
+   $('align').value=align;
+   $('align').setAttribute('aria-valuetext',align===0?'Separated':align===100?'Centres aligned':Math.round(align)+'% aligned');
+   $('apart').setAttribute('aria-pressed',align===0);
+   $('together').setAttribute('aria-pressed',align===100);
+ }
+ function url(){
+   const u=new URL(location.href);u.hash='';u.search='';
+   u.searchParams.set('a',pair[0].id);u.searchParams.set('b',pair[1].id);
+   if(align)u.searchParams.set('align',String(Math.round(align)));
+   if(origin)u.searchParams.set('from',origin);
+   return u;
+ }
+ function sync(){try{history.replaceState(null,'',url())}catch{}}
+ function show(a,b,t=0){
+   cancelAnimationFrame(animation);drag=null;
+   if(!worlds.has(a))a='ganymede';
+   if(!worlds.has(b)||b===a)b=suggestions[a]||presets.find(p=>p[0]===a)?.[1]||'earth';
+   pair=[worlds.get(a),worlds.get(b)];align=clamp(Math.round(Number(t)||0),0,100);
+   index=presets.findIndex(p=>p[0]===a&&p[1]===b);
+   $('index').textContent=index<0?'· Custom':'· 0'+(index+1)+' / 0'+presets.length;
+   $('headline').textContent=index<0?pair[0].name+' & '+pair[1].name:presets[index][2];
+   const [big,little]=[...pair].sort((l,r)=>r.r-l.r),ratio=big.r/little.r;
+   const ratioForDisplay=Number(ratio.toPrecision(little.r<10?2:3));
+   const number=ratio<1.2?fmt((ratio-1)*100,1)+'% wider':fmt(ratioForDisplay,ratio>=100?0:ratio>=10?1:2)+'× as wide';
+   $('fact').innerHTML=big.name+' is about <strong>'+number+'</strong> '+(ratio<1.2?'than ':'as ')+name(little)+'.';
+   stage.setAttribute('aria-label',pair.map(w=>w.name+', '+width(w)+' mean diameter').join('. ')+'. Drawn at the same scale.');
+   for(const [i,k] of ['a','b'].entries()){
+     const w=pair[i];$(k).value=w.id;
+     $('n'+k).textContent=w.name;
+     $('k'+k).textContent=w.name;
+     $('w'+k).textContent=width(w);
+     $('fly'+k).href='planets.html#'+w.id;
+     $('fly'+k).setAttribute('aria-label','Fly to '+w.name);
+     renderDisc(discs[i],w);
+   }
+   $('back').href='planets.html#'+(origin||a);
+   layout();sync();
+ }
+ function step(delta){
+   const n=presets.length,next=index<0?(delta>0?0:n-1):(index+n+delta)%n;
+   show(...presets[next].slice(0,2));
+ }
+ function slide(value){
+   cancelAnimationFrame(animation);
+   const from=align,start=performance.now();
+   const advance=now=>{
+     const t=narrow.matches?1:clamp((now-start)/640,0,1);
+     align=from+(value-from)*t*t*(3-2*t);layout();
+     if(t<1)animation=requestAnimationFrame(advance);else sync();
+   };
+   animation=requestAnimationFrame(advance);
+ }
+ function read(){
+   const q=new URLSearchParams(location.search);
+   const entry=q.get('from')||(!q.has('b')&&q.get('a'));
+   origin=worlds.has(entry)?entry:null;
+   show(q.get('a'),q.get('b'),q.get('align'));
+ }
+ for(const k of ['a','b'])$(k).onchange=()=>{
+   const id=$(k).value,other=k==='a'?1:0;
+   if(id===pair[other].id)show(pair[1].id,pair[0].id,align);
+   else show($('a').value,$('b').value,align);
+ };
+ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+ // Direct manipulation complements the slider and two single-tap endpoints.
+ for(const [i,disc] of discs.entries()){
+   disc.onpointerdown=e=>{
+     if(drag||e.button!==0||!e.isPrimary)return;
+     cancelAnimationFrame(animation);
+     const centre=d=>{const r=d.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+     const here=centre(disc),there=centre(discs[1-i]);
+     const dx=there[0]-here[0],dy=there[1]-here[1],distance=Math.hypot(dx,dy);
+     drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:align,ux:dx/(distance||1),uy:dy/(distance||1),
+       travel:clamp(align<1?distance:distance>2?distance/(1-align/100):Math.min(stage.clientWidth,stage.clientHeight)*.65,75,440)};
+     disc.setPointerCapture(e.pointerId);
+   };
+   disc.onpointermove=e=>{
+     if(!drag||e.pointerId!==drag.id)return;
+     const x=e.clientX-drag.x,y=e.clientY-drag.y;
+     const moved=drag.from>=99?-Math.hypot(x,y):x*drag.ux+y*drag.uy;
+     align=clamp(Math.round(drag.from+100*moved/drag.travel),0,100);
+     layout();
+   };
+   disc.onpointerup=disc.onpointercancel=disc.onlostpointercapture=e=>{
+     if(!drag||e.pointerId!==drag.id)return;
+     drag=null;sync();
+     if(align>94)slide(100);else if(align<6)slide(0);
+   };
+ }
+ $('align').oninput=e=>{cancelAnimationFrame(animation);align=e.target.valueAsNumber;layout()};
+ $('align').onchange=sync;
+ $('apart').onclick=()=>slide(0);$('together').onclick=()=>slide(100);
+ $('info').onclick=()=>$('about').showModal();
+ $('share').onclick=async()=>{
+   const href=url().href,title='VOID · '+pair.map(w=>w.name).join(' & ');
+   if(navigator.share){try{await navigator.share({title,url:href});return}catch(e){if(e.name==='AbortError')return}}
+   try{
+     await navigator.clipboard.writeText(href);
+     clearTimeout(notice);$('notice').textContent='Comparison link copied';$('notice').hidden=false;
+     notice=setTimeout(()=>$('notice').hidden=true,2800);
+   }catch{const input=$('link').querySelector('input');input.value=href;$('link').showModal();input.select()}
+ };
+ window.addEventListener('popstate',read);
+ window.addEventListener('pageshow',e=>{if(e.persisted)read()});
+ $('viewer').hidden=false;$('share').hidden=false;$('static').hidden=true;
+ read();
+ if(window.ResizeObserver)new ResizeObserver(layout).observe(stage);else window.addEventListener('resize',layout);
+ document.fonts.ready.then(layout);
+})();

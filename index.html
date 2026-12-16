@@ -31,7 +31,13 @@
 <script>
 (()=>{const cover=()=>{document.documentElement.dataset.cinemaCover=location.hash==='#dark-star'?'dark':location.hash==='#first-light'?'first':'eventide'};cover();addEventListener('hashchange',cover)})();
 </script>
-</head>
+<style>
+ header .astra-mark{display:block;filter:drop-shadow(0 1px 4px #020510);line-height:0;width:clamp(154px,16vw,214px)}
+ header .astra-mark img{display:block;width:100%;height:auto}
+ @media(max-width:960px){header .astra-mark{width:74px}}
+ @media(max-width:375px){header .astra-mark{width:65px}}
+ @media(max-width:359px){header .astra-mark{width:59px}}
+ </style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
@@ -42,7 +48,7 @@
 <section id="top" aria-labelledby="ev-title" class="premiere">
 <span id="first-light" tabindex="-1"></span>
 <div class="sunrise" role="img" aria-label="An illustrated sunrise above the blue rim of a dark planet."></div>
-<header><div class="bar"><a href="index.html" aria-label="VOID home"><img width="96" height="26" src="atlas/assets/void.svg" alt="VOID"></a>
+<header><div class="bar"><a href="index.html" aria-label="VOID Astra home"><picture class="astra-mark"><source media="(max-width: 960px)" srcset="brand/astra-stack.svg"><img src="brand/astra-wide.svg" width="188" height="22" alt="VOID Astra"></picture></a>
 <nav aria-label="Library"><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
 </header>
 <div id="eventide">
@@ -74,7 +80,7 @@
     <a class="ev-back" href="#eventide"><img loading="lazy" alt="" src="cinema/rise.jpg"><span>Eventide<small>00:20</small></span></a>
     <a href="#dark-star" data-film="Dark-Star" aria-label="Play Dark Star with sound, 8 seconds"><img alt="" src="cinema/dark.jpg"><span>Dark Star<small>00:08</small></span></a>
   </nav>
-  <nav class="ev-more" aria-label="Explore VOID"><a href="telescope.html">Telescope <span aria-hidden="true">↗</span></a><a href="#guide">Field guide <span aria-hidden="true">↓</span></a><a href="#screen-notes">Films &amp; 4K</a></nav>
+  <nav class="ev-more" aria-label="Explore VOID"><a href="telescope.html">Telescope <span aria-hidden="true">↗</span></a><a href="#guide">Field guide <span aria-hidden="true">↓</span></a><a href="library.html">Library ↗</a></nav>
  </div>
 </div>
 <div class="cover-control" role="group" aria-label="Preview First Light scenes" hidden>
@@ -315,11 +321,11 @@
  <p>CDS HiPS2FITS colour cutout: W4, W2 and W1 mapped to red, green and blue. The galaxy is diagonal; date of this cutout and precise Atlas release are unknown.</p>
  <p><a rel="noreferrer" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record">IPAC/NASA · CDS HiPS © CNRS/Université de Strasbourg, T. Boch ↗</a> · <a rel="noreferrer" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0 ↗</a></p><p>This publication makes use of data products from the Wide-field Infrared Survey Explorer, which is a joint project of the University of California, Los Angeles, and the Jet Propulsion Laboratory/California Institute of Technology, and NEOWISE, which is a project of the Jet Propulsion Laboratory/California Institute of Technology. WISE and NEOWISE are funded by the National Aeronautics and Space Administration. This work used HiPS2FITS, a service provided by CDS.</p><p><a rel="noreferrer" href="https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html">WISE documentation ↗</a> · <a rel="noreferrer" href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">HiPS2FITS ↗</a> · <a rel="noreferrer" href="https://irsa.ipac.caltech.edu/data_use_terms.html">IRSA data terms ↗</a></p><p><a href="andromeda.html#split=100&amp;zoom=2">Explore Andromeda →</a></p></section><a href="#top">Back to the film ↑</a></section>
 </details>
-<div class="shelf-links"><a href="discover.html">Discover all stories <span aria-hidden="true">↗</span></a><a href="atlas/sources.html">Image sources</a></div>
+<div class="shelf-links"><a href="library.html">Space Library ↗</a><a href="discover.html">Discover all stories <span aria-hidden="true">↗</span></a><a href="atlas/sources.html">Image sources</a></div>
 <p class="terms" id="local-note">Resume keeps one reading place in this browser when local storage is available. Use the × beside Resume to forget it. Opening another story saves a new place.</p><p class="terms">The cover uses cropped, resized Webb images with colours assigned to infrared filters. Credits link to the original images. <a href="https://esawebb.org/copyright/" rel="noreferrer">ESA/Webb terms</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. VOID is independent of the organisations credited.</p>
 </div>
 </main>
-<footer><a href="#iphone">On iPhone</a><a href="#screen-notes">Film credits</a><a href="#top">Back to top ↑</a><a href="discover.html">Discover</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer>
+<footer><a href="#screen-notes">Films &amp; 4K</a><a href="library.html">Space Library</a><a href="#iphone">On iPhone</a><a href="#screen-notes">Film credits</a><a href="#top">Back to top ↑</a><a href="discover.html">Discover</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer>
 <dialog id="share" aria-labelledby="share-title">
 <form method="dialog"><button class="close" value="close" autofocus aria-label="Close">×</button></form>
 <p class="eyebrow" id="kind">Story link</p>

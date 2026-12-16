@@ -1,0 +1,39 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How did Voyager borrow speed from a planet? · VOID Astra</title><meta name="description" content="Imagine watching a spacecraft round Jupiter from two different seats. From one, it leaves as fast as it arrived. From the other, it has picked up speed."><meta name="theme-color" content="#06080e">
+<link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js"></script><style>
+ header .astra-mark{display:block;filter:drop-shadow(0 1px 4px #020510);line-height:0;width:clamp(154px,16vw,214px)}
+ header .astra-mark img{display:block;width:100%;height:auto}
+ @media(max-width:960px){header .astra-mark{width:74px}}
+ @media(max-width:375px){header .astra-mark{width:65px}}
+ @media(max-width:359px){header .astra-mark{width:59px}}
+ </style></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a href="index.html" aria-label="VOID Astra home"><picture class="astra-mark"><source media="(max-width: 960px)" srcset="brand/astra-stack.svg"><img src="brand/astra-wide.svg" width="188" height="22" alt="VOID Astra"></picture></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="opener assist"><div class="art"><img src="library/assist.svg" alt=""><em>Illustration · VOID</em></div><div class="intro"><small>Voyager 2</small><h1>How did Voyager borrow speed from a planet?</h1><p>Imagine watching a spacecraft round Jupiter from two different seats. From one, it leaves as fast as it arrived. From the other, it has picked up speed.</p><div class="actions"><a class="pill" href="planets.html#jupiter">Fly to Jupiter ↗</a><a href="#experiment-start">Try a flyby ↓</a></div></div></div>
+<div class="copy"><small class="mission">Voyager 2 · Gravity assist</small><p>Take the first seat beside Jupiter. In an ideal flyby with the engines off, the spacecraft speeds up as it falls in and slows as it climbs out. Far away on either side its speed relative to Jupiter is the same, but its direction has turned. Now watch from the Sun. Jupiter itself is moving. Adding the planet’s motion to those two different directions can give the outgoing spacecraft a higher speed around the Sun.</p><section class="lab" aria-labelledby="experiment" id="experiment-start">
+<small>Flight lab &nbsp; / &nbsp; Idealised model</small>
+<h2 id="experiment">Borrow a little speed</h2>
+<p>Imagine a planet moving to the right at 12 km/s. Your spacecraft approaches at 8 km/s relative to the planet, travelling at right angles to its motion. Each arrow shows a velocity. A longer arrow means more speed.</p>
+<div hidden id="interactive">
+<div class="frames" role="group" aria-label="Choose a viewpoint"><button aria-pressed="true" id="solar">From the Sun</button><button aria-pressed="false" id="local">From the planet</button></div>
+<svg viewBox="0 0 348 204" aria-hidden="true">
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#a6c9ed" stroke-opacity=".16" fill="none"/></pattern>
+<marker id="pale" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a7d6ff"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ffce89"/></marker></defs>
+<rect width="348" height="204" fill="url(#grid)"/>
+<path id="arc" stroke="#fff5" stroke-dasharray="2 4" fill="none"/>
+<path id="before" stroke="#a7d6ff" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#pale)"/>
+<path id="after" stroke="#ffce89" stroke-width="3" marker-end="url(#amber)"/>
+<circle id="start" r="4" cy="154" fill="#fff"/>
+</svg>
+<div class="speeds"><span>┄ Inbound <strong id="vin"></strong></span><span>━ Outbound <strong id="vout"></strong></span></div>
+<label for="turn">Turn towards <output for="turn" id="angle"></output></label>
+<input id="turn" type="range" min="-90" max="90" step="1" value="60">
+<div class="directions"><button id="slow">← Slow down</button><button id="boost">Speed up →</button></div>
+<p id="result" role="status"></p>
+</div>
+<noscript><p>Try a 90° turn in the direction of the planet’s travel. The speed relative to the planet stays at 8 km/s. From the Sun it rises from about 14.4 to 20 km/s. Turn the other way and it falls to 4 km/s.</p></noscript>
+<details><summary>How the numbers work</summary><p>In the planet’s frame the incoming velocity points up. The flyby rotates that arrow while keeping its length. To view either velocity from the Sun, add 12 km/s to its horizontal component. Square each component, add the squares and take the square root to get speed.</p><p>The values are invented for this experiment. We compare velocities far from the planet, treating its motion as constant during the encounter and ignoring other forces and engines. How far a real turn can go depends on the planet’s gravity, the approach speed and how close the craft can safely pass.</p></details>
+</section>
+<script defer src="library/flyby.js"></script><h2>How we know</h2><p>Voyager 2 flew past Jupiter in 1979 and continued to Saturn, Uranus and Neptune. Each encounter had to put the spacecraft on the right path for what came next. The energy gained in a boost comes from the planet’s orbit. Because the planet is so massive, the corresponding change in its motion is extraordinarily small.</p><aside><small>Change the approach</small><p>Could a particular encounter slow a spacecraft instead? The answer depends on the approach. To predict the change you need the planet’s motion and the geometry of the turn, as well as its mass.</p></aside>
+<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/learn/basics-of-space-flight/primer/">NASA · A gravity assist primer <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/mission/voyager/voyager-2/">NASA · Voyager 2 flight record <b aria-hidden="true">↗</b></a></section></div></article><div class="wrap more"><section data-path="voyager"><small>Beyond Jupiter · 1 / 5</small><a class="row" href="read-saturn.html?trail=voyager"><small>Saturn</small><span>How do Saturn’s rings give away its hidden core?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-jupiter.html"><small>Jupiter</small><span>How does Jupiter make lightning so high up?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-neptune.html"><small>Neptune</small><span>What makes a storm on blue Neptune look dark?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="index.html">Home</a><a href="#main">Back up ↑</a></footer></body></html>
