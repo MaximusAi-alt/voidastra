@@ -71,7 +71,7 @@
   v.setAttribute('aria-label',title+' · illustrated flight');
   q('#ev-read').href=name==='Eventide'?'#ev-text':'#ds-text';
   modal.classList.remove('done');
-  chapters();modal.showModal();openFile('1080p',0,true);
+  chapters();modal.showModal();openFile(name==='Eventide'?'4K':'1080p',0,true);
  }));
  quality.forEach(b=>b.onclick=()=>{
   if(b.dataset.quality===format&&!v.error)return;

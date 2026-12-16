@@ -14,7 +14,7 @@
  let tour=0,dwell=0,afterClose=null;
  let selected=4, mode='idle',speed=1,leg=null,drag=null,raf=0,clock=0;
  let W,H,dpr,fov,focal,turn=null,skyDraw=null,skyLast=[],statusText='',arrived=false;
- const paintObject=window.makeObjects(ctx);
+ const paintObject=window.makeObjects(ctx,()=>{if(W&&H)draw()});
  const labels=['Earthrise','HL Tauri','Cosmic Cliffs','Crab Nebula','Sgr A*','Andromeda','NGC 6505','COSMOS'];
  const pins=records.map((record,i)=>{
    const b=document.createElement('button');
@@ -107,7 +107,7 @@
  function resize(){
    W=space.clientWidth;H=space.clientHeight;
    if(!(W&&H))return;
-   dpr=Math.min(2.5,devicePixelRatio||1,2800/Math.max(W,H));
+   dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(W,H));
    for(const c of [canvas,sky]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
    fov=W<H?1.10:.94;focal=H/(2*Math.tan(fov/2));skyLast=[];draw();
  }

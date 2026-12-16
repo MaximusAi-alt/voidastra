@@ -41,11 +41,13 @@ window.renderDisc=(()=>{
    if(disc.dataset.id===w.id&&disc.dataset.state!=='failed')return;
    disc.dataset.id=w.id;disc.dataset.state='loading';
    const c=disc.querySelector('canvas');c.hidden=true;c.width=c.height=1;
-   const img=new Image(),file=(w.parent?'moons/':'planets/')+w.id+'.webp';
+   const img=new Image(),file=w.id==='earth'?'horizon/globe.webp':(w.parent?'moons/':'planets/')+w.id+'.webp';
    let retried=false;
    img.onload=()=>{
      if(disc.dataset.id!==w.id)return;
-     try{project(c,w,img);c.hidden=false;disc.dataset.state='ready'}
+     try{if(w.id==='earth'){
+       c.width=c.height=4096;c.getContext('2d').drawImage(img,0,0,4096,4096);
+     }else project(c,w,img);c.hidden=false;disc.dataset.state='ready'}
      catch{disc.dataset.state='failed'}
    };
    img.onerror=()=>{

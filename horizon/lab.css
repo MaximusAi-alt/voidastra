@@ -1,0 +1,15 @@
+.extra .diagram text{fill:#e2edff;font:15px -apple-system,Arial,sans-serif;letter-spacing:.25px;text-anchor:middle}
+#clockL{font-size:19px;fill:#ffdfa6;font-variant-numeric:tabular-nums}
+.extra .readout strong,.extra .readout span{display:block}
+.extra .readout span{color:#c4ccdc;font-size:.93rem}
+.presets{display:flex;flex-wrap:wrap;gap:4px 16px}
+.presets button{min-height:44px;padding:0;color:var(--gold);text-align:left;border-bottom:1px solid #ffd29642}
+.presets button:hover{color:white;border-color:white}
+.vary input{width:100%}
+body:not(.extras-on) .extra .vary{display:none}
+.extras-on .extra .vary{display:block}
+.workbench .labtop nav{gap:2px clamp(14px,2.4vw,38px)}
+.labtop nav a{font-size:.95rem}
+.labtop nav a:last-child{color:#ccd9f0}
+@media(max-width:760px){.workbench .labtop nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;margin-bottom:12px}.labtop nav a{font-size:.92rem}.labtop nav a:last-child{grid-column:1/-1;justify-self:start}.extra .diagram{width:min(100%,40svh)}.extra h2{font-size:clamp(1.78rem,7.9vw,2.4rem)}}
+@media(max-height:500px) and (orientation:landscape){.workbench .extra{display:grid;grid-template-columns:36% 1fr;gap:25px}.extra .diagram{position:sticky;top:5px;align-self:start;width:100%}}

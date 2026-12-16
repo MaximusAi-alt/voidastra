@@ -65,9 +65,12 @@
 @media(max-width:350px){#top .bar nav{gap:7px}#top .bar nav a{font-size:12px}}
 @media(max-height:550px) and (orientation:landscape){#ds-title{font-size:clamp(2.7rem,13svh,4.6rem)}}
 
-@media(min-resolution:1.5dppx), (min-width:1921px){
- #eventide .ev-image{background-image:linear-gradient(180deg,#0103095c,transparent 25%,transparent 40%,#02061261 56%,#02050cea 92%,#03070d),url(../cinema/rise-uhd.jpg)}
- @media (orientation:portrait){#eventide .ev-image{background-image:linear-gradient(#0004,transparent 22%,transparent 39%,#01061070 55%,#04070d),url(../cinema/rise-tall-uhd.jpg)}}
- @media (orientation:landscape) and (max-height:550px){#eventide .ev-image{background-image:linear-gradient(90deg,#020611ed,transparent 80%),url(../cinema/rise-uhd.jpg)}}
+/* Native portrait and wide renders share the same physical lighting. */
+#eventide .ev-image{background-image:linear-gradient(#01030955,transparent 19%,transparent 35%,#00061688 54%,#02050ce8 91%,#03070d),url(../horizon/dawn.webp);background-size:100% 100%,cover;background-position:center,center 25%}
+@media(orientation:portrait){
+ #eventide .ev-image{background-image:linear-gradient(#0003,transparent 21%,transparent 37%,#01061094 53%,#02050cd9 74%,#04070d),url(../horizon/dawn-tall.webp);background-position:center,center 29%}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #eventide .ev-image{background-image:linear-gradient(90deg,#020611ef,transparent 80%),url(../horizon/dawn.webp);background-position:center,center 32%}
 }
 html:is([data-cinema-cover="dark"],[data-cinema-cover="first"]) #eventide .ev-image{background-image:none}

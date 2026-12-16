@@ -1,6 +1,6 @@
-// Small procedural models for the illustrated journey. No telescope pixels in this layer.
+// Illustrated journey. Globe rendered from credited cartography, other bodies procedural.
 'use strict';
-window.makeObjects = function (ctx) {
+window.makeObjects = function (ctx,redraw) {
   let seed=3361;
   const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
   const {sin,cos,exp,abs,sqrt,atan2,PI}=Math, tau=PI*2, limit=t=>Math.min(1,Math.max(0,t));
@@ -110,7 +110,14 @@ window.makeObjects = function (ctx) {
     }return points;
   }
   const clouds={},palette=['#ffe5b5','#85bcff','#f29fb2'];
-  let dark,earth;
+  let dark,earth,atlas;
+  function earthDisc(){
+    if(atlas)return;
+    atlas=new Image();
+    atlas.onload=()=>{earth=atlas;redraw()};
+    atlas.onerror=()=>{earth=planet();redraw()};
+    atlas.src='horizon/globe.webp';
+  }
   return function draw(n,x,y,r,angle,fade) {
     if(r<.45)return;
     ctx.save();ctx.translate(x,y);
@@ -123,8 +130,8 @@ window.makeObjects = function (ctx) {
       ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;
       ctx.drawImage(dark,-r*640/151,-r*320/151,r*1280/151,r*640/151);
     }else if(n===0){
-      earth??=planet();haze(0,0,r*1.18,'#7cd8ff',fade);
-      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;ctx.drawImage(earth,-r,-r,r*2,r*2);
+      earthDisc();haze(0,0,r*1.18,'#7cd8ff',fade);
+      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;if(earth)ctx.drawImage(earth,-r,-r,r*2,r*2);
     }else if(n===6||n===7){
       haze(0,0,r*1.82,colors[n],fade*.7);haze(0,0,.33*r,'#ffeacc',fade);
       ctx.rotate(angle);

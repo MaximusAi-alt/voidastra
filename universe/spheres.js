@@ -10,7 +10,7 @@ window.createWorlds=function(canvas,records,invalidate) {
    tones.push(v.tone);atmosphere.push(v.id==='titan'?.63:v.id==='triton'?.08:.012);front.push(.5);
  }
  const cache=new Map(),tourFiles=new Map();
- const path=i=>(i<8?'planets/':'moons/')+records[i].id+'.webp';
+ const path=i=>i===2?'horizon/terra.webp':(i<8?'planets/':'moons/')+records[i].id+'.webp';
  // Hold only compressed images while the tour runs. Keep decoded textures bounded by keep().
  function prepareTour(stops){
    if(!/^https?:$/.test(location.protocol)||navigator.connection?.saveData)return;
@@ -158,7 +158,8 @@ window.createWorlds=function(canvas,records,invalidate) {
    image.onload=()=>{
      slot.release();
      if(cache.get(i)!==slot)return;
-     const res=gl?Math.min(4096,gl.getParameter(gl.MAX_TEXTURE_SIZE),canvas.width<1200?2048:4096):1024;
+     const limit=gl?gl.getParameter(gl.MAX_TEXTURE_SIZE):4096;
+     const res=i===2?Math.min(4096,limit):gl?Math.min(limit,canvas.width<1200?2048:4096):1024;
      if(res<image.naturalWidth){
        const scaled=document.createElement('canvas');scaled.width=res;scaled.height=res/2;
        scaled.getContext('2d').drawImage(image,0,0,res,res/2);slot.image=scaled;

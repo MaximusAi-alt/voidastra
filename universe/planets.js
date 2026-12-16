@@ -161,7 +161,7 @@
  function size(){
    w=space.clientWidth;h=space.clientHeight;
    if(!w||!h)return;
-   dpr=Math.min(2.5,devicePixelRatio||1,2880/Math.max(w,h));
+   dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(w,h));
    for(const c of [dust,sky]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    fov=w<h?1.02:.96;focal=h/(2*Math.tan(fov/2));lastSky=[];
    if(mode==='orbit')place();
