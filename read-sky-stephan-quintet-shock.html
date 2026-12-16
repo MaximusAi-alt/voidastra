@@ -10,4 +10,62 @@
 <section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/photojournal/a-shocking-surprise-in-stephans-quintet/">NASA’s Spitzer shock interpretation <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/asset/webb/stephans-quintet-nircam-and-miri-composite-image/">NASA’s Webb composite record <b aria-hidden="true">↗</b></a></section><p class="context"><a href="library.html#c15">← Galaxies</a></p></div><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><section data-path="webb"><small>Through Webb · 5 / 5</small><a class="complete" href="library.html#paths">Path complete · Choose another →</a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-sky-gaia-enceladus.html"><small>Gaia–Enceladus</small><span>How can the Milky Way remember a galaxy it swallowed?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-sky-phoenix-cluster-cooling.html"><small>Phoenix Cluster</small><span>Why is this cluster’s central galaxy still making so many stars?</span><b aria-hidden="true">↗</b></a></section></div></main><dialog id="viewer" aria-labelledby="object"><nav><strong id="object">Stephan’s Quintet</strong><button id="closeViewer">Close ×</button></nav>
 <div id="field" role="group" tabindex="0" aria-label="Image viewer. Pinch or use plus and minus to zoom. Drag or use arrow keys to pan."><img id="frame" alt="Interacting galaxies and glowing filaments in a mid-infrared view of Stephan’s Quintet." draggable="false"></div>
 <div class="adjust"><label for="magnification">Zoom</label><input id="magnification" type="range" min="1" max="5" step=".1" value="1"><output for="magnification" id="factor">1×</output><button id="resetViewer">Reset</button></div>
-<p>Webb MIRI · NASA, ESA, CSA, and STScI · <a href="https://esawebb.org/images/weic2208b/">ESA/Webb ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a> · <a href="library/weic2208b.jpg">Full image ↗</a></p></dialog><script defer src="library/viewer.js"></script><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="index.html">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<p>Webb MIRI · NASA, ESA, CSA, and STScI · <a href="https://esawebb.org/images/weic2208b/">ESA/Webb ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a> · <a href="library/weic2208b.jpg">Full image ↗</a></p></dialog><script>(()=>{
+ const $=id=>document.getElementById(id);
+ const dialog=$('viewer'),pane=$('field'),image=$('frame'),button=$('inspect'),range=$('magnification');
+ if(!dialog?.showModal||!window.PointerEvent)return;
+ let z=1,x=0,y=0,w=0,h=0,points=new Map(),last=null;
+ function draw(){
+   const sx=Math.max(0,(w*z-pane.clientWidth)/2),sy=Math.max(0,(h*z-pane.clientHeight)/2);
+   x=Math.max(-sx,Math.min(sx,x));y=Math.max(-sy,Math.min(sy,y));
+   image.style.width=w+'px';image.style.height=h+'px';
+   image.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) scale('+z+')';
+   $('factor').textContent=Number(z.toFixed(1))+'×';
+   range.value=z;
+ }
+ function fit(){
+  if(!image.naturalWidth||!dialog.open)return;
+  const ratio=Math.min(pane.clientWidth/image.naturalWidth,pane.clientHeight/image.naturalHeight);
+  w=image.naturalWidth*ratio;h=image.naturalHeight*ratio;draw();
+ }
+ function zoom(value,ox=0,oy=0){
+   const next=Math.min(5,Math.max(1,value));x=ox+(x-ox)*next/z;y=oy+(y-oy)*next/z;z=next;draw();
+ }
+ function reset(){z=1;x=y=0;fit()}
+ button.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();dialog.showModal();document.documentElement.classList.add('inspecting');
+  image.src=button.href;reset();pane.focus();
+ };
+ image.onload=fit;window.addEventListener('resize',fit);
+ $('closeViewer').onclick=()=>dialog.close();
+ dialog.onclose=()=>{document.documentElement.classList.remove('inspecting');points.clear();last=null;button.focus({preventScroll:true})};
+ $('resetViewer').onclick=reset;range.oninput=()=>zoom(+range.value);
+ function centre(){
+  const [a,b]=Array.from(points.values());if(!a)return null;
+  const box=pane.getBoundingClientRect();
+  return {x:(b?(a.x+b.x)/2:a.x)-box.left-box.width/2,y:(b?(a.y+b.y)/2:a.y)-box.top-box.height/2,d:b?Math.hypot(b.x-a.x,b.y-a.y):0}
+ }
+ pane.onpointerdown=e=>{
+  if(points.size>=2)return;
+  pane.setPointerCapture(e.pointerId);
+  points.set(e.pointerId,{x:e.clientX,y:e.clientY});last=centre();
+ };
+ pane.onpointermove=e=>{
+  if(!points.has(e.pointerId))return;
+  points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const now=centre();
+  if(last.d>1&&now.d)zoom(z*now.d/last.d,last.x,last.y);
+  x+=now.x-last.x;y+=now.y-last.y;draw();last=now;
+ };
+ pane.onlostpointercapture=pane.onpointerup=pane.onpointercancel=e=>{points.delete(e.pointerId);last=centre()};
+ pane.onkeydown=e=>{
+  const d={ArrowLeft:[55,0],ArrowRight:[-55,0],ArrowUp:[0,55],ArrowDown:[0,-55]}[e.key];
+  if(d){x+=d[0];y+=d[1];draw()}
+  else if(['+','=','-'].includes(e.key))zoom(z+(e.key==='-'?-.5:.5));
+  else if(e.key==='Home')reset();
+  else return;
+  e.preventDefault();
+ };
+})();
+</script><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="index.html">Home</a><a href="#main">Back up ↑</a></footer></body></html>
