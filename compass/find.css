@@ -1,0 +1,7 @@
+#jump a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;isolation:isolate;position:relative;overflow:hidden;border:1px solid #a9c4ef45;border-radius:14px;background:radial-gradient(ellipse at 84% 155%,#385886 0%,#182741 34%,#0d1523 72%);padding:18px 20px;margin:0 0 20px}
+#jump small{color:var(--gold);text-transform:uppercase;letter-spacing:.17em;font-size:.72rem;font-weight:600}
+#jump span{font:clamp(1.35rem,3vw,2rem)/1.18 var(--type)}
+#jump a:after{grid-area:1/2/3/3;content:'↗';font-size:1.5rem;color:#f7d497}
+#jump a:before{content:'';position:absolute;z-index:-1;width:184px;height:184px;right:-76px;top:22px;box-shadow:0 0 28px #6c9fea66,inset 1px 2px 8px #80c3ffb5;border-radius:50%;background:linear-gradient(160deg,#2e4466,#0a1020 38%)}
+#count{scroll-margin-top:18px}
+#jump a[href^="lab"]:before{width:76px;height:76px;right:12px;top:46%;border-radius:0;box-shadow:none;background:transparent url(../parallax/burst.svg) center/contain no-repeat;filter:hue-rotate(208deg);opacity:.82}

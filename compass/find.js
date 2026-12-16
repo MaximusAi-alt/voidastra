@@ -1,0 +1,132 @@
+// The chapter anchors and names work immediately. Full text is only requested on search.
+(()=>{
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const q=$('#q'),results=$('#results'),count=$('#count'),more=$('#moreResults'),hint=$('#searchNote');
+if(!q||!results)return;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/₂/g,'2').replace(/α/g,' alpha ').replace(/β/g,' beta ').replace(/\bco2\b/g,'carbon dioxide').replace(/\bh2o\b/g,'water').replace(/\bjwst\b/g,'webb').replace(/\bsgr a/g,'sagittarius a').replace(/\b(m|ngc|ic)\s+(?=\d)/g,'$1').replace(/\b(holes|oceans|stars|planets|moons|asteroids|pulsars|volcanoes|exoplanets|galaxies|comets|telescopes|orbits|supernovae|lenses|meteorites|missions)\b/g,w=>w==='volcanoes'?'volcano':w==='galaxies'?'galaxy':w==='lenses'?'lens':w.slice(0,-1)).replace(/[^a-z0-9]+/g,' ').trim();
+const rows=all('.chapter .row').map(el=>({
+ id:el.getAttribute('href').slice(5,-5),el,name:norm(el.querySelector('small').textContent),
+ title:norm(el.querySelector('span').textContent),chapter:norm(el.closest('details').querySelector('h3').textContent),body:''
+}));
+let status='idle',limit=24,matched=[];
+function getText(){
+ if(status==='ready'||status==='pending')return;
+ status='pending';
+ const script=document.createElement('script');
+ const fail=()=>{status='failed';script.remove();search()};
+ script.src='parallax/words.js';
+ script.onerror=fail;
+ script.onload=()=>{
+  const index=window.voidWords;
+  if(!index||rows.some(r=>typeof index[r.id]!=='string')){fail();return}
+  for(const row of rows)row.body=norm(index[row.id]);
+  delete window.voidWords;status='ready';script.remove();search();
+ };
+ document.head.append(script);
+}
+function draw(){
+ const anchors=matched.slice(0,limit).map(row=>{
+  const el=row.el.cloneNode(true);
+  el.href=el.getAttribute('href')+'?q='+encodeURIComponent(q.value.slice(0,100));return el;
+ });
+ results.replaceChildren(...anchors);
+ more.hidden=matched.length<=limit;
+ if(!more.hidden)more.textContent='Show '+Math.min(24,matched.length-limit)+' more';
+}
+const stop=new Set('a an the in at by do did does how what when who where which why can could would should may is are was were has have had if to still there here that this it these but and or for of as than so on with just we they i you he she its s t our us my me from about know tell mean barely really before after into get make then see'.split(' '));
+function meaning(s){
+ return norm(s).replace(/\bnorth star\b/g,'polaris').replace(/\bblackhole\b/g,'black hole')
+ .replace(/\bmilkyway\b/g,'milky way').replace(/\b(photographs?|photos?|pictures?|images?)\b/g,'image')
+ .replace(/\b(gases surrounding|gases surround|gas around|air around)\b/g,'atmosphere').replace(/\b(atmospheres|atmospheric)\b/g,'atmosphere')
+ .replace(/\b(bigger|growing|expanding|expand)\b/g,'expansion').replace(/\b(faster|accelerating|acceleration)\b/g,'speeding')
+ .replace(/\b(landing|landed)\b/g,'land').replace(/\b(stargaze|stargazing)\b/g,'observing').replace(/\bturning\b/g,'turn')
+ .replace(/\b(beneath|below|underneath)\b/g,'under').replace(/\b(rays|neutrinos|spots|detectors|phases|rings)\b/g,w=>w.slice(0,-1));
+}
+function rankMatches(query,rows){
+ const phrase=meaning(query),clean=[...new Set(phrase.split(' ').filter(w=>w&&!stop.has(w)))];
+ const words=clean.length?clean:query.split(' ');
+ const phrases=words.slice(1).map((w,i)=>words[i]+' '+w);
+ const hits=[],frequency=words.map(()=>0);
+ for(const r of rows){
+  if(!r.fields||r.loaded!==!!r.body){
+   r.fields=[r.name,r.title,r.chapter,r.body.slice(0,110),r.body].map(t=>' '+meaning(t)+' ');
+   r.loaded=!!r.body;r.beginner=r.el.closest('.category').id==='group-0';
+  }
+  const scores=words.map((w,j)=>{
+   const field=r.fields.findIndex(s=>s.includes(' '+w+' ')||(w==='planet'&&s.includes(' exoplanet ')));
+   const at=field>=0?field:w.length>=2&&w===words.at(-1)?r.fields.findIndex(s=>s.includes(' '+w)):-1;
+   if(at<0)return 0;
+   frequency[j]++;return (field>=0?1:0.65)*[9,8,2.1,4.8,1.8][at];
+  });
+  const coverage=scores.filter(Boolean).length;
+  if(coverage<Math.max(1,Math.ceil(words.length*.38)))continue;
+  const name=r.fields[0].trim();
+  const starter=words.length<=2&&r.beginner?5:0;
+  const bonus=starter+(name===phrase||r.name===query?180:name.startsWith(phrase+' ')?70:r.title.includes(query)?40:0)
+    +phrases.reduce((score,p)=>score+(r.fields.slice(0,2).some(s=>s.includes(' '+p+' '))?15:r.fields[3].includes(' '+p+' ')?11:r.fields[4].includes(' '+p+' ')?5:0),0);
+  hits.push({r,scores,bonus,coverage});
+ }
+ const best=hits.reduce((top,h)=>Math.max(top,h.coverage),0);
+ const weights=frequency.map(n=>1+Math.log((rows.length+1)/(1+n))*.37);
+ return hits.filter(h=>h.coverage>=best-(words.length>=4?1:0)).map(({r,scores,bonus,coverage})=>{
+  r.rank=bonus+scores.reduce((a,v,j)=>a+v*weights[j],0)+coverage*5;return r;
+ }).sort((a,b)=>b.rank-a.rank);
+}
+const experiments=[
+ ['phases','Turn the Moon',/\b(lunar phase|phase of (the )?moon|moon phase|crescent|gibbous|moon change(s)? shape|full moon)\b/],
+ ['signal','Send a signal to Mars',/\b(light delay|mars relay|signal to mars|radio delay|mars signal|mars communication)\b/],
+ ['eclipse','Turn a ring into darkness',/\b(solar eclipse|annular|totality|eclipse)\b/],
+ ['daylight','Chase the midnight Sun',/\b(midnight sun|daylight|season|seasons|solstice)\b/],
+ ['resonance','Conduct Jupiter’s moons',/\b(resonance|jupiter s moon|galilean moon)\b/],
+ ['transit','Catch a planet in silhouette',/\b(transits?|transiting|light curve)\b/],
+ ['binary','Where do two stars balance?',/\b(binary|barycentre|barycenter|double star)\b/],
+ ['doppler','Read a moving star',/\b(doppler|radial velocity|blueshift)\b/],
+ ['parallax','One star, two views',/\b(parallax|stellar distance|distance to (a |the )?star|how far away are (the )?star)\b/],
+ ['brightness','Match the light',/\b(inverse square|brightness|luminosity|apparent magnitude)\b/],
+ ['spectrum','Stretch the light',/\b(redshift|spectrum|expansion of (the )?universe)\b/],
+ ['orbit','Build a longer year',/\b(orbital period|orbit|kepler s third law)\b/]
+];
+const worlds='Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Moon Phobos Deimos Io Europa Ganymede Callisto Titan Enceladus Mimas Miranda Ariel Triton'.split(' ');
+function jump(query){
+ const slot=$('#jump'),words=meaning(query),ex=experiments.find(([,title,re])=>re.test(words));
+ const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
+ const world=targets.find(n=>n!=='Moon'&&worlds.indexOf(n)>8)||targets[0];
+ const lunar=/\b(lunar eclipse|eclipse of the moon|moon eclipse|eclipse of moon)\b/.test(words);
+ const match=lunar?null:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
+ if(match&&slot.firstChild?.getAttribute('href')===match[2])return;
+ slot.hidden=!match;if(!match){slot.replaceChildren();return}
+ const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
+ tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);slot.replaceChildren(link);
+}
+function search(){
+ const query=norm(q.value),terms=query.split(/ +/).filter(Boolean),active=!!q.value.trim();
+ matched=active&&terms.length?rankMatches(query,rows):[];
+ jump(query);
+ draw();
+ results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
+ $('#filters button').hidden=!active;
+ $('#empty').hidden=!active||!!matched.length||status==='pending';
+ count.textContent=active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ hint.hidden=!active||status==='ready';hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
+}
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+}
+function update(){
+ try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{}
+ limit=24;if(q.value.trim()&&status!=='failed')getText();search();
+}
+function restore(){
+ q.value=(new URLSearchParams(location.search).get('q')||'').slice(0,100);
+ if(q.value.trim())getText();search();reveal();
+}
+$('form').hidden=false;
+q.addEventListener('input',update);
+$('form').onsubmit=e=>{e.preventDefault();if(q.value.trim())getText();update();count.focus();count.scrollIntoView()};
+$('#filters button').onclick=()=>{q.value='';update();q.focus()};
+more.onclick=()=>{const i=limit;limit+=24;draw();results.children[i]?.focus()};
+window.addEventListener('online',()=>{if(q.value.trim())getText()});
+window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
+window.addEventListener('hashchange',reveal);restore();
+})();
