@@ -1,0 +1,26 @@
+body:not(.measuring) .measure .vary{display:none}
+body.measuring .measure .vary{display:block}
+.measure .diagram{border-radius:50% / 8%;background:none}
+.measure .diagram svg{border-radius:16px;border:1px solid #adbeff20}
+.measure .diagram text{font:500 17px -apple-system,BlinkMacSystemFont,Arial,sans-serif;font-variant-numeric:tabular-nums;fill:#e9eefc}
+.measure .diagram .scale text{font-size:14px}
+.measure .diagram .gold,.measure b{color:#ffe3ae;fill:#ffe3ae;font-weight:500}
+.measure .verdict{border-left:2px solid #89d1c6;padding:0 15px;color:#bdf1e2;margin:20px 0}
+.measure .desk nav{gap:2px 16px;justify-content:space-between}
+.measure nav a{display:inline-flex;align-items:center;padding:6px 0;min-height:44px;color:var(--gold)}
+.measure nav a:first-child{color:#d4ddf3}
+.measure button:focus-visible,.measure input:focus-visible{outline:2px solid #97c8ff;outline-offset:2px}
+.measure button[aria-pressed=true]{color:white;border-bottom:2px solid #ffd38b}
+.measure .vary input{min-width:0;accent-color:#ffda94}
+.measure .readout strong{font-size:clamp(1.7rem,3vw,2.6rem)}
+.workbench .stellar{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:30px clamp(18px,4vw,58px);margin:14px 0 20px;background:radial-gradient(ellipse at 78% 52%,#1e3970,transparent 55%),#070e1f;overflow:hidden;border:1px solid #94b8e42e;border-radius:15px}
+.stellar:after{content:'';position:absolute;inset:0;background:url(../library/specks.svg) center/cover;opacity:.62;z-index:-2}
+.stellar svg{width:48%;position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:-1;overflow:visible}
+.stellar strong{font:clamp(2rem,4.2vw,4.7rem)/1.03 var(--type);letter-spacing:-.04em;margin:7px 0}
+.stellar span{color:#ebf2ff}
+.stellar b{font-size:1rem;margin-top:16px;color:var(--gold)}
+.stellar:hover b{text-decoration:underline;text-underline-offset:5px}
+@media(max-width:810px){.measure .diagram{width:min(100%,45svh);margin:5px auto 13px}.measure h2{font-size:clamp(1.9rem,8.3vw,2.35rem)}.measure .desk p{line-height:1.44}.measure .readout span{font-size:.92rem}.measure .desk nav{font-size:.92rem}.workbench .stellar{padding-block:19px}.stellar small{font-size:.65rem}.stellar strong,.stellar span{max-width:66%}.stellar span{font-size:.94rem}.stellar svg{right:-7%;width:56%}.workbench .labtop nav{gap:1px 7px}.workbench .labtop nav a{font-size:.89rem}}
+@media(max-height:500px) and (orientation:landscape){.workbench .measure .diagram{width:100%;position:sticky;top:16px}}
+@media(max-width:360px){.workbench .labtop nav a{font-size:.81rem}.measure .desk nav{display:block}.measure .desk nav a{display:flex}.stellar strong{font-size:1.78rem}.stellar span{font-size:.86rem}}
+@media(max-width:380px) and (max-height:640px){.measure .desk h2{font-size:1.71rem;margin:6px 0}.measure .desk>p{margin:10px 0}.measure .diagram{margin-bottom:9px}.measure .vary label{margin-top:3px}#brightness .diagram{width:min(100%,41svh)}.measure .diagram .scale text{font-size:16px}}
