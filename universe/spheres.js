@@ -4,17 +4,17 @@
 window.createWorlds=function(canvas,records,invalidate) {
  const tones=['#a49486','#f0c386','#4593df','#ba5837','#d6aa7a','#ffdc9f','#93d8dd','#648cce'];
  const atmosphere=[.025,.38,.7,.21,.19,.19,.44,.54];
- const front=[.435,.54,.551,.298,.66,.49,.32,.47];
+ const front=[.435,.54,.551,.298,.405,.49,.32,.47];
  let gl=null,program,position,uniform={},buffer;
  for(const v of records.slice(8)){
-   tones.push(v.tone);atmosphere.push(v.id==='titan'?.63:v.id==='triton'?.08:.012);front.push(.5);
+   tones.push(v.tone);atmosphere.push(v.id==='titan'?.63:v.id==='triton'?.08:.012);front.push(v.id==='mimas'?.285:.5);
  }
  const cache=new Map(),tourFiles=new Map();
- const path=i=>i===2?'horizon/terra.webp':(i<8?'planets/':'moons/')+records[i].id+'.webp';
+ const path=i=>i===2?'horizon/terra.webp':(i<8?'planets/':'moons/')+records[i].id+'.webp?v=meridian';
  // Hold only compressed images while the tour runs. Keep decoded textures bounded by keep().
  function prepareTour(stops){
    if(!/^https?:$/.test(location.protocol)||navigator.connection?.saveData)return;
-   stops.forEach(i=>{
+   stops.slice(0,3).forEach(i=>{
      if(cache.has(i)||tourFiles.has(i))return;
      const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
      const file=fetch(path(i),{signal:ctrl.signal}).then(r=>r.ok?r.blob():null)
@@ -144,6 +144,8 @@ window.createWorlds=function(canvas,records,invalidate) {
      g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,item.image);
      g.generateMipmap(g.TEXTURE_2D);
      g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);
+     const ext=g.getExtension('EXT_texture_filter_anisotropic');
+     if(ext)g.texParameterf(g.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(4,g.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
      item.uploaded=true;
    }
  }
@@ -159,7 +161,7 @@ window.createWorlds=function(canvas,records,invalidate) {
      slot.release();
      if(cache.get(i)!==slot)return;
      const limit=gl?gl.getParameter(gl.MAX_TEXTURE_SIZE):4096;
-     const res=i===2?Math.min(4096,limit):gl?Math.min(limit,canvas.width<1200?2048:4096):1024;
+     const res=Math.min(4096,limit);
      if(res<image.naturalWidth){
        const scaled=document.createElement('canvas');scaled.width=res;scaled.height=res/2;
        scaled.getContext('2d').drawImage(image,0,0,res,res/2);slot.image=scaled;
@@ -170,7 +172,7 @@ window.createWorlds=function(canvas,records,invalidate) {
      slot.release();
      if(cache.get(i)!==slot)return;
      if(!retried&&/^https?:$/.test(location.protocol)){
-       retried=true;tourFiles.delete(i);image.src=path(i)+'?retry=1';return;
+       retried=true;tourFiles.delete(i);image.src=path(i)+(i===2?'?':'&')+'retry=1';return;
      }
      slot.failed=true;invalidate();
    };

@@ -15,7 +15,7 @@
  const smooth=x=>x*x*(3-2*x);
  const tint=['#b7a494','#f3c578','#57a3ed','#cd6740','#e5b98d','#e6c595','#8fdad8','#599bca'];
  const radius=[5.8,8.2,8.5,6.9,19,16.1,11.3,10.8];
- const start=[.435,.54,.551,.298,.66,.49,.32,.47];
+ const start=[.435,.54,.551,.298,.405,.49,.32,.47];
  const axis=[.06,.09,.32,.42,-.1,-.39,1.47,-.31];
  const yaw0=[-.8,-.68,-.74,-.74,-.62,-.84,-.78,-.7];
  const pitch0=[.12,.20,.03,.05,.02,.33,.09,.1];
@@ -55,7 +55,11 @@
    const ahead=forward(az,el),east=forward(az+PI/2,0),up=cross(ahead,east);
    const offset=plus(plus(ahead,east,.326),up,.266);
    const position=plus(host.position,offset,-span*host.r);
-   const pole=unit(plus(up,east,.08)),zero=ahead;
+   const vertical=unit(plus(up,east,.08)),tiltMap=m.id==='triton'?.98:0;
+   const pole=unit(plus(vertical,ahead,Math.tan(tiltMap)));
+   const origin=unit(plus(ahead,vertical,-Math.tan(tiltMap)));
+   const delta=m.id==='mimas'?tau*(.5-.285):0;
+   const zero=plus(origin.map(k=>k*cos(delta)),cross(origin,pole),sin(delta));
    m.tone=tone;tint.push(tone);radius.push(host.r*fraction);
    worlds.push({...m,i,r:radius[i],host:host.i,az,el,position,pole,zero,sun:host.sun});
    host.children.push(i);
@@ -416,7 +420,7 @@
      $('duration').textContent=moon?'One orbit, approx.':'One orbit';
      $('au').textContent=moon?host.name:v.au+' AU';
      $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
-     $('source').href=v.source;$('radii').href=v.secondary;
+     $('atlas').href='worlds.html#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
      $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
      $('film').hidden=$('filmCredit').hidden=moon;
      if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);

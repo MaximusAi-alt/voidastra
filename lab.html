@@ -1,11 +1,11 @@
 <!doctype html><html lang="en-GB"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Space Lab · Interactive astronomy · VOID</title><meta name="description" content="Try six hands-on astronomy experiments. Create an eclipse, send a signal to Mars, balance binary stars, spot a transit, build an orbit and explore redshift."><meta name="theme-color" content="#06080e">
+<title>Space Lab · Interactive astronomy · VOID</title><meta name="description" content="Try nine interactive astronomy experiments. Explore Moon phases, polar daylight and the orbits of Jupiter’s moons, then test your ideas with real mission sources."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
-<link rel="stylesheet" href="library/style.css"><script defer src="library/lab.js"></script><link rel="canonical" href="https://www.voidastra.com/lab.html"><meta property="og:title" content="Space Lab · Interactive astronomy"><meta property="og:description" content="Try six hands-on astronomy experiments. Create an eclipse, send a signal to Mars, balance binary stars, spot a transit, build an orbit and explore redshift."><meta property="og:url" content="https://www.voidastra.com/lab.html"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://www.voidastra.com/lab.html","name":"Space Lab · Interactive astronomy","description":"Try six hands-on astronomy experiments. Create an eclipse, send a signal to Mars, balance binary stars, spot a transit, build an orbit and explore redshift.","inLanguage":"en-GB"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/lab.css"><script defer src="horizon/lab.js"></script></head>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/lab.js"></script><link rel="canonical" href="https://www.voidastra.com/lab.html"><meta property="og:title" content="Space Lab · Interactive astronomy"><meta property="og:description" content="Try nine interactive astronomy experiments. Explore Moon phases, polar daylight and the orbits of Jupiter’s moons, then test your ideas with real mission sources."><meta property="og:url" content="https://www.voidastra.com/lab.html"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://www.voidastra.com/lab.html","name":"Space Lab · Interactive astronomy","description":"Try nine interactive astronomy experiments. Explore Moon phases, polar daylight and the orbits of Jupiter’s moons, then test your ideas with real mission sources.","inLanguage":"en-GB"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/lab.css"><script defer src="horizon/lab.js"></script><style>body:not(.meridian-on) .meridian .vary{display:none}.meridian-on .meridian .vary{display:block}.meridian button:focus-visible{outline:2px solid #ffe394;outline-offset:2px}.meridian input{min-width:0}#lapsR{font-variant-numeric:tabular-nums}</style><script defer src="meridian/lab.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
-<nav aria-label="Experiments"><a href="#transit">Transit</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<nav aria-label="Experiments"><a href="#transit">Transit</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment">
 <div class="diagram">
@@ -128,5 +128,48 @@
 <p class="readout"><strong id="shareB">25%</strong><span>Blue star’s distance from the centre as a share of the separation</span></p>
 <details><summary>How does the balance work?</summary><p>Each star’s mass times its distance to the common centre gives the same product. If blue has three times the mass, its distance is one third of gold’s. The separation is the sum of both distances.</p><p>These are circular, face-on orbits with fixed separation. Each animation shows one turn. The clock, star sizes and colours are illustrative.</p><a href="https://spaceplace.nasa.gov/barycenter/en/">NASA · What is a barycentre? ↗</a></details>
 <a href="read-deep-kepler16.html">A world with two suns ↗</a></div></section>
+<section class="experiment extra meridian" id="phases">
+<div class="diagram"><svg viewBox="0 0 400 316" role="img" aria-label="Moon viewed with north up. Sunlight moves from right to left as the phase changes.">
+<defs><radialGradient id="moonGlow"><stop offset=".66" stop-color="#b5d6ff" stop-opacity=".19"/><stop offset="1" stop-color="#7392eb" stop-opacity="0"/></radialGradient><clipPath id="litClip"><path id="litPath" d="M200 24 A122 122 0 0 1 200 268 L200 24Z"/></clipPath></defs>
+<circle cx="200" cy="146" r="176" fill="url(#moonGlow)"/><circle cx="200" cy="146" r="122" fill="#040818"/>
+<image href="meridian/phase.webp" x="78" y="24" width="244" height="244" opacity=".14"/><image href="meridian/phase.webp" x="78" y="24" width="244" height="244" clip-path="url(#litClip)"/>
+<text id="moonName" x="200" y="303">First quarter</text></svg></div>
+<div class="desk"><small>07 &nbsp; / &nbsp; Lunar light</small><h2>Turn the Moon</h2>
+<p>Why is a quarter Moon half bright? Move from new Moon to full. Watch the boundary between night and day sweep across the dark lava plains.</p>
+<div class="vary"><label for="ageM">Cycle since new Moon <output id="ageOut" for="ageM">25%</output></label>
+<input type="range" id="ageM" min="0" max="100" value="25" step="1">
+<div class="presets"><button data-set="ageM:0">New</button><button data-set="ageM:25">First quarter</button><button data-set="ageM:50">Full</button><button data-set="ageM:75">Third quarter</button></div></div>
+<p class="readout"><strong id="litM">50% sunlit</strong><span id="dayM">About 7.4 days into the cycle</span></p>
+<details><summary>Why a quarter?</summary><p>A quarter of a cycle has passed. We see half of the Moon’s sunlit hemisphere and half of its night side. The curve comes from viewing a sunlit sphere at an angle. Only during a lunar eclipse does Earth’s shadow fall on the Moon.</p><p>This north-up model assumes a uniform 29.5-day cycle. Brightness on the night side is exaggerated to show the terrain. It leaves out eclipses and small changes in viewing angle.</p><a href="https://science.nasa.gov/moon/moon-phases/">NASA · Moon phases ↗</a></details>
+<a href="worlds.html#moon">Lunar map and credit ↗</a></div></section>
+<section class="experiment extra meridian" id="daylight">
+<div class="diagram"><svg viewBox="0 0 400 316" role="img" aria-label="A 24-hour clock around Earth. The golden arc shows the hours when the Sun is above the horizon.">
+<defs><radialGradient id="dayStar"><stop stop-color="#fff"/><stop offset=".19" stop-color="#fff1aa"/><stop offset=".5" stop-color="#ff9a3b" stop-opacity=".33"/><stop offset="1" stop-color="#ff7a15" stop-opacity="0"/></radialGradient></defs>
+<image href="horizon/globe.webp" width="174" height="174" x="113" y="71"/>
+<circle cx="200" cy="158" r="118" fill="none" stroke="#334866" stroke-width="5"/>
+<circle id="arcD" cx="200" cy="158" r="118" fill="none" stroke="#ffd892" stroke-width="5" pathLength="24" stroke-dasharray="12 24" transform="rotate(-180 200 158)"/>
+<circle cx="200" cy="40" r="32" fill="url(#dayStar)"/>
+<text x="200" y="19">Noon</text><text x="200" y="309">Midnight</text><text x="42" y="163">06</text><text x="358" y="163">18</text></svg></div>
+<div class="desk"><small>08 &nbsp; / &nbsp; Earth’s seasons</small><h2>Chase the midnight Sun</h2>
+<p>Pick June, then move north until the two ends of the gold arc meet. What happens at the same latitude in December?</p>
+<div class="vary"><label for="latD">Latitude <output id="latOut" for="latD">52° N</output></label><input type="range" id="latD" min="-89" max="89" value="52">
+<label for="seasonD">Sun over Earth <output id="seasonOut" for="seasonD">Equator</output></label><input type="range" id="seasonD" min="-23.4" max="23.4" step=".1" value="0">
+<div class="presets"><button data-set="seasonD:23.4">June</button><button data-set="seasonD:0">Equinox</button><button data-set="seasonD:-23.4">December</button><button data-set="latD:70">70° N</button></div></div>
+<p class="readout"><strong id="hoursD">12 h 00 min</strong><span id="spanD">Sunrise 06:00 · Sunset 18:00</span></p>
+<details><summary>How the clock works</summary><p>Earth’s tilt puts the overhead Sun as far as about 23.4° north or south of the equator. At each latitude the angle at which the Sun crosses the horizon sets the length of the golden arc.</p><p>The clock uses local solar time, with noon at the top. We use the Sun’s centre, a level horizon and no atmospheric bending. The Earth portrait is decorative. Use a local forecast for actual sunrise.</p><a href="https://science.nasa.gov/earth/facts/">NASA · Earth’s tilt ↗</a></details><a href="worlds.html#earth">Earth map and credit ↗</a></div></section>
+<section class="experiment extra meridian" id="resonance">
+<div class="diagram"><svg viewBox="0 0 400 316" role="img" aria-label="Looking down on Jupiter’s north pole, Io makes four circuits while Europa makes two and Ganymede makes one.">
+<g fill="none" stroke="#99b8db" stroke-opacity=".48"><circle cx="200" cy="158" r="70"/><circle cx="200" cy="158" r="106"/><circle cx="200" cy="158" r="144"/></g>
+<image href="meridian/jupiter.webp" x="151" y="109" width="98" height="98"/>
+<g id="lap0"><circle cx="270" cy="158" r="12" fill="#ffbd67"/><image href="meridian/io.webp" x="258" y="146" width="24" height="24"/></g>
+<g id="lap1"><circle cx="306" cy="158" r="11" fill="#c7f9ff"/><image href="meridian/europa.webp" x="295" y="147" width="22" height="22"/></g>
+<g id="lap2" transform="rotate(-90 200 158)"><circle cx="344" cy="158" r="16" fill="#d9bbff"/><image href="meridian/ganymede.webp" x="328" y="142" width="32" height="32"/></g>
+</svg></div>
+<div class="desk"><small>09 &nbsp; / &nbsp; Orbital resonance</small><h2>Conduct Jupiter’s moons</h2>
+<p>Take Ganymede around Jupiter once. Count how often Io, the innermost moon here, catches up with Europa. Watch where Ganymede is each time.</p>
+<div class="vary"><label for="turnR">Ganymede’s orbit <output id="turnOut" for="turnR">0%</output></label><input type="range" min="0" max="100" value="0" id="turnR">
+<div class="presets"><button data-set="turnR:0">Start</button><button data-set="turnR:25">Quarter</button><button data-set="turnR:50">Half</button><button data-set="turnR:100">One orbit</button><button id="playR">Play</button></div></div>
+<p class="readout"><strong>4 &nbsp;∶&nbsp; 2 &nbsp;∶&nbsp; 1</strong><span id="lapsR">Orbits · Io 0 · Europa 0 · Ganymede 0</span></p>
+<details><summary>Why do they meet twice?</summary><p>In the time it takes Ganymede to go around once, Io gains two whole laps on Europa. The two inner moons line up on the same side again at halfway and at the finish. At those moments, Ganymede is a quarter-turn away in this model.</p><p>These are ideal circular paths with a fixed rhythm. We’ve enlarged the moons and compressed their spacing. The positions are illustrative and cannot predict a transit.</p><a href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/">NASA · The Galilean resonance ↗</a></details><a href="worlds.html#jupiter">Jupiter and moon map credits ↗</a></div></section>
 </main>
 <footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="index.html">Home</a><a href="#main">Back up ↑</a></footer></body></html>
