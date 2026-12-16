@@ -97,3 +97,47 @@ button:disabled{opacity:.42}
  #target{font-size:5.4vw}
  .heading{top:12%}
 }
+.pilot{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;z-index:2}
+.pilot .zoom,.pilot>button{position:static;transform:none;border:1px solid var(--line);background:#060c18c9;border-radius:25px}
+.pilot>button{min-height:46px;font-size:13px;font-weight:550;padding:0 15px;gap:7px;white-space:nowrap;min-width:94px}
+.pilot svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4}
+#orbit svg{color:var(--ice)}
+#moons,#orbit[aria-pressed=true]{color:var(--gold);border-color:#ffdcaa77;background:#211b16b8}
+#orbit[aria-pressed=true] svg{color:inherit}
+#moons:hover,#orbit:hover{border-color:var(--gold)}
+#strip.local{grid-template-columns:repeat(var(--n),minmax(0,1fr));max-width:min(680px,calc(var(--n)*114px));margin-inline:auto}
+#strip.local button{font-size:clamp(11px,2.6vw,14px)}
+#strip.local button:first-child{color:#d0e6ff}
+#strip.local button[aria-current]{color:var(--gold)}
+#strip.local:before{left:calc(50% / var(--n));right:calc(50% / var(--n))}
+[data-id=europa] i{background:repeating-linear-gradient(36deg,#e9d5bb 0 4px,#a67358 5px,#c8b8a2 6px)}
+[data-id=io] i{background:radial-gradient(at 60% 28%,#713322,transparent 24%),#f7c466}
+[data-id=moon] i{background:radial-gradient(at 36% 30%,#54505a,transparent 43%),#e9e3de}
+#cockpit.local #target{font-size:clamp(36px,8vw,75px)}
+#cockpit.local #kind{font-size:clamp(12px,2.9vw,15px)}
+#cockpit.local .heading{text-shadow:0 1px 5px #000,0 0 16px #000,0 3px 24px #000}
+@media(max-width:450px){
+ .pilot{gap:7px}
+ .pilot>button{min-width:83px;padding:0 10px;font-size:12px;gap:5px}
+ .pilot svg{width:16px;height:16px}
+ #strip.local{margin-inline:-4px;max-width:none}
+}
+@media(max-width:360px),(max-height:599px) and (orientation:landscape){
+ .pilot>button{min-width:68px;padding:0 8px}
+ .pilot{gap:5px}
+ .pilot svg{display:none}
+ .pilot .zoom button{padding:0 4px}
+ #strip.local button{font-size:10px}
+}
+@media(max-height:710px){.pilot{bottom:24px}}
+@media(max-height:630px) and (orientation:portrait){#cockpit.local #target{font-size:31px}}
+@media(orientation:landscape) and (max-height:599px){
+ #cockpit.local #target{font-size:min(8vh,38px)}
+ #strip.local{grid-template-columns:repeat(min(3,var(--n)),minmax(0,1fr));margin:0 auto}
+ #strip.local button{font-size:11px}
+ .pilot{bottom:25px}
+}
+@media(min-width:780px) and (min-height:600px){
+ .pilot{left:auto;right:var(--g);transform:none}
+ #cockpit.local #target{font-size:clamp(42px,5.7vw,83px)}
+}

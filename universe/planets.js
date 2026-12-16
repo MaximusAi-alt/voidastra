@@ -20,7 +20,7 @@
  const yaw0=[-.8,-.68,-.74,-.74,-.62,-.84,-.78,-.7];
  const pitch0=[.12,.20,.03,.05,.02,.33,.09,.1];
  // Deliberately compressed radii and invented phases. These do not represent a date.
- const worlds=data.map((r,i)=>{
+ const worlds=data.slice(0,8).map((r,i)=>{
    const theta=.8-.43*i,az=theta+yaw0[i],el=pitch0[i];
    const position=forward(theta,0).map(v=>v*[105,196,304,425,636,808,1004,1222][i]);
    const n=forward(az+PI,-el),east=forward(az+PI/2,0);
@@ -29,6 +29,55 @@
    const zero=plus(a.map(v=>v*cos(tau*start[i])),b,-sin(tau*start[i]));
    return {...r,i,position,r:radius[i],az,el,pole,zero,sun:unit(position.map(v=>-v))};
  });
+ // Each moon has an art-directed approach. All coordinates are local to this
+ // illustrated camera model. The guide keeps the measured values separate.
+ const poses={
+   moon:     [.23,-.04,-.06,4.25,'#c3c0bd'],
+   phobos:   [.17, .12, .04,4.35,'#b59a84'],
+   deimos:   [.14, .87,-.30,5.35,'#d5c0a2'],
+   io:       [.19, .93, .04,4.48,'#efbc58'],
+   europa:   [.22,-.08,-.04,4.05,'#ebd7b5'],
+   ganymede: [.26, .44,-.25,5.22,'#a39985'],
+   callisto: [.24,-.56,-.24,5.78,'#948476'],
+   titan:    [.25, .47,-.03,5.18,'#ebb155'],
+   enceladus:[.17,-.12, .03,5.60,'#cef0ff'],
+   mimas:    [.16,1.05,-.28,4.70,'#c8c8c6'],
+   miranda:  [.16, .04, .09,5.20,'#c0b4a9'],
+   ariel:    [.19, .72,-.26,5.60,'#c5cfdd'],
+   triton:   [.24,-.06,-.06,4.25,'#efd6cd']
+ };
+ const planets=worlds.map(v=>v.i);
+ for(const v of worlds)v.children=[];
+ for(const m of data.slice(8)){
+   const host=worlds.find(v=>v.id===m.parent),i=worlds.length;
+   const [fraction,phase,tilt,span,tone]=poses[m.id];
+   const az=host.az+phase,el=host.el+tilt;
+   const ahead=forward(az,el),east=forward(az+PI/2,0),up=cross(ahead,east);
+   const offset=plus(plus(ahead,east,.326),up,.266);
+   const position=plus(host.position,offset,-span*host.r);
+   const pole=unit(plus(up,east,.08)),zero=ahead;
+   m.tone=tone;tint.push(tone);radius.push(host.r*fraction);
+   worlds.push({...m,i,r:radius[i],host:host.i,az,el,position,pole,zero,sun:host.sun});
+   host.children.push(i);
+ }
+ const homeOf=i=>worlds[i].host??i;
+ let local=false,orbiting=false,track=planets,selection='',framing=0;
+ let projected=[],originX=0,originY=0,tap=null,canReturn=false;
+ function views(i){
+   if(i>=8)return [i,homeOf(i)];
+   return [i];
+ }
+ function menu(){
+   const home=worlds[homeOf(active)],s=local?home.id:'solar';
+   if(s===selection)return;
+   selection=s;
+   track=local?[home.i,...home.children]:planets;
+   $('cockpit').classList.toggle('local',local);
+   $('strip').classList.toggle('local',local);
+   $('strip').style.setProperty('--n',track.length);
+   $('strip').setAttribute('aria-label',local?home.name+' and selected moons':'Planets in order from the Sun');
+   $('strip').replaceChildren(...track.map(i=>tiles[i]));
+ }
  const points=new Map(),held=new Set();
  const camera={p:[0,0,0],az:0,el:0};
  let w=0,h=0,dpr,fov,focal,skyDraw,scene,lastSky=[],request=0,last=0;
@@ -37,9 +86,9 @@
  const tiles=worlds.map((v,i)=>{
    const a=document.createElement('button');a.dataset.id=v.id;
    a.type='button';a.setAttribute('aria-label','Fly to '+v.name);a.title=v.name;
-   a.style.setProperty('--tone',tint[i]);a.style.setProperty('--size',[9,14,15,12,25,19,17,16][i]+'px');
+   a.style.setProperty('--tone',tint[i]);a.style.setProperty('--size',([9,14,15,12,25,19,17,16][i]??Math.round(10+worlds[i].r/worlds[homeOf(i)].r*33))+'px');
    a.innerHTML='<span class="icon" aria-hidden="true"><i></i></span><span>'+v.name+'</span>';
-   a.onclick=()=>depart(i);$('strip').appendChild(a);return a;
+   a.onclick=()=>depart(i);return a;
  });
  const wake=()=>{if(!request&&!document.hidden)request=requestAnimationFrame(frame)};
  scene=window.createWorlds($('worlds'),data,wake);
@@ -60,9 +109,12 @@
      skyDraw(az,el,fov);lastSky=[az,el];
    }
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-   const midX=w*.5,midY=h*.5;
+   const shift=framing*clamp(2-magnification,0,1);
+   const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*(.5+(w<h?(h<510?.135:.143):.09)*shift);
    const bodies=[];
    for(const planet of worlds){
+     if(planet.i>=8&&planet.i!==active&&planet.i!==leg?.prev)continue;
+     if((local||active>=8)&&homeOf(planet.i)!==homeOf(active))continue;
      const delta=plus(planet.position,p,-1),body=view(delta).map(v=>v/planet.r);
      if(body[2]<.025)continue;
      const r=focal/body[2];
@@ -71,6 +123,11 @@
      bodies.push({i:planet.i,x,y,r,body,sun:view(planet.sun),pole:view(planet.pole),zero:view(planet.zero),fade,orbit:planet.az-az});
    }
    bodies.sort((a,b)=>b.body[2]*radius[b.i]-a.body[2]*radius[a.i]);
+   projected=bodies;originX=midX;originY=midY;
+   const host=bodies.find(b=>b.i===homeOf(active));
+   const visible=active>=8&&mode==='orbit'&&!!host&&host.x>0&&host.x<w&&host.y>0&&host.y<h&&
+     hypot(host.x-midX,host.y-midY)>focal/distance(active)*radius[active];
+   if(visible!==canReturn){canReturn=visible;hint()}
    const sun=view(p.map(v=>-v));
    if(sun[2]>15){
      const r=Math.max(2,19*focal/sun[2]),x=midX+sun[0]*focal/sun[2],y=midY-sun[1]*focal/sun[2];
@@ -97,8 +154,8 @@
        g.beginPath();g.moveTo(midX+u,midY+v);g.lineTo(midX+u*(1-tail),midY+v*(1-tail));g.stroke();
      }
    }
-   g.globalAlpha=1;scene.draw(bodies,w,h,dpr,focal);
-   const state=scene.loaded(active)?'ready':scene.failed(active)?'unavailable':'loading';
+   g.globalAlpha=1;scene.draw(bodies,w,h,dpr,focal,midX,midY);
+   const state=views(active).every(i=>scene.loaded(i))?'ready':views(active).some(i=>scene.failed(i))?'unavailable':'loading';
    if(space.dataset.surface!==state){space.dataset.surface=state;hint()}
  }
  function size(){
@@ -112,20 +169,47 @@
  }
  function distance(i){
    const width=Math.min(w,h*(w<h?.73:.94));
-   const frac=i===5?.199:i===6?(w<h?.168:.193):(w<h&&h<540?.305:.334);
+   const frac=i>=8?(w<h?(h<510?.216:.238):.218):i===5?.199:i===6?(w<h?.168:.193):(w<h&&h<540?.305:.334);
    return radius[i]*hypot(1,focal/(width*frac*magnification));
  }
  function place(){
    camera.p=plus(worlds[active].position,forward(camera.az,camera.el),-distance(active));
  }
  function hint(){
-   $('hint').textContent=scene.failed(active)?'Surface unavailable · Guide still works':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
+   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Surface unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
+ }
+ function displayOrbit(){
+   $('orbit').setAttribute('aria-pressed',String(orbiting));
+   $('orbit').lastElementChild.textContent=motion.matches?'Turn':orbiting?'Stop':'Orbit';
+   $('orbit').setAttribute('aria-label',(motion.matches?'Turn around ':orbiting?'Stop orbiting ':'Orbit ')+worlds[active].name);
+ }
+ function circle(){
+   if(mode!=='orbit')reset();
+   if(motion.matches){rotate(PI/6,0);return}
+   orbiting=!orbiting;last=0;update();
+ }
+ function chooseSystem(){
+   const parent=homeOf(active),host=worlds[parent];
+   if(!host.children.length)return;
+   if(local){
+     local=false;
+     depart(parent);
+   }else{
+     local=true;
+     const favorite=host.children.find(i=>['europa','enceladus'].includes(worlds[i].id));
+     depart(favorite??host.children[0]);
+   }
  }
  function update(){
-   const v=worlds[active],moving=mode==='fly'||mode==='hold';
-   $('target').textContent=v.name;$('kind').textContent=v.kind+' · '+v.au+' AU from the Sun';
-   $('status').textContent=(mode==='cruise'||mode==='drift'?'Free flight':remaining?'Solar tour':'Solar System')+'  /  0'+(active+1);
-   $('startLabel').textContent=mode==='pause'?'Resume':moving?'Pause':motion.matches?'Next planet':'Tour all eight';
+   menu();displayOrbit();
+   const v=worlds[active],home=worlds[homeOf(active)],moving=mode==='fly'||mode==='hold',moon=active>=8;
+   $('target').textContent=v.name;
+   $('kind').textContent=moon?v.feature:v.kind+' · '+v.au+' AU from the Sun';
+   $('status').textContent=(mode==='cruise'||mode==='drift'?'Free flight':local?(moon?'Moon of '+home.name:home.name+' system'):remaining?'Solar tour':'Solar System')+(local?'':'  /  '+String(active+1).padStart(2,'0'));
+   $('moons').hidden=!home.children.length;
+   $('moons').lastElementChild.textContent=local?'Planets':'Moons';
+   $('moons').setAttribute('aria-label',local?'Return to '+home.name+' and the planet list':'Explore moons of '+home.name);
+   $('startLabel').textContent=mode==='pause'?'Resume':moving?'Pause':motion.matches?(local?'Next stop':'Next planet'):local?'Moon tour':'Tour all eight';
    $('play').textContent=moving?'Ⅱ':'▶';
    $('cruise').lastElementChild.textContent=mode==='cruise'?'Stop':motion.matches?'Step':'Cruise';
    $('cruise').setAttribute('aria-pressed',mode==='cruise');
@@ -137,13 +221,14 @@
    hint();wake();
  }
  function setTarget(i){
-   active=i;magnification=1;
+   active=i;magnification=1;orbiting=false;
+   space.dataset.surface='loading';
    if(location.hash!=='#'+worlds[i].id)history.replaceState(history.state,'','#'+worlds[i].id);
  }
  function reset(i=active){
    setTarget(i);mode='orbit';leg=null;remaining=0;dwell=0;
-   camera.az=worlds[i].az;camera.el=worlds[i].el;
-   scene.keep([i]);place();update();
+   camera.az=worlds[i].az;camera.el=worlds[i].el;framing=i>=8?1:0;
+   scene.keep(views(i));place();update();
  }
  function depart(i,count=0){
    if(motion.matches){reset(i);$('announce').textContent='Viewing '+data[i].name;return}
@@ -151,36 +236,50 @@
    if(i===prev&&mode==='orbit'&&!count){reset(i);return}
    const v=worlds[i],travel=hypot(...plus(v.position,camera.p,-1));
    remaining=count;mode='fly';dwell=0;
-   scene.keep([...new Set([prev,i])]);
-   leg={from:camera.p.slice(),az:camera.az,el:camera.el,duration:clamp(2.35+travel/235,3.1,5.4),elapsed:0,lift:clamp(.14*travel,26,148)};
+   scene.keep([...new Set([...views(prev),...views(i)])]);
+   const nearby=homeOf(prev)===homeOf(i);
+   leg={from:camera.p.slice(),az:camera.az,el:camera.el,framing,prev,nearby,
+     duration:nearby?3.25:clamp(2.35+travel/235,3.1,5.4),elapsed:0,lift:clamp(.14*travel,26,148)};
    $('progress').firstElementChild.style.transform='scaleX(0)';
    update();$('announce').textContent='Flying to '+v.name;
+ }
+ function nextStop(){
+   return track[(track.indexOf(active)+1)%track.length];
  }
  function advanceLeg(dt){
    leg.elapsed+=dt;
    const v=worlds[active],t=clamp(leg.elapsed/leg.duration,0,1),s=smooth(t);
-   const theta=v.az+.83*(1-s),el=v.el+.19*sin(t*PI);
+   framing=leg.framing*(1-s)+(active>=8?s:0);
+   const theta=v.az+(leg.nearby?.38:.83)*(1-s),el=v.el+.19*sin(t*PI);
    const to=plus(v.position,forward(theta,el),-distance(active));
    camera.p=leg.from.map((x,j)=>x+(to[j]-x)*s);
-   camera.p[1]+=leg.lift*sin(PI*s);
-   const [az,pitch]=angles(plus(v.position,camera.p,-1)),q=smooth(Math.min(1,t*3.25));
+   if(leg.nearby){
+     // Bend the route out around the planet. Keep the destination in view
+     // during the approach instead of snapping immediately to the new heading.
+     const host=worlds[homeOf(active)],arc=sin(PI*s);
+     const offset=plus(camera.p,host.position,-1);
+     const span=Math.max(hypot(...offset),host.r*(host.i===5||host.i===6?2.65:1.22));
+     camera.p=plus(host.position,unit(offset),span+arc*host.r*.86);
+     camera.p[1]+=arc*host.r*.46;
+   }else camera.p[1]+=leg.lift*sin(t*PI);
+   const [az,pitch]=angles(plus(v.position,camera.p,-1)),q=smooth(Math.min(1,t*(leg.nearby?1.68:3.25)));
    camera.az=leg.az+atan2(sin(az-leg.az),cos(az-leg.az))*q;camera.el=leg.el+(pitch-leg.el)*q;
    $('progress').firstElementChild.style.transform='scaleX('+t+')';
    if(t<1)return;
    camera.az=v.az;camera.el=v.el;place();leg=null;
    mode=remaining>1?'hold':'orbit';dwell=2.85;
    if(mode==='orbit')remaining=0;
-   scene.keep(mode==='hold'?[active,active+1]:[active]);
+   scene.keep([...new Set([...views(active),...(mode==='hold'?views(nextStop()):[])])]);
    $('announce').textContent='Arrived at '+v.name;update();
  }
  function fly(){
    if(mode==='fly'||mode==='hold'){brake();return}
    if(mode==='pause'){mode=paused;last=0;update();return}
-   if(motion.matches){reset((active+1)%8);return}
-   depart(0,8);scene.prepareTour();
+   if(motion.matches){reset(nextStop());return}
+   depart(track[0],track.length);scene.prepareTour(track);
  }
  function brake(){
-   points.clear();held.clear();
+   points.clear();held.clear();orbiting=false;tap=null;
    if(mode==='fly'||mode==='hold'){paused=mode;mode='pause'}
    else if(mode==='cruise')mode='drift';
    update();
@@ -196,6 +295,7 @@
    place();update();
  }
  function rotate(dx,dy){
+   if(orbiting){orbiting=false;update()}
    if(mode!=='orbit'&&mode!=='cruise'&&mode!=='drift'){takeOver();update()}
    camera.az+=dx;camera.el=clamp(camera.el+dy,-1.45,1.45);
    if(mode==='orbit')place();
@@ -210,12 +310,15 @@
    const p=plus(camera.p,forward(camera.az,camera.el),step);
    // A grazing path cannot enter a solid world. The pilot can always turn away.
    for(const v of worlds){
+     if(v.i>=8&&v.i!==active)continue;
+     if(local&&homeOf(v.i)!==homeOf(active))continue;
      const offset=plus(p,v.position,-1),min=v.r*1.35;
      if(hypot(...offset)<min){camera.p=plus(v.position,unit(offset),min);mode='drift';update();$('hint').textContent='Closest approach · Turn to fly past';return false}
    }
    camera.p=p;
  }
  function cruise(){
+   orbiting=false;
    if(mode==='cruise'){brake();return}
    // Leave an orbit on a grazing course so the pilot has a clear path past the limb.
    if(mode==='orbit'){
@@ -223,8 +326,15 @@
      camera.az+=Math.asin(clamp(radius[active]*1.85/d,0,.91));
    }
    takeOver();mode=motion.matches?'drift':'cruise';
-   if(motion.matches)steer(speed*7);
+   if(motion.matches)steer(speed*cruiseRate()/4);
    update();
+ }
+ function cruiseRate(){
+   // Small moons pass the camera far faster than planets at a fixed speed.
+   // Ease the pilot away from the limb, then accelerate into open space.
+   if(!local)return 28;
+   const target=worlds[active];
+   return Math.min(28,Math.max(target.r*.86,hypot(...plus(camera.p,target.position,-1))*.21));
  }
  function frame(now){
    request=0;
@@ -232,28 +342,59 @@
    const prev=camera.p;
    if(mode==='hold'){
      dwell-=dt;
-     if(dwell<=0)depart(active+1,remaining-1);
+     if(dwell<=0)depart(nextStop(),remaining-1);
+   }
+   if(orbiting){
+     camera.az+=dt*.25*speed;
+     place();
    }
    if(mode==='fly')advanceLeg(dt*Math.sqrt(speed));
-   if(mode==='cruise')steer(dt*28*speed);
+   if(mode==='cruise')steer(dt*cruiseRate()*speed);
    if(held.size)rotate(dt*(held.has('ArrowRight')-held.has('ArrowLeft')),dt*(held.has('ArrowUp')-held.has('ArrowDown')));
    draw(mode==='orbit'?0:hypot(...plus(prev,camera.p,-1)));
-   if(mode==='fly'||mode==='hold'||mode==='cruise'||held.size)wake();else last=0;
+   if(orbiting||mode==='fly'||mode==='hold'||mode==='cruise'||held.size)wake();else last=0;
  }
  function separation(){const [a,b]=points.values();return Math.max(1,hypot(a.x-b.x,a.y-b.y))}
+ // Trace a tap through the same off-centre lens as the renderer. Resolve the
+ // nearest visible disc first so a foreground moon never activates its planet.
+ function hitsParent(e){
+   if(!local||active<8||mode!=='orbit')return false;
+   const box=space.getBoundingClientRect(),x=e.clientX-box.left,y=e.clientY-box.top;
+   const ray=unit([x-originX,originY-y,focal]);
+   let nearest=Infinity,hit=-1;
+   for(const b of projected){
+     if(b.fade<=0)continue;
+     const d=dot(ray,b.body),miss=plus(b.body,ray,-d);
+     const stretch=b.i===9?1.32:b.i===10?1.22:1;
+     const edge=dot(miss,miss)+(stretch*stretch-1)*dot(miss,b.pole)**2;
+     const inDisc=scene.mode==='canvas'?hypot(x-b.x,(y-b.y)*stretch)<=b.r:edge<=1&&d>0;
+     const depth=(d-Math.sqrt(Math.max(0,1-edge)))*radius[b.i];
+     if(inDisc&&depth<nearest){nearest=depth;hit=b.i}
+   }
+   return hit===homeOf(active);
+ }
  space.onpointerdown=e=>{
    if(e.button||e.target.closest('button')||points.size>1)return;
+   tap=points.size===0&&hitsParent(e)?e:null;
    space.setPointerCapture(e.pointerId);points.set(e.pointerId,e);
  };
  space.onpointermove=e=>{
    const p=points.get(e.pointerId);if(!p)return;
+   if(tap&&hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<7)return;
+   tap=null;
    const d=points.size===2?separation():0;
    points.set(e.pointerId,e);
    if(d)zoom(separation()/d);
    else rotate((p.clientX-e.clientX)*2.9/Math.min(w,h),(e.clientY-p.clientY)*2.4/Math.min(w,h));
  };
- space.onpointerup=space.onlostpointercapture=space.onpointercancel=e=>points.delete(e.pointerId);
+ space.onpointerup=e=>{
+   const go=tap&&tap.pointerId===e.pointerId&&hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<7&&hitsParent(e);
+   tap=null;points.delete(e.pointerId);
+   if(go)chooseSystem();
+ };
+ space.onlostpointercapture=space.onpointercancel=e=>{tap=null;points.delete(e.pointerId)};
  space.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-120,120)*.003))}},{passive:false});
+ $('orbit').onclick=circle;$('moons').onclick=chooseSystem;
  $('center').onclick=()=>reset();$('tour').onclick=fly;$('cruise').onclick=cruise;
  $('speed').onclick=()=>{speed=speed===1?3:speed===3?6:1;update()};
  $('plus').onclick=()=>zoom(1.3);$('minus').onclick=()=>zoom(1/1.3);
@@ -261,11 +402,20 @@
    brake();const el=$(id);
    if(id==='record'){
      const v=worlds[active];
-     $('title').textContent=v.name;$('class').textContent=v.kind+' · 0'+(active+1)+' / 08';
-     for(const k of ['feature','caption','year'])$(k).textContent=v[k];
-     $('radius').textContent=v.radius.toLocaleString('en-GB')+' km';$('au').textContent=v.au+' AU';
+     const moon=active>=8,host=worlds[homeOf(active)];
+     $('title').textContent=v.name;$('class').textContent=moon?'Moon of '+host.name:v.kind+' · 0'+(active+1)+' / 08';
+     for(const k of ['feature','caption'])$(k).textContent=v[k];
+     const days=moon?parseFloat(v.period):0;
+     $('year').textContent=moon?(days<1?(days*24).toFixed(1)+' hours':Number(days.toPrecision(2))+' Earth days'):v.year;
+     $('radius').textContent=v.radius.toLocaleString('en-GB')+' km';
+     $('reference').textContent=moon?'Orbits':'Mean distance from Sun';
+     $('duration').textContent=moon?'One orbit, approx.':'One orbit';
+     $('au').textContent=moon?host.name:v.au+' AU';
+     $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
      $('source').href=v.source;$('radii').href=v.secondary;
-     $('film').href='solar.html#'+(active===0?'sun':v.id);
+     $('radii').textContent=moon?'JPL sizes ↗':'NASA sizes ↗';$('periodLink').hidden=!moon;
+     $('film').hidden=$('filmCredit').hidden=moon;
+     if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);
    }
    if(!history.state?.orbitPanel)history.pushState({orbitPanel:id},'');
    el.showModal();el.scrollTop=0;el.querySelector('.close').focus({preventScroll:true});
@@ -279,7 +429,8 @@
    if(history.state?.orbitPanel)panel(history.state.orbitPanel);
    else document.querySelector('dialog[open]')?.close();
  });
- addEventListener('hashchange',()=>reset(hashIndex()<0?5:hashIndex()));
+ function restore(){const i=hashIndex();local=i>=8;reset(i<0?5:i)}
+ addEventListener('hashchange',restore);
  addEventListener('keydown',e=>{
    if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
    if(e.key.startsWith('Arrow')){
@@ -297,7 +448,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(request);request=0;last=0;brake()}else wake()});
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
  $('cockpit').hidden=false;$('fallback').hidden=true;$('how').hidden=false;
- size();reset(hashIndex()<0?5:hashIndex());
+ size();restore();
  if(window.ResizeObserver)new ResizeObserver(size).observe(space);else addEventListener('resize',size);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    try{skyDraw=window.makeSky(sky);lastSky=[];wake()}catch{sky.hidden=true}
