@@ -2,37 +2,55 @@
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const param=k=>new URLSearchParams(location.search).get(k)||'';
 if($('#q')){
- const q=$('#q'),data=JSON.parse($('#index').textContent);
- const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/₂/g,'2').replace(/\bco2\b/g,'carbon dioxide').replace(/\bh2o\b/g,'water').replace(/\bjwst\b/g,'webb').replace(/\bsgr a/g,'sagittarius a').replace(/\b(holes|oceans|stars|planets|moons|asteroids|pulsars|volcanoes|exoplanets)\b/g,w=>w==='volcanoes'?'volcano':w.slice(0,-1)).replace(/[-‑–—]/g,' ').trim();
- const rows=all('.row').map(el=>{
+ const q=$('#q'),data=JSON.parse($('#index').textContent),results=$('#results');
+ const normal=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/₂/g,'2').replace(/\bco2\b/g,'carbon dioxide').replace(/\bh2o\b/g,'water').replace(/\bjwst\b/g,'webb').replace(/\bsgr a/g,'sagittarius a').replace(/\b(holes|oceans|stars|planets|moons|asteroids|pulsars|volcanoes|exoplanets|galaxies|comets|telescopes|orbits)\b/g,w=>w==='volcanoes'?'volcano':w==='galaxies'?'galaxy':w.slice(0,-1)).replace(/[^a-z0-9]+/g,' ').trim();
+ const rows=all('.chapter .row').map(el=>{
    const id=el.getAttribute('href').slice(5,-5);
-   return [el,normal(el.textContent+' '+el.closest('.chapter').querySelector('h3').textContent+' '+data[id])];
+   const name=normal(el.querySelector('small').textContent),title=normal(el.querySelector('span').textContent);
+   return {el,name,title,body:normal(data[id])};
  });
  function filter(){
-  const words=normal(q.value).split(/\s+/).filter(Boolean);
-  let n=0;
-  for(const [el,text] of rows){
-   el.hidden=!words.every(w=>text.includes(w));
-   if(!el.hidden){n++;el.href=el.pathname.split('/').pop()+(words.length?'?q='+encodeURIComponent(q.value):'')}
-  }
-  all('.chapter').forEach((c,j)=>{
-   c.hidden=!c.querySelector('.row:not([hidden])');
-   all('#filters a')[j].hidden=c.hidden;
-  });
-  $('#paths').hidden=!!words.length;
-  $('#filters button').hidden=!words.length;
-  $('#empty').hidden=!!n;
-  $('#count').textContent=words.length?n+' question'+(n===1?'':'s'):'All questions';
+   const query=normal(q.value),terms=query.split(/ +/).filter(Boolean),active=!!q.value.trim();
+   const matches=[];
+   if(active&&terms.length)for(const row of rows){
+    const {name,title,body}=row;
+    let rank=name===query?200:name.startsWith(query)?80:title.includes(query)?35:0;
+    let valid=true;
+    for(const term of terms){
+      const has=t=>(' '+t).includes(' '+term);
+      if(has(name))rank+=12;
+      else if(has(title))rank+=6;
+      else if(has(body))rank+=1;
+      else{valid=false;break}
+    }
+    if(valid)matches.push({row,rank});
+   }
+   matches.sort((a,b)=>b.rank-a.rank);
+   const elements=matches.map(({row})=>{
+     const item=row.el.cloneNode(true);
+     item.href=item.getAttribute('href')+'?q='+encodeURIComponent(q.value);
+     return item;
+   });
+   results.replaceChildren(...elements);results.hidden=!active;
+   $('#shelves').hidden=$('#picks').hidden=active;
+   $('#filters button').hidden=!active;
+   $('#empty').hidden=!active||!!matches.length;
+   $('#count').textContent=active?matches.length+' question'+(matches.length===1?'':'s'):'Browse the Library';
+ }
+ function reveal(){
+  const target=document.getElementById(location.hash.slice(1));
+  if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
  }
  function update(){
-   history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''));filter();
+  try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{}
+  filter();
  }
- function restore(){q.value=param('q').slice(0,100);filter()}
+ function restore(){q.value=param('q').slice(0,100);filter();reveal()}
  $('form').hidden=false;
  q.addEventListener('input',update);
  $('form').onsubmit=e=>{e.preventDefault();update();$('#count').focus();$('#count').scrollIntoView()};
  $('#filters button').onclick=()=>{q.value='';update();q.focus()};
- window.addEventListener('pageshow',restore);restore();
+ window.addEventListener('pageshow',restore);window.addEventListener('hashchange',reveal);restore();
 }else{
  const disc=$('.disc');
  if(disc&&window.renderDisc)window.renderDisc(disc,JSON.parse(disc.dataset.world));

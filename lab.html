@@ -1,0 +1,64 @@
+<!doctype html><html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Space Lab · Interactive astronomy · VOID</title><meta name="description" content="Move an exoplanet across a star, change the length of a year or stretch a spectrum in three interactive astronomy experiments."><meta name="theme-color" content="#06080e">
+<link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/lab.js"></script><link rel="canonical" href="https://www.voidastra.com/lab.html"><meta property="og:title" content="Space Lab · Interactive astronomy"><meta property="og:description" content="Move an exoplanet across a star, change the length of a year or stretch a spectrum in three interactive astronomy experiments."><meta property="og:url" content="https://www.voidastra.com/lab.html"><meta property="og:type" content="website"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","url":"https://www.voidastra.com/lab.html","name":"Space Lab · Interactive astronomy","description":"Move an exoplanet across a star, change the length of a year or stretch a spectrum in three interactive astronomy experiments.","inLanguage":"en-GB"}</script><link rel="stylesheet" href="library/expanse.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a href="index.html" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
+<div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
+<nav aria-label="Experiments"><a href="#transit">Transit</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
+<section id="transit" class="experiment">
+<div class="diagram">
+<svg class="starfield" viewBox="0 0 400 360" role="img" aria-label="Model of a planet crossing its star with a graph of the fraction of starlight reaching us.">
+<defs>
+<radialGradient id="halo"><stop stop-color="#fff7a2"/><stop offset=".43" stop-color="#ff9046"/><stop offset=".5" stop-color="#f8661f" stop-opacity=".55"/><stop offset=".73" stop-color="#c43c21" stop-opacity=".14"/><stop offset="1" stop-color="#d24500" stop-opacity="0"/></radialGradient>
+<radialGradient id="fire"><stop stop-color="#ffffcc"/><stop offset=".78" stop-color="#ffce70"/><stop offset=".97" stop-color="#fa8028"/><stop offset="1" stop-color="#fff1ab"/></radialGradient>
+<pattern id="surface" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" filter="url(#texture)"/></pattern>
+<filter id="texture"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="4" seed="27"/></filter>
+</defs>
+<circle cx="200" cy="137" r="207" fill="url(#halo)"/><circle cx="200" cy="137" r="98" fill="url(#fire)"/>
+<circle cx="200" cy="137" r="97" fill="url(#surface)" opacity=".43" style="mix-blend-mode:multiply"/>
+<path d="M24 137H376" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 6"/>
+<circle id="silhouette" cx="200" cy="137" r="19.6" fill="#070912" stroke="#ffdb9c" stroke-width=".6"/>
+<g fill="#d6dfef" font-size="12"><text x="24" y="270">Starlight</text><text x="376" y="270" text-anchor="end">Time →</text></g>
+<path d="M24 280H376 M24 340H376" stroke="#fff3" stroke-dasharray="3 4"/>
+<path id="curve" d="M24 280H74Q94 280 113 295H287Q306 280 326 280H376" stroke="#ffcc85" stroke-width="2" fill="none"/>
+<circle cx="200" cy="295" r="4.5" id="dot" fill="#ffedcc"/>
+</svg>
+</div>
+<div class="desk"><small>01 &nbsp; / &nbsp; Exoplanets</small><h2>Catch a planet in silhouette</h2><p>Slide a planet across its star. The tiny dip in starlight is how astronomers can spot a world too faint to see directly.</p>
+<div class="vary"><label for="size">Planet radius <output id="sizeValue">20% of star radius</output></label><input type="range" id="size" min="1" max="40" value="20">
+<label for="cross">Position <output id="place">Mid-transit</output></label><input type="range" id="cross" min="-160" max="160" value="0"></div>
+<p class="readout"><strong id="dim">4%</strong> of starlight blocked</p>
+<details><summary>Why the dip changes</summary><p>At the centre, a planet with one fifth the star’s radius covers one twenty-fifth of its apparent area. Double that radius and the deepest dip grows fourfold. At the edge, only the overlapping part counts. The graph uses a fixed vertical scale from 100% to 84% of the usual light.</p><p>This model assumes a uniformly bright star and a straight central crossing at constant speed. The surface texture is decorative. Real stars usually look dimmer towards the edge.</p><a href="https://science.nasa.gov/resource/transit-method-different-planet-sizes/">NASA · Planet sizes and transits ↗</a></details>
+<a href="read-wasp.html">How a transit reveals an atmosphere ↗</a></div></section>
+<section id="orbit" class="experiment">
+<div class="diagram"><svg class="starfield" viewBox="0 0 400 380" role="img" aria-label="Two circular paths about a Sun-mass star. The blue marker follows a reference orbit at one astronomical unit.">
+<circle cx="200" cy="190" r="61" fill="url(#halo)"/><circle cx="200" cy="190" r="11" fill="url(#fire)"/>
+<circle id="reference" cx="200" cy="190" r="81" fill="none" stroke="#82cafa" stroke-dasharray="3 5"/>
+<circle id="custom" cx="200" cy="190" r="162" fill="none" stroke="#f3cb91"/>
+<circle id="blue" cx="281" cy="190" r="5" fill="#8edfff"/><circle id="gold" cx="102" cy="61" r="7" fill="#ffce82"/>
+</svg></div>
+<div class="desk"><small>02 &nbsp; / &nbsp; Orbital motion</small><h2>Build a longer year</h2><p>The blue world travels one astronomical unit from its star, about the average Earth–Sun distance. Move the gold orbit outwards and watch how quickly the two fall out of step.</p>
+<div class="vary"><label for="distance">Gold orbit <output id="au">2 AU</output></label><input type="range" id="distance" min="0.25" max="4" step=".05" value="2">
+<label for="epoch">Time since alignment <output id="epochText">1 year</output></label><input type="range" id="epoch" min="0" max="4" step=".01" value="1">
+<button class="pill" id="animate">Run orbits ▷</button></div>
+<p class="readout"><strong id="period">2.83</strong> <span id="years">Earth years</span> per orbit</p>
+<details><summary>Kepler’s third law</summary><p>For a tiny planet orbiting a star with the Sun’s mass, square the period in years and you get the cube of the orbital radius in AU for a circular path. At 4 AU one orbit takes 8 years. At 0.25 AU it takes one eighth of a year.</p><p>Both start to the right of the star. The view fits the larger orbit. Marker sizes are exaggerated. Two identical orbits place the markers on top of each other. This is an ideal system with no interactions between planets.</p><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/">NASA · Orbits and Kepler’s laws ↗</a></details>
+<a href="compare.html">Compare the sizes of real worlds ↗</a></div></section>
+<section id="spectrum" class="experiment">
+<div class="diagram"><svg class="starfield" viewBox="0 0 400 322" role="img" aria-label="A pattern of three emission lines, shown before and after the wavelengths stretch.">
+<defs><linearGradient id="bands"><stop stop-color="#6862f6"/><stop offset=".12" stop-color="#5fdcf7"/><stop offset=".31" stop-color="#80e993"/><stop offset=".5" stop-color="#ffcd53"/><stop offset=".74" stop-color="#dc5451"/><stop offset="1" stop-color="#8c457a"/></linearGradient></defs>
+<g fill="#d4ddef" font-size="13"><text x="27" y="58">At emission</text><text x="27" y="191">At detection</text><text x="27" y="283">400 nm</text><text x="373" y="283" text-anchor="end">2,100 nm</text></g>
+<path d="M27 100H373M27 232H373" stroke="#191a34" stroke-width="58"/>
+<path d="M27 100H88M27 232H88" stroke="url(#bands)" opacity=".55" stroke-width="58"/>
+<g stroke="#fdfcff" stroke-width="3"><path d="M37.18 71v58M47.35 71v58M77.88 71v58"/><path id="received" d="M128.76 203v58M149.12 203v58M210.18 203v58"/></g>
+<path id="rays" d="M37.18 129L128.76 203M47.35 129L149.12 203M77.88 129L210.18 203" stroke="#ffd9a6" stroke-dasharray="2 4"/>
+</svg></div>
+<div class="desk"><small>03 &nbsp; / &nbsp; Cosmology</small><h2>Stretch the light</h2><p>Three lines make a pattern we can recognise, even as the expanding Universe stretches every wavelength. Follow the middle line from visible light into the infrared.</p>
+<div class="vary"><label for="shift">Redshift <output id="z">z = 1.0</output></label><input type="range" id="shift" min="0" max="2.2" step=".1" value="1"></div>
+<p class="readout">500 nm becomes <strong id="observed">1,000 nm</strong></p>
+<details><summary>How to read the spectrum</summary><p>The lines here are invented examples at 450, 500 and 650 nanometres. The coloured region marks roughly 400–700 nm. White lines mark positions even where the radiation is invisible to us.</p><p>Multiply each emitted wavelength by 1 + z. At z = 1 the wavelengths double. Turning cosmological redshift into a distance requires a model of the Universe’s expansion.</p><a href="https://science.nasa.gov/asset/webb/what-is-cosmological-redshift/">NASA · Cosmological redshift ↗</a></details>
+<a href="read-cosmos.html">Look back through COSMOS-Web ↗</a></div></section>
+</main>
+<footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="index.html">Home</a><a href="#main">Back up ↑</a></footer></body></html>
