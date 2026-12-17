@@ -15,7 +15,18 @@ a.beacon-story:hover strong{text-decoration:underline;text-decoration-thickness:
 #picks a.beacon-story,.labtop a.beacon-story{border-radius:12px;margin:16px 0}
 main>a.beacon-story{padding-inline:var(--space,5vw)}
 @media(max-width:640px){a.beacon-story{padding:22px 16px;gap:6px}a.beacon-story img{width:82%;right:-16%;object-position:40% 40%}a.beacon-story:before{background:linear-gradient(90deg,#080e1c 32%,#080e1ca8 66%,#080e1c15)}a.beacon-story small{font-size:.65rem;letter-spacing:.12em}a.beacon-story strong{max-width:12ch;font-size:1.87rem}a.beacon-story em{display:block;font-size:.91rem;max-width:21ch}}
-</style><link rel="stylesheet" href="corona/lab.css"><script defer src="corona/lab.js"></script><link rel="stylesheet" href="solstice/lab.css"></head>
+</style><link rel="stylesheet" href="corona/lab.css"><script defer src="corona/lab.js"></script><link rel="stylesheet" href="solstice/lab.css">
+<style>
+body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align-items:center; justify-content:center; }
+.sky-challenge { margin-block: 0 1rem; padding: 0 0.8rem; border-inline-start: 2px solid #7d9fbf; background: #141e2e; }
+.sky-challenge > summary { display: list-item; align-content: center; min-height: 44px; color: #d9e9fb; cursor: pointer; }
+.sky-challenge summary:focus-visible, .sky-challenge button:focus-visible { outline: 2px solid #ffe394; outline-offset: 2px; }
+.sky-challenge[open] { padding-bottom: 0.8rem; }
+.sky-challenge p { margin: 0 0 0.25rem; }
+.sky-challenge button { min-height: 44px; margin-block: 0.15rem; padding-inline: 0.75rem; border: 1px solid #7d9fbf; border-radius: 0.35rem; background: #101724; color: #d9e9fb; font: inherit; cursor: pointer; }
+.sky-challenge .sky-challenge-result[data-met] { margin-top: 0.6rem; color: #c3ebc9; }
+</style>
+<script defer src="polaris/challenge.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -114,6 +125,14 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 </svg></div>
 <div class="desk"><small>04 &nbsp; / &nbsp; Shadow geometry</small><h2>Turn a ring into darkness</h2>
 <p>Start with the Moon centred on the Sun. Make it appear a little larger until the last sliver of sunlight vanishes. Now nudge it sideways.</p>
+
+<details class="sky-challenge" data-puzzle="eclipse" data-controls="ratioE offsetE" data-reading="kindE" hidden>
+  <summary>Try it · Break totality</summary>
+  <p>Start from Totality and increase Centre separation until sunlight reappears while the discs still overlap.</p>
+  <button type="button" aria-expanded="false" aria-controls="sky-hint-eclipse">Show hint</button>
+  <p id="sky-hint-eclipse" hidden>Keep the Moon’s apparent diameter at 103%. Try a small sideways move.</p>
+  <p class="sky-challenge-result" role="status" data-success="The eclipse is partial. The Moon still overlaps the Sun, and part of the bright disc is exposed."></p>
+</details>
 <div class="vary">
 <label for="ratioE">Moon’s apparent diameter <output id="rE" for="ratioE">94%</output></label><input id="ratioE" type="range" min="90" max="110" step="1" value="94">
 <label for="offsetE">Centre separation <output id="dE" for="offsetE">0 solar radii</output></label><input id="offsetE" type="range" min="0" max="215" step="1" value="0">
@@ -189,6 +208,14 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <text x="200" y="19">Noon</text><text x="200" y="309">Midnight</text><text x="42" y="163">06</text><text x="358" y="163">18</text></svg></div>
 <div class="desk"><small>08 &nbsp; / &nbsp; Earth’s seasons</small><h2>Chase the midnight Sun</h2>
 <p>Pick June, then move north until the two ends of the gold arc meet. What happens at the same latitude in December?</p>
+
+<details class="sky-challenge" data-puzzle="daylight" data-controls="latD seasonD" data-reading="spanD" hidden>
+  <summary>Try it · Reverse the season</summary>
+  <p>At 70° N, use December to find a day without sunrise.</p>
+  <button type="button" aria-expanded="false" aria-controls="sky-hint-daylight">Show hint</button>
+  <p id="sky-hint-daylight" hidden>Use the 70° N preset to set your latitude. December moves the overhead Sun south.</p>
+  <p class="sky-challenge-result" role="status" data-success="At 70° N in December, the model Sun stays below the horizon all day."></p>
+</details>
 <div class="vary"><label for="latD">Latitude <output id="latOut" for="latD">52° N</output></label><input type="range" id="latD" min="-89" max="89" value="52">
 <label for="seasonD">Sun over Earth <output id="seasonOut" for="seasonD">Equator</output></label><input type="range" id="seasonD" min="-23.4" max="23.4" step=".1" value="0">
 <div class="presets"><button data-set="seasonD:23.4">June</button><button data-set="seasonD:0">Equinox</button><button data-set="seasonD:-23.4">December</button><button data-set="latD:70">70° N</button></div></div>
@@ -279,6 +306,14 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <text class="gold" x="210" y="295" id="fScale">Light received · Same detector</text>
 </svg></div>
 <div class="desk"><small>12 &nbsp; / &nbsp; Inverse-square law</small><h2>Match the light</h2><p>Set the test star at <b>four times the distance</b>. How much light must it give off to match the first star?</p>
+
+<details class="sky-challenge" data-puzzle="brightness" data-controls="fDist fPower" data-reading="fResult" hidden>
+  <summary>Try it · Halve the distance</summary>
+  <p>With Light output at 16×, move the test star from 4× to half that distance. What does the detector receive?</p>
+  <button type="button" aria-expanded="false" aria-controls="sky-hint-brightness">Show hint</button>
+  <p id="sky-hint-brightness" hidden>Leave Light output at 16×. Move Distance to 2×.</p>
+  <p class="sky-challenge-result" role="status" data-success="Halving the distance gives the detector four times as much light as it received at 4×."></p>
+</details>
 <div class="vary">
 <label for="fDist">Distance <output id="fDistOut" for="fDist">2×</output></label><input type="range" id="fDist" min="1" max="5" value="2" step=".25">
 <label for="fPower">Light output <output id="fPowerOut" for="fPower">1×</output></label><input type="range" id="fPower" min="1" max="25" value="1" step="1">

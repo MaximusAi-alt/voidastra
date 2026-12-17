@@ -72,6 +72,18 @@ function rankMatches(query,rows){
   r.rank=bonus+scores.reduce((a,v,j)=>a+v*weights[j],0)+coverage*5;return r;
  }).sort((a,b)=>b.rank-a.rank);
 }
+const presets=[
+ ['daylight,70,23.4','Midnight Sun',/^(?:(?:what is|why is there|what causes) )?(?:the )?midnight sun(?: puzzle)?$|\b(?:sun (?:never sets|stays up all night)|sun stay up all night|sun (?:does not|doesn t) set)\b/],
+ ['eclipse,103,0','Totality',/^(?:what is )?(?:totality|totality puzzle|eclipse totality)$|\b(?:moon (?:slips?|moves?) off cent(?:re|er)|when (?:solar )?eclipse totality ends|what happens (?:during|at) (?:solar eclipse )?totality)\b/],
+ ['brightness,4,16','Equally bright stars',/\b(?:equally bright star|star (?:look|appear|seem) (?:equally|as) bright|star (?:look|appear|seem) (?:the same brightness|to be equally bright)|(?:two )?star (?:at|from) different distances (?:look|appear|seem) equally bright|star (?:of|have) the same (?:apparent )?brightness)\b/],
+ ['resonance,50','Trace the rhythm of Jupiter’s moons',/^(?:(?:jupiter(?: s)?|galilean moon) (?:orbital )?resonance|laplace resonance|resonance of (?:the )?(?:galilean moon|jupiter s moon)|conduct jupiter s moon)$|\b(?:jupiter s moon|galilean moon)\b.*\b(?:resonance|orbit in (?:a )?(?:lockstep|rhythm|sync)|orbit (?:in )?step|stay in (?:sync|step))\b|\b(?:rhythm|resonance) of jupiter s moon\b|\bio\b.*\beuropa\b.*\bganymede\b.*\b(?:resonance|sync|4 2 1)\b/]
+];
+function presetFor(query,words){
+ const preset=presets.find(([,label,re])=>re.test(words));
+ if(!preset||rows.some(row=>row.title===query||row.name===query))return null;
+ const [run,label]=preset;
+ return ['Space Lab',label,'lab.html?run='+run+'#'+run.split(',')[0]];
+}
 const experiments=[
  ['phases','Turn the Moon',/\b(lunar phase|phase of (the )?moon|moon phase|crescent|gibbous|moon change(s)? shape|full moon)\b/],
  ['signal','Send a signal to Mars',/\b(light delay|mars relay|signal to mars|radio delay|mars signal|mars communication)\b/],
@@ -99,7 +111,8 @@ function jump(query){
  const lunar=/\b(lunar eclipse|eclipse of the moon|moon eclipse|eclipse of moon)\b/.test(words);
  const voidStory=/\b(voids?|bootes|great nothing|cosmic web)\b/.test(words);
  const film=filmFor(query);
- const match=film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
+ const preset=lunar?null:presetFor(query,words);
+ const match=film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
  if(match&&slot.firstChild?.getAttribute('href')===match[2])return;
  slot.hidden=!match;if(!match){slot.replaceChildren();return}
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
