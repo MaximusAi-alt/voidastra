@@ -85,9 +85,19 @@ function asksMarsSignalTiming(words){
  const current=/\b(?:today|right now|currently|real time|current|live)\b/.test(words);
  return target&&communication&&timing&&!current;
 }
+function asksTwoHalfMoons(words){
+ const current=/\b(?:today|tonight|right now|currently|real time|current|live|now)\b/.test(words);
+ const twoHalves=/\b(?:two|2) half moon\b/.test(words);
+ const repeatedHalf=/\bhalf moon\b.*\b(?:twice|two times|2 times)\b|\b(?:twice|two times|2 times)\b.*\bhalf moon\b/.test(words);
+ const quarters=/\bfirst (?:quarter )?(?:and|or) (?:the )?(?:last|third) quarter\b|\b(?:last|third) (?:quarter )?(?:and|or) (?:the )?first quarter\b/.test(words);
+ return !current&&(twoHalves||repeatedHalf||quarters);
+}
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
  if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(!preset&&asksTwoHalfMoons(words)){
+  return ['Space Lab','Explore the two half Moons','lab.html?run=phases,25#phases'];
+ }
  if(!preset&&asksMarsSignalTiming(words)){
   return ['Space Lab','Try a Mars signal delay at 225 million km','lab.html?run=signal,225,0#signal'];
  }

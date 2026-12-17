@@ -26,7 +26,30 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 .sky-challenge button { min-height: 44px; margin-block: 0.15rem; padding-inline: 0.75rem; border: 1px solid #7d9fbf; border-radius: 0.35rem; background: #101724; color: #d9e9fb; font: inherit; cursor: pointer; }
 .sky-challenge .sky-challenge-result[data-met] { margin-top: 0.6rem; color: #c3ebc9; }
 </style>
-<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css"><script defer src="azimuth/mars.js"></script></head>
+<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css"><script defer src="azimuth/mars.js"></script>
+<style>
+#lunar-challenge{--lunar-ink:#f5efe2;--lunar-accent:#f3d58f;min-width:0;margin:1.1rem 0;padding:.15rem .85rem;border:1px solid #8199ba66;border-radius:12px;background:radial-gradient(ellipse at 80% 24%,#1e2a42,#101728 62%);color:var(--lunar-ink)}
+#lunar-challenge[open]{padding-bottom:.85rem}
+#lunar-challenge summary{min-height:44px;align-content:center;color:var(--lunar-accent);cursor:pointer}
+#lunar-challenge summary strong{color:var(--lunar-ink);font-size:1.16rem}
+#lunar-challenge p{margin:.55rem 0;color:#dce6f7}
+#lunar-challenge .lunar-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.65rem 0}
+#lunar-challenge figure{display:grid;justify-items:center;min-width:0;margin:0;padding:.5rem .2rem;background:#070c1780;border:1px solid #8199ba44;border-radius:8px;text-align:center}
+#lunar-challenge figure img{width:min(100%,82px);height:auto;aspect-ratio:1;object-fit:contain;grid-area:1/1}
+#lunar-challenge figure img:first-child{opacity:.23}
+#lunar-challenge figure img:nth-child(2){clip-path:inset(0 0 0 50%)}
+#lunar-challenge figure:nth-child(2) img:nth-child(2){clip-path:inset(0 50% 0 0)}
+#lunar-challenge figcaption{grid-row:2;padding-top:.25rem;color:#e1eaff;font-size:.83rem;line-height:1.35}
+#lunar-challenge figcaption strong{display:block;color:var(--lunar-ink)}
+#lunar-challenge .lunar-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .65rem}
+#lunar-challenge .lunar-actions [hidden]{display:none}
+#lunar-challenge .lunar-actions a,#lunar-challenge button{display:inline-flex;align-items:center;min-height:44px}
+#lunar-challenge button{padding:.25rem .65rem;border:1px solid #f3d58f;border-radius:6px;background:#2f2b27;color:#fff4d3;font:inherit;cursor:pointer}
+#lunar-challenge :is(summary,button,a):focus-visible{outline:2px solid #ffe394;outline-offset:2px}
+#lunar-challenge .lunar-result:empty{margin:0}
+#lunar-challenge .lunar-result[data-complete]{color:#c3ebc9}
+</style>
+<script defer src="synodic/moon.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -200,6 +223,31 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <text id="moonName" x="200" y="303">First quarter</text></svg></div>
 <div class="desk"><small>07 &nbsp; / &nbsp; Lunar light</small><h2>Turn the Moon</h2>
 <p>Why is a quarter Moon half bright? Move from new Moon to full. Watch the boundary between night and day sweep across the dark lava plains.</p>
+
+<details id="lunar-challenge">
+<summary><strong>Two half Moons</strong></summary>
+<p>Start at first quarter. Can you find the other half-lit Moon in the same cycle?</p>
+<div class="lunar-pair" aria-label="Both quarters in the north-up model">
+<figure>
+<img src="meridian/phase.webp" width="82" height="82" loading="lazy" alt="">
+<img src="meridian/phase.webp" width="82" height="82" loading="lazy" alt="">
+<figcaption><strong>First quarter</strong>Right half lit</figcaption>
+</figure>
+<figure>
+<img src="meridian/phase.webp" width="82" height="82" loading="lazy" alt="">
+<img src="meridian/phase.webp" width="82" height="82" loading="lazy" alt="">
+<figcaption><strong>Third quarter</strong>Left half lit</figcaption>
+</figure>
+</div>
+<details><summary>Hint</summary><p>Move past full Moon. First quarter is 25% of the way through the cycle. Third quarter is 75%.</p></details>
+<div class="lunar-actions">
+<a href="lab.html?run=phases,25#phases">Start at first quarter</a>
+<button id="lunar-try" type="button" hidden>Try third quarter</button>
+<a id="lunar-share" href="lab.html?run=phases,75#phases" hidden>Link to the result</a>
+</div>
+<p class="lunar-result" id="lunar-result" role="status"></p>
+<noscript><p>At third quarter, half the disc is still lit. The left half is bright in this north-up model.</p></noscript>
+</details>
 <div class="vary"><label for="ageM">Cycle since new Moon <output id="ageOut" for="ageM">25%</output></label>
 <input type="range" id="ageM" min="0" max="100" value="25" step="1">
 <div class="presets"><button data-set="ageM:0">New</button><button data-set="ageM:25">First quarter</button><button data-set="ageM:50">Full</button><button data-set="ageM:75">Third quarter</button></div></div>
