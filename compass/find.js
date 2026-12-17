@@ -87,28 +87,36 @@ const experiments=[
  ['orbit','Build a longer year',/\b(orbital period|orbit|kepler s third law)\b/]
 ];
 const worlds='Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Moon Phobos Deimos Io Europa Ganymede Callisto Titan Enceladus Mimas Miranda Ariel Triton'.split(' ');
+const screenings=[["eventide", "VOID Cinema", "Watch Eventide", "eventide.html", "cinema/frames/earth-480.jpg"], ["dark star", "VOID Cinema", "Watch Dark Star", "dark-star.html", "cinema/frames/arc-480.jpg"], ["first light", "VOID Cinema", "Watch First Light", "first-light.html", "cinema/thumbs/dawn.jpg"], ["the long light", "VOID Cinema", "Watch The Long Light", "solar.html", "cinema/solar-small.jpg"], ["ringfall", "VOID Cinema", "Watch Ringfall", "ringfall/", "ringfall/scene-rings.jpg"], ["cinema", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["films", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["movies", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["space films", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["space movies", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"]];
+function filmFor(query){
+ const key=query.replace(/^(?:show me |play |watch )?(?:the film )?(?:void (?:astra )?)?(?:cinema )?/,'').replace(/ (?:movie|video|film|in 4k|4k)$/,'');
+ return screenings.find(f=>f[0]===key);
+}
 function jump(query){
  const slot=$('#jump'),words=meaning(query),ex=experiments.find(([,title,re])=>re.test(words));
  const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
  const world=targets.find(n=>n!=='Moon'&&worlds.indexOf(n)>8)||targets[0];
  const lunar=/\b(lunar eclipse|eclipse of the moon|moon eclipse|eclipse of moon)\b/.test(words);
  const voidStory=/\b(voids?|bootes|great nothing|cosmic web)\b/.test(words);
- const match=voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
+ const film=filmFor(query);
+ const match=film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
  if(match&&slot.firstChild?.getAttribute('href')===match[2])return;
  slot.hidden=!match;if(!match){slot.replaceChildren();return}
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
+ if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);slot.replaceChildren(link);
 }
 function search(){
  const query=norm(q.value),terms=query.split(/ +/).filter(Boolean),active=!!q.value.trim();
- matched=active&&terms.length?rankMatches(query,rows):[];
+ const screening=filmFor(query);
+ matched=active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(query,rows):[];
  jump(query);
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
  const hasJump=!$('#jump').hidden;
  $('#empty').hidden=!active||hasJump||!!matched.length||status==='pending';
- count.textContent=active&&hasJump&&!matched.length?'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  hint.hidden=!active||status==='ready';hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
 }
 function reveal(){

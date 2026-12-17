@@ -10,8 +10,6 @@
   }));
   const cinema = byId('cinema');
   if(typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal){
-    const launch=cinema.querySelector('#film-first-light .cut-main');
-    launch.href='./#film=00&mute=0';
     for(const a of cinema.querySelectorAll('[data-cue]'))a.href=navigator.connection?.saveData===true?a.dataset.cue.replace('.finished.0','.mobile.0'):a.dataset.cue;
   }
   const films = Array.from(cinema.querySelectorAll('.cut'),node => {

@@ -30,6 +30,10 @@ function showChapter(index, announce = false) {
 }
 
 function chapterFromHash() {
+  if(!location.hash){
+    const t=new URLSearchParams(location.search).get('t');
+    if(t!==null)return times.findIndex(at=>String(at)===t);
+  }
   return chapters.findIndex(chapter => chapter.hash === location.hash);
 }
 
@@ -350,7 +354,7 @@ movie.addEventListener('play',dismissEnd);
 movie.addEventListener('seeking',()=>{if(!movie.ended)dismissEnd()});
 document.querySelector('#replay').addEventListener('click',()=>{
   dismissEnd();
-  history.replaceState(null,'',location.pathname+location.search);
+  const query=new URLSearchParams(location.search);query.delete('t');history.replaceState(null,'',location.pathname+(query.toString()?'?'+query:''));
   showChapter(0);
   movie.currentTime=0;
   play();

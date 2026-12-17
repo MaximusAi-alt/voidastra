@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
  <url><loc>https://www.voidastra.com/andromeda.html</loc></url>
  <url><loc>https://www.voidastra.com/atlas/</loc></url>
  <url><loc>https://www.voidastra.com/atlas/privacy.html</loc></url>
@@ -828,15 +828,18 @@
  <url><loc>https://www.voidastra.com/read-world-zodiacal-dust.html</loc></url>
  <url><loc>https://www.voidastra.com/ringfall/dust.html</loc></url>
  <url><loc>https://www.voidastra.com/ringfall/flight.html</loc></url>
- <url><loc>https://www.voidastra.com/ringfall/</loc></url>
+ <url><loc>https://www.voidastra.com/ringfall/</loc><video:video><video:thumbnail_loc>https://www.voidastra.com/ringfall/Ringfall-Poster.jpg</video:thumbnail_loc><video:title>Ringfall</video:title><video:description>Fly from a shard of ice to the rings of an imagined planet in Ringfall, with the Sunward score. Then compare the film with the real dust rings of HL Tauri.</video:description><video:content_loc>https://www.voidastra.com/ringfall/Ringfall-1080p.mp4?v=sunward1</video:content_loc><video:duration>16</video:duration><video:publication_date>2026-12-14</video:publication_date></video:video></url>
  <url><loc>https://www.voidastra.com/ringfall/light.html</loc></url>
  <url><loc>https://www.voidastra.com/ringfall/mix.html</loc></url>
  <url><loc>https://www.voidastra.com/scenes.html</loc></url>
- <url><loc>https://www.voidastra.com/solar.html</loc></url>
+ <url><loc>https://www.voidastra.com/solar.html</loc><video:video><video:thumbnail_loc>https://www.voidastra.com/cinema/solar.jpg</video:thumbnail_loc><video:title>The Long Light</video:title><video:description>An illustrated Solar System flight past all eight planets in one minute. Follow Mercury across the Sun and pass the International Space Station above Egypt.</video:description><video:content_loc>https://www.voidastra.com/cinema/The-Long-Light-4K-stream.mp4</video:content_loc><video:duration>60</video:duration><video:publication_date>2026-12-15</video:publication_date></video:video></url>
  <url><loc>https://www.voidastra.com/tauri.html</loc></url>
  <url><loc>https://www.voidastra.com/telescope.html</loc></url>
  <url><loc>https://www.voidastra.com/universe.html</loc></url>
  <url><loc>https://www.voidastra.com/void-activity.html</loc></url>
  <url><loc>https://www.voidastra.com/wavelengths.html</loc></url>
  <url><loc>https://www.voidastra.com/worlds.html</loc></url>
+ <url><loc>https://www.voidastra.com/eventide.html</loc><video:video><video:thumbnail_loc>https://www.voidastra.com/cinema/frames/earth-1920.jpg</video:thumbnail_loc><video:title>Eventide</video:title><video:description>Watch the sunrise over Earth turn into the rings of Saturn and the glow around an imagined black hole in a 20-second space film with an original VOID score.</video:description><video:content_loc>https://www.voidastra.com/cinema/Eventide-4K.mp4</video:content_loc><video:duration>20</video:duration><video:publication_date>2026-12-15</video:publication_date></video:video></url>
+ <url><loc>https://www.voidastra.com/dark-star.html</loc><video:video><video:thumbnail_loc>https://www.voidastra.com/cinema/frames/arc-1920.jpg</video:thumbnail_loc><video:title>Dark Star</video:title><video:description>Watch a ridge fall away to reveal an imagined black hole. Follow the arc of light in this eight-second film, then explore the radio image of Sagittarius A*.</video:description><video:content_loc>https://www.voidastra.com/cinema/Dark-Star-4K.mp4</video:content_loc><video:duration>8</video:duration><video:publication_date>2026-12-15</video:publication_date></video:video></url>
+ <url><loc>https://www.voidastra.com/first-light.html</loc><video:video><video:thumbnail_loc>https://www.voidastra.com/cinema/stills/dawn.jpg</video:thumbnail_loc><video:title>First Light</video:title><video:description>Travel from an illustrated dawn into infrared images of the Cosmic Cliffs, Crab Nebula and Andromeda. Watch the 40-second film or explore each observation.</video:description><video:content_loc>https://www.voidastra.com/cinema/first-light-4k.mp4</video:content_loc><video:duration>40</video:duration><video:publication_date>2026-12-14</video:publication_date></video:video></url>
 </urlset>
