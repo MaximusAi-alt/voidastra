@@ -9,6 +9,19 @@
 
 <title>VOID · Interactive astronomy, space films and planet flights</title>
 <meta name="description" content="Fly around eight planets and 13 moons, watch space films in 4K and explore 800 illustrated astronomy questions in the VOID Space Library.">
+<script>
+if (location.hash !== '#dark-star' && location.hash !== '#first-light') {
+    for (const [orientation, image] of [['portrait', 'dawn-tall.webp'], ['landscape', 'dawn.webp']]) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'image';
+        preload.href = 'horizon/' + image;
+        preload.media = '(orientation: ' + orientation + ')';
+        preload.fetchPriority = 'high';
+        document.head.append(preload);
+    }
+}
+</script>
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="guide/guide.css">
 <script defer src="guide/guide.js"></script>
@@ -16,7 +29,7 @@
 <link rel="stylesheet" href="time-entry.css"><script defer src="bookmark.js?v=galaxy"></script><link rel="stylesheet" href="cinema/home.css?v=chapters1"><script defer src="cinema/home.js?v=chapters1"></script><link rel="stylesheet" href="ringfall/entry.css"><meta property="og:title" content="VOID · Interactive astronomy, space films and planet flights">
 <meta property="og:site_name" content="VOID">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Watch Eventide, dive into the Cosmic Cliffs and explore the Universe through real telescope images.">
+<meta property="og:description" content="Turn Earth from dawn to night, fly to the planets and watch Eventide in 4K. Explore 800 questions about space with VOID.">
 <meta property="og:image" content="https://www.voidastra.com/horizon/dawn.webp">
 <meta property="og:image:alt" content="Illustrated sunrise above Earth and the Mediterranean">
 <meta property="og:url" content="https://www.voidastra.com/">
@@ -59,7 +72,7 @@ a.beacon-story:hover strong{text-decoration:underline;text-decoration-thickness:
 #picks a.beacon-story,.labtop a.beacon-story{border-radius:12px;margin:16px 0}
 main>a.beacon-story{padding-inline:var(--space,5vw)}
 @media(max-width:640px){a.beacon-story{padding:22px 16px;gap:6px}a.beacon-story img{width:82%;right:-16%;object-position:40% 40%}a.beacon-story:before{background:linear-gradient(90deg,#080e1c 32%,#080e1ca8 66%,#080e1c15)}a.beacon-story small{font-size:.65rem;letter-spacing:.12em}a.beacon-story strong{max-width:12ch;font-size:1.87rem}a.beacon-story em{display:block;font-size:.91rem;max-width:21ch}}
-</style></head>
+</style><link rel="stylesheet" href="aperture/orbit.css"><script defer src="aperture/orbit.js"></script></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
@@ -70,18 +83,48 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <section id="top" aria-labelledby="ev-title" class="premiere">
 <span id="first-light" tabindex="-1"></span>
 <div class="sunrise" role="img" aria-label="An illustrated sunrise above the blue rim of a dark planet."></div>
-<header><div class="bar"><a href="./" aria-label="VOID Astra home"><picture class="astra-mark"><source media="(max-width: 960px)" srcset="brand/astra-stack.svg"><img src="brand/astra-wide.svg" width="188" height="22" alt="VOID Astra"></picture></a>
+<header><div class="bar"><a href="./" aria-label="VOID Astra home"><svg class="ap-crest" viewBox="0 0 54 48" aria-hidden="true"><circle cx="27" cy="24" r="15.5" stroke="#fffbf3" stroke-width="2.8"/><path d="M12 27C6 33-1 43 5 42C16 40 48 17 51 7C52 3 44 6 38 9" stroke="#ffce90" stroke-width="1.5"/><path d="M40 24H44M42 22V26" stroke-width="1.5"/></svg><picture class="astra-mark"><source media="(max-width: 960px)" srcset="brand/astra-stack.svg"><img src="brand/astra-wide.svg" width="188" height="22" alt="VOID Astra"></picture></a>
 <nav aria-label="Library"><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
 </header>
 <div id="eventide">
- <div class="ev-image" role="img" aria-label="Illustrated sunrise above the Mediterranean, with lights tracing the Nile beneath the dawn"></div>
- <div class="ev-main">
-  <p class="ev-kicker">VOID Cinema &nbsp; / &nbsp; Illustrated flight</p>
-  <h1 id="ev-title">Eventide</h1>
-  <p class="ev-line">From Earth to the heart of the Milky Way</p>
+ <div class="ev-image" role="img" aria-label="Illustrated Earth at sunrise, opening over the Mediterranean and the Nile"></div>
+ <div class="ap-field" aria-hidden="true"><canvas id="ap-earth"></canvas><div class="ap-stars"></div></div>
+ <div id="ap-drag" aria-hidden="true" hidden></div>
+ <div class="ev-main launch">
+  <div class="ap-toolbar">
+  <div id="ap-motion" hidden>
+  <button type="button" id="ap-turn" aria-label="Play Earth rotation" title="Play Earth rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ap-spinner" d="M19 8A8 8 0 1 0 19 16M19 3V8H14"/><path class="ap-pause" d="M9 6V18M15 6V18"/></svg></button>
+  <button type="button" id="ap-night" aria-label="Night · show city lights" title="Show Earth at night" hidden>
+   <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ap-luna" d="M20 14A9 9 0 0 1 10 4A8.4 8.4 0 1 0 20 14Z"/><g class="ap-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></svg><span>Night</span>
+  </button>
+  <span id="ap-guide">Drag Earth</span>
+ </div>
+ <div id="ap-step" role="group" aria-label="Turn the illustrated Earth" hidden>
+  <button type="button" id="ap-left" aria-label="Turn towards the west"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6L9 12L15 18"/></svg></button>
+  <button type="button" id="ap-right" aria-label="Turn towards the east"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg></button>
+ </div>
+  </div>
+  <h1 id="ev-title"><span class="ap-sr">VOID</span>
+   <svg class="ap-logo" viewBox="0 0 520 154" aria-hidden="true" focusable="false">
+    <defs>
+     <linearGradient id="ap-metal" x1="0%" y1="0%" x2="16%" y2="100%"><stop stop-color="#b6d7fc"/><stop offset=".35" stop-color="#fff"/><stop offset=".66" stop-color="#fff6e8"/><stop offset="1" stop-color="#f3c890"/></linearGradient>
+     <linearGradient id="ap-orbit" x1="0%" y1="0%" x2="100%" y2="30%"><stop stop-color="#fff6cc"/><stop offset=".3" stop-color="#ffc37f"/><stop offset=".78" stop-color="#fff8e3"/><stop offset="1" stop-color="#ffab54"/></linearGradient>
+     <radialGradient id="ap-star"><stop stop-color="#fff"/><stop offset=".13" stop-color="#ffffdc"/><stop offset=".4" stop-color="#ffba62" stop-opacity=".6"/><stop offset="1" stop-color="#ff9c4a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g stroke="url(#ap-metal)" stroke-width="8.2" fill="none" stroke-linejoin="round" stroke-linecap="butt">
+     <path d="M7 21L57 133L107 21 M336 21V133 M416 25H453A52 52 0 0 1 453 129H416Z"/>
+     <circle cx="217" cy="77" r="54"/>
+    </g>
+    <path id="ap-path" d="M167 83C143 105 121 134 133 139C153 149 243 93 281 52C315 16 303 5 257 25" stroke="url(#ap-orbit)" stroke-width="2.6"/>
+    <g class="ap-spark">
+     <circle r="25" fill="url(#ap-star)"/><path d="M-53 0L-2 -1.5L0 -14L1.6 -1.2L53 0L2 1.3L0 14L-2 1.4Z" fill="#ffefc5"/><circle r="3" fill="#fff"/>
+    </g>
+   </svg>
+  </h1>
+  <p class="ev-line">The interactive universe</p>
   <div class="ev-cta">
-   <a class="ev-play" data-film="Eventide" href="cinema/Eventide-4K.mp4" aria-label="Play Eventide in 4K with sound, 20 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg>Play 4K <time datetime="PT20S">00:20</time></a>
-   <a class="ev-real" href="gravity.html#ring">See our black hole <span aria-hidden="true">↗</span></a>
+   <a class="ev-play" data-film="Eventide" href="cinema/Eventide-4K.mp4" aria-label="Play Eventide in 4K with sound, 20 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg>Play Eventide <small>4K</small></a>
+   <a class="ev-real" href="planets.html#earth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-6.2 18-3.5-8.3L3 9.2Z M11.3 12.7 21 3"/></svg>Take flight</a>
   </div>
   <div id="ev-resume"></div>
  </div>
@@ -308,14 +351,23 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <div class="features"><article class="feature m31"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="frames/wise.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="andromeda.html#wise-source">IPAC/NASA · CDS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></figcaption></figure><div><p class="eyebrow">Another way to see</p><h3>Andromeda</h3><p class="copy">How can an image lose a galaxy’s light? Slide between two surveys of M31 to see what happens when a telescope’s processing removes too much sky.</p><div class="navlinks"><a id="m31" href="andromeda.html">Compare the two views →</a><a href="panorama.html">Zoom into Hubble’s mosaic →</a></div></div></article><article class="feature radio"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-radio/apjac449af11_hr.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="radio.html#sources">I. Heywood et al. · Fig. 11 · crop</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><div><p class="eyebrow">Galactic Centre · Radio</p><h3>The Radio Arc</h3><p class="copy">Trace a golden ribbon through MeerKAT’s map of the Milky Way. Look closer and the ribbon separates into many fine strands.</p><div class="navlinks"><a id="radio" href="radio.html">Follow the arc →</a></div></div></article><article class="feature light"><div class="illustration light" aria-hidden="true"><i></i></div><div><p class="eyebrow">Explore by wavelength</p><h3>Beyond visible light</h3><p class="copy">See the Crab in visible light and infrared. Then travel to the centre of our galaxy to follow a ribbon of radio emission.</p><div class="navlinks"><a href="wavelengths.html">Compare wavelengths →</a></div></div></article><article class="feature hl"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-alma/eso1436a.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">ALMA (ESO/NAOJ/NRAO)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · Crop</figcaption></figure><div><p class="eyebrow">HL Tauri · Millimetre</p><h3>A Planetary System in the Making</h3><p class="copy">Step across a dark gap in the rings of dust around a young star. What can ALMA tell us about the planets that might be forming there?</p><div class="navlinks"><a id="tauri" href="tauri.html">Inspect the disc →</a></div></div></article><article class="feature lens"><figure><span class="illustration"><picture data-defer><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="euclid/ring.jpg" loading="lazy" decoding="async" alt=""></picture></span><figcaption><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505">Close-up of the Einstein ring around galaxy NGC 6505</a> · ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li. Responsive crop · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption></figure><div><p class="eyebrow">Euclid · NGC 6505</p><h3>Gravity bends light</h3><p class="copy">How can we see a galaxy hidden behind another? Find four bright arcs in Euclid’s Einstein ring, then follow the light from the side.</p><div class="navlinks"><a href="lens.html" id="lens-route">Explore the ring →</a></div></div></article><article class="feature time"><div class="illustration time" aria-hidden="true"><i></i></div><div><p class="eyebrow">Light travel time</p><h3>How far back are we looking?</h3><p class="copy">Start in the Milky Way. Follow light from Andromeda and then from the galaxy behind the COSMOS-Web Ring.</p><div class="navlinks"><a href="lighttime.html" id="time-route">Travel back in time →</a></div></div></article></div>
 </details>
 </section>
-<details class="shelf"><summary><span>Films &amp; 4K</span><small>Watch, read and see how the films were made</small></summary>
-<section id="screen-notes" tabindex="-1"><p>Earth artwork by VOID. Day, cloud and night maps by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Projected and relit for this illustration. The lighting and weather are illustrative.</p>
+<details class="shelf"><summary><span>Films &amp; 4K</span><small>Earth from orbit, film files and credits</small></summary>
+<section id="screen-notes" tabindex="-1"><p>Earth artwork by VOID. Day, cloud and night maps by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Projected, shaded and animated for this illustration. Drag or use the arrow controls to turn the globe. The camera move and Earth’s rotation are accelerated. The lighting and weather are illustrative.</p>
  <p class="eyebrow">VOID Cinema</p><h2>Behind the flights</h2>
  <p>Eventide opens in 4K, with HD available in the player. The other films have their own quality controls. The movie files include upscales. The flights compress distance and time.</p>
  <h3>The Long Light · 60 seconds</h3>
  <p>Follow Mercury across the Sun, pass the International Space Station above Egypt and skim the rings of Saturn. A flight through all eight planets created with Dreamina Seedance 2.5, upscaled from 720p. Original score by VOID Astra.</p>
  <p><a href="solar.html">Watch The Long Light in 4K</a> · <a href="solar.html#scene-guide">Read the scene guide</a></p>
- <h3 id="ev-text">Eventide · 20 seconds</h3>
+ <section id="earthlight" aria-labelledby="ap-heading">
+ <h3 id="ap-heading">Earth from orbit</h3>
+ <p>Follow the thin line of lights south from the Mediterranean on the opening globe. That’s the Nile Valley. The city lights come from a map. For three other ways to see light around Earth, explore the observations behind these stories.</p>
+ <ul>
+  <li><a href="read-earth.html">Why do clouds flash like mirrors?</a></li>
+  <li><a href="read-fly-station-shadow.html">Why does the space station vanish midflight?</a></li>
+  <li><a href="read-world-earthshine-crescent.html">How does Earth light up the dark part of a crescent Moon?</a></li>
+ </ul>
+</section>
+<h3 id="ev-text">Eventide · 20 seconds</h3>
  <p>Sunrise outlines Earth. As the city lights fade, Saturn’s rings sweep through the frame. A band of stars fills the sky. The camera dives through dust, and the curve of sunrise returns in the light around a black hole. A rising three-note theme settles into a chord.</p>
  <p>Dreamina Seedance 2.5 illustration with an original VOID score. <a href="gravity.html#ring">See the separate Event Horizon Telescope image</a>.</p>
  <p><a href="eventide.html">Watch Eventide</a> · <a href="cinema/Eventide-1080p.mp4">Eventide HD</a> · <a href="cinema/Eventide-4K.mp4">Eventide 4K</a></p>

@@ -1,0 +1,120 @@
+/* The star field belongs to the opening artwork alone. */
+.ap-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.ap-crest,#top:has(#dark-star:target) :is(.ap-field,#ap-motion,#ap-drag,#ap-step){display:none}
+#top:not(:has(:is(#first-light,#dark-star):target)) .astra-mark{display:none}
+#top:not(:has(:is(#first-light,#dark-star):target)) .ap-crest{display:block;width:50px;height:44px;filter:drop-shadow(0 1px 8px #000b)}
+.ap-field,.ap-field:after,#ap-earth,.ap-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ap-field{z-index:-1;overflow:hidden}
+.ap-field:after{content:'';background:linear-gradient(180deg,#02071422,transparent 22%,transparent 36%,#02061640 47%,#02061a77 62%,#030611cd 81%,#04070e 100%)}
+#ap-earth{opacity:0;transition:opacity .64s ease}
+#ap-earth.lit{opacity:1}
+.ap-stars{height:42%;background:radial-gradient(ellipse at 19% 0,#17355b8c,transparent 55%),radial-gradient(ellipse at 99% 0,#40518659,transparent 45%),url(stars.svg) center top/800px auto;mix-blend-mode:screen;mask-image:linear-gradient(black 0%,#000d 42%,transparent 76%);-webkit-mask-image:linear-gradient(black 0%,#000d 42%,transparent 76%)}
+.ap-field:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 37% 16% at 60% 25%,#ff964522,transparent 90%);mix-blend-mode:screen}
+.launch{width:100%;padding:clamp(145px,32svh,470px) 0 clamp(24px,6.7svh,96px);position:relative;pointer-events:none}
+.launch a,.launch button{pointer-events:auto}
+#ev-title{width:clamp(330px,min(47vw,70svh),790px);max-width:100%;margin:0 auto;line-height:1}
+.ap-logo{display:block;width:100%;height:auto;overflow:visible;stroke:none;filter:drop-shadow(0 4px 20px #0009)}
+.ap-spark{transform:translate(269px,64px)}
+.launch .ev-line{font:500 clamp(.69rem,1.08vw,1rem)/1.45 -apple-system,Arial,sans-serif;letter-spacing:.44em;margin:1.75svh auto 0;padding-left:.44em;text-transform:uppercase;color:#ffedda;max-width:none}
+.launch .ev-cta{margin-top:clamp(22px,3.8svh,44px);flex-flow:row wrap;gap:14px}
+.launch .ev-play,.launch .ev-real{padding:0 1.4rem;min-height:54px;font-size:1rem;letter-spacing:.005em;gap:.6rem;font-weight:550}
+.launch .ev-play{background:linear-gradient(117deg,#ffedc7,#fff9ed 65%,#ffdb9e);box-shadow:0 0 34px #ffbe6f24,inset 0 0 1px 1px #fff9}
+.launch .ev-play small{font:650 .68em/1 system-ui;border:1px solid #6641148a;border-radius:4px;padding:.21em .32em;color:#5b3918}
+.launch .ev-real{border:1px solid #dce7ff70;border-radius:40px;background:linear-gradient(160deg,#6b8bb12b,#040a16be);color:#f4f9ff}
+.launch .ev-real svg{width:1.24em;height:1.24em;color:#ffda9e}
+.launch .ev-cta a:is(:hover,:focus-visible){box-shadow:0 0 34px #f7c17760;border-color:#ffd998}
+.launch .ev-real:is(:hover,:focus-visible){background:#2c3d59}
+#ap-drag{position:absolute;inset:10% 0 53%;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#ap-drag:active{cursor:grabbing}
+.ap-toolbar{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;height:0;position:relative;bottom:46px}
+#ap-motion,#ap-step{display:flex;align-items:center;flex-direction:row-reverse;gap:8px;font-size:.78rem;color:#fff;letter-spacing:.05em;text-shadow:0 1px 5px #000}
+#ap-step{flex-direction:row;gap:0}
+#ap-motion button,#ap-step button{display:grid;place-items:center;border-radius:50%;width:44px;height:44px}
+#ap-step button:before,#ap-motion button:before{content:'';position:absolute;width:32px;height:32px;border:1px solid #ffffff68;border-radius:50%;background:#01081d89;z-index:-1}
+#ap-motion,#ap-step{isolation:isolate}
+#ap-motion button:hover:before,#ap-step button:hover:before{border-color:#ffe2a4;background:#15253d}
+#ap-motion svg,#ap-step svg{width:20px;height:20px}
+#ap-motion .ap-pause{stroke-width:3.5}
+#ap-motion button:not(.active) .ap-pause,#ap-motion .active .ap-spinner{display:none}
+#ap-guide{font-size:.75rem;font-weight:550;color:#fff;text-shadow:0 1px 4px #000,0 1px 12px #000}
+#eventide:not(:has(#dark-star:target)) .ev-footer{border-color:#d7ddfc40;background:linear-gradient(180deg,#10192a38,transparent)}
+#eventide:not(:has(#dark-star:target)) .ev-films img{border-radius:7px}
+@media(prefers-reduced-motion:no-preference){
+ .launch .ev-cta a,.ev-films img{transition:box-shadow .35s,transform .35s}
+ .launch .ev-cta a:hover,.ev-films a:hover img{transform:translateY(-3px)}
+ .launch .ap-logo{animation:ap-arrival 1.6s cubic-bezier(.16,.78,.25,1) both}
+ .launch .ap-spark{animation:ap-trace 1.65s cubic-bezier(.22,.7,.34,1) both}
+ .ap-stars{animation:ap-starlight 3.5s cubic-bezier(.15,.72,.4,1) both;transform-origin:55% 52%}
+ @keyframes ap-arrival{from{transform:scale(.84);filter:drop-shadow(0 0 18px #f49d4270)}}
+ @keyframes ap-starlight{from{transform:scale(1.45);opacity:.47}}
+ @keyframes ap-trace{0%{transform:translate(133px,139px) scale(.01)}30%{transform:translate(182px,123px) scale(1.4)}65%{transform:translate(242px,87px) scale(1.8)}100%{transform:translate(269px,64px)}}
+}
+@media(orientation:portrait){
+ #ev-title{width:min(80vw,49svh)}
+ .launch{padding:31svh 0 5.2svh}
+ .ap-field:before{background:radial-gradient(ellipse 62% 14% at 51% 25%,#ff9c4b24,transparent 78%)}
+ .ap-field:after{background:linear-gradient(#0304141a,transparent 21%,transparent 34%,#02071944 45%,#020515aa 62%,#04071599 78%,#040710)}
+ .launch .ev-line{letter-spacing:.33em;padding-left:.33em;font-size:clamp(.64rem,2.8vw,.88rem);margin-top:1.4svh}
+}
+@media(max-width:700px){
+ .launch{padding-bottom:5svh}
+ .launch .ev-cta{gap:9px;margin-top:3.6svh}
+ .launch .ev-play,.launch .ev-real{min-height:50px;padding:0 1.02rem;font-size:.9rem;gap:.46rem}
+ .launch .ev-play svg{width:15px}
+ .ap-toolbar{margin:0 -5px}
+ #top:not(:has(:is(#first-light,#dark-star):target)) .ap-crest{width:44px}
+}
+@media(max-width:364px){
+ .launch .ev-play,.launch .ev-real{font-size:.84rem;gap:.38rem;padding:0 .81rem}
+ .launch .ev-real svg{display:none}
+ .launch .ev-line{letter-spacing:.26em}
+}
+@media(max-height:690px) and (orientation:portrait){
+ .launch{padding-top:27svh;padding-bottom:3.3svh}
+ .launch .ev-cta{margin-top:2.7svh}
+ .launch .ev-cta a{min-height:44px}
+ .launch .ev-line{margin-top:1svh}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .launch{width:100%;padding:3svh 0}
+ .ap-toolbar{bottom:auto;top:min(5.8vw,9.5svh);justify-content:flex-start;gap:4px}
+ .launch .ev-cta{justify-content:flex-start}
+ .launch #ev-resume{justify-content:flex-start}
+ #ev-title{width:min(39vw,65svh);margin-left:0}
+ .launch .ev-line{font-size:.66rem;margin-top:6px;letter-spacing:.28em}
+ .launch .ev-cta{margin-top:16px;gap:8px}
+ .launch .ev-cta a{min-height:44px;font-size:.86rem;padding:0 13px}
+ .ap-field:after{background:linear-gradient(90deg,#030818d9 0%,#03071163 44%,transparent 76%),linear-gradient(transparent 56%,#030811dc)}
+ #ap-guide{display:none}
+ #ap-drag{left:51%;top:18%;bottom:24%}
+}
+@media(prefers-reduced-motion:reduce){#ap-earth{transition:none}}
+#ap-motion{gap:1px} .ap-toolbar:has(#ap-step[hidden]){justify-content:flex-start}
+#ap-motion #ap-night{display:flex;justify-content:center;gap:5px;font-weight:580;min-width:76px;width:auto;padding:0 9px;position:relative;letter-spacing:.02em}
+#ap-motion #ap-night:before{inset:5px 0;width:auto;height:auto;border-radius:22px;background:#071123a8}
+#ap-motion #ap-night svg{width:17px;height:17px;color:#fff2d6}
+#ap-motion #ap-night.night .ap-luna,#ap-motion #ap-night:not(.night) .ap-sun{display:none}
+#ap-guide{margin-inline-end:.4em}
+#ap-step button:before,#ap-motion button:before{background:#020819ad}
+#earthlight{border-bottom:1px solid #839ac442;padding:0 0 1rem}
+#earthlight ul{list-style:none;padding:0}
+#earthlight li{border-top:1px solid #839ac429}
+#earthlight li a{padding-block:.65em}
+#earthlight li a:after{content:'↗';color:#ffdda0}
+@media(orientation:portrait){
+ .ap-toolbar{bottom:clamp(34px,5.3svh,51px)}
+ .launch:has(.bookmark:not([hidden])){padding-bottom:2.2svh}
+}
+@media(orientation:portrait) and (max-width:700px){
+ .ev-films a.new-flight span{font-size:clamp(.82rem,3.6vw,.98rem);line-height:1.05}
+}
+@media(orientation:landscape) and (min-height:551px){
+ .ap-toolbar{bottom:clamp(18px,3.5svh,40px)}
+}
+@media(orientation:landscape) and (max-height:550px) and (max-width:540px){
+ .ap-toolbar{justify-content:space-between;bottom:30px;top:auto}
+ .launch{padding-top:64px}
+}
+#top.ap-still .ap-stars{animation-play-state:paused}
+#top.ap-still :is(.ap-logo,.ap-spark){animation:none}
+#top.ap-still #ap-earth{transition:none}
