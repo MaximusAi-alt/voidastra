@@ -26,7 +26,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 .sky-challenge button { min-height: 44px; margin-block: 0.15rem; padding-inline: 0.75rem; border: 1px solid #7d9fbf; border-radius: 0.35rem; background: #101724; color: #d9e9fb; font: inherit; cursor: pointer; }
 .sky-challenge .sky-challenge-result[data-met] { margin-top: 0.6rem; color: #c3ebc9; }
 </style>
-<script defer src="polaris/challenge.js"></script></head>
+<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css"><script defer src="azimuth/mars.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -53,7 +53,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
     </a></li>
   </ul>
 </section>
-<nav aria-label="Experiments"><a href="#transit">Transit</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<nav aria-label="Experiments"><a href="#transit">Transit</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment">
 <div class="diagram">
@@ -156,6 +156,14 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <text id="clockL" x="200" y="139">+ 4 min 10 s</text></svg></div>
 <div class="desk"><small>05 &nbsp; / &nbsp; Deep space radio</small><h2>Send a signal to Mars</h2>
 <p>You send a rover a command. How long before its reply can reach Earth? Change the gap between the two worlds and follow the signal there and back.</p>
+<details class="mars-challenge" id="mars-challenge">
+  <summary><span>Try it</span> Find a 20-minute reply</summary>
+  <p>Choose a fixed distance between Earth and Mars. The positions here are illustrative.</p>
+  <p>Adjust separation to get within 15 seconds of a 20-minute round trip. Send the signal to Mars and bring the reply back.</p>
+  <details><summary>Hint</summary><p>Aim for 10 minutes each way. A signal takes about 25 minutes to go there and back at 225 million km. A smaller gap shortens the wait.</p></details>
+  <noscript><p>In the worked example, a gap of 180 million km gives about 10 minutes each way. The diagram and readout below show the default 150-million-km example.</p></noscript>
+  <p id="mars-feedback" class="mars-feedback" role="status" hidden></p>
+</details>
 <div class="vary">
 <label for="rangeL">Separation <output id="kmL" for="rangeL">150 million km</output></label><input id="rangeL" type="range" min="55" max="400" step="5" value="150">
 <label for="legL">Signal position <output id="whereL" for="legL">Halfway out</output></label><input id="legL" type="range" min="0" max="200" step="1" value="50">

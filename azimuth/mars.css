@@ -1,0 +1,20 @@
+.mars-challenge {
+  margin-block: 1rem;
+  padding-inline: 1rem;
+  border: 1px solid #b882544d;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at top right,#492722 0%,transparent 65%), #151b2a;
+  color: #f2e9e4;
+}
+.mars-challenge[open] { padding-bottom: .8rem; }
+.mars-challenge summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+.mars-challenge summary:focus-visible { outline: 2px solid #ffc88f; outline-offset: 2px; }
+.mars-challenge > summary { color: #ffe1bd; font-weight: 650; }
+.mars-challenge > summary span { margin-inline-end: .45em; color: #ffc88f; font-size: .76em; text-transform: uppercase; letter-spacing: .08em; }
+.mars-challenge p { margin: .4rem 0; }
+.mars-challenge .mars-feedback { border-top: 1px solid #b8825466; padding-top: .65rem; color: #ffe1bd; font-weight: 600; }
+.mars-challenge .mars-feedback[data-met] { color: #c6f2d4; }

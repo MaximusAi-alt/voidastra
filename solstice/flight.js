@@ -5,6 +5,7 @@
   const moons = ['resonance,50', 'Trace the rhythm of Jupiter’s moons'];
   const routes = {
     '#earth': ['daylight,70,23.4', 'Find the midnight Sun'],
+    '#mars': ['signal,225,0', 'Send a signal to Mars'],
     '#moon': ['phases,25', 'Explore the phases of the Moon'],
     '#jupiter': moons, '#io': moons, '#europa': moons, '#ganymede': moons
   };

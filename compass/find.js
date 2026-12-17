@@ -78,9 +78,20 @@ const presets=[
  ['brightness,4,16','Equally bright stars',/\b(?:equally bright star|star (?:look|appear|seem) (?:equally|as) bright|star (?:look|appear|seem) (?:the same brightness|to be equally bright)|(?:two )?star (?:at|from) different distances (?:look|appear|seem) equally bright|star (?:of|have) the same (?:apparent )?brightness)\b/],
  ['resonance,50','Trace the rhythm of Jupiter’s moons',/^(?:(?:jupiter(?: s)?|galilean moon) (?:orbital )?resonance|laplace resonance|resonance of (?:the )?(?:galilean moon|jupiter s moon)|conduct jupiter s moon)$|\b(?:jupiter s moon|galilean moon)\b.*\b(?:resonance|orbit in (?:a )?(?:lockstep|rhythm|sync)|orbit (?:in )?step|stay in (?:sync|step))\b|\b(?:rhythm|resonance) of jupiter s moon\b|\bio\b.*\beuropa\b.*\bganymede\b.*\b(?:resonance|sync|4 2 1)\b/]
 ];
+function asksMarsSignalTiming(words){
+ const target=/\b(?:mars|martian rover)\b/.test(words);
+ const communication=/\b(?:radio (?:delay|latency|lag)|signals?|messages?|communications?|commands?|uplink|downlink|repl(?:y|ies)|transmissions?)\b/.test(words);
+ const timing=/\b(?:delay|latency|lag|how (?:long|many (?:seconds|minutes))|light (?:travel )?time|(?:travel|take|transit) time|one way|round trip)\b/.test(words);
+ const current=/\b(?:today|right now|currently|real time|current|live)\b/.test(words);
+ return target&&communication&&timing&&!current;
+}
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
- if(!preset||rows.some(row=>row.title===query||row.name===query))return null;
+ if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(!preset&&asksMarsSignalTiming(words)){
+  return ['Space Lab','Try a Mars signal delay at 225 million km','lab.html?run=signal,225,0#signal'];
+ }
+ if(!preset)return null;
  const [run,label]=preset;
  return ['Space Lab',label,'lab.html?run='+run+'#'+run.split(',')[0]];
 }
