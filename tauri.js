@@ -15,7 +15,7 @@
  if(location.search==='?from=ringfall'){
    const link=q('header nav a[href="discover.html"]');
    link.id='scene-return';
-   link.href='ringfall/index.html#rings';
+   link.href='ringfall/#rings';
    link.textContent='‹ Ringfall';
    link.setAttribute('aria-label','Return to Ringfall · Rings chapter at 12 seconds');
    const arriving=movieCue(location.hash);
@@ -31,7 +31,7 @@
      // A fragment change can be followed by Reload before hashchange fires.
      window.addEventListener('popstate',remember);
      window.addEventListener('hashchange',remember);
-     link.href='ringfall/index.html'+cue.token;
+     link.href='ringfall/'+cue.token;
      link.setAttribute('aria-label','Return to Ringfall paused at '+cue.at+' seconds');
      const time=document.createElement('time');
      time.dateTime='PT'+cue.at+'S';

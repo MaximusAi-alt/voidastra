@@ -14,7 +14,7 @@ function getText(){
  status='pending';
  const script=document.createElement('script');
  const fail=()=>{status='failed';script.remove();search()};
- script.src='parallax/words.js';
+ script.src='parallax/words.js?v=bootes1';
  script.onerror=fail;
  script.onload=()=>{
   const index=window.voidWords;
@@ -92,7 +92,8 @@ function jump(query){
  const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
  const world=targets.find(n=>n!=='Moon'&&worlds.indexOf(n)>8)||targets[0];
  const lunar=/\b(lunar eclipse|eclipse of the moon|moon eclipse|eclipse of moon)\b/.test(words);
- const match=lunar?null:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
+ const voidStory=/\b(voids?|bootes|great nothing|cosmic web)\b/.test(words);
+ const match=voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
  if(match&&slot.firstChild?.getAttribute('href')===match[2])return;
  slot.hidden=!match;if(!match){slot.replaceChildren();return}
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
@@ -105,8 +106,9 @@ function search(){
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
- $('#empty').hidden=!active||!!matched.length||status==='pending';
- count.textContent=active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ const hasJump=!$('#jump').hidden;
+ $('#empty').hidden=!active||hasJump||!!matched.length||status==='pending';
+ count.textContent=active&&hasJump&&!matched.length?'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  hint.hidden=!active||status==='ready';hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
 }
 function reveal(){

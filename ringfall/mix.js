@@ -12,7 +12,7 @@
   }
  // Keep the screening-room cue independent of the reader and A/B transport.
  // Only this history entry carries it. Copied #levels links stay clean.
- const returnLink=q('header a[href="index.html"]');
+ const returnLink=q('header a[href="./"]');
  let origin=movieCue(history.state?.filmOrigin);
  function rememberFilm(){
   const direct=movieCue(location.hash);
@@ -28,7 +28,7 @@
   const detail=document.createElement('span');
   detail.textContent=name+(origin.muted?' · Muted':'');
   returnLink.replaceChildren('← Ringfall ',time,detail);
-  returnLink.setAttribute('href','index.html'+origin.token);
+  returnLink.setAttribute('href','./'+origin.token);
   returnLink.classList.add('film-cue');
   returnLink.setAttribute('aria-label','Return to Ringfall at '+origin.at+' seconds, '+name+', paused'+(origin.muted?', muted':''));
  }

@@ -52,11 +52,11 @@
  const mode=origin?origin[2]:location.search==='?quality=mobile'||navigator.connection?.saveData===true?'mobile':'finished';
  const suffix='.'+mode+'.'+(origin?origin[3]:'0');
  const close=document.querySelector('header a.exit');
- if(origin)close.href='index.html#rf='+origin[1]+suffix;
- else if(mode==='mobile')close.href='index.html#mobile';
+ if(origin)close.href='./#rf='+origin[1]+suffix;
+ else if(mode==='mobile')close.href='./#mobile';
  articles.forEach((a,i)=>{
   const jump=a.querySelector('.jump');
-  jump.href='index.html#rf='+a.dataset.ms+suffix;
+  jump.href='./#rf='+a.dataset.ms+suffix;
   links[i].addEventListener('click',e=>{
    if(e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
    e.preventDefault();move(i);

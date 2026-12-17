@@ -29,12 +29,12 @@
     slot.textContent='‹ Read';
     slot.setAttribute('aria-label','Read · Return to the '+card.querySelector('strong').textContent+' passage in First Light');
   } else if (closing) {
-    slot.href='index.html#next-'+scene;
+    slot.href='./#next-'+scene;
     slot.textContent='‹ Cinema';
     slot.setAttribute('aria-label','Cinema · Return to the First Light observations');
   } else if (valid) {
     const clock = '0:'+String(Math.floor(tick/10)).padStart(2,'0');
-    slot.href = 'index.html#film='+tick+'&mute='+(muted?1:0);
+    slot.href = './#film='+tick+'&mute='+(muted?1:0);
     slot.textContent = '‹ Film';
     const stamp = document.createElement('time');
     stamp.dateTime='PT'+(tick/10)+'S';
