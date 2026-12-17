@@ -1,0 +1,81 @@
+.solstice-runs {
+  margin: 24px 0 16px;
+}
+.solstice-runs h2 {
+  color: #fff4e3;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  margin: 0 0 12px;
+}
+.solstice-runs ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.solstice-runs li {
+  min-width: 0;
+}
+.solstice-runs a {
+  box-sizing: border-box;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  border: 1px solid #36465d;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #152239, #0e1525 62%);
+  color: #fff4e3;
+  text-decoration: none;
+}
+.solstice-runs a:hover {
+  border-color: #dab17d;
+}
+.solstice-runs a:hover b {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.solstice-runs a:focus-visible {
+  outline: 2px solid #ffdf9c;
+  outline-offset: 2px;
+}
+.solstice-runs b {
+  display: block;
+  line-height: 1.25;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.solstice-result {
+  display: block;
+  color: #c7d4e9;
+  margin-top: 4px;
+  font-size: .875rem;
+  line-height: 1.36;
+}
+.solstice-arrow {
+  color: #ffd998;
+  font-size: 1.1rem;
+}
+.solstice-motif {
+  display: block;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 9%, #fff5b0 0 7%, transparent 11%),
+    radial-gradient(circle, #284260 48%, #5e97bf 50%, #d1b37e 55%, transparent 60%);
+}
+.solstice-totality .solstice-motif {
+  background: radial-gradient(circle, #080f1b 35%, #ffedbf 38%, #de8c3f 42%, transparent 67%);
+}
+.solstice-stars .solstice-motif {
+  background: radial-gradient(circle at 31% 50%, #fff8df 0 6%, #f5bd61 7%, transparent 30%),
+    radial-gradient(circle at 75% 50%, #f2fbff 0 6%, #8fb7e1 7%, transparent 30%);
+}
+@media (max-width: 820px) {
+  .solstice-runs ul {
+    grid-template-columns: 1fr;
+  }
+}

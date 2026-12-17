@@ -1,0 +1,1 @@
+#lab-link:not([hidden]){display:flex;align-items:center;min-height:44px;width:fit-content;color:var(--gold);font-size:.9rem;text-decoration-thickness:1px;text-underline-offset:.25em} #lab-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
