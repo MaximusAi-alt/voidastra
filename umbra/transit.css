@@ -1,0 +1,84 @@
+#transit {
+  grid-template-areas: "plate intro" "plate controls";
+  grid-template-rows: auto 1fr;
+  row-gap: .85rem;
+  align-items: start;
+  padding-block-start: clamp(20px, 3.5vw, 46px);
+}
+
+#transit .transit-intro { grid-area: intro; }
+#transit .transit-intro h2 { color: #fff0db; }
+#transit .transit-intro p { margin-top: .55rem; }
+#transit .transit-model { color: #c6ccda; font-size: .85rem; }
+
+#transit .transit-plate {
+  grid-area: plate;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 540px);
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #f5c98a50;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 23%, #41251960, #080d19 72%), url(../library/specks.svg) center/cover;
+}
+
+#transit .transit-comparison {
+  padding: .65rem clamp(.65rem, 2vw, 1rem) .8rem;
+  border-top: 1px solid #f5c98a50;
+  background: #12121b;
+  font-size: .85rem;
+}
+
+#transit .transit-comparison p {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  margin: 0 0 .3rem;
+  color: #fff0db;
+  font-size: .88rem;
+}
+
+#transit .transit-comparison p span { color: #c6ccda; font-size: .8rem; }
+#transit .transit-bar-row {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr) minmax(3.4rem, auto);
+  align-items: center;
+  gap: .45rem;
+  color: #e2e4ec;
+}
+#transit .transit-bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+#transit .transit-track { height: .4rem; background: #34323e; border-radius: 1rem; }
+#transit .transit-track i {
+  display: block;
+  width: 6.25%;
+  height: 100%;
+  border-radius: inherit;
+  background: #dccbc2;
+}
+#transit .transit-current i { width: var(--occulted, 6.25%); background: #ffbc72; }
+
+#transit .transit-controls { grid-area: controls; min-width: 0; }
+#transit .transit-result { color: #ffdbad; font-size: .92rem; margin-top: .55rem; }
+#transit .transit-result:empty { margin: 0; }
+#transit .transit-hint summary { width: fit-content; }
+#transit :is(input, button, summary, a):focus-visible { outline: 2px solid #ffdbad; outline-offset: 3px; }
+
+@media (max-width: 810px) {
+  #transit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "intro" "plate" "controls";
+  }
+
+  #transit .transit-intro h2 { margin-top: .32rem; }
+  #transit .transit-intro p { margin-bottom: 0; }
+}
+@media (max-width: 360px) {
+  #transit { row-gap: .55rem; padding-block-start: 12px; }
+  #transit .transit-intro h2 { font-size: 1.55rem; }
+  #transit .transit-plate svg { width: min(100%, max(240px, 38svh)); margin-inline: auto; }
+  #transit .transit-comparison { padding-block: .45rem; }
+}

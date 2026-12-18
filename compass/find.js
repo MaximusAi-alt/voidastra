@@ -98,9 +98,18 @@ function asksMoonClock(words){
  const moons=['io','europa','ganymede'].every(name=>new RegExp('\\b'+name+'\\b').test(words));
  return title||(ratio&&moons);
 }
+function asksHiddenPlanet(words){
+ const title=/^(?:catch a hidden planet|catch a planet in silhouette)$/.test(words);
+ const planet=/\b(?:planet|exoplanet)\b/.test(words);
+ const light=/\b(?:light|starlight|brightness)\b/.test(words);
+ const blocking=/\b(?:block|blocks|blocked|blocking|obscure|obscures|dim|dims|dimming)\b/.test(words);
+ const amount=/\b(?:how much|how little|what (?:fraction|percentage|percent|amount))\b/.test(words);
+ return title||(planet&&light&&blocking&&amount);
+}
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
  if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(asksHiddenPlanet(words))return ['Space Lab','Catch a hidden planet','lab.html?run=transit,10,0#transit'];
  if(asksMoonClock(words))return ['Space Lab','Try Jupiter’s Moon Clock','lab.html?run=resonance,0#resonance'];
  if(!preset&&asksTwoHalfMoons(words)){
   return ['Space Lab','Explore the two half Moons','lab.html?run=phases,25#phases'];

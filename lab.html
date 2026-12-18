@@ -49,7 +49,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 #lunar-challenge .lunar-result:empty{margin:0}
 #lunar-challenge .lunar-result[data-complete]{color:#c3ebc9}
 </style>
-<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script></head>
+<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script><link rel="stylesheet" href="umbra/transit.css"><script defer src="umbra/transit.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -76,10 +76,14 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
     </a></li>
   </ul>
 </section>
-<nav aria-label="Experiments"><a href="#transit">Transit</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="#orbit">Orbit</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
-<section id="transit" class="experiment">
-<div class="diagram">
+<section id="transit" class="experiment" aria-labelledby="transit-title">
+<div class="transit-intro"><small>Space Lab · Exoplanets</small>
+<h2 id="transit-title">Catch a hidden planet</h2>
+<p id="transit-task">Keep the planet centred. Double its radius to 20%. How much light disappears?</p>
+<p class="transit-model">Model · Uniform stellar brightness</p></div>
+<div class="diagram transit-plate">
 <svg class="starfield" viewBox="0 0 400 360" role="img" aria-label="Model of a planet crossing its star with a graph of the fraction of starlight reaching us.">
 <defs>
 <radialGradient id="halo"><stop stop-color="#fff7a2"/><stop offset=".43" stop-color="#ff9046"/><stop offset=".5" stop-color="#f8661f" stop-opacity=".55"/><stop offset=".73" stop-color="#c43c21" stop-opacity=".14"/><stop offset="1" stop-color="#d24500" stop-opacity="0"/></radialGradient>
@@ -90,18 +94,26 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <circle cx="200" cy="137" r="207" fill="url(#halo)"/><circle cx="200" cy="137" r="98" fill="url(#fire)"/>
 <circle cx="200" cy="137" r="97" fill="url(#surface)" opacity=".43" style="mix-blend-mode:multiply"/>
 <path d="M24 137H376" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 6"/>
-<circle id="silhouette" cx="200" cy="137" r="19.6" fill="#070912" stroke="#ffdb9c" stroke-width=".6"/>
+<circle id="silhouette" cx="200" cy="137" r="9.8" fill="#070912" stroke="#ffdb9c" stroke-width=".6"/>
 <g fill="#d6dfef" font-size="12"><text x="24" y="270">Starlight</text><text x="376" y="270" text-anchor="end">Time →</text></g>
 <path d="M24 280H376 M24 340H376" stroke="#fff3" stroke-dasharray="3 4"/>
-<path id="curve" d="M24 280H74Q94 280 113 295H287Q306 280 326 280H376" stroke="#ffcc85" stroke-width="2" fill="none"/>
-<circle cx="200" cy="295" r="4.5" id="dot" fill="#ffedcc"/>
+<path id="curve" d="M24 280H79Q90 280 101 283.75H299Q310 280 321 280H376" stroke="#ffcc85" stroke-width="2" fill="none"/>
+<circle cx="200" cy="283.75" r="4.5" id="dot" fill="#ffedcc"/>
 </svg>
+<div class="transit-comparison">
+  <p>Starlight blocked <span>0–16% scale</span></p>
+  <div class="transit-bar-row"><span>Start</span><span class="transit-track" aria-hidden="true"><i></i></span><strong>1%</strong></div>
+  <div class="transit-bar-row"><span>Current</span><span class="transit-track transit-current" aria-hidden="true"><i></i></span><strong id="transit-current">1%</strong></div>
 </div>
-<div class="desk"><small>01 &nbsp; / &nbsp; Exoplanets</small><h2>Catch a planet in silhouette</h2><p>Slide a planet across its star. The tiny dip in starlight is how astronomers can spot a world too faint to see directly.</p>
-<div class="vary"><label for="size">Planet radius <output id="sizeValue">20% of star radius</output></label><input type="range" id="size" min="1" max="40" value="20">
+</div>
+<div class="desk transit-controls">
+<div class="vary"><label for="size">Planet radius <output id="sizeValue">10% of star radius</output></label><input type="range" id="size" min="1" max="40" value="10" aria-describedby="transit-task">
 <label for="cross">Position <output id="place">Mid-transit</output></label><input type="range" id="cross" min="-160" max="160" value="0"></div>
-<p class="readout"><strong id="dim">4%</strong> of starlight blocked</p>
-<details><summary>Why the dip changes</summary><p>At the centre, a planet with one fifth the star’s radius covers one twenty-fifth of its apparent area. Double that radius and the deepest dip grows fourfold. At the edge, only the overlapping part counts. The graph uses a fixed vertical scale from 100% to 84% of the usual light.</p><p>This model assumes a uniformly bright star and a straight central crossing at constant speed. The surface texture is decorative. Real stars usually look dimmer towards the edge.</p><a href="https://science.nasa.gov/resource/transit-method-different-planet-sizes/">NASA · Planet sizes and transits ↗</a></details>
+<p class="readout"><strong id="dim">1%</strong> of starlight blocked</p>
+<p class="transit-result" role="status"></p>
+<details class="transit-hint"><summary>Show a hint</summary><p>The shadow is a circle. What happens to its area when you double its radius?</p></details>
+<noscript><p>At the centre, the 10% radius planet shown blocks 1% of the light. A 20% radius planet blocks 4%.</p></noscript>
+<details><summary>Why the dip changes</summary><p>A planet with a tenth of the star’s radius hides 1% of its disc at the centre. Double the radius and the shadow covers four times the area. That gives a 4% dip in this model. At the edge, only the overlapping part counts. The graph uses a fixed vertical scale from 100% to 84% of the usual light.</p><p>This model assumes a uniformly bright star and a straight central crossing at constant speed. The surface texture is decorative. Real stars usually look dimmer towards the edge.</p><a href="https://science.nasa.gov/resource/transit-method-different-planet-sizes/">NASA · Planet sizes and transits ↗</a></details>
 <a href="read-wasp.html">How a transit reveals an atmosphere ↗</a></div></section>
 <section id="orbit" class="experiment">
 <div class="diagram"><svg class="starfield" viewBox="0 0 400 380" role="img" aria-label="Two circular paths about a Sun-mass star. The blue marker follows a reference orbit at one astronomical unit.">
