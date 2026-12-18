@@ -49,7 +49,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 #lunar-challenge .lunar-result:empty{margin:0}
 #lunar-challenge .lunar-result[data-complete]{color:#c3ebc9}
 </style>
-<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script><link rel="stylesheet" href="umbra/transit.css"><script defer src="umbra/transit.js"></script><link rel="stylesheet" href="kepler/orbit.css"><script defer src="kepler/orbit.js"></script></head>
+<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script><link rel="stylesheet" href="umbra/transit.css"><script defer src="umbra/transit.js"></script><link rel="stylesheet" href="kepler/orbit.css"><script defer src="kepler/orbit.js"></script><link rel="stylesheet" href="prism/spectrum.css"><script defer src="prism/spectrum.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -76,7 +76,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
     </a></li>
   </ul>
 </section>
-<nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="#spectrum">Redshift</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment" aria-labelledby="transit-title">
 <div class="transit-intro"><small>Space Lab · Exoplanets</small>
@@ -150,19 +150,37 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <noscript><p>The diagram shows the starting state. At 2 AU, gold completes about 1.414 laps in four years. At 4 AU a full lap takes eight years, so after four years gold would sit at the half-lap mark.</p></noscript>
 <details><summary>Kepler’s third law</summary><p>For a tiny planet orbiting a star with the Sun’s mass, the square of its period in Earth years equals the cube of its orbital radius in AU. One astronomical unit is about the average Earth–Sun distance.</p><p>This model uses circular orbits and ignores interactions between the two worlds. They start at the same angle, to the right of the star. The bright arc shows the current lap. The numbers also count completed laps.</p><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/">NASA · Orbits and Kepler’s laws ↗</a></details>
 <a href="compare.html">Compare the sizes of real worlds ↗</a></div></section>
-<section id="spectrum" class="experiment">
-<div class="diagram"><svg class="starfield" viewBox="0 0 400 322" role="img" aria-label="A pattern of three emission lines, shown before and after the wavelengths stretch.">
-<defs><linearGradient id="bands"><stop stop-color="#6862f6"/><stop offset=".12" stop-color="#5fdcf7"/><stop offset=".31" stop-color="#80e993"/><stop offset=".5" stop-color="#ffcd53"/><stop offset=".74" stop-color="#dc5451"/><stop offset="1" stop-color="#8c457a"/></linearGradient></defs>
-<g fill="#d4ddef" font-size="13"><text x="27" y="58">At emission</text><text x="27" y="191">At detection</text><text x="27" y="283">400 nm</text><text x="373" y="283" text-anchor="end">2,100 nm</text></g>
-<path d="M27 100H373M27 232H373" stroke="#191a34" stroke-width="58"/>
-<path d="M27 100H88M27 232H88" stroke="url(#bands)" opacity=".55" stroke-width="58"/>
-<g stroke="#fdfcff" stroke-width="3"><path d="M37.18 71v58M47.35 71v58M77.88 71v58"/><path id="received" d="M128.76 203v58M149.12 203v58M210.18 203v58"/></g>
-<path id="rays" d="M37.18 129L128.76 203M47.35 129L149.12 203M77.88 129L210.18 203" stroke="#ffd9a6" stroke-dasharray="2 4"/>
+<section id="spectrum" class="experiment" aria-labelledby="prism-title">
+<div class="prism-intro"><small>Space Lab · Redshift</small>
+<h2 id="prism-title">Follow the missing light</h2>
+<p id="prism-task">Shift the simulated 500 nm line to <strong>1,500 nm</strong> in the infrared.</p></div>
+<div class="diagram prism-plate">
+<svg class="starfield" viewBox="0 28 400 278" role="img" aria-labelledby="prism-diagram">
+<title id="prism-diagram">The same three simulated lines at emission and detection, with an infrared target at 1,500 nanometres</title>
+<defs><linearGradient id="prism-bands" x1="0" x2="1" gradientUnits="objectBoundingBox">
+<stop stop-color="#7962ef"/><stop offset=".2" stop-color="#397acc"/><stop offset=".36" stop-color="#49bd8b"/>
+<stop offset=".57" stop-color="#d5c469"/><stop offset=".81" stop-color="#d36a50"/><stop offset="1" stop-color="#9d3c49"/>
+</linearGradient></defs>
+<g class="prism-label"><text x="27" y="57">At emission</text><text x="27" y="190">At detection</text>
+<text x="27" y="287">400 nm</text><text x="373" y="287" text-anchor="end">2,100 nm</text>
+<text x="373" y="182" text-anchor="end">1,500 nm target</text></g>
+<path d="M27 71H373V129H27ZM27 203H373V261H27Z" fill="#131829" stroke="#596280" stroke-opacity=".57"/>
+<path d="M27 71H88.06V129H27ZM27 203H88.06V261H27Z" fill="url(#prism-bands)"/>
+<text x="106" y="105" class="prism-label">Infrared →</text>
+<path d="M37.18 71v58M47.35 71v58M77.88 71v58" fill="none" stroke="#f4f3fd" stroke-width="2"/>
+<path id="rays" d="M37.18 129V203M47.35 129V203M77.88 129V203" fill="none" stroke="#9baac2" stroke-opacity=".65" stroke-dasharray="2 4"/>
+<path d="M250.88 182V267" class="prism-target"/>
+<path id="received" d="M37.18 203v58M47.35 203v58M77.88 203v58" fill="none" stroke="#f4f3fd" stroke-width="2"/>
+<path id="prism-trace" d="M47.35 129V203" fill="none" stroke="#fff1d7" stroke-width="1.5"/>
+<circle id="prism-dot" cx="47.35" cy="203" r="5" fill="#fff1d7" stroke="#070b15" stroke-width="2"/>
 </svg></div>
-<div class="desk"><small>03 &nbsp; / &nbsp; Cosmology</small><h2>Stretch the light</h2><p>Three lines make a pattern we can recognise, even as the expanding Universe stretches every wavelength. Follow the middle line from visible light into the infrared.</p>
-<div class="vary"><label for="shift">Redshift <output id="z">z = 1.0</output></label><input type="range" id="shift" min="0" max="2.2" step=".1" value="1"></div>
-<p class="readout">500 nm becomes <strong id="observed">1,000 nm</strong></p>
-<details><summary>How to read the spectrum</summary><p>The lines here are invented examples at 450, 500 and 650 nanometres. The coloured region marks roughly 400–700 nm. White lines mark positions even where the radiation is invisible to us.</p><p>Multiply each emitted wavelength by 1 + z. At z = 1 the wavelengths double. Turning cosmological redshift into a distance requires a model of the Universe’s expansion.</p><a href="https://science.nasa.gov/asset/webb/what-is-cosmological-redshift/">NASA · Cosmological redshift ↗</a></details>
+<div class="desk prism-controls">
+<p class="readout">At detection <strong id="observed">500 nm</strong><span id="prism-band">Visible light</span></p>
+<div class="vary"><label for="shift">Redshift <output id="z" for="shift">z = 0.0</output></label>
+<input type="range" id="shift" min="0" max="2.2" step=".1" value="0" aria-describedby="prism-task"></div>
+<p class="prism-result" role="status">Aim for 1,500 nm.</p>
+<noscript><p>The diagram shows the starting example at z = 0. At z = 2 the same 500 nm line would reach 1,500 nm, in the infrared.</p></noscript>
+<details><summary>How to read the spectrum</summary><p>The example lines start at 450, 500 and 650 nanometres. The rainbow marks the approximate visible range, 400–700 nm. Neutral marks show where lines fall in the infrared, which our eyes cannot see.</p><p>Multiply each emitted wavelength by 1 + z. At z = 2 the wavelengths triple. Turning cosmological redshift into a distance requires a model of the Universe’s expansion.</p><a href="https://science.nasa.gov/asset/webb/what-is-cosmological-redshift/">NASA · Cosmological redshift ↗</a></details>
 <a href="read-cosmos.html">Look back through COSMOS-Web ↗</a></div></section>
 <section id="eclipse" class="experiment extra">
 <div class="diagram"><svg viewBox="0 0 400 316" role="img" aria-label="A dark lunar disc in front of the bright solar disc. Change its apparent diameter and position to reveal the rim.">

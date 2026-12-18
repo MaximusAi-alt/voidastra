@@ -1,0 +1,37 @@
+#spectrum {gap:0; background:#090e1a; color:#eff2fa}
+#spectrum .prism-intro {grid-column:1/-1; padding:clamp(14px,3vw,34px); max-width:52rem}
+#spectrum h2 {margin:.28rem 0 .4rem; font-size:clamp(1.75rem,6vw,3.2rem); line-height:1.03}
+#spectrum .prism-intro p {margin:0; color:#ccd4e7; font-size:.95rem; line-height:1.4}
+#spectrum .prism-intro small {color:#bdcce8}
+#spectrum .prism-plate {min-width:0; padding:0 4px; background:radial-gradient(ellipse at 46% 53%,#19233b,#080d18 76%)}
+#spectrum .starfield {display:block; width:100%; height:auto; max-height:350px}
+#spectrum .prism-label {font:15px system-ui,sans-serif; fill:#d4ddef}
+#spectrum .prism-target {stroke:#a9badc;stroke-width:1.5;stroke-dasharray:3 5}
+#spectrum .prism-controls {padding:14px clamp(14px,3vw,34px) 24px}
+#spectrum .readout {margin:0 0 4px; font-variant-numeric:tabular-nums; display:flex; gap:.35rem .6rem; flex-wrap:wrap; align-items:baseline}
+#spectrum #observed {font-size:1.2rem}
+#spectrum #prism-band {color:#b9c8e4; font-size:.85rem}
+#spectrum .run-row {margin:.15rem 0 .5rem}
+#spectrum .vary label {margin-top:0}
+#spectrum #shift {min-height:44px; accent-color:#c2d5ff}
+#spectrum :focus-visible {outline:2px solid #d9e5ff; outline-offset:3px}
+#spectrum .prism-result {margin:.25rem 0 .7rem; color:#c5d2ee; min-height:1.4em}
+#spectrum[data-match] .prism-result {color:#fff0c8;font-weight:700}
+#spectrum[data-match] .prism-target {stroke:#fff0c8;stroke-dasharray:none}
+body:not(.active) #spectrum .vary, body:not(.active) #spectrum .prism-result {display:none}
+
+#spectrum .prism-intro { grid-area: intro; min-width:0 }
+#spectrum .prism-plate { grid-area: plate; margin:0; width:100% }
+#spectrum .prism-controls { grid-area: controls; min-width:0 }
+#spectrum { display:grid; grid-template-areas:"plate intro" "plate controls"; grid-template-rows:auto 1fr; align-items:start; padding-top:0 }
+#spectrum .prism-plate {align-self:center}
+#spectrum .prism-label {font-size:16px;paint-order:stroke;stroke:#0a0e18;stroke-width:2px}
+@media(max-width:810px) {
+ #spectrum {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"intro" "plate" "controls"}
+ #spectrum .prism-intro {padding-block:12px 4px}
+ #spectrum .prism-intro h2 {font-size:clamp(1.53rem,6.5vw,2.2rem)}
+ #spectrum .starfield {max-height: min(35svh,300px)}
+ #spectrum .prism-controls {padding-block:6px 18px}
+ #spectrum .prism-label {font-size:17px}
+ #spectrum .prism-result {font-size:.95rem}
+}

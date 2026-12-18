@@ -116,6 +116,7 @@ function asksEightYearOrbit(words){
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
  if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(/^(?:follow the missing light|how does redshift stretch light|500 nm to 1500 nm)$/.test(words))return ['Space Lab','Follow the missing light','lab.html?run=spectrum,0#spectrum'];
  if(asksEightYearOrbit(words))return ['Space Lab','The eight-year orbit','lab.html?run=orbit,2,4#orbit'];
  if(/^spot the moving point$/.test(words))return ['VOID Cinema','Spot the moving point','planet-x.html#blink'];
  if(/^why is planet (?:nine|9|x) hard to see$/.test(words))return ['VOID Cinema','Why is Planet Nine hard to see?','planet-x.html#distance'];
