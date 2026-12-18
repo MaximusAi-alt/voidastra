@@ -2,6 +2,55 @@
  const stage=document.querySelector('.stage'),player=stage.querySelector('.player'),video=document.getElementById('movie'),mode=document.getElementById('mode'),stop=document.getElementById('close');
  let previous=null,lastQuality=null,request=0;
  const original=mode.textContent;
+ const titles=['Beyond Neptune','Pluto’s discovery','Sedna','Clustered orbits','The Planet Nine hypothesis',
+  'A narrow observing window','Selection bias','A model for Planet Nine','Fading reflected light',
+  'The search so far','Motion and follow-up','Still unconfirmed'];
+ const transcript=Array.from(document.querySelectorAll('#transcript [data-seek]'));
+ const scenes=new Map(transcript.map((link,index)=>[link.dataset.seek,{title:titles[index],time:link.textContent.trim()}]));
+ const copy=document.getElementById('copy-scene'),feedback=document.getElementById('scene-feedback'),
+  fallback=document.getElementById('scene-fallback'),urlField=document.getElementById('scene-url');
+ function sceneFromHash(){
+  const key=location.hash.slice(7);
+  return location.hash.startsWith('#scene=')&&scenes.has(key)?key:null;
+ }
+ function sceneLabel(key){
+  const scene=scenes.get(key);
+  return scene.time+' · '+scene.title;
+ }
+ function cue(){
+  if(!player.hidden)return;
+  const key=sceneFromHash();
+  mode.textContent=key===null?original:'Scene queued · '+sceneLabel(key);
+  for(const link of stage.querySelectorAll('[data-play]')){
+   const destination=new URL('planetx/Planet-X-'+link.dataset.play+'.mp4',location.href);
+   if(key!==null)destination.hash='t='+key;
+   link.href=destination.href;
+  }
+ }
+ copy.addEventListener('click',async()=>{
+  const activeRequest=request;
+  const current=video.readyState>=1?video.currentTime:pendingOffset;
+  const offset=transcript.reduce((result,link)=>Number(link.dataset.seek)<=current?link.dataset.seek:result,'0');
+  const base=location.protocol==='file:'?document.querySelector('link[rel="canonical"]').href:location.href;
+  const url=new URL(base);
+  url.search='';
+  url.hash='scene='+offset;
+  fallback.hidden=true;
+  try{
+   await navigator.clipboard.writeText(url.href);
+   if(activeRequest===request)feedback.textContent='Copied · '+sceneLabel(offset);
+  }catch{
+   if(activeRequest!==request)return;
+   feedback.textContent='Select and copy the link · '+sceneLabel(offset);
+   urlField.value=url.href;
+   fallback.hidden=false;
+   urlField.focus();
+   urlField.select();
+  }
+ });
+ let pendingOffset=0;
+ window.addEventListener('hashchange',cue);
+ cue();
  // The web copies use one WebVTT track, with the same cues embedded locally for file URLs.
  video.addEventListener('playing',()=>{
   const tracks=Array.from(video.textTracks);
@@ -12,12 +61,14 @@
   video.append(cc);
  });
  function close(){
-  ++request;video.pause();player.hidden=true;stage.classList.remove('active');mode.textContent=original;
+  ++request;video.pause();player.hidden=true;stage.classList.remove('active');cue();
   if(previous)previous.focus();
  }
  function show(link){
   previous=link;
-  const q=link.dataset.play||lastQuality||'HD', offset=Number(link.dataset.seek||0), key=++request;
+  const q=link.dataset.play||lastQuality||'HD', offset=Number(link.dataset.seek??sceneFromHash()??0), key=++request;
+  pendingOffset=offset;
+  feedback.textContent='';fallback.hidden=true;
   player.hidden=false;stage.classList.add('active');
   if(q!==lastQuality){video.src='planetx/Planet-X-'+q+'.mp4';lastQuality=q;}
   mode.textContent='Planet X · '+q+' · English captions available';

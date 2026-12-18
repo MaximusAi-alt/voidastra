@@ -77,3 +77,9 @@ h1{font-size:clamp(4.25rem,17.6vw,7rem)}.hook{font-size:1rem;max-width:33ch}.pla
 #questions h2{margin-bottom:.55em}
 #questions summary:focus-visible{outline:2px solid var(--gold)}
 @media(max-width:740px){.stage{background-position:0 0,58% 0}}
+
+.film-share{display:flex;align-items:center;flex-wrap:wrap;gap:0 .9rem;padding:.45rem var(--gutter);font-size:.85rem;color:var(--muted)}
+#copy-scene{border:1px solid var(--line);border-radius:2em;background:transparent;color:var(--gold);padding:0 1rem;min-height:44px}
+#scene-fallback{flex:1 1 100%;padding:.4rem 0}
+#scene-url{width:100%;min-height:44px;margin-top:.3rem;padding:.5rem;color:var(--paper);background:var(--ink);border:1px solid var(--line);font:inherit}
+#scene-url:focus-visible{outline:2px solid var(--gold);outline-offset:2px}

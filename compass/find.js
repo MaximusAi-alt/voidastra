@@ -106,9 +106,19 @@ function asksHiddenPlanet(words){
  const amount=/\b(?:how much|how little|what (?:fraction|percentage|percent|amount))\b/.test(words);
  return title||(planet&&light&&blocking&&amount);
 }
+function asksEightYearOrbit(words){
+ const title=/^(?:the )?(?:eight|8)(?: year| yearly) orbit$/.test(words);
+ const period=/\b(?:how long|orbital period|orbit period|length of (?:a |the )?year)\b/.test(words);
+ const distance=/\b(?:4|four) (?:au|astronomical units?)\b/.test(words);
+ const orbit=/\b(?:year|orbit|orbital|planet)\b/.test(words);
+ return title||(period&&distance&&orbit);
+}
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
  if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(asksEightYearOrbit(words))return ['Space Lab','The eight-year orbit','lab.html?run=orbit,2,4#orbit'];
+ if(/^spot the moving point$/.test(words))return ['VOID Cinema','Spot the moving point','planet-x.html#blink'];
+ if(/^why is planet (?:nine|9|x) hard to see$/.test(words))return ['VOID Cinema','Why is Planet Nine hard to see?','planet-x.html#distance'];
  if(/^(?:(?:is|where is|what is|does) )?planet (?:x|nine|9)(?: real| exist| film| documentary)?$/.test(words))return ['VOID Cinema','Planet X · The search for Planet Nine','planet-x.html'];
  if(asksHiddenPlanet(words))return ['Space Lab','Catch a hidden planet','lab.html?run=transit,10,0#transit'];
  if(asksMoonClock(words))return ['Space Lab','Try Jupiter’s Moon Clock','lab.html?run=resonance,0#resonance'];

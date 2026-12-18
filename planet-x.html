@@ -31,6 +31,11 @@
 <div class="playrow"><a class="start" href="planetx/Planet-X-HD.mp4" data-play="HD"><span aria-hidden="true">▶</span> Play film</a><a class="uhd" href="planetx/Planet-X-4K.mp4" data-play="4K">Play in 4K</a></div>
 </div>
 <div class="player" hidden><video id="movie" controls playsinline preload="none" poster="planetx/limb.jpg" aria-label="Planet X, a narrated film with simulated imagery"></video>
+<div class="film-share">
+<button type="button" id="copy-scene">Copy scene link</button>
+<p id="scene-feedback" role="status"></p>
+<label id="scene-fallback" hidden>Scene link <input id="scene-url" type="text" readonly spellcheck="false"></label>
+</div>
 <button type="button" id="close">Close film ×</button></div>
 <p class="legend">Artist’s impression &nbsp; / &nbsp; Unconfirmed world</p>
 </div>
