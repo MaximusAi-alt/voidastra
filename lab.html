@@ -49,7 +49,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 #lunar-challenge .lunar-result:empty{margin:0}
 #lunar-challenge .lunar-result[data-complete]{color:#c3ebc9}
 </style>
-<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script><link rel="stylesheet" href="umbra/transit.css"><script defer src="umbra/transit.js"></script><link rel="stylesheet" href="kepler/orbit.css"><script defer src="kepler/orbit.js"></script><link rel="stylesheet" href="prism/spectrum.css"><script defer src="prism/spectrum.js"></script></head>
+<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script><link rel="stylesheet" href="umbra/transit.css"><script defer src="umbra/transit.js"></script><link rel="stylesheet" href="kepler/orbit.css"><script defer src="kepler/orbit.js"></script><link rel="stylesheet" href="prism/spectrum.css"><script defer src="prism/spectrum.js"></script><link rel="stylesheet" href="barycentre/binary.css"><script defer src="barycentre/binary.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -76,7 +76,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
     </a></li>
   </ul>
 </section>
-<nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="#binary">Twin stars</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="lab.html?run=binary,3,27#binary">Twin stars challenge</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment" aria-labelledby="transit-title">
 <div class="transit-intro"><small>Space Lab · Exoplanets</small>
@@ -246,8 +246,11 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <p class="readout"><strong id="returnL">16 min 41 s</strong><span id="outL">Round trip · 8 min 20 s one way</span></p>
 <details><summary>Why can’t we drive a rover live?</summary><p>Radio travels at the speed of light in vacuum, about 299,792 km each second. Even an immediate reply has to cover the distance twice. Rover teams send instructions ahead and the rover can make some driving decisions locally.</p><p>The clock shows the ideal travel time at a fixed separation. The moving dot is accelerated. Curves separate the two directions for clarity. Processing, waiting for relays and planetary motion are omitted.</p><a href="https://science.nasa.gov/mars/mars-relay-network/">NASA · Mars Relay Network ↗</a> <a href="https://ssd.jpl.nasa.gov/astro_par.html">JPL · Speed of light ↗</a></details>
 <a href="read-quest-mars-relay.html">How orbiters relay data from Mars ↗</a></div></section>
-<section id="binary" class="experiment extra">
-<div class="diagram"><svg viewBox="0 0 400 352" role="img" aria-label="Two stars on opposite sides of a shared centre of mass. The more massive star follows the smaller circle.">
+<section id="binary" class="experiment extra" aria-labelledby="binary-title">
+<div class="binary-intro"><small>Space Lab · Binary stars</small>
+<h2 id="binary-title">Balance two suns</h2>
+<p id="binary-task">Set blue’s orbital radius to one fifth of the distance between the two stars.</p></div>
+<div class="diagram"><svg viewBox="0 -22 400 384" role="img" aria-label="Two stars on opposite sides of a shared centre of mass. The more massive star follows the smaller circle.">
 <defs>
 <radialGradient id="iceB"><stop stop-color="white"/><stop offset=".25" stop-color="#d0f5ff"/><stop offset=".31" stop-color="#61c8ff"/><stop offset=".35" stop-color="#339dff" stop-opacity=".6"/><stop offset="1" stop-color="#0051ef" stop-opacity="0"/></radialGradient>
 <radialGradient id="sunB"><stop stop-color="white"/><stop offset=".24" stop-color="#fff2a6"/><stop offset=".31" stop-color="#ffc362"/><stop offset=".38" stop-color="#ff7f37" stop-opacity=".55"/><stop offset="1" stop-color="#fa4e0d" stop-opacity="0"/></radialGradient>
@@ -255,11 +258,20 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <g stroke-width="1.3" fill="none"><circle id="trackA" cx="200" cy="170" r="42" stroke="#88dfff"/><circle id="trackB" cx="200" cy="170" r="126" stroke="#ffd591" stroke-dasharray="3 4"/></g>
 <g id="starsB" transform="rotate(-27 200 170)"><path id="joinB" d="M158 170H326" stroke="#ffffff70" stroke-dasharray="3 4"/><circle id="starA" cx="158" cy="170" r="59" fill="url(#iceB)"/><circle id="starB" cx="326" cy="170" r="44" fill="url(#sunB)"/></g>
 <path d="M192 170h16M200 162v16" stroke="#fff" stroke-width="2"/>
-<text x="200" y="343">+ &nbsp; Shared centre of mass</text></svg></div>
-<div class="desk"><small>06 &nbsp; / &nbsp; Binary stars</small><h2>Where do two stars balance?</h2>
-<p>Give the blue star more mass. Both stars still complete a turn together, but the blue one travels a shorter path. Make their masses equal and watch the two tracks meet.</p>
+
+</svg>
+<div class="binary-ruler">
+<p class="binary-key">+ Shared centre of mass</p>
+<div class="binary-labels"><span>Blue <strong id="binary-blue">25%</strong></span>
+<span>Gold <strong id="binary-gold">75%</strong></span></div>
+<div class="binary-track" aria-hidden="true"><span></span></div>
+<p class="binary-result" role="status">Blue’s target is 20% of the separation.</p>
+</div></div>
+<div class="desk">
+<p class="binary-hint" id="binary-hint">Hint. A more massive star orbits closer to the shared centre.</p>
+<noscript><p>At the starting setting, blue has three times gold’s mass and sits 25% of the separation from the centre. At four times gold’s mass, blue sits 20% from the centre and gold sits 80%.</p></noscript>
 <div class="vary">
-<label for="massB">Blue mass relative to gold <output id="ratioB" for="massB">3×</output></label><input id="massB" type="range" min=".25" max="4" value="3" step=".25">
+<label for="massB">Blue mass relative to gold <output id="ratioB" for="massB">3×</output></label><input id="massB" type="range" aria-describedby="binary-task binary-hint" min=".25" max="4" value="3" step=".25">
 <label for="phaseB">Orbital phase <output id="angleB" for="phaseB">27°</output></label><input id="phaseB" type="range" min="0" max="360" value="27" step="1">
 <div class="presets"><button id="turnB">Orbit together ▷</button><button id="equalB">Equal masses</button><button id="swapB">Gold heavier</button></div>
 </div>
