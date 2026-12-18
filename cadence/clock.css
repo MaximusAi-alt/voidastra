@@ -1,0 +1,60 @@
+#resonance {
+  grid-template-areas: "plate intro" "plate controls";
+  grid-template-rows: auto 1fr;
+  row-gap: .7rem;
+  align-items: start;
+}
+#resonance .clock-intro { grid-area: intro; }
+#resonance h2 { color: #fff0d7; line-height: 1; }
+#resonance .clock-intro small { color: #ffd485; }
+#resonance .clock-intro p { margin: .65rem 0 0; }
+#resonance .clock-model { color: #afbed4; font-size: .84rem; }
+#resonance .clock-plate {
+  grid-area: plate;
+  align-self: center;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #94b2da52;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 45%, #24224a60, #080d19 72%), url(../library/specks.svg) center/cover;
+}
+#resonance .clock-plate svg { width: min(100%, 530px); margin-inline: auto; }
+#resonance .clock-tracks { stroke-opacity: .55; stroke-width: 1.1; }
+#resonance .clock-ticks { stroke: #c4d4ee; stroke-opacity: .7; }
+#resonance .clock-alignment { display: none; fill: none; stroke: #fff1c9; stroke-width: 2.4; stroke-dasharray: 4 4; }
+#resonance[data-halfway] .clock-alignment { display: block; }
+#resonance .clock-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .2rem clamp(.65rem, 3vw, 1.7rem);
+  margin: 0;
+  padding: .55rem .25rem;
+  border-top: 1px solid #94b2da38;
+  background: #0b1121;
+  list-style: none;
+  color: #e5ecf8;
+  font: 500 .86rem/1.4 system-ui, sans-serif;
+}
+#resonance .clock-key li::before {
+  content: "";
+  display: inline-block;
+  width: .58rem;
+  height: .58rem;
+  margin-inline-end: .34rem;
+  border-radius: 50%;
+  background: #ffd485;
+}
+#resonance .clock-key li:nth-child(2)::before { background: #92e9f7; }
+#resonance .clock-key li:nth-child(3)::before { background: #c6b3ff; }
+#resonance .clock-controls { grid-area: controls; min-width: 0; }
+#resonance .clock-result { margin: .25rem 0 .6rem; color: #fff1c9; font-size: .92rem; line-height: 1.35; }
+#resonance .clock-result:empty { margin: 0; }
+#resonance .clock-hint summary { width: fit-content; }
+#resonance :is(input, button, summary, a):focus-visible { outline: 2px solid #ffe394; outline-offset: 3px; }
+@media (max-width: 810px) {
+  #resonance { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-template-areas: "intro" "plate" "controls"; }
+  #resonance .clock-plate { width: min(100%, 460px); justify-self: center; }
+  #resonance h2 { margin: .32rem 0; }
+}

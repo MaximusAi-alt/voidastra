@@ -49,7 +49,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 #lunar-challenge .lunar-result:empty{margin:0}
 #lunar-challenge .lunar-result[data-complete]{color:#c3ebc9}
 </style>
-<script defer src="synodic/moon.js"></script></head>
+<script defer src="synodic/moon.js"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <a class="beacon-story" href="cosmic-void.html"><img width="720" height="720" src="beacon/web-720.webp" srcset="beacon/web-480.webp 480w, beacon/web-720.webp 720w, beacon/web-960.webp 960w, beacon/web-1440.webp 1440w" sizes="(max-width: 640px) 58vw, (max-width: 1200px) 62vw, 800px" loading="lazy" decoding="async" alt="" fetchpriority="low"><span><small>Space Lab &nbsp; / &nbsp; Boötes</small><strong>What is a void in space?</strong><em>Count the galaxies in the Great Nothing.</em></span><b aria-hidden="true">↗</b></a><a class="stellar" href="#parallax"><small>Starlight &nbsp; / &nbsp; Three experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax ↓</b>
@@ -278,19 +278,34 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 <p class="readout"><strong id="hoursD">12 h 00 min</strong><span id="spanD">Sunrise 06:00 · Sunset 18:00</span></p>
 <details><summary>How the clock works</summary><p>Earth’s tilt puts the overhead Sun as far as about 23.4° north or south of the equator. At each latitude the angle at which the Sun crosses the horizon sets the length of the golden arc.</p><p>The clock uses local solar time, with noon at the top. We use the Sun’s centre, a level horizon and no atmospheric bending. The Earth portrait is decorative. Use a local forecast for actual sunrise.</p><a href="https://science.nasa.gov/earth/facts/">NASA · Earth’s tilt ↗</a></details><a href="worlds.html#earth">Earth map and credit ↗</a></div></section>
 <section class="experiment extra meridian" id="resonance">
-<div class="diagram"><svg viewBox="0 0 400 316" role="img" aria-label="Looking down on Jupiter’s north pole, Io makes four circuits while Europa makes two and Ganymede makes one.">
-<g fill="none" stroke="#99b8db" stroke-opacity=".48"><circle cx="200" cy="158" r="70"/><circle cx="200" cy="158" r="106"/><circle cx="200" cy="158" r="144"/></g>
+<div class="clock-intro"><small>Jupiter · Orbital resonance</small>
+<h2>Jupiter’s Moon Clock</h2>
+<p id="clock-task">Advance the slider. Find when Io next catches Europa on the same side of Jupiter.</p>
+<p class="clock-model">Simplified orbital model · No live positions</p></div>
+<div class="diagram clock-plate"><svg viewBox="0 -7 400 330" role="img" aria-label="Looking down on Jupiter’s north pole, Io makes four circuits while Europa makes two and Ganymede makes one.">
+<g fill="none" class="clock-tracks">
+<circle cx="200" cy="158" r="70" stroke="#ffd485"/><circle cx="200" cy="158" r="106" stroke="#92e9f7"/><circle cx="200" cy="158" r="144" stroke="#c6b3ff"/>
+</g>
+<g class="clock-ticks" fill="none" aria-hidden="true">
+<path d="M200 11v12m0 270v12M53 158h12m270 0h12"/>
+</g>
+<path class="clock-alignment" d="M306 158H200V302" aria-hidden="true"/>
 <image href="meridian/jupiter.webp" x="151" y="109" width="98" height="98"/>
 <g id="lap0"><circle cx="270" cy="158" r="12" fill="#ffbd67"/><image href="meridian/io.webp" x="258" y="146" width="24" height="24"/></g>
 <g id="lap1"><circle cx="306" cy="158" r="11" fill="#c7f9ff"/><image href="meridian/europa.webp" x="295" y="147" width="22" height="22"/></g>
 <g id="lap2" transform="rotate(-90 200 158)"><circle cx="344" cy="158" r="16" fill="#d9bbff"/><image href="meridian/ganymede.webp" x="328" y="142" width="32" height="32"/></g>
-</svg></div>
-<div class="desk"><small>09 &nbsp; / &nbsp; Orbital resonance</small><h2>Conduct Jupiter’s moons</h2>
-<p>Take Ganymede around Jupiter once. Count how often Io, the innermost moon here, catches up with Europa. Watch where Ganymede is each time.</p>
-<div class="vary"><label for="turnR">Ganymede’s orbit <output id="turnOut" for="turnR">0%</output></label><input type="range" min="0" max="100" value="0" id="turnR">
+</svg>
+<ul class="clock-key" aria-label="Orbits from inside to outside">
+<li>Io</li><li>Europa</li><li>Ganymede</li>
+</ul></div>
+<div class="desk clock-controls">
+<div class="vary"><label for="turnR">Ganymede’s orbit <output id="turnOut" for="turnR">0%</output></label><input type="range" min="0" max="100" value="0" id="turnR" aria-describedby="clock-task">
 <div class="presets"><button data-set="turnR:0">Start</button><button data-set="turnR:25">Quarter</button><button data-set="turnR:50">Half</button><button data-set="turnR:100">One orbit</button><button id="playR">Play</button></div></div>
+<p class="clock-result" role="status"></p>
+<details class="clock-hint"><summary>Show a hint</summary><p>Io completes two laps while Europa completes one. Look for that pair of numbers in the orbit readout.</p></details>
+<noscript><p>The diagram shows the starting positions. At 50%, Io has made two laps and Europa one, so they meet on the right of the diagram. Ganymede has made half a lap and sits one quarter-turn away, at the bottom.</p></noscript>
 <p class="readout"><strong>4 &nbsp;∶&nbsp; 2 &nbsp;∶&nbsp; 1</strong><span id="lapsR">Orbits · Io 0 · Europa 0 · Ganymede 0</span></p>
-<details><summary>Why do they meet twice?</summary><p>In the time it takes Ganymede to go around once, Io gains two whole laps on Europa. The two inner moons line up on the same side again at halfway and at the finish. At those moments, Ganymede is a quarter-turn away in this model.</p><p>These are ideal circular paths with a fixed rhythm. We’ve enlarged the moons and compressed their spacing. The positions are illustrative and cannot predict a transit.</p><a href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/">NASA · The Galilean resonance ↗</a></details><a href="worlds.html#jupiter">Jupiter and moon map credits ↗</a></div></section>
+<details><summary>Why does the alignment repeat?</summary><p>In the time it takes Ganymede to go around once, Io gains two whole laps on Europa. The two inner moons line up on the same side again at halfway and at the finish. At those moments, Ganymede is a quarter-turn away in this model.</p><p>These are ideal circular paths with a fixed rhythm. We’ve enlarged the moons and compressed their spacing. The positions are illustrative and cannot predict a transit.</p><a href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/">NASA · The Galilean resonance ↗</a></details><a href="worlds.html#jupiter">Jupiter and moon map credits ↗</a></div></section>
 <section class="experiment extra measure" id="parallax">
 <div class="diagram">
 <svg viewBox="0 0 420 314" role="img" aria-labelledby="pTitle pDesc">

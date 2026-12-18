@@ -92,9 +92,16 @@ function asksTwoHalfMoons(words){
  const quarters=/\bfirst (?:quarter )?(?:and|or) (?:the )?(?:last|third) quarter\b|\b(?:last|third) (?:quarter )?(?:and|or) (?:the )?first quarter\b/.test(words);
  return !current&&(twoHalves||repeatedHalf||quarters);
 }
+function asksMoonClock(words){
+ const title=/^(?:jupiter s|jupiter) moon clock$/.test(words);
+ const ratio=/\b4 2 1\b/.test(words);
+ const moons=['io','europa','ganymede'].every(name=>new RegExp('\\b'+name+'\\b').test(words));
+ return title||(ratio&&moons);
+}
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
  if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(asksMoonClock(words))return ['Space Lab','Try Jupiter’s Moon Clock','lab.html?run=resonance,0#resonance'];
  if(!preset&&asksTwoHalfMoons(words)){
   return ['Space Lab','Explore the two half Moons','lab.html?run=phases,25#phases'];
  }

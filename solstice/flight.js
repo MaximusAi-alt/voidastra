@@ -2,7 +2,7 @@
   const atlas = document.getElementById('atlas');
   const link = document.getElementById('lab-link');
   if (!atlas || !link) return;
-  const moons = ['resonance,50', 'Trace the rhythm of Jupiter’s moons'];
+  const moons = ['resonance,0', 'Try Jupiter’s Moon Clock'];
   const routes = {
     '#earth': ['daylight,70,23.4', 'Find the midnight Sun'],
     '#mars': ['signal,225,0', 'Send a signal to Mars'],
