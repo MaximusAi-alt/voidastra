@@ -109,6 +109,7 @@ function asksHiddenPlanet(words){
 function presetFor(query,words){
  const preset=presets.find(([,label,re])=>re.test(words));
  if(rows.some(row=>row.title===query||row.name===query))return null;
+ if(/^(?:(?:is|where is|what is|does) )?planet (?:x|nine|9)(?: real| exist| film| documentary)?$/.test(words))return ['VOID Cinema','Planet X · The search for Planet Nine','planet-x.html'];
  if(asksHiddenPlanet(words))return ['Space Lab','Catch a hidden planet','lab.html?run=transit,10,0#transit'];
  if(asksMoonClock(words))return ['Space Lab','Try Jupiter’s Moon Clock','lab.html?run=resonance,0#resonance'];
  if(!preset&&asksTwoHalfMoons(words)){
