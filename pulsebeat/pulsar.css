@@ -1,0 +1,94 @@
+#pulsar {
+  --pulsar-amber: #ffdf9e;
+  --pulsar-signal: #e0e9ff;
+  --pulsar-match: #c6f5df;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(12px, 2vw, 24px) clamp(32px, 5vw, 80px);
+}
+#pulsar .pulsar-intro { grid-column: 1 / -1; }
+#pulsar .pulsar-intro small { color: var(--pulsar-amber); }
+#pulsar .pulsar-intro h2 { margin-block: .35rem; }
+#pulsar .pulsar-intro p { margin-block: 0 .3rem; }
+#pulsar .pulsar-figure {
+  min-width: 0;
+  width: min(100%, 36rem);
+  margin: 0;
+  border: 1px solid #91a6de78;
+  border-radius: 14px;
+  background: #151c2e;
+  overflow: hidden;
+}
+#pulsar svg[role="img"] { display: block; width: 100%; height: auto; }
+#pulsar svg text { fill: var(--pulsar-signal); font: 550 16px system-ui, sans-serif; }
+#pulsar .pulsar-axis { stroke: #94a5cb; stroke-width: 1; }
+#pulsar .pulsar-markers,
+#pulsar .pulsar-example-markers { fill: var(--pulsar-amber); stroke: var(--pulsar-amber); stroke-width: 1.25; stroke-dasharray: 3 2; }
+#pulsar[data-solved] .pulsar-markers { fill: var(--pulsar-match); stroke: var(--pulsar-match); }
+#pulsar:not([data-ready]) .pulsar-markers,
+#pulsar[data-ready] .pulsar-example-markers,
+#pulsar:not([data-playing]) #pulsarSweep { display: none; }
+#pulsar figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  flex-wrap: wrap;
+  padding: .6rem .8rem;
+  border-top: 1px solid #91a6de45;
+  color: var(--pulsar-signal);
+  font-size: .86rem;
+  line-height: 1.4;
+}
+#pulsar figcaption span::before {
+  display: inline-block;
+  content: "";
+  width: .88rem;
+  margin-inline-end: .4rem;
+  vertical-align: .22em;
+  border-top: 2px solid var(--pulsar-signal);
+}
+#pulsar figcaption span + span::before { border-top: 2px dashed var(--pulsar-amber); }
+#pulsar[data-solved] figcaption span + span::before { border-color: var(--pulsar-match); }
+#pulsar .desk { min-width: 0; }
+#pulsar .desk p { margin-block: .6rem; }
+#pulsar:not([data-ready]) .desk .readout,
+#pulsar:not([data-ready]) .vary { display: none; }
+#pulsar[data-ready] .vary { display: block; }
+#pulsar .vary label { margin-top: 0; font-weight: 600; }
+#pulsar .vary output { color: var(--pulsar-amber); }
+#pulsar .vary input { width: 100%; min-width: 0; min-height: 44px; accent-color: var(--pulsar-amber); }
+#pulsar .desk .readout {
+  display: flex;
+  gap: .2rem .75rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding-block: .35rem .48rem;
+  margin-block: .2rem .6rem;
+  line-height: 1.45;
+}
+#pulsar .readout strong { color: var(--pulsar-amber); font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.2; }
+#pulsar[data-solved] .readout strong { color: var(--pulsar-match); }
+#pulsar .pulsar-play { margin-block: .65rem; }
+#pulsar .pulsar-play p { color: var(--pulsar-signal); font-size: .92rem; }
+#pulsar .pulsar-play p:empty { margin: 0; }
+#pulsar .pulsar-play button {
+  min-height: 44px;
+  padding: .45rem .7rem;
+  border: 1px solid #91a6de8a;
+  border-radius: 6px;
+  background: #202c46;
+  color: var(--pulsar-signal);
+  font: inherit;
+  cursor: pointer;
+}
+#pulsar .pulsar-play button:hover { background: #2c3b5c; }
+#pulsar summary { align-content: center; min-height: 44px; cursor: pointer; }
+#pulsar .pulsar-source { display: inline-flex; align-items: center; min-height: 44px; gap: .35rem; color: var(--pulsar-amber); }
+#pulsar :is(button, input, summary, a):focus-visible { outline: 2px solid var(--pulsar-amber); outline-offset: 3px; }
+
+@media (max-width: 810px) {
+  #pulsar { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pulsar #pulsarSweep { display: none; }
+}
