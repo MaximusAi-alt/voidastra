@@ -118,6 +118,7 @@ function presetFor(query,words){
  if(rows.some(row=>row.title===query||row.name===query))return null;
  if(/^(?:follow the missing light|how does redshift stretch light|500 nm to 1500 nm)$/.test(words))return ['Space Lab','Follow the missing light','lab.html?run=spectrum,0#spectrum'];
  if(/^(?:balance two suns|where do two star balance|how do binary star orbit)$/.test(words))return ['Space Lab','Balance two suns','lab.html?run=binary,3,27#binary'];
+ if(/^(?:catch a light echo|how does a light echo work|why does starlight arrive late)$/.test(words))return ['Space Lab','Catch a light echo','lab.html?run=echo,1#echo'];
  if(asksEightYearOrbit(words))return ['Space Lab','The eight-year orbit','lab.html?run=orbit,2,4#orbit'];
  if(/^spot the moving point$/.test(words))return ['VOID Cinema','Spot the moving point','planet-x.html#blink'];
  if(/^why is planet (?:nine|9|x) hard to see$/.test(words))return ['VOID Cinema','Why is Planet Nine hard to see?','planet-x.html#distance'];
