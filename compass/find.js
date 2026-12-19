@@ -156,6 +156,36 @@ function filmFor(query){
  const key=query.replace(/^(?:show me |play |watch )?(?:the film )?(?:void (?:astra )?)?(?:cinema )?/,'').replace(/ (?:movie|video|film|in 4k|4k)$/,'');
  return screenings.find(f=>f[0]===key);
 }
+// Only well-identified objects can offer a Webb view. Keep article search independent.
+function webbView(query){
+ const words=query.replace(/\bstephan s\b/g,'stephans').replace(/\bl 1527\b/g,'l1527').replace(/\bmid infrared\b/g,'miri').replace(/\bnear infrared\b/g,'nircam');
+ const has=re=>re.test(words);
+ const ids=[
+  /\b(?:l1527|hourglass protostar|webb hourglass|hourglass miri|hourglass nircam)\b/,
+  /\b(?:southern ring|ngc3132)\b/,
+  /\b(?:stephans? quintet|hcg ?92|ngc7320)\b/
+ ].map(has);
+ if(ids.filter(Boolean).length!==1||has(/\b(?:not|except|hubble|chandra|spitzer|radio|visible|optical|x ray|simulation|artwork|model)\b/))return null;
+ const near=has(/\bnircam\b/),mid=has(/\bmiri\b/),both=has(/\bcomposite\b/)||(near&&mid);
+ const at=(title,code)=>['Webb · Inspect image',title,'index.html#webb='+code];
+ if(ids[0]){
+  if(both)return null;
+  const disc=has(/\b(?:disc|disk|lane)\b/);
+  if(mid||disc&&!near)return at('L1527 · The dust disc',disc?'hourglass-miri,3.3,0.519,0.494':'hourglass-miri');
+  return at('L1527 · The Hourglass',has(/\bwaist\b/)?'hourglass,3,0.51,0.52':'hourglass');
+ }
+ if(ids[1]){
+  if(both)return null;
+  const stars=has(/\b(?:pair|white dwarf|two star|central star)\b/);
+  if(mid||stars&&!near)return at('Southern Ring · MIRI',stars?'southern-ring-miri,3.1,0.502,0.49':'southern-ring-miri');
+  return at('Southern Ring · NIRCam',has(/\b(?:rays?|spokes?)\b/)?'southern-ring,3,0.42,0.65':'southern-ring');
+ }
+ const shock=has(/\bshock(?:s|waves?)?\b/);
+ if(near&&!both)return null;
+ if(both||shock&&!mid)return at('Stephan’s Quintet · Composite',shock?'quintet-composite,2.65,0.609,0.475':'quintet-composite');
+ return at('Stephan’s Quintet · MIRI',has(/\b(?:foreground|ngc7320)\b/)?'quintet,2.5,0.33,0.49':'quintet');
+}
+
 function jump(query){
  const slot=$('#jump'),words=meaning(query),ex=experiments.find(([,title,re])=>re.test(words));
  const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
@@ -164,11 +194,13 @@ function jump(query){
  const voidStory=/\b(voids?|bootes|great nothing|cosmic web)\b/.test(words);
  const film=filmFor(query);
  const preset=lunar?null:presetFor(query,words);
- const match=film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null;
+ const webb=webbView(query);
+ const match=webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
  if(match&&slot.firstChild?.getAttribute('href')===match[2])return;
  slot.hidden=!match;if(!match){slot.replaceChildren();return}
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
- if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
+ if(webb)link.className='webb-view';
+ else if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);slot.replaceChildren(link);
 }
 function search(){

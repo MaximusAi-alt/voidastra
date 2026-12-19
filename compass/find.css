@@ -5,3 +5,8 @@
 #jump a:before{content:'';position:absolute;z-index:-1;width:184px;height:184px;right:-76px;top:22px;box-shadow:0 0 28px #6c9fea66,inset 1px 2px 8px #80c3ffb5;border-radius:50%;background:linear-gradient(160deg,#2e4466,#0a1020 38%)}
 #count{scroll-margin-top:18px}
 #jump a[href^="lab"]:before{width:76px;height:76px;right:12px;top:46%;border-radius:0;box-shadow:none;background:transparent url(../parallax/burst.svg) center/contain no-repeat;filter:hue-rotate(208deg);opacity:.82}
+
+#jump a.webb-view{background:radial-gradient(ellipse at 100% 130%,#954932 -18%,#332138 44%,#0d1325 92%);border-color:#edc8a14f}
+#jump a.webb-view span{overflow-wrap:anywhere;text-wrap:balance}
+#jump a.webb-view:before{width:102px;height:102px;top:-34px;right:-30px;border:1px solid #f4dab43d;box-shadow:0 0 0 14px #f4dab412,0 0 0 32px #f4dab410,inset 0 0 30px #fabb732a;background:none}
+#jump a.webb-view:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
