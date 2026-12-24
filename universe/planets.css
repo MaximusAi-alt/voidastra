@@ -173,3 +173,9 @@ button:disabled{opacity:.42}
 #fill-note{margin-top:.45rem;font-size:14px;color:#c5d1e0}
 #how[data-light]{color:var(--gold);background:radial-gradient(circle,#251d13 11px,var(--gold) 12px,transparent 13px)}
 #space #hint[data-light]{color:var(--gold)}
+
+#phase-control{margin:0 18px 16px;padding-bottom:14px;border-bottom:1px solid var(--line);scroll-margin-block:80px 12px}
+#crescent{display:flex;justify-content:start;width:100%;gap:10px;color:var(--gold);font-weight:600;border-radius:12px;background:linear-gradient(105deg,#1d3250,#101c32);border:1px solid #547398;padding:10px 12px;text-align:left}
+#crescent svg{flex:none;transform:rotate(22deg)}
+#crescent span:last-child{margin-left:auto}
+#phase-note{margin-top:.6rem;color:#c5d1e0;font-size:14px}

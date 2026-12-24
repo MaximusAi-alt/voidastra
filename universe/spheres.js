@@ -37,14 +37,26 @@ window.createWorlds=function(canvas,records,invalidate) {
  // their normals so the light rolls across the correct limb.
  vec3 warp(vec3 v){return v+pole*(shortAxis-1.)*dot(pole,v);}
  float detail;
- float band(float r) {
+ // Filter in ring-plane units. The area under the original symmetric smoothstep
+ // is inner + outer. Lower its peak as the footprint widens to conserve that area.
+ float strand(float delta,float inner,float outer,float pixel){
+   float area=inner+outer;
+   float span=sqrt(area*area+pixel*pixel);
+   return (area/span)*(1.-smoothstep(inner,span-inner,abs(delta)));
+ }
+ float band(float r,float pixel) {
    if(r<1.19||r>2.33)return 0.;
-   if(ring>1.5) return .65*(1.-smoothstep(.002,.014,abs(r-1.95)))+.43*(1.-smoothstep(.003,.016,abs(r-1.79)))+.27*(1.-smoothstep(.003,.013,abs(r-2.15)));
-   float w=.83+.08*sin(r*193.)+.04*cos(r*38.);
-   if(detail>.001)w+=detail*(.04*sin(r*671.)+.06*cos(r*1327.));
-   float grain=.93+.07*sin(r*126.+sin(r*36.)*5.);
-   float b=r<1.51?.27:r<1.94?1.:r<2.025?.075:r<2.29?.73:.12;
-   if(abs(r-2.21)<.009||abs(r-1.41)<.018)b*=.33;
+   if(ring>1.5) return .65*strand(r-1.95,.002,.014,pixel)+.43*strand(r-1.79,.003,.016,pixel)+.27*strand(r-2.15,.003,.013,pixel);
+   float w=.83+.08*sin(r*193.)*(1.-smoothstep(.009,.022,pixel))+.04*cos(r*38.);
+   float fine=detail*(1.-smoothstep(.001,.004,pixel));
+   if(fine>.001)w+=fine*(.04*sin(r*671.)+.06*cos(r*1327.));
+   float grain=.93+.07*sin(r*126.+sin(r*36.)*5.)*(1.-smoothstep(.008,.025,pixel));
+   float h=max(.00001,pixel*.62);
+   float b=.27+.73*smoothstep(1.51-h,1.51+h,r)-.925*smoothstep(1.94-h,1.94+h,r)
+            +.655*smoothstep(2.025-h,2.025+h,r)-.61*smoothstep(2.29-h,2.29+h,r);
+   float gapA=smoothstep(2.201-h,2.201+h,r)-smoothstep(2.219-h,2.219+h,r);
+   float gapB=smoothstep(1.392-h,1.392+h,r)-smoothstep(1.428-h,1.428+h,r);
+   b*=1.-.67*(gapA+gapB);
    return b*w*grain;
  }
  void main(){
@@ -87,8 +99,24 @@ window.createWorlds=function(canvas,records,invalidate) {
      if(ring>.5&&abs(dot(sun,pole))>.001){
        float k=-dot(n,pole)/dot(sun,pole);
        if(k>0.){
-         float r=length(n+sun*k);
-         float shade=band(r)*.3+.35*(band(r-.012)+band(r+.012));
+         vec3 castPoint=n+sun*k;
+         float r=length(castPoint);
+         float shade=0.;
+         if(ring>1.5){
+           shade=band(r,0.)*.3+.35*(band(r-.012,0.)+band(r+.012,0.));
+         }else if(r>1.10 && r<2.42){
+           // Project the radial gradient back through sunlight to the sphere,
+           // then through the view. Keep the width of the former three taps:
+           // .62 * .036 / sqrt(5) matches the rms offset .012 * sqrt(.7).
+           vec3 grad=(castPoint-pole*(dot(castPoint,sun)/dot(sun,pole)))/r;
+           grad+=n*(dot(grad,ray)/max(face,.025));
+           vec2 dr=grad.xy*(z*ray.z)/focus;
+           float pixel=sqrt(.036*.036+min(.13*.13,dot(dr,dr)));
+           float edgeWidth=.62*pixel;
+           float cover=smoothstep(1.19-edgeWidth,1.19+edgeWidth,r)
+                      *(1.-smoothstep(2.33-edgeWidth,2.33+edgeWidth,r));
+           shade=cover*band(clamp(r,1.19,2.33),pixel);
+         }
          eclipse=1.-.74*shade;
        }
      }
@@ -117,9 +145,13 @@ window.createWorlds=function(canvas,records,invalidate) {
      vec3 p=ray*k-body;
      float r=length(p);
      if(k>0.&&(d>=1.||k<z)&&r<2.34&&r>1.17){
-       float b=band(r);
+       // Differentiate the ray-plane intersection with respect to screen x and y.
+       // This accounts for inclined and off-centre rings without shader extensions.
+       vec2 dr=(p.xy-pole.xy*(dot(p,ray)/dot(ray,pole)))*(p.z+body.z)/(r*focus);
+       float footprint=min(length(dr),.3);
+       float b=band(r,footprint);
        float shadow=dot(p,sun)<0.?smoothstep(.955,1.03,length(p-dot(p,sun)*sun)):1.;
-       vec3 ice=ring>1.5?vec3(.68,.91,1.):mix(vec3(.65,.52,.39),vec3(1.,.91,.75),.5+.36*sin(31.*r)+.14*sin(431.*r));
+       vec3 ice=ring>1.5?vec3(.68,.91,1.):mix(vec3(.65,.52,.39),vec3(1.,.91,.75),.5+.36*sin(31.*r)+.14*sin(431.*r)*(1.-smoothstep(.004,.011,footprint)));
        vec3 light=ice*(.16+shadow*(.53+.37*abs(dot(pole,sun))+.36*b));
        float opacity=clamp(b*1.19,0.,1.);
        float mixA=opacity+a*(1.-opacity);

@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://www.voidastra.com/planets.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/flight.css?v=orbits1">
-<link rel="stylesheet" href="universe/planets.css?v=fill2">
+<link rel="stylesheet" href="universe/planets.css?v=crescent1">
 <script defer src="universe/sky.js?v=orbital2"></script>
-<script defer src="universe/spheres.js?v=fill1"></script>
-<script defer src="universe/planets.js?v=fill2"></script>
+<script defer src="universe/spheres.js?v=shade1"></script>
+<script defer src="universe/planets.js?v=crescent1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 </head>
 <body>
@@ -71,6 +71,13 @@
    <span aria-hidden="true"></span>Fill light <b aria-hidden="true">Off</b>
   </button>
   <p id="fill-note">See surface detail in shadow with simulated light. Reset or leave this orbit to switch it off.</p>
+ </div>
+ <div id="phase-control" hidden>
+  <button id="crescent" type="button" aria-describedby="phase-note">
+   <svg aria-hidden="true" viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="12" fill="#182338" stroke="#64799b"/><path d="M14 2a12 12 0 0 1 0 24c9-4 9-20 0-24Z" fill="#ffdda6"/></svg>
+   <span>See the crescent</span><span aria-hidden="true">→</span>
+  </button>
+  <p id="phase-note"></p>
  </div>
  <p><strong>Pick a planet.</strong> Tap a world on the strip to fly there. The order runs from Mercury to Neptune. Tour all eight makes every stop along the way.</p>
  <p><strong>Visit a moon.</strong> Choose Moons at Earth, Mars or any outer planet. Pick a moon from the strip or take the Moon tour. Tap the planet itself to fly back, or choose Planets. Mercury and Venus have no moons.</p>

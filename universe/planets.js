@@ -203,7 +203,7 @@
    $('hint').toggleAttribute('data-light',visible);
    $('how').toggleAttribute('data-light',visible);
    if(visible){
-     $('hint').textContent=fill?'Simulated fill light · Reset to clear':'In shadow · Tap ? for fill light';
+     $('hint').textContent=fill?'Simulated fill light · Reset to clear':inCrescent?'Simulated crescent · ? for fill light':'In shadow · Tap ? for fill light';
      return;
    }
    $('hint').textContent=views(active).some(i=>scene.failed(i))?'Surface unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
@@ -214,6 +214,7 @@
    $('orbit').setAttribute('aria-label',(motion.matches?'Turn around ':orbiting?'Stop orbiting ':'Orbit ')+worlds[active].name);
  }
  function circle(){
+   leaveCrescent();
    if(mode!=='orbit')reset();
    if(motion.matches){rotate(PI/6,0);return}
    orbiting=!orbiting;last=0;update();
@@ -252,16 +253,41 @@
    tiles.forEach((b,i)=>{if(i===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
    hint();wake();
  }
- function setTarget(i){
+ function setTarget(i,crescent=false){
    fill=false;active=i;magnification=1;orbiting=false;
    $('compare').href='compare.html?a='+worlds[i].id;
    $('compare').setAttribute('aria-label','Compare the size of '+worlds[i].name);
    space.dataset.surface='loading';
-   if(location.hash!=='#'+worlds[i].id)history.replaceState(history.state,'','#'+worlds[i].id);
+   inCrescent=crescent;
+   route();
  }
- function reset(i=active){
-   setTarget(i);mode='orbit';leg=null;remaining=0;dwell=0;
+ function route(){
+   const url=new URL(location.href);
+   if(inCrescent)url.searchParams.set('view','crescent');
+   else if(url.searchParams.get('view')==='crescent')url.searchParams.delete('view');
+   url.hash=worlds[active].id;
+   if(url.href!==location.href){
+     try{history.replaceState(history.state,'',url)}catch{
+       // Some file viewers allow fragment changes only.
+       if(location.hash!==url.hash)try{history.replaceState(history.state,'',url.hash)}catch{}
+     }
+   }
+ }
+ function leaveCrescent(){
+   if(!inCrescent)return;
+   inCrescent=false;route();hint();
+ }
+ function reset(i=active,crescent=false){
+   setTarget(i,crescent);mode='orbit';leg=null;remaining=0;dwell=0;
    camera.az=worlds[i].az;camera.el=worlds[i].el;framing=i>=8?1:0;
+   if(crescent){
+     // Measured against the existing illustrative sunlight, including a moon's host.
+     const sun=worlds[i].sun;
+     camera.az=atan2(-sun[0],-sun[2])+2.03;
+     camera.el=.53;
+     magnification=(i===5||i===6) ? .8 : i>=8 ? 1.27 : 1.12;
+     $('announce').textContent=worlds[i].name+' in simulated crescent light. Reset for the starting view.';
+   }
    scene.keep(views(i));place();update();
  }
  function depart(i,count=0){
@@ -329,6 +355,7 @@
    place();update();
  }
  function rotate(dx,dy){
+   leaveCrescent();
    if(orbiting){orbiting=false;update()}
    if(mode!=='orbit'&&mode!=='cruise'&&mode!=='drift'){takeOver();update()}
    camera.az+=dx;camera.el=clamp(camera.el+dy,-1.45,1.45);
@@ -352,6 +379,7 @@
    camera.p=p;
  }
  function cruise(){
+   leaveCrescent();
    orbiting=false;
    if(mode==='cruise'){brake();return}
    // Leave an orbit on a grazing course so the pilot has a clear path past the limb.
@@ -445,7 +473,17 @@
    $('announce').textContent=fill?'Simulated fill light on':'Fill light off';
    history.back();
  };
+ let pendingCrescent=false,inCrescent=false;
+ $('crescent').onclick=()=>{
+   if(mode!=='orbit'||history.state?.orbitPanel!=='manual')return;
+   pendingCrescent=true;
+   history.back();
+ };
  function lightControl(){
+   $('phase-control').hidden=mode!=='orbit';
+   const title=worlds[active].id==='moon'?'the Moon':worlds[active].name;
+   $('crescent').querySelector('span').textContent=inCrescent?'Return to daylight':'See the crescent';
+   $('phase-note').textContent=inCrescent?'Reset the camera and turn off fill light.':'See sunlight trace the edge of '+title+' from a new angle. This view is simulated.';
    $('lighting').hidden=mode!=='orbit';
    $('fill').setAttribute('aria-pressed',String(fill));
    $('fill').querySelector('b').textContent=fill?'On':'Off';
@@ -516,6 +554,10 @@
      }
    }else if(open){
      open.close();
+     if(pendingCrescent&&open.id==='manual'){
+       pendingCrescent=false;
+       reset(active,!inCrescent);
+     }
      $(open.id==='record'?'explore':'how').focus({preventScroll:true});
    }
  }
@@ -533,7 +575,12 @@
    }
    syncPanel();
  });
- function restore(){const i=hashIndex();local=i>=8;reset(i<0?5:i)}
+ function restore(){
+   const i=hashIndex();
+   local=i>=8;
+   const crescent=i>=0&&new URLSearchParams(location.search).get('view')==='crescent';
+   reset(i<0?5:i,crescent);
+ }
  addEventListener('hashchange',restore);
  addEventListener('keydown',e=>{
    if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
