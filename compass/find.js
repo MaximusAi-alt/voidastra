@@ -16,7 +16,7 @@ const interactive=rows.filter(row=>row.el.querySelector('.model-note')).map(row=
 }).sort((a,b)=>a.pick-b.pick);
 const gravity=interactive.filter(item=>item.gravity);
 const experimentsByArticle=interactive.filter(item=>item.experiment);
-const guideFor=s=>/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
+const guideFor=s=>/^tonight(?: s|s)? sky(?: path| trail| journey)?$/.test(s)?'stargaze':/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
 const onShelf=s=>interactiveQuery(s)||!!guideFor(s)||experimentsByArticle.some(item=>item.terms.includes(s));
 const interactiveQuery=s=>/^(?:interactive (?:article|read|model)s?|hands on (?:article|read)s?)$/.test(s);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
