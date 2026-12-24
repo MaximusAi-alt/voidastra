@@ -1,0 +1,28 @@
+#wispr{margin:1.6rem auto 2.5rem;padding-top:.4rem;scroll-margin-top:12px;color:#f7f6f3;min-width:0}
+#wispr .wp-label{font:600 .72rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.13em;color:#ffda9f}
+#wispr h2{font:500 clamp(1.8rem,5vw,2.55rem)/1.1 Spectral,Georgia,serif;letter-spacing:-.02em;margin:.36rem 0 .65rem}
+#wispr p{font-size:1rem;line-height:1.45;margin:0 0 1rem;color:#dee4ef}
+#wispr figure{margin:0;min-width:0}
+#wispr .wp-frame{overflow:hidden;position:relative;aspect-ratio:2000/1322;border-radius:15px;outline:1px solid #a2bddb44;background:#090b10}
+#wispr .wp-plane,#wispr svg,#wispr img{position:absolute;inset:0;width:100%;height:100%;display:block;max-width:none;margin:0;padding:0;border-radius:0}
+#wispr .wp-plane{transform-origin:0 0}
+#wispr:is([data-inspect=ion],[data-inspect=dust]) .wp-plane{transform:translate(-36.75%,-46%) scale(2.1)}
+#wispr svg{fill:none;pointer-events:none}
+#wispr svg g{display:none;stroke-width:6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 1px 3px #000)}
+#wispr[data-inspect=ion] #wp-ion{display:block;stroke:#99e9ff}
+#wispr[data-inspect=dust] #wp-dust{display:block;stroke:#ffdc88}
+#wispr .wp-controls:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin:.8rem 0}
+#wispr button{display:block;flex:1 1 auto;min-height:44px;border-radius:14px;border:1px solid #5c6980;background:#0c1221;color:#f9fafb;cursor:pointer;font:500 .9rem/1.2 system-ui,sans-serif;padding:.45rem .52rem;touch-action:manipulation}
+#wispr button[aria-pressed=true]{background:#f5d6a2;color:#121219;border-color:#f5d6a2}
+#wispr button[data-wp=ion][aria-pressed=true]{background:#99e9ff;border-color:#99e9ff}
+#wispr :focus-visible{outline:2px solid #fff;outline-offset:2px}
+#wispr #wp-reading{color:#fff;margin:1rem 0 .75rem;font-size:1rem;line-height:1.45}
+#wispr figcaption{font-size:.82rem;line-height:1.5;color:#bcc6d8;padding:0 0 1rem;border-bottom:1px solid #859cc540;overflow-wrap:anywhere}
+#wispr figcaption a,#wispr figcaption span{margin:0;padding:0;display:block;font:inherit;min-height:0}
+#wispr figcaption .wp-credit{color:#d4daed;text-decoration:underline;text-underline-offset:.16em}
+#wispr figcaption .wp-file,#wispr .wp-lab{display:inline-flex;align-items:center;min-height:44px;color:#ffdb9f;font-size:.95rem;line-height:1.35}
+#wispr p.wp-note{font-size:.94rem;margin:1rem 0 .3rem}
+#wispr [hidden]{display:none!important}
+
+#wispr button{-webkit-tap-highlight-color:transparent}
+#wispr button:active{box-shadow:inset 0 0 0 2px currentColor}

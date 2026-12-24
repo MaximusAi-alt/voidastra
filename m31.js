@@ -76,7 +76,7 @@
  }
  function restore(){
    const values=new URLSearchParams(location.hash.slice(1));
-   const v=values.get('split');
+   const v=location.hash==='#wise'?'100':location.hash==='#ps1'?'0':values.get('split');
    zoom=values.get('zoom')==='1'?1:2;
    target=zoom===2&&['m32','m110'].includes(values.get('target'))?values.get('target'):'';
    marked=values.get('marks')==='1';
@@ -85,7 +85,8 @@
  const images=[...frame.querySelectorAll('img')];
  const ready=el=>el.complete&&el.naturalWidth===1200&&el.naturalHeight===1100;
  function showAvailable(){
-   const first=images.find(ready);
+   const requested=location.hash==='#wise'?images[0]:location.hash==='#ps1'?images[1]:null;
+   const first=requested&&!images.every(el=>el.complete)?(ready(requested)?requested:null):images.find(ready);
    for(const el of images)el.parentElement.hidden=el!==first;
    if(first)frame.style.setProperty('--p',first===images[0]?'100%':'0%');
  }
@@ -117,7 +118,7 @@
    button.onclick=()=>{zoom=zoom===1?2:1;target='';apply(position)};
    window.addEventListener('resize',label);
    if(window.ResizeObserver)new ResizeObserver(label).observe(frame);
-   window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#split=')||!location.hash)restore()});
+   window.addEventListener('hashchange',()=>{if(['','#wise','#ps1'].includes(location.hash)||location.hash.startsWith('#split='))restore()});
  }
  frame.classList.add('active');
  // A script-free reader gets two stacked images. Reserve a single view as soon as

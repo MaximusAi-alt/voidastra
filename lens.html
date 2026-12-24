@@ -16,7 +16,19 @@
 <script defer src="bookmark.js"></script>
 <script defer src="atmosphere.js"></script>
 <link rel="canonical" href="https://www.voidastra.com/lens.html">
-</head>
+<style>
+#eu-return{color:var(--honey)}
+@media(max-width:450px){
+ .bar:has(#eu-return){gap:4px}
+ .bar:has(#eu-return) nav{gap:8px}
+ .bar:has(#eu-return) nav a{font-size:.91rem}
+ .bar:has(#eu-return) img{width:70px}
+}
+@media(max-width:376px){
+ .bar:has(#eu-return) #obs-trigger span{display:none}
+ .bar:has(#eu-return) #obs-trigger i{width:21px;height:21px}
+}
+</style></head>
 <body>
 <header class="bar">
 <a href="./" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
@@ -89,7 +101,7 @@
 <div class="refs"><a href="euclid/ring.jpg">Open the 800 × 800 JPEG</a><a href="https://www.esa.int/media/euclid-image-of-a-bright-einstein-ring-around-galaxy-ngc-6505">Wider field at ESA ↗</a><a href="https://www.esa.int/Science_Exploration/Space_Science/Euclid/Euclid_discovers_a_stunning_Einstein_ring">The discovery at ESA ↗</a><a href="discover.html#picked-ngc-6505">Find NGC 6505 in Discover →</a></div></div>
 </section>
 </main>
-<footer><a href="./#guide">← Field guide</a><a href="lighttime.html#expansion">How redshift works →</a></footer>
+<footer><noscript><a href="read-lens.html">← Einstein ring article</a></noscript><a href="./#guide">← Field guide</a><a href="lighttime.html#expansion">How redshift works →</a></footer>
 <section id="obs-drawer" data-field="lens" aria-labelledby="obs-title">
 <div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
 <div class="obs-scroll">
@@ -102,4 +114,47 @@
 <div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
 </div></section>
 
-</body></html>
+<script data-article="lens">
+(()=>{
+ const star=document.currentScript.dataset.article;
+ if(star!=='lens')return;
+ // Match the Library's input limit without leaving half a surrogate pair.
+ function context(args){
+  const out=new URLSearchParams();
+  const q=(args.get('q')||'').slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+  if(q.trim())out.set('q',q);
+  if(args.get('trail')==='gravity')out.set('trail','gravity');
+  return out.toString();
+ }
+ // On history traversal Chrome can refocus the fragment after the drawer restores its opener.
+ document.addEventListener('close',event=>{
+  if(event.target.id!=='obs-drawer'||event.target.open)return;
+  if(document.activeElement.matches('.views a:target'))
+   document.getElementById('obs-trigger').focus({preventScroll:true});
+ },true);
+ const args=new URLSearchParams(location.search),saved=history.state?.question;
+ const entering=args.get('from')==='question'&&args.getAll('from').length===1;
+ if(!entering&&(location.search||saved?.star!==star||typeof saved.query!=='string'))return;
+ const query=context(entering?args:new URLSearchParams(saved.query));
+ let original=entering?args.get('frame')==='original':saved.original;
+ const back=document.createElement('a');
+ back.id='eu-return';
+ back.textContent='‹ Article';
+ back.setAttribute('aria-label','Return to the Einstein ring article');
+ document.querySelector('header.bar nav').prepend(back);
+ function remember(){
+  const hash=location.hash;
+  if(hash==='#original')original=true;
+  else if(hash==='#detail'||!hash)original=false;
+  else if(history.state?.question?.star===star)original=history.state.question.original;
+  const ret=new URLSearchParams(query);
+  if(original)ret.set('frame','original');
+  back.href='read-lens.html'+(ret.toString()?'?'+ret:'');
+  const url=new URL(location.href);url.search='';
+  try{history.replaceState({...history.state,question:{star,query,original}},'',url.href)}catch{}
+ }
+ remember();
+ window.addEventListener('hashchange',remember);
+ window.addEventListener('pageshow',remember);
+})();
+</script></body></html>

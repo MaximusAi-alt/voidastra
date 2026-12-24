@@ -10,10 +10,10 @@
 <meta name="description" content="Slide between optical and infrared images of Andromeda from Pan-STARRS and AllWISE. Find the galaxy’s core and its two companions, M32 and M110.">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="m31.css?v=neighbours">
-<script defer src="m31.js?v=neighbours"></script>
+<script defer src="m31.js?v=surveys"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
 <script defer src="bookmark.js?v=galaxy"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js?v=bootes1"></script><link rel="canonical" href="https://www.voidastra.com/andromeda.html">
-</head>
+<style>#frame.active .layer{scroll-margin-top:100vh}#frame:not([data-mode])+#modes{display:none}#frame+#modes{margin:8px 0}</style></head>
 <body>
 <header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" alt="VOID" width="91" height="24"></a><nav aria-label="Explore"><a href="discover.html">Discover</a><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a></nav></header>
 <main>
@@ -85,7 +85,7 @@
  </div>
 </section>
 </main>
-<footer><a href="./#guide">← Universe Field Guide</a><a href="#experiment">Back to Andromeda ↑</a></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#andromeda">← Read First Light · Andromeda</a></div></noscript>
+<footer><a href="./#guide">← Universe Field Guide</a><a href="#experiment">Back to Andromeda ↑</a></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:flex;align-items:center;justify-content:center;min-height:44px;color:inherit" href="read-andromeda.html">← Andromeda article</a><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#andromeda">← Read First Light · Andromeda</a></div></noscript>
 <dialog aria-labelledby="notice"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="notice">Source address</h2><p>You’re offline. Save this link for when you reconnect.</p><textarea readonly aria-label="Source address" rows="4"></textarea></dialog>
 <section id="obs-drawer" data-field="m31" aria-labelledby="obs-title">
 <div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
@@ -105,4 +105,47 @@
  <b aria-hidden="true">↗</b></a>
 <div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
 </div></section>
-</body></html>
+<script data-article="andromeda">
+(()=>{
+ const star=document.currentScript.dataset.article;
+ if(star!=='andromeda')return;
+ // Match the Library's input limit without leaving half a surrogate pair.
+ function context(args){
+  const out=new URLSearchParams();
+  const q=(args.get('q')||'').slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+  if(q.trim())out.set('q',q);
+  if(args.get('trail')==='stars')out.set('trail','stars');
+  return out.toString();
+ }
+ const args=new URLSearchParams(location.search),saved=history.state?.question;
+ const arriving=args.get('from')==='question'&&args.getAll('from').length===1;
+ if(!arriving&&(location.search||saved?.star!=='andromeda'||typeof saved.query!=='string'))return;
+ const slot=document.querySelector('header nav a:first-child');
+ if(!slot||slot.id)return;
+ const query=context(arriving?args:new URLSearchParams(saved.query));
+ slot.id='scene-return';
+ slot.href='read-andromeda.html'+(query?'?'+query:'');
+ slot.textContent='‹ Article';
+ slot.setAttribute('aria-label','Article · Return to the Andromeda question');
+ function remember(){
+  const url=new URL(location.href);
+  url.search='';
+  try{history.replaceState({...history.state,question:{star,query}},'',url.href)}catch{}
+ }
+ remember();
+ window.addEventListener('popstate',remember);
+ window.addEventListener('hashchange',remember);
+ // On a short phone, keep the wavelength switch next to the photograph.
+ const narrow=matchMedia('(max-width:680px) and (orientation:portrait)');
+ const frame=document.getElementById('frame'),modes=document.getElementById('modes');
+ const controls=modes.parentNode,panorama=document.querySelector('.panorama-entry'),intro=panorama.parentNode;
+ function fit(){
+  const focused=document.activeElement;
+  if(narrow.matches){frame.after(modes);controls.after(panorama)}
+  else if(modes.parentNode!==controls){controls.prepend(modes);intro.append(panorama)}
+  if(modes.contains(focused)||focused===panorama)focused.focus({preventScroll:true});
+ }
+ fit();
+ narrow.addEventListener('change',fit);
+})();
+</script></body></html>

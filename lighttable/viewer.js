@@ -1,3 +1,51 @@
+'use strict';
+window.voidViewCollection = function (storage, validate) {
+  const key = 'void.webb.collection.v1';
+  const limit = 12;
+  function valid(code) {
+    return typeof code === 'string' && code.length <= 100 &&
+      /^#webb=[a-z-]+(?:,\d+(?:\.\d+)?){0,3}$/.test(code) &&
+      validate(code) === true;
+  }
+  function check(code) {
+    if (!valid(code)) throw new TypeError('Invalid Webb view');
+  }
+  function list() {
+    const raw = storage.getItem(key);
+    if (raw === null) return [];
+    const data = JSON.parse(raw);
+    if (!Array.isArray(data)) throw new TypeError('Invalid saved collection');
+    const result = [];
+    for (const code of data) {
+      if (valid(code) && !result.includes(code)) result.push(code);
+    }
+    if (result.length > limit) throw new RangeError('Saved collection exceeds limit');
+    return result;
+  }
+  function write(items) {
+    storage.setItem(key, JSON.stringify(items));
+    return items;
+  }
+  return {
+    list,
+    add(code) {
+      check(code);
+      const items = list();
+      if (items.includes(code)) return items;
+      if (items.length >= limit) throw new RangeError('Collection is full');
+      return write([code, ...items]);
+    },
+    remove(code) {
+      check(code);
+      return write(list().filter(item => item !== code));
+    },
+    clear() {
+      storage.removeItem(key);
+      return [];
+    }
+  };
+};
+
 (()=>{
  'use strict';
  const $=id=>document.getElementById('lt-'+id);
@@ -58,6 +106,9 @@
  }
  for(const action of ['pointerdown','keydown','click'])dlg.addEventListener(action,stop,true);
  function release(){
+  waiting=false;pendingCode=null;
+  if(drawer.open)drawer.close();
+  kv('open').disabled=true;
   stop();
   which++;lens?.destroy();lens=null;dlg.removeAttribute('data-loaded');map.hidden=true;
   for(const id of ['find','reset','minus','plus','share'])$(id).disabled=true;
@@ -67,8 +118,8 @@
   const rounded=[z,x,y].map(v=>Number(v.toFixed(5)));
   return '#webb='+target[0]+(rounded[0]===1?'':','+rounded.join(','));
  }
- function parse(){
-  const match=/^#webb=([a-z-]+)(?:,(\d{1,2}(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?))?$/.exec(location.hash);
+ function parse(hash=location.hash){
+  const match=/^#webb=([a-z-]+)(?:,(\d{1,2}(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?))?$/.exec(hash);
   if(!match)return null;
   const alt=second.findIndex(row=>row[0]===match[1]),alternate=alt>=0;
   const i=alternate?alt:entries.findIndex(row=>row[0]===match[1]);
@@ -115,7 +166,8 @@
    lens=window.voidLens(pane,img,change);
    lens.set(z,x,y);
    $('state').textContent='';dlg.dataset.loaded=key;
-   $('find').disabled=false;$('share').disabled=false;
+   $('find').disabled=false;$('share').disabled=false;kv('open').disabled=false;
+   if(history.state?.kvRoute===location.hash)openSaved();
   }catch{
    if(job!==which)return;
    $('state').textContent='Image unavailable. Close this view to read the story.';
@@ -234,7 +286,107 @@
   for(const child of dlg.children)if(child!==copy)child.inert=true;
   copy.hidden=false;$('url').focus();$('url').select();
  };
- addEventListener('popstate',sync);addEventListener('hashchange',sync);
+ // Only explicit saves persist. Use the same six routes, zoom limits and
+ // centre coordinates as the share link, without any origin or query string.
+ const kv=id=>document.getElementById('kv-'+id),drawer=kv('dialog');
+ let selectedCode='',collection;
+ function label(code){
+  const {i,z,alternate}=parse(code),r=alternate?second[i]:entries[i];
+  return r[1]+' · '+r[2]+' · '+Number(z.toFixed(2))+'×';
+ }
+ function unavailable(){
+  kv('list').replaceChildren();
+  kv('save').disabled=true;
+  kv('feedback').textContent='This browser couldn’t save views. Use Share to keep a link instead.';
+ }
+ function updateCollection(){
+  const codes=collection.list(),list=kv('list');
+  const saved=codes.includes(selectedCode);
+  kv('save').disabled=saved||codes.length===12;
+  kv('save').textContent=saved?'Already saved':codes.length===12?'12 of 12 saved':'Save this view';
+  list.replaceChildren();
+  codes.forEach((code,index)=>{
+   const row=document.createElement('li'),go=document.createElement('a'),remove=document.createElement('button');
+   const title=label(code);
+   go.href=code;go.textContent=title;go.setAttribute('aria-label','Open view '+(index+1)+', '+title);
+   const {z,x,y}=parse(code);
+   if(z>1){
+    const position=document.createElement('small');
+    position.textContent='Centre '+Math.round(x*100)+'% across, '+Math.round(y*100)+'% down';
+    go.append(position);go.setAttribute('aria-label',go.getAttribute('aria-label')+', '+position.textContent);
+   }
+   go.onclick=e=>{
+    if(e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||e.button)return;
+    e.preventDefault();
+    dismissSaved(code);
+   };
+   remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove view '+(index+1)+', '+title);
+   remove.onclick=()=>{
+    try{
+     collection.remove(code);updateCollection();
+     kv('feedback').textContent='View removed.';
+     (list.children[index]?.lastElementChild||list.lastElementChild?.lastElementChild||kv('save')).focus();
+    }catch{unavailable();kv('close').focus()}
+   };
+   row.append(go,remove);list.append(row);
+  });
+ }
+ // The saved list gets one same-URL entry. Retain the underlying pan and
+ // magnification instead of reloading the photograph on return.
+ let pendingCode=null,waiting=false;
+ function openSaved(){
+  if(!lens||drawer.open||!session)return;
+  const {z,x,y}=lens.get();
+  selectedCode=fragment(current,z,x,y,record);
+  if(history.state?.kvRoute!==location.hash&&parse()){
+   try{history.pushState({...history.state,kvRoute:location.hash},'',location.href)}catch{}
+  }
+  kv('now').textContent=label(selectedCode);
+  kv('feedback').textContent='';
+  kv('save').textContent='Save this view';
+  drawer.showModal();kv('body').scrollTop=0;
+  try{collection=window.voidViewCollection(localStorage,s=>!!parse(s));updateCollection()}catch{unavailable()}
+ }
+ function finishSaved(code){
+  drawer.close();
+  if(!session)return;
+  if(!code){kv('open').focus({preventScroll:true});return}
+  const {i,z,x,y,alternate}=parse(code);
+  if(session.pushed||session.direct){session.route=code;saveHash(code)}
+  session.views={};show(i,z,x,y,alternate);pane.focus({preventScroll:true});
+ }
+ function dismissSaved(code=null){
+  if(waiting)return;
+  if(history.state?.kvRoute===location.hash){
+   waiting=true;pendingCode=code;history.back();
+  }else finishSaved(code);
+ }
+ function savedNavigation(){
+  const code=pendingCode;
+  waiting=false;pendingCode=null;
+  if(drawer.open){
+   if(!history.state?.kvRoute&&session?.route===location.hash){
+    finishSaved(code);return;
+   }
+   drawer.close();
+  }
+  sync();
+  if(history.state?.kvRoute===location.hash)openSaved();
+ }
+ kv('open').onclick=()=>openSaved();
+ kv('close').onclick=()=>dismissSaved();
+ drawer.addEventListener('cancel',e=>{e.preventDefault();dismissSaved()});
+ kv('save').onclick=()=>{
+  try{
+   collection.add(selectedCode);updateCollection();kv('feedback').textContent='Saved in this browser.';
+   kv('list').querySelector('a')?.focus({preventScroll:true});
+  }catch{unavailable();kv('close').focus()}
+ };
+ addEventListener('storage',()=>{
+  if(drawer.open)try{updateCollection()}catch{unavailable()}
+ });
+
+ addEventListener('popstate',savedNavigation);addEventListener('hashchange',sync);
  addEventListener('pagehide',cleanup);addEventListener('pageshow',sync);
  sync();
 })();

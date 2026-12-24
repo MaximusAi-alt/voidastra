@@ -1,4 +1,6 @@
 (()=>{
+// Preserve complete Unicode characters within the input's 100 UTF-16-unit limit.
+const queryLimit=s=>{const t=s.slice(0,100);return /[\uD800-\uDBFF]$/.test(t)?t.slice(0,-1):t};
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
 const param=k=>new URLSearchParams(location.search).get(k)||'';
 if($('#q')){
@@ -45,7 +47,7 @@ if($('#q')){
   try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{}
   filter();
  }
- function restore(){q.value=param('q').slice(0,100);filter();reveal()}
+ function restore(){q.value=queryLimit(param('q'));filter();reveal()}
  $('form').hidden=false;
  q.addEventListener('input',update);
  $('form').onsubmit=e=>{e.preventDefault();update();$('#count').focus();$('#count').scrollIntoView()};
@@ -61,9 +63,9 @@ if($('#q')){
    badge.className='badge';$('.intro').prepend(badge);
    all('#related a').filter(a=>a.pathname===path.querySelector('a').pathname).forEach(a=>a.hidden=true);
  }
- if(param('q'))$('#back').href='library.html?q='+encodeURIComponent(param('q').slice(0,100))+'#chapters';
+ if(param('q'))$('#back').href='library.html?q='+encodeURIComponent(queryLimit(param('q')))+'#chapters';
  const chirp=$('#chirp');
- if(chirp&&window.AudioContext){
+ if(chirp&&window.AudioContext&&$('.listen')){
    $('.listen').hidden=false;
    let ctx,osc;
    chirp.onclick=async()=>{

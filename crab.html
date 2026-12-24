@@ -9,12 +9,12 @@
 <title>Crab Nebula · VOID</title>
 <meta name="description" content="Find the pale wisps around the Crab pulsar in Hubble’s visible light and Webb’s infrared portrait.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="stories.css">
-<script defer src="stories.js"></script>
+<link rel="stylesheet" href="stories.css?v=interval1">
+<script defer src="stories.js?v=interval1"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
 <script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js?v=bootes1"></script><link rel="canonical" href="https://www.voidastra.com/crab.html">
-</head>
+<style>.crab:has(.route #scene-return[data-question]) #hubble{scroll-margin-top:100vh}</style></head>
 <body class="crab">
 <div class="storybar" role="banner"><nav class="route" aria-label="Sky stories"><a class="story-brand" href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="94" height="25" alt="VOID"></a><a class="step" href="cliffs.html"><span aria-hidden="true">←</span> Cosmic Cliffs</a></nav><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a><details id="sources"><summary>Sources <span aria-hidden="true"></span></summary>
 <div class="ledger">
@@ -60,13 +60,38 @@
    <p>In 1054, observers recorded a new light in the sky. The star had exploded. At its centre, a neutron star still spins.</p>
    <p>This pulsar drives fast particles through magnetic fields. As the particles spiral, they give off synchrotron radiation. In Webb’s image, you can trace that light along the pale arcs near the centre.</p>
    <p>Hubble’s optical image first appeared in 2005. ESA/Webb paired it with the infrared view in 2023. Different filters, instruments and observing dates all affect what you see.</p>
+   <section id="pulse-lesson" aria-labelledby="interval-title">
+    <div class="kicker">Space Lab <i></i> Simulation</div>
+    <h3 id="interval-title">Time five pulses</h3>
+    <p>This simulated signal is separate from the Crab photographs.</p>
+    <svg viewBox="18 39 186 110" role="img" aria-label="Five simulated peaks equally spaced from zero to two seconds.">
+     <defs>
+      <linearGradient id="signal-fade" x2="0" y2="1"><stop stop-color="#78dfef" stop-opacity=".55"/><stop offset="1" stop-color="#4d83d6" stop-opacity="0"/></linearGradient>
+      <path id="interval-line" d="M30 62 C34 62 35 138 41 138 L49 135 55 139 61 137 C66 137 66 73 70 73 S76 139 83 139 L88 136 94 138 100 135 C106 135 106 54 110 54 S116 136 121 136 L127 137 133 134 140 139 C146 139 146 66 150 66 S156 138 163 138 L169 136 175 139 181 135 C186 135 186 74 190 74 S197 137 203 137"/>
+     </defs>
+     <path d="M30 49V143M70 49V143M110 49V143M150 49V143M190 49V143" stroke="#c3e1ff" stroke-opacity=".25" stroke-width=".75" stroke-dasharray="2 3"/>
+     <path d="M30 62 C34 62 35 138 41 138 L49 135 55 139 61 137 C66 137 66 73 70 73 S76 139 83 139 L88 136 94 138 100 135 C106 135 106 54 110 54 S116 136 121 136 L127 137 133 134 140 139 C146 139 146 66 150 66 S156 138 163 138 L169 136 175 139 181 135 C186 135 186 74 190 74 S197 137 203 137 V144H30Z" fill="url(#signal-fade)"/>
+     <use href="#interval-line" fill="none" stroke="#99eaff" stroke-width="4" stroke-opacity=".13"/>
+     <use href="#interval-line" fill="none" stroke="#bceaff" stroke-width="1.3"/>
+     <g fill="#ffdc9e" stroke="#16121a" stroke-width=".7"><circle cx="30" cy="62" r="2.7"/><circle cx="70" cy="73" r="2.7"/><circle cx="110" cy="54" r="2.7"/><circle cx="150" cy="66" r="2.7"/><circle cx="190" cy="74" r="2.7"/></g>
+    </svg>
+    <div class="interval-axis" aria-hidden="true"><span>0 s</span><span>1 s</span><span>2 s</span></div>
+    <p>Five peaks span two seconds. How long between peaks?</p>
+    <div id="interval-choices" role="group" aria-label="Choose a time between peaks" hidden>
+     <button type="button" aria-pressed="false">0.40 s</button>
+     <button type="button" aria-pressed="false">0.50 s</button>
+     <button type="button" aria-pressed="false">1.00 s</button>
+    </div>
+    <p id="interval-answer" role="status"></p>
+    <a id="interval-lab" href="lab.html#pulsar">Test your answer in Space Lab <span aria-hidden="true">↗</span></a>
+   </section>
    <div class="reading"><a href="https://esawebb.org/news/weic2326/">Read the science at ESA/Webb ↗</a><a href="https://esawebb.org/images/comparisons/weic2326a/">Original comparison ↗</a></div>
   </div>
  </article>
 </main>
 <div class="guide-route" role="navigation" aria-label="Universe Field Guide">
 <a href="cliffs.html">← Cosmic Cliffs</a><a class="here" href="./#notes-crab">Field notes · 02 / 03</a><a id="guide-next" href="footprints.html">COSMOS →</a></div>
-<footer class="end" style="column-gap:clamp(12px,3.8vw,26px)"><a href="cliffs.html">← Cosmic Cliffs</a><a class="step" id="open-discover" href="discover.html">Discover</a><span style="display:flex;flex-wrap:wrap;column-gap:inherit"><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></span></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#crab">← Read First Light · Crab Nebula</a></div></noscript>
+<footer class="end" style="column-gap:clamp(12px,3.8vw,26px)"><a href="cliffs.html">← Cosmic Cliffs</a><a class="step" id="open-discover" href="discover.html">Discover</a><span style="display:flex;flex-wrap:wrap;column-gap:inherit"><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></span></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:flex;align-items:center;justify-content:center;min-height:44px;color:inherit" href="read-crab.html">← Crab Nebula article</a><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#crab">← Read First Light · Crab Nebula</a></div></noscript>
 <section id="obs-drawer" data-field="crab" aria-labelledby="obs-title">
 <div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
 <div class="obs-scroll">
@@ -86,5 +111,60 @@
  <b aria-hidden="true">↗</b></a>
 <div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
 </div></section>
-</body>
+<script data-article="crab">
+(()=>{
+ const star=document.currentScript.dataset.article;
+ if(star!=='crab')return;
+ // Match the Library's input limit without leaving half a surrogate pair.
+ function context(args){
+  const out=new URLSearchParams();
+  const q=(args.get('q')||'').slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+  if(q.trim())out.set('q',q);
+  if(args.get('trail')==='stars')out.set('trail','stars');
+  return out.toString();
+ }
+ const args=new URLSearchParams(location.search),saved=history.state?.question;
+ const arriving=args.get('from')==='question'&&args.getAll('from').length===1;
+ if(!arriving&&(location.search||saved?.star!=='crab'||typeof saved.query!=='string'))return;
+ const slot=document.querySelector('.storybar .route .step');
+ if(!slot||slot.id)return;
+ const query=context(arriving?args:new URLSearchParams(saved.query));
+ slot.id='scene-return';slot.dataset.question='crab';
+ slot.href='read-crab.html'+(query?'?'+query:'');
+ slot.textContent='‹ Article';
+ slot.setAttribute('aria-label','Article · Return to the Crab Nebula question');
+ function remember(){
+  const url=new URL(location.href);
+  url.search='';
+  try{history.replaceState({...history.state,question:{star,query}},'',url.href)}catch{}
+ }
+ remember();
+ window.addEventListener('popstate',remember);
+ window.addEventListener('hashchange',remember);
+ // Band changes are local controls. Back from the article should revisit
+ // the selected band and framing even when the browser rebuilt the page.
+ slot.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  const view=document.querySelector('#observation.enhanced');
+  if(!view)return;
+  const crabVisit={band:view.dataset.band,zoom:view.classList.contains('detail'),keyboard:e.detail===0};
+  try{history.replaceState({...history.state,crabVisit},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const visit=history.state?.crabVisit;
+  if(!visit)return;
+  try{const state={...history.state};delete state.crabVisit;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const view=document.querySelector('#observation.enhanced');
+  if(!view||!['hubble','webb'].includes(visit.band))return;
+  // Chromium can restore the radio before its photograph. Notify the viewer
+  // even when the requested radio is already checked.
+  const choice=document.getElementById(visit.band==='webb'?'infrared':'optical');
+  choice.checked=true;
+  choice.dispatchEvent(new Event('change',{bubbles:true}));
+  if(view.classList.contains('detail')!==visit.zoom)document.getElementById('core').click();
+  if(visit.keyboard&&document.activeElement===document.body)slot.focus({preventScroll:true});
+ });
+})();
+</script></body>
 </html>

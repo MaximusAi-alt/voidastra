@@ -73,7 +73,7 @@ h1 span{color:var(--accent)}
 .switches [aria-pressed=true] .tile{outline:2px solid var(--sun);outline-offset:3px}
 .part img{position:absolute;width:406.5%;height:507.65%;max-width:none;max-height:none;bottom:-.94%;left:calc(-.85% - var(--col)*101.625%)}
 #cluster{position:absolute;inset:0;overflow:hidden}
-#cluster.loading{visibility:hidden}
+#eht-status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;overflow-wrap:anywhere;line-height:1.32;padding:8%;background:radial-gradient(ellipse at center,#2a1007,#050103 75%);color:var(--sun);font-size:clamp(1rem,2.3vw,1.25rem)}
 .next{color:var(--accent);font-weight:555;text-decoration:none;gap:20px;border-top:1px solid var(--line);min-height:54px;padding-top:5px;justify-content:space-between}
 .next svg{transition:transform .24s ease-out}
 .transport{gap:16px}
@@ -212,6 +212,7 @@ input[type=range]::-moz-range-thumb{background:#fff4dc;width:16px;height:16px;bo
  .enhanced .scene figcaption{font-size:.71rem;padding:4px 0}
  .enhanced .picture,.enhanced #orbit .picture{height:min(43vw,78svh)}
  .enhanced .square,.enhanced #orbit .square{width:min(100%,78svh)}
+ .enhanced #ring .square{width:min(100%,43vw,78svh)}
  .instrument{left:10px}.view-type{right:10px}
  .enhanced .workbench{grid-area:desk;padding-top:10px;gap:10px}
  .enhanced .explain h2{font-size:1.34rem}
@@ -394,3 +395,23 @@ dialog .text p:not(.overline){font-size:1rem;line-height:1.5}
 #sweep:focus-visible{outline:none}
 #sweep:focus-visible .overline{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
 #sweep .answer summary{min-height:46px}
+
+/* Instantaneous speed relative to the slowest point on this model orbit. */
+#pace{display:flex;align-items:center;gap:.7em;font-size:clamp(.9rem,1.2vw,1.12rem);line-height:1.32;color:var(--paper);margin-top:.65em}
+#pace i{flex:1;min-width:2em;height:.6em;border-radius:1px;background:#ffffff20;position:relative;mask:repeating-linear-gradient(90deg,#000 0 calc(6.25% - 2px),transparent calc(6.25% - 2px) 6.25%)}
+#pace i::before{content:"";display:block;width:var(--fill);height:100%;background:linear-gradient(90deg,#ff9954,#ffe5ad)}
+#ratio{color:var(--accent);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+#pace:not([hidden])+#orbit-copy{margin-top:.18em}
+@media(max-height:765px),(max-width:365px){
+ #pace{font-size:.87rem;line-height:1.25;margin-top:0}
+ #pace:not([hidden])+#orbit-copy{margin-top:0}
+}
+@container stage (max-width:14rem){
+ #pace{flex-wrap:wrap;gap:.25em .65em}
+ #pace i{display:none}
+}
+@media(forced-colors:active){#pace i{display:none}}
+
+#share-sweep{display:flex;align-items:center;justify-content:center;gap:.62em;color:var(--accent);min-height:44px;padding:.4em;font-size:.94rem;font-weight:550;margin:.3em auto 0}
+#share-sweep:hover span{text-decoration:underline;text-underline-offset:.3em}
+#share-sweep svg{width:18px;height:18px}

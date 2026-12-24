@@ -9,12 +9,12 @@
 <meta name="description" content="Compare four ways of seeing our black hole, watch stars turn around it, then slow down the closest pass of the star S2.">
 <link rel="canonical" href="https://www.voidastra.com/gravity.html">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="gravity.css">
+<link rel="stylesheet" href="gravity.css?v=interval1">
 <script defer src="kepler.js"></script>
-<script defer src="path.js"></script><script defer src="gravity.js"></script>
-<script defer src="sweep.js"></script>
-<script defer src="bookmark.js?v=sgra"></script>
-</head>
+<script defer src="path.js"></script><script defer src="gravity.js?v=ringpath1"></script>
+<script defer src="sweep.js?v=ringpath1"></script>
+<script defer src="bookmark.js?v=pair1"></script>
+<style>.enhanced body:has(#return-question) #ring{scroll-margin-top:100vh}#return-question{color:var(--sun)}</style></head>
 <body>
 <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
  <symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
@@ -44,6 +44,7 @@
  <figure class="scene">
   <div class="picture">
    <div class="square eht">
+    <p class="media-error" id="eht-status" role="status" hidden></p>
     <img id="mean" width="1280" height="1280" src="gravity/eso2208-eht-mwa.jpg" alt="Radio image of a thick orange ring with bright patches around a dark centre." fetchpriority="high">
     <div id="cluster" class="part" hidden><img alt="" width="3203" height="4000" data-file="gravity/eso2208-eht-mwb-hd.jpg"></div>
    </div>
@@ -65,7 +66,7 @@
    <button data-family="3" aria-pressed="false" aria-label="Group 3"><span class="tile part" style="--col:2"></span>3</button>
    <button data-family="4" aria-pressed="false" aria-label="Group 4"><span class="tile part" style="--col:3"></span>4</button>
   </div>
-  <p class="media-error" id="eht-status" role="status" hidden></p>
+  
   <a class="next" href="#stars">Watch the stars turn <svg aria-hidden="true"><use href="#right"/></svg></a>
  </div>
 </section>
@@ -97,7 +98,7 @@
    <div class="ticks" id="frame-position"><span>Frame <span id="frame-index">1</span> of 102</span><span id="scrub-context">Frame order only</span></div>
   </div>
   <p class="media-error" id="vlt-status" role="status" hidden></p>
-  <a class="next" href="#orbit">Follow one orbit <svg aria-hidden="true"><use href="#right"/></svg></a>
+  <a class="next" href="#orbit">Explore S2’s orbit model <svg aria-hidden="true"><use href="#right"/></svg></a>
  </div>
 </section>
 <section class="act" id="orbit" aria-labelledby="orbit-title">
@@ -123,6 +124,7 @@
  <div class="workbench">
   <div class="explain">
    <h2 id="orbit-title">Where is S2 fastest?</h2>
+   <div id="pace" hidden>Speed vs far end<i aria-hidden="true"></i><strong id="ratio"></strong></div>
    <p id="orbit-copy">Move S2 along its orbit. Compare its speed at the far end with its speed as it sweeps past the black hole.</p>
    <a class="static-step" href="#numbers">Compare the speeds ↓</a>
   </div>
@@ -173,6 +175,7 @@
    <div class="presets" role="group" aria-label="Choose a duration">
     <button data-span="3">3 months</button><button data-span="12">1 year</button><button data-span="24">2 years</button>
    </div>
+   <button id="share-sweep" hidden aria-haspopup="dialog"><svg aria-hidden="true"><use href="#share"/></svg><span>Share comparison</span></button>
    <span class="sr" id="sweep-reading"></span>
    <span class="sr" role="status" id="sweep-summary"></span>
   </div>
@@ -259,7 +262,7 @@
  </div>
 </section>
 <footer>
- <a href="#stage">Back to the views ↑</a><a href="looking-back.html">Look back at Earth →</a><a href="radio.html">Explore the Radio Arc →</a><a href="lens.html">Gravity bends light →</a>
+ <noscript><a href="read-horizon.html">← Sagittarius A* article</a></noscript><a href="#stage">Back to the views ↑</a><a href="looking-back.html">Look back at Earth →</a><a href="radio.html">Explore the Radio Arc →</a><a href="lens.html">Gravity bends light →</a>
 </footer>
 </main>
 <dialog id="notes" aria-labelledby="sheet-title">
@@ -274,4 +277,43 @@
  <input type="text" id="address" readonly>
  <button id="copy" type="button">Copy</button><span id="copied" role="status"></span>
 </dialog>
-</body></html>
+<script data-article="horizon">
+(()=>{
+ const star=document.currentScript.dataset.article;
+ if(star!=='horizon')return;
+ // Match the Library's input limit without leaving half a surrogate pair.
+ function context(args){
+  const out=new URLSearchParams();
+  const q=(args.get('q')||'').slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+  if(q.trim())out.set('q',q);
+  if(args.get('trail')==='gravity')out.set('trail','gravity');
+  return out.toString();
+ }
+ const args=new URLSearchParams(location.search),saved=history.state?.question;
+ const entering=args.get('from')==='question'&&args.getAll('from').length===1;
+ if(!entering&&(location.search||saved?.star!==star||typeof saved.query!=='string'))return;
+ const query=context(entering?args:new URLSearchParams(saved.query));
+ const slot=document.querySelector('header .discover');
+ let lastFour=entering?location.hash==='#ring-4':saved.four;
+ const url=new URL(location.href);
+ url.search='';
+ try{history.replaceState({...history.state,question:{star,query,four:lastFour}},'',url.href)}catch{}
+ slot.id='return-question';
+ slot.textContent='‹ Article';
+ slot.setAttribute('aria-label','Return to the Sagittarius A* article');
+ function returnLink(){
+  const ret=new URLSearchParams(query);
+  const selection=document.body.dataset.selection;
+  if(selection?.startsWith('ring'))lastFour=selection==='ring-4';
+  if(lastFour)ret.set('eht','4');
+  // Native section links create fresh history entries, including the orbit sweep.
+  if(history.state?.question?.four!==lastFour){
+   try{history.replaceState({...history.state,question:{star,query,four:lastFour}},'')}catch{}
+  }
+  slot.href='read-horizon.html'+(ret.size?'?'+ret:'');
+ }
+ returnLink();
+ window.addEventListener('hashchange',returnLink);
+ new MutationObserver(returnLink).observe(document.body,{attributes:true,attributeFilter:['data-selection']});
+})();
+</script></body></html>

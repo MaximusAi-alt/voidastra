@@ -17,7 +17,9 @@
   const unitsPerSecond = 80;
   const sweepSeconds = 4;
   const signalPeriod = 0.5;
-  const staticReading = 'Five peaks span 2.00 seconds. Four equal intervals give 0.50 seconds per interval.';
+  const peakTiming = () => input.valueAsNumber === signalPeriod
+    ? 'Five peaks span 2.00 seconds. Four equal intervals give 0.50 seconds per interval.'
+    : 'The first peak is at 0 seconds and the fifth at 2 seconds. Count the gaps between them.';
   let animation = null;
 
   function stopSweep() {
@@ -40,9 +42,9 @@
     rate.textContent = (1 / period).toFixed(2) + ' Hz';
     section.toggleAttribute('data-solved', period === signalPeriod);
     if (period === signalPeriod) {
-      feedback.textContent = 'All four intervals match.';
+      feedback.textContent = 'All five align.';
     } else {
-      feedback.textContent = period > signalPeriod ? 'Markers are too far apart.' : 'Markers are too close together.';
+      feedback.textContent = period > signalPeriod ? 'Too far apart.' : 'Too close.';
     }
   }
 
@@ -52,7 +54,7 @@
       return;
     }
     if (reducedMotion.matches) {
-      status.textContent = staticReading;
+      status.textContent = peakTiming();
       return;
     }
 
@@ -65,7 +67,7 @@
         animation = requestAnimationFrame(tick);
       } else {
         stopSweep();
-        status.textContent = 'Sweep complete. ' + staticReading;
+        status.textContent = 'Sweep complete. ' + peakTiming();
       }
     }
 

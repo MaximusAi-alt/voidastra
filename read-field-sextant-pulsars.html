@@ -4,10 +4,95 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-field-sextant-pulsars.html"><meta property="og:type" content="article"><meta property="og:title" content="SEXTANT · How can an orbiting telescope locate itself using pulsars?"><meta property="og:description" content="An onboard clock compares the arrival of regular X-ray pulses with predictions from several directions, narrowing down the spacecraft’s position."><meta property="og:url" content="https://www.voidastra.com/read-field-sextant-pulsars.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How can an orbiting telescope locate itself using pulsars?","description":"An onboard clock compares the arrival of regular X-ray pulses with predictions from several directions, narrowing down the spacecraft’s position.","url":"https://www.voidastra.com/read-field-sextant-pulsars.html","mainEntityOfPage":"https://www.voidastra.com/read-field-sextant-pulsars.html","inLanguage":"en-GB","articleSection":"Navigation in deep space","citation":["https://ntrs.nasa.gov/citations/20190031975","https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20171117.html"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"SEXTANT","item":"https://www.voidastra.com/read-field-sextant-pulsars.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener station"><div class="art ink"><img src="library/station.svg" alt=""><em>Concept illustration · VOID</em></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How can an orbiting telescope locate itself using pulsars?","description":"An onboard clock compares the arrival of regular X-ray pulses with predictions from several directions, narrowing down the spacecraft’s position.","url":"https://www.voidastra.com/read-field-sextant-pulsars.html","mainEntityOfPage":"https://www.voidastra.com/read-field-sextant-pulsars.html","inLanguage":"en-GB","articleSection":"Navigation in deep space","citation":["https://ntrs.nasa.gov/citations/20190031975","https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20171117.html"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"SEXTANT","item":"https://www.voidastra.com/read-field-sextant-pulsars.html"}]}</script><style>
+#pulse-map{scroll-margin-top:10px}
+#pulse-map p{font-size:1rem;line-height:1.45;color:#d6e3f3}
+#pulse-map .sightlines{max-width:410px;margin:14px auto 0;text-align:center;color:#b6eeff}
+#pulse-map svg{margin:0 auto 6px}
+#pulse-map .map-outcome span+span,#pulse-map .second-source,#second-pulse summary span+span{display:none}
+#pulse-map:has(details[open]) .second-source,#second-pulse[open] summary span+span{display:inline}
+#pulse-map:has(details[open]) .alternative{opacity:.25}
+#pulse-map:has(details[open]) .map-outcome span:first-child,#second-pulse[open] summary span:first-child{display:none}
+#pulse-map:has(details[open]) .map-outcome span+span{display:inline;color:var(--gold)}
+#pulse-map summary{display:block;text-align:center;min-height:46px;padding:11px 10px;border-radius:26px;margin:14px 0;background:#ffe2aa;color:#101521;font-weight:600}
+#pulse-map summary::-webkit-details-marker{display:none}
+#pulse-map figcaption{font-size:.93rem}
+#pulse-map .timing-links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
+#pulse-map .timing-links a{display:inline-flex;align-items:center;gap:9px;min-height:46px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener station"><div class="art ink"><img src="library/station.svg" alt=""><em>Concept illustration · VOID</em></div>
 <div class="intro"><small>SEXTANT</small><h1>How can an orbiting telescope locate itself using pulsars?</h1><p>An onboard clock compares the arrival of regular X-ray pulses with predictions from several directions, narrowing down the spacecraft’s position.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html?run=pulsar,1#pulsar" title="Explore simulated pulsar timing, not a reconstruction of SEXTANT flight data">Time a pulsar ↗</a><span>Simulated timing</span></div></div></div>
 <div class="copy" id="explained"><small class="mission">SEXTANT X-ray pulsar navigation</small>
-<p>A pulse from a distant star sweeps across a line of sight on a predictable schedule. Observing from a slightly different position changes the time that the pulse reaches the instrument. One pulsar gives information along one direction. Well-timed measurements from several directions allow a navigation system to estimate how far it has strayed from its expected path.</p><h2>What the evidence shows</h2><p>In November 2017, NASA’s SEXTANT experiment used the NICER telescope on the International Space Station to test the technique with millisecond pulsars. Its flight report describes achieving the programme’s ten-kilometre worst-direction tracking requirement within the demonstration period, using the regular signals from multiple targets.</p>
+<p>A pulse from a distant star sweeps across a line of sight on a predictable schedule. Observing from a slightly different position changes the time that the pulse reaches the instrument. One pulsar gives information along one direction. Well-timed measurements from several directions allow a navigation system to estimate how far it has strayed from its expected path.</p><figure class="evidence" id="pulse-map" aria-labelledby="map-question">
+ <small>Navigation · 2D model</small>
+ <h3 id="map-question">Which point fits?</h3>
+ <p>Imagine an exact clock and a known pulse arriving from the left. All three points on the blue line fit its arrival time.</p>
+ <div class="sightlines">
+  <svg viewBox="0 0 300 196" aria-hidden="true">
+   <defs>
+    <pattern id="nav-grid" width="24" height="24" x="0" y="2" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#aecfff" stroke-opacity=".15" fill="none"/></pattern>
+    <radialGradient id="nav-glow"><stop stop-color="currentColor"/><stop offset=".25" stop-color="currentColor" stop-opacity=".4"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+    <g id="nav-source"><circle r="26" fill="url(#nav-glow)"/><path d="M0-17 2-2 15 0 2 2 0 17-2 2-15 0-2-2Z" fill="#fff"/></g>
+   </defs>
+   <rect width="300" height="196" fill="url(#nav-grid)"/>
+   <g color="#8fe6ff">
+    <use href="#nav-source" x="30" y="76"/>
+    <path d="M60 76H114m-7-6 7 6-7 6M192 10V186" fill="none" stroke="currentColor" stroke-width="2"/>
+    <path d="M76 39V157M102 39V157M128 39V157" stroke="currentColor" stroke-dasharray="2 4" opacity=".55"/>
+   </g>
+   <g class="second-source" color="#ffda8c">
+    <use href="#nav-source" x="252" y="26"/>
+    <path d="M252 50V83m-6-7 6 7 6-7M132 98H296" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="192" cy="98" r="19" fill="none" stroke="currentColor" stroke-width="2"/>
+   </g>
+   <g fill="#d8f8ff" stroke="#081127" stroke-width="2">
+    <circle class="alternative" cx="192" cy="50" r="7"/>
+    <circle cx="192" cy="98" r="7"/>
+    <circle class="alternative" cx="192" cy="146" r="7"/>
+   </g>
+   <g fill="#eef6ff" font-family="system-ui,sans-serif" font-size="17" text-anchor="end">
+    <text class="alternative" x="172" y="56">1</text>
+    <text x="163" y="91">2</text>
+    <text class="alternative" x="172" y="152">3</text>
+   </g>
+  </svg>
+  <div class="map-outcome" role="status"><span>All three points fit.</span><span>Point 2 fits both.</span></div>
+ </div>
+ <details id="second-pulse">
+  <summary><span>Add a second pulsar</span><span>Show one pulsar</span></summary>
+  <p>A second pulse arrives from above. Its timing gives the gold line. Only point 2 lies on both lines.</p>
+ </details>
+ <figcaption>SEXTANT observed several millisecond pulsars from Earth orbit. The activities below use a simulated signal.
+ <div class="timing-links"><a href="crab.html#pulse-lesson">Time five pulses <span aria-hidden="true">↗</span></a><a href="lab.html#pulsar">Align the timing markers <span aria-hidden="true">↗</span></a></div>
+ </figcaption>
+</figure>
+<script>
+(()=>{
+ const map=document.getElementById('pulse-map');
+ const toggle=map.querySelector('details'),links=Array.from(map.querySelectorAll('.timing-links a'));
+ links.forEach((link,index)=>link.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  const pulseMap={index,open:toggle.open,keyboard:e.detail===0};
+  try{history.replaceState({...history.state,pulseMap},'')}catch{}
+ }));
+ const saved=performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&history.state?.pulseMap;
+ if(saved&&links[saved.index]){
+  toggle.open=saved.open;
+  window.addEventListener('pageshow',()=>{
+   const {pulseMap,...rest}=history.state||{};
+   try{history.replaceState(rest,'')}catch{}
+   requestAnimationFrame(()=>{
+    if(document.activeElement!==document.body)return;
+    const link=links[saved.index];
+    if(saved.keyboard)link.focus({preventScroll:true});
+    const bounds=link.getBoundingClientRect();
+    if(bounds.top<0||bounds.bottom>innerHeight)link.scrollIntoView({block:'nearest'});
+   });
+  },{once:true});
+ }
+})();
+</script>
+<h2>What the evidence shows</h2><p>In November 2017, NASA’s SEXTANT experiment used the NICER telescope on the International Space Station to test the technique with millisecond pulsars. Its flight report describes achieving the programme’s ten-kilometre worst-direction tracking requirement within the demonstration period, using the regular signals from multiple targets.</p>
 <aside><small>A closer look</small><p>This was a demonstration in Earth orbit. Other missions would need suitable timing, visibility and detector sensitivity for the distant sources they choose.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://ntrs.nasa.gov/citations/20190031975">NASA SEXTANT demonstration report <b aria-hidden="true">↗</b></a><a href="https://heasarc.gsfc.nasa.gov/docs/nicer/science_nuggets/20171117.html">NASA NICER on-orbit navigation result <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c81">← Navigation in deep space</a> &nbsp; </p></div>

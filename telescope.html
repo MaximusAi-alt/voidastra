@@ -9,9 +9,9 @@
 <meta name="description" content="Compare observations of the Crab Nebula, the Cosmic Cliffs and Andromeda through a movable lens.">
 <link rel="canonical" href="https://www.voidastra.com/telescope.html">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="telescope.css">
+<link rel="stylesheet" href="telescope.css?v=star1">
 <script defer src="atlas/field.js"></script>
-<script defer src="telescope.js"></script>
+<script defer src="telescope.js?v=story1"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -38,6 +38,10 @@
   </nav>
   <a href="#notes" id="details"><span aria-hidden="true">i</span> Image notes</a>
  </header>
+ <div id="reports">
+  <div id="notice" role="status" aria-atomic="true"></div>
+  <button id="retry" aria-describedby="notice" hidden>Retry comparison</button>
+ </div>
  <section class="caption">
   <div class="label" id="context">M1 &nbsp; / &nbsp; Taurus</div>
   <h1 id="title">Crab Nebula</h1>
@@ -64,13 +68,21 @@
    <p id="carina-credit" hidden><a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164">Roman</a> · NASA, STScI, Caltech/IPAC <span></span><a href="https://esawebb.org/images/weic2205a/">Webb</a> · NASA, ESA, CSA, and STScI</p>
    <p id="m31-credit" hidden><a href="andromeda.html#ps-source">PS1 Science Consortium</a> · <a href="andromeda.html#wise-source">WISE / IPAC / NASA</a> <span></span><a href="andromeda.html#sources">CDS HiPS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
   </div>
- <div id="notice" role="status" aria-atomic="true"></div>
+
 </main>
 <section id="notes" aria-labelledby="notesTitle">
  <div class="reading">
  <a id="back" href="#observatory"><svg aria-hidden="true"><use href="#close"/></svg> Return to the sky</a>
  <p class="label">The observatory &nbsp; / &nbsp; VOID Astra</p>
- <h2 id="notesTitle">Two views of the same sky</h2>
+ <h2 id="notesTitle" aria-live="polite">Two views of the same sky</h2>
+ <div id="field-intro" hidden>
+  <div class="samples">
+   <figure><canvas width="384" height="304" aria-hidden="true"></canvas><figcaption><strong></strong><span></span></figcaption></figure>
+   <figure><canvas width="384" height="304" aria-hidden="true"></canvas><figcaption><strong></strong><span></span></figcaption></figure>
+  </div>
+  <p id="crop-note"></p>
+  <a id="visit-feature"><span></span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></a>
+ </div>
  <p>Each telescope measures a different range of light. Astronomers assign colours to the filters to bring out structure. Look for features that change between images. Differences in dates, resolution and processing matter too.</p>
  <div id="directions" hidden><h3>Move the lens</h3>
  <p>Drag the circle or tap a new spot. Pinch or use + and − to zoom. A scroll wheel zooms over the image when the sky fits the window. When zoomed in, drag outside the circle to move the field. Swap telescopes to reverse the comparison. Fill view shows the lens image across the entire field.</p>

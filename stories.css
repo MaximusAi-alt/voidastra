@@ -205,3 +205,25 @@ body.crab{background:#090b10;color:var(--ice);color-scheme:dark;font:16px/1.52 -
 @media(max-width:370px){.crab .spectrum .filter-key{font-size:13px}}
 .crab .print.pending:after{content:'Loading Hubble…';position:absolute;inset:0;display:grid;place-items:center;color:var(--quiet);background:#10151d}
 .crab #availability:not(:empty){padding:12px 0;font-size:15px;color:var(--mist)}
+
+#pulse-lesson{margin:1.8rem 0 1rem;padding:clamp(16px,3vw,32px);background:radial-gradient(ellipse at 82% 18%,#182a46,transparent 68%),#0e1521;border:1px solid #9ecde23d;border-radius:18px}
+#pulse-lesson h3{font:500 clamp(1.85rem,3vw,2.8rem)/1.04 Spectral,Georgia,serif;letter-spacing:-.04em;margin:.42em 0}
+#pulse-lesson p{font-size:1rem;line-height:1.42;margin:0}
+#pulse-lesson svg{display:block;width:100%;max-width:29rem;margin:auto}
+.interval-axis{max-width:29rem;display:grid;grid-template-columns:13% 73% 14%;justify-items:center;white-space:nowrap;margin:0 auto 14px;text-align:center;color:#cfdae9;font-size:.85rem;font-variant-numeric:tabular-nums}
+
+#interval-choices:not([hidden]){display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 0}
+#interval-choices button{flex:1 0 4.25rem;min-height:46px;padding:6px 3px;border:1px solid #9dc7e596;border-radius:26px;cursor:pointer;font-size:.96rem;font-variant-numeric:tabular-nums;background:#0a1019}
+#interval-choices button[aria-pressed=true]{color:#0c1421;background:#ffe0a5}
+#interval-choices button[data-right]{background:#b3eedc}
+#pulse-lesson #interval-answer:not(:empty){margin-top:12px;font-size:.95rem;color:#ffdfac}
+#pulse-lesson #interval-answer[data-right]{color:#b3eedc}
+#interval-lab{display:inline-flex;align-items:center;gap:.6em;color:var(--mist);min-height:46px;margin-top:6px;text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:370px){
+ #pulse-lesson{padding:14px}
+ #pulse-lesson h3{margin:.34em 0}
+ #pulse-lesson p{font-size:.96rem}
+ #interval-choices:not([hidden]){margin-top:10px}
+ #pulse-lesson #interval-answer:not(:empty){margin-top:9px}
+}
+#pulse-lesson :focus-visible{outline:2px solid var(--ice);outline-offset:3px}

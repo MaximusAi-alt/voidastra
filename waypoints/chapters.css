@@ -116,3 +116,53 @@
   #vistas .wp-progress { gap: .3rem; }
   #vistas .wp-progress > span { gap: 2px; }
 }
+
+#vista-chapters{
+  width:min(26rem,calc(100% - 24px));
+  max-height:min(30rem,calc(100vh - 24px));
+  max-height:min(30rem,calc(100dvh - 24px));
+  grid-template-rows:minmax(0,1fr)
+}
+#vista-chapters .wp-panel{min-height:0;max-height:inherit}
+.wp-panel{container:wp / inline-size}
+.wp-panel .wp-list a{
+  grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding:10px 7px;
+  font-weight:550;line-height:1.23
+}
+.wp-symbol{color:var(--wp-tint);background:radial-gradient(ellipse,color-mix(in srgb,var(--wp-tint) 14%,transparent),transparent 72%)}
+.wp-title,.wp-type{display:block}
+.wp-type{font-size:.8rem;font-weight:450;color:#c0cee4;margin-top:.22rem}
+.wp-type .wp-index{font-size:inherit;color:var(--wp-tint);font-weight:600}
+.wp-panel a[aria-current="location"]{border-radius:8px;background:linear-gradient(100deg,#35364f,#242c48);box-shadow:inset 2px 0 var(--wp-gold)}
+.wp-panel .wp-here{font-size:.8rem}
+@container wp (max-width:20rem){
+ .wp-panel .wp-list a{padding-inline:5px;column-gap:6px}
+ .wp-type .wp-index{display:none}
+}
+@container wp (max-width:16rem){
+ .wp-panel .wp-heading{padding:6px 8px 6px 12px;gap:6px}
+ .wp-panel .wp-heading h2{font-size:1.22rem}
+ .wp-panel .wp-list{padding:0 8px 8px}
+ .wp-panel .wp-list a{display:flex;flex-direction:column;align-items:start;gap:2px;padding:10px 9px}
+ .wp-panel .wp-symbol{display:none}
+ .wp-panel .wp-type{color:var(--wp-tint)}
+}
+.wp-panel .wp-list a svg.wp-symbol{width:34px;height:34px;justify-self:center}
+@container wp (max-width:16rem){
+ .wp-panel .wp-list a{padding-block:6px}
+ .wp-panel .wp-type{margin-top:2px}
+}
+@media(max-height:350px){
+ .wp-panel .wp-heading{padding-block:4px}
+ .wp-panel .wp-list{padding-bottom:4px}
+ .wp-panel .wp-list a{line-height:1.15;padding-block:4px}
+ .wp-panel .wp-type{margin-top:2px}
+}
+@media (max-height:430px) and (min-width:760px){
+ @container wp (min-width:24rem){
+  .wp-panel .wp-list a{padding-block:4px;min-height:46px}
+  .wp-panel .wp-caption{display:flex;align-items:center;justify-content:space-between;column-gap:.4rem}
+  .wp-panel .wp-type{margin:0}
+  .wp-panel .wp-index{display:none}
+ }
+}

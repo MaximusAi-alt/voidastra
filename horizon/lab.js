@@ -3,24 +3,51 @@
 const $=id=>document.getElementById(id),num=id=>+$(id).value, txt=(id,v)=>$(id).textContent=v, attr=(id,k,v)=>$(id).setAttribute(k,v);
 const clamp=x=>Math.min(1,Math.max(-1,x));
 function eclipse(){
- const r=num('ratioE')/100,d=num('offsetE')/100;
+ const diameter=num('ratioE'),offset=num('offsetE');
+ const r=diameter/100,d=offset/100;
+ // Use the slider's integer units at tangency so 1.01 + 1 and 2.01 agree.
+ const kind=offset>=100+diameter?'Clear':offset+100<=diameter?'Total':offset+diameter<=100?'Annular':'Partial';
  let f;
- if(d>=1+r)f=0;
- else if(d<=Math.abs(1-r))f=Math.min(1,r*r);
+ if(kind==='Clear')f=0;
+ else if(kind==='Total')f=1;
+ else if(kind==='Annular')f=r*r;
  else {
   const a=Math.acos(clamp((d*d+1-r*r)/(2*d))),b=Math.acos(clamp((d*d+r*r-1)/(2*d*r)));
   f=(a+r*r*b-d*Math.sin(a))/Math.PI;
  }
- const kind=d>=1+r?'Clear':d+r<=1+1e-8&&r<1?'Annular':d+1<=r+1e-8?'Total':'Partial';
  attr('moonE','r',97*r);attr('moonE','cx',200+97*d);
  attr('coronaE','opacity',kind==='Total'?'.93':'.33');
- attr('pearl','opacity',kind==='Partial'&&f>.97?'.86':'0');
- attr('pearl','cx',103);attr('pearl','cy',148);
- txt('kindE',kind);txt('eCaption','Moon at '+num('ratioE')+'% of the Sun’s width');
- txt('rE',num('ratioE')+'%');txt('dE',d+' solar '+(d===1?'radius':'radii'));
+ const first=kind==='Partial'&&diameter>=100&&offset===diameter-99;
+ attr('edgePointer','opacity',first?'1':'0');
+ const contact=offset>0&&offset===Math.abs(diameter-100);
+ const note=first?'First sliver on the left.':kind==='Total'?(contact?'Edges touch on the left.':'The bright disc is hidden.'):
+ kind==='Annular'?(contact?'Edges touch on the right.':'A ring of sunlight surrounds the Moon.'):
+ kind==='Clear'?(offset===100+diameter?'The discs just touch.':'The discs are apart.'):'Sunlight shows on the left.';
+ txt('edgeNote',note);
+ txt('kindE',kind);
+ txt('rE',diameter+'%');txt('dE',d+' solar '+(d===1?'radius':'radii'));
+ attr('ratioE','aria-valuetext',diameter+'% of the Sun’s width');
+ attr('offsetE','aria-valuetext',$('dE').textContent);
+ for(const button of document.querySelectorAll('[data-nudge-e]')){
+  const next=offset+Number(button.dataset.nudgeE);
+  button.setAttribute('aria-disabled',String(next<0||next>215));
+ }
  const pct=f>0&&f<.0005?'<0.1':f<1&&f>.9995?'>99.9':+((100*f).toFixed(1));
- txt('coverage',pct+'% of the bright disc covered');
+ txt('coverage',pct+'% of disc covered');
 }
+for(const button of document.querySelectorAll('[data-nudge-e]'))button.onclick=()=>{
+ if(button.getAttribute('aria-disabled')==='true')return;
+ const slider=$('offsetE');
+ slider.value=slider.valueAsNumber+Number(button.dataset.nudgeE);
+ slider.dispatchEvent(new Event('input',{bubbles:true}));
+};
+
+// Keep keyboard order and visual order identical after the shared controls load.
+document.addEventListener('DOMContentLoaded',()=>{
+ const puzzle=document.querySelector('[data-puzzle="eclipse"]');
+ const row=document.querySelector('#eclipse .run-row');
+ if(row&&puzzle)puzzle.after(row);
+},{once:true});
 for(const k of ['ratioE','offsetE'])$(k).oninput=eclipse;
 document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{[$('ratioE').value,$('offsetE').value]=b.dataset.e.split(',');eclipse()});
 function span(seconds){

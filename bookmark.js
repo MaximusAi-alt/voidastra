@@ -51,7 +51,14 @@
  for(let m=1;m<=24;m++)places.set('sgra-sweep-'+m,['S2 · '+m+(m===1?' month':' months'),'gravity.html#sweep-'+m]);
  function entry(token){
   if(places.has(token))return places.get(token);
-  if(typeof token!=='string'||token.length>19)return;
+  if(typeof token!=='string'||token.length>20)return;
+  // The start overlay and its paused return frame are one place.
+  const pair=/^sgra-stars-([1-9]\d{0,2})-start$/.exec(token);
+  if(pair&&Number(pair[1])<=102){
+   const frame=Number(pair[1]);
+   return [frame===1?'Stars · Frame 1':'Stars · 1 ↔ '+frame,'gravity.html#stars-'+frame+'-start',
+    frame===1?'Resume stars, frame 1':'Resume stars, compare frames 1 and '+frame];
+  }
   const match=/^sgra-(orbit|pass)-(-?\d{1,5})$/.exec(token);
   if(!match||Math.abs(+match[2])>10000)return;
   const part=match[1],n=Number(match[2]);
@@ -69,6 +76,7 @@
    function refresh(){
      let place;
      try{place=entry(localStorage.getItem(key))}catch{}
+     link.removeAttribute('aria-label');
      if(!place){
        if(box.contains(document.activeElement))((q('#watch')?.offsetWidth?q('#watch'):q('.ev-play'))||q('#cosmic-cliffs .enter')).focus({preventScroll:true});
        box.hidden=true;
@@ -77,6 +85,7 @@
        return;
      }
      link.href=place[1];
+     if(place[2])link.setAttribute('aria-label',place[2]);
      link.querySelector('strong').textContent=place[0];
      box.hidden=false;
    }

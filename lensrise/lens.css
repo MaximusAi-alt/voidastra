@@ -1,0 +1,13 @@
+#lens{scroll-margin-top:12px;margin-bottom:2rem;color:#e1e8f2;line-height:1.45;font-size:1rem}
+#lens h2{font-size:clamp(1.65rem,3.6vw,2.25rem);margin:.4em 0}
+#lens p{margin:.65em 0}
+.ml-chart{background:radial-gradient(ellipse at 50% 16%,#172741,#0a1120 66%);border:1px solid #364760;border-radius:14px;margin:.9rem 0;padding:.25rem 0}
+.ml-chart svg{display:block;width:100%;max-width:480px;margin:auto;font-family:system-ui,sans-serif}
+#ml-light{text-align:center;margin:.4rem .5rem;font-variant-numeric:tabular-nums}
+#ml-light strong,#ml-controls output{color:#ffda9d;font-variant-numeric:tabular-nums}
+#ml-controls label{display:flex;justify-content:space-between;gap:4px 8px;flex-wrap:wrap}
+#ml-controls input{margin:0 0 .3rem;padding:0;border:none;height:44px;width:100%;background:transparent;accent-color:#ffcb7c;cursor:pointer;display:block}
+#ml-peak{border:1px solid #61799b;color:inherit;font:inherit;background:#122038;min-height:44px;border-radius:22px;padding:.3rem 1rem;cursor:pointer}
+#lens summary{cursor:pointer;padding:.7em 0;border-block:1px solid var(--line);color:var(--gold);min-height:44px}
+#lens :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#lens input:focus-visible{outline-offset:-2px;border-radius:9px}

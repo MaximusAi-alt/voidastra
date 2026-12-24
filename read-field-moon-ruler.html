@@ -4,12 +4,119 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-field-moon-ruler.html"><meta property="og:type" content="article"><meta property="og:title" content="Angular scale · How small a patch of sky does the full Moon take up?"><meta property="og:description" content="The full Moon spans about half a degree, making its apparent width a convenient benchmark for thinking about the size of telescopic fields."><meta property="og:url" content="https://www.voidastra.com/read-field-moon-ruler.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How small a patch of sky does the full Moon take up?","description":"The full Moon spans about half a degree, making its apparent width a convenient benchmark for thinking about the size of telescopic fields.","url":"https://www.voidastra.com/read-field-moon-ruler.html","mainEntityOfPage":"https://www.voidastra.com/read-field-moon-ruler.html","inLanguage":"en-GB","articleSection":"Finding your way in the sky","citation":["https://science.nasa.gov/asset/hubble/xdf-moon-comparison/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Angular scale","item":"https://www.voidastra.com/read-field-moon-ruler.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener telescope"><div class="art ink"><img src="library/telescope.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Angular scale</small><h1>How small a patch of sky does the full Moon take up?</h1><p>The full Moon spans about half a degree, making its apparent width a convenient benchmark for thinking about the size of telescopic fields.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#phases">Turn the Moon ↗</a></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How small a patch of sky does the full Moon take up?","description":"The full Moon spans about half a degree, making its apparent width a convenient benchmark for thinking about the size of telescopic fields.","url":"https://www.voidastra.com/read-field-moon-ruler.html","mainEntityOfPage":"https://www.voidastra.com/read-field-moon-ruler.html","inLanguage":"en-GB","articleSection":"Finding your way in the sky","citation":["https://science.nasa.gov/asset/hubble/xdf-moon-comparison/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Angular scale","item":"https://www.voidastra.com/read-field-moon-ruler.html"}]}</script><style>
+#sky-scale{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;
+  gap:clamp(16px,3vw,46px);padding-block:5rem 2rem;
+  background:radial-gradient(ellipse at 75% 42%,#14243f,transparent 47%),#06080e
+}
+#sky-scale:after{display:none}
+#sky-scale .intro{width:auto;grid-area:1 / 1;overflow-wrap:anywhere}
+.xdf-ruler{
+  margin:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+  align-items:center;min-width:0;text-align:center;color:#f7f8ff;font:1rem/1.35 system-ui,sans-serif
+}
+.xdf-ruler svg{width:min(100%,60svh,560px);display:block;grid-area:1 / 1;overflow:visible}
+.xdf-ruler p{margin:0 0 .65rem;font:500 clamp(1.35rem,2vw,1.85rem)/1.2 var(--type);color:#e0eaff}
+.xdf-ruler figcaption{font-size:.85rem;color:#c6d3e9;margin-top:.65rem;text-wrap:balance}
+#repeat-field,.xdf-ruler label{grid-area:3 / 1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#repeat-field{position:relative;opacity:0;width:44px;height:44px;margin:0;z-index:1}
+.xdf-ruler label{
+  display:flex;align-items:center;justify-content:center;gap:.65rem;min-height:48px;
+  padding:.55rem 1.15rem;max-width:100%;overflow-wrap:anywhere;
+  border:1px solid #829bc4;border-radius:28px;background:#131f35;font-weight:600
+}
+.xdf-ruler label span{border:1px solid #c1d8fa;width:38px;flex:none;padding:3px;border-radius:20px}
+.xdf-ruler label span:before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:#c1d8fa}
+#repeat-field:focus-visible + label{outline:3px solid #ffda8b;outline-offset:4px}
+#repeat-field:checked + label span{background:#ffdb94;border-color:#ffdb94}
+#repeat-field:checked + label span:before{transform:translateX(14px);background:#101826}
+#repeat-field:not(:checked) ~ svg #field-copies,#repeat-field:checked ~ svg #field-tag,
+#repeat-field:not(:checked) ~ p span:last-child,#repeat-field:checked ~ p span:first-child{display:none}
+@media(max-width:840px){
+  #sky-scale{grid-template-columns:minmax(0,1fr);padding-block:4rem 1rem;background:radial-gradient(ellipse 82% 320px at 50% 230px,#14233d,transparent),#06080e}
+  #sky-scale .intro{grid-area:auto}
+  .xdf-ruler svg{width:min(100%,47svh,418px)}
+}
+@media(forced-colors:active){.xdf-ruler label span,.xdf-ruler svg{forced-color-adjust:none}}
+.xdf-ruler{container:scale-card / inline-size}
+@container scale-card (max-width:16rem){
+  .xdf-ruler p{font-size:1rem;margin-bottom:.35rem}
+  .xdf-ruler label{font-size:.94rem;padding:.3rem .4rem;gap:.35rem}
+}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div id="sky-scale" class="opener">
+  <figure class="xdf-ruler">
+    <input id="repeat-field" type="checkbox" aria-describedby="xdf-note xdf-desc" autocomplete="off">
+    <label for="repeat-field"><span aria-hidden="true"></span>Repeat field</label>
+    <svg viewBox="0 0 360 389" role="img" aria-labelledby="xdf-title xdf-desc">
+      <title id="xdf-title">Full Moon and Hubble eXtreme Deep Field at a shared angular scale</title>
+      <desc id="xdf-desc">The Moon is shown 30 arcminutes wide. Each box below represents a 2.3 by 2 arcminute image in another part of the sky. Thirteen widths nearly span the Moon.</desc>
+      <defs>
+        <radialGradient id="rim"><stop offset=".55" stop-color="#101728" stop-opacity="0"/><stop offset=".97" stop-color="#152035" stop-opacity=".28"/><stop offset="1" stop-color="#121827" stop-opacity=".56"/></radialGradient>
+        <radialGradient id="halo"><stop offset=".78" stop-color="#92b9f4" stop-opacity=".2"/><stop offset="1" stop-color="#486ba5" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="180" cy="167" r="173" fill="url(#halo)"/>
+      <circle cx="180" cy="167" r="150" fill="#7d8aa0"/>
+      <image href="meridian/phase.webp" x="30" y="17" width="300" height="300"/>
+      <circle cx="180" cy="167" r="150" fill="url(#rim)"/>
+      <g fill="none" stroke="#b9ceeb" stroke-width="1.4">
+        <path d="M30 154v26 M330 154v26 M30 167h300" stroke-dasharray="3 4" opacity=".7"/>
+        <path d="M16 167h14M30 155v24M330 155v24M330 167h14M30 324v12M330 324v12M30 330H330"/>
+      </g>
+      <rect x="118" y="148" width="124" height="38" rx="19" fill="#070c18" fill-opacity=".88"/>
+      <text x="180" y="174" fill="#f6f8ff" font-size="21" text-anchor="middle">Moon ≈ 30′</text>
+      <g transform="translate(30 348)" stroke-width="1.7">
+        <rect width="23" height="20" fill="#ffc96c" fill-opacity=".35" stroke="#ffdb94"/>
+        <g id="field-copies" fill="#659fea" fill-opacity=".18" stroke="#b1d8ff">
+          <rect x="23" width="23" height="20"/><rect x="46" width="23" height="20"/><rect x="69" width="23" height="20"/><rect x="92" width="23" height="20"/><rect x="115" width="23" height="20"/><rect x="138" width="23" height="20"/><rect x="161" width="23" height="20"/><rect x="184" width="23" height="20"/><rect x="207" width="23" height="20"/><rect x="230" width="23" height="20"/><rect x="253" width="23" height="20"/><rect x="276" width="23" height="20"/>
+        </g>
+        <g id="field-tag">
+          <path d="M34 10h33" stroke="#f8d69d"/>
+          <text x="79" y="17" font-size="21" fill="#ffdd9d">Hubble XDF · 2.3′ × 2′</text>
+        </g>
+      </g>
+    </svg>
+    <p aria-hidden="true"><span>≈ 5,500 galaxies</span><span>13 widths · 29.9′</span></p>
+    <figcaption id="xdf-note">Scale diagram · Different sky regions</figcaption>
+  </figure>
+  <div class="intro"><small>Angular scale &nbsp; / &nbsp; Hubble</small>
+    <h1>How small a patch of sky does the full Moon take up?</h1>
+    <p>Hubble found about 5,500 galaxies in a patch of sky as small as the gold box. How many times would its width fit across the Moon?</p>
+    <div class="actions"><a class="pill" href="#explained">Read on ↓</a><a id="full-phase" href="lab.html?run=phases,50#phases">Turn the Moon ↗</a></div>
+    <noscript><p>The diagram works without scripts. The Lab needs JavaScript to start at full Moon.</p></noscript>
+  </div>
+</div>
 <div class="copy" id="explained"><small class="mission">Hubble eXtreme Deep Field comparison</small>
-<p>An angle describes how much of your view something occupies. Its apparent width can be measured without knowing its physical size or its distance. A degree is divided into sixty arcminutes, so the lunar disc is about thirty arcminutes across. Two objects separated by a few arcminutes can therefore look close together even through many low-power eyepieces.</p><h2>What the evidence shows</h2><p>NASA’s comparison of the Hubble eXtreme Deep Field with the full Moon shows just how small one deep survey is. Many faint galaxies occupy an area much smaller than the lunar disc. The comparison uses the same angular scale, even though the objects are at radically different distances.</p>
+<p>Hold a finger at arm’s length, then bring it towards your face. It blocks more of your view even though its size stays the same. Astronomers measure that apparent width as an angle.</p>
+<p>A degree contains 60 arcminutes (′). The full Moon spans roughly half a degree, or 30′. The gold rectangle shows the angular size of Hubble’s published eXtreme Deep Field (XDF) image, 2.3′ by 2′.</p>
+<h2>Thirteen across</h2>
+<p>Multiply 2.3′ by 13 and you get 29.9′, almost one lunar diameter. The blue boxes repeat the width for scale. Hubble looked at a single field in Fornax. The Moon is a size reference, shown separately.</p>
+<p>Over ten years Hubble collected more than 2,000 images of that field. Combining them revealed about 5,500 galaxies. This count belongs to the XDF alone.</p>
 <figure class="evidence"><small>Sky ruler · Approximate scale</small><h3>Two Moons across a degree</h3><svg viewBox="0 0 350 230" role="img" aria-label="A one-degree field divided into sixty arcminutes, spanning approximately two lunar diameters."><image href="meridian/phase.webp" x="25" y="25" width="150" height="150"/><image href="meridian/phase.webp" x="175" y="25" width="150" height="150" opacity=".49"/><g fill="none" stroke="#ffc775"><path d="M25 187h300"/><path d="M25 187v12"/><path d="M30 187v5"/><path d="M35 187v5"/><path d="M40 187v5"/><path d="M45 187v5"/><path d="M50 187v8"/><path d="M55 187v5"/><path d="M60 187v5"/><path d="M65 187v5"/><path d="M70 187v5"/><path d="M75 187v12"/><path d="M80 187v5"/><path d="M85 187v5"/><path d="M90 187v5"/><path d="M95 187v5"/><path d="M100 187v8"/><path d="M105 187v5"/><path d="M110 187v5"/><path d="M115 187v5"/><path d="M120 187v5"/><path d="M125 187v12"/><path d="M130 187v5"/><path d="M135 187v5"/><path d="M140 187v5"/><path d="M145 187v5"/><path d="M150 187v8"/><path d="M155 187v5"/><path d="M160 187v5"/><path d="M165 187v5"/><path d="M170 187v5"/><path d="M175 187v12"/><path d="M180 187v5"/><path d="M185 187v5"/><path d="M190 187v5"/><path d="M195 187v5"/><path d="M200 187v8"/><path d="M205 187v5"/><path d="M210 187v5"/><path d="M215 187v5"/><path d="M220 187v5"/><path d="M225 187v12"/><path d="M230 187v5"/><path d="M235 187v5"/><path d="M240 187v5"/><path d="M245 187v5"/><path d="M250 187v8"/><path d="M255 187v5"/><path d="M260 187v5"/><path d="M265 187v5"/><path d="M270 187v5"/><path d="M275 187v12"/><path d="M280 187v5"/><path d="M285 187v5"/><path d="M290 187v5"/><path d="M295 187v5"/><path d="M300 187v8"/><path d="M305 187v5"/><path d="M310 187v5"/><path d="M315 187v5"/><path d="M320 187v5"/><path d="M325 187v12"/></g><g text-anchor="middle" font-size="12" fill="#f1f6ff"><text x="25" y="217">0′</text><text x="75" y="217">10′</text><text x="125" y="217">20′</text><text x="175" y="217">30′</text><text x="225" y="217">40′</text><text x="275" y="217">50′</text><text x="325" y="217">60′</text></g></svg><figcaption>The second disc repeats the first to show the scale. A prime (′) stands for an arcminute. The illustrated Moon uses a reprojected Solar System Scope map. <a href="worlds.html#moon">Image credit and licence ↗</a></figcaption></figure><aside><small>A closer look</small><p>The Moon itself changes apparent size slightly over its orbit. Use the half-degree measure as an approximate scale for reading a chart.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/asset/hubble/xdf-moon-comparison/">NASA Hubble deep field and Moon scale graphic <b aria-hidden="true">↗</b></a></section>
+<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/asset/hubble/hubble-extreme-deep-field-xdf/">NASA · Hubble XDF image, dimensions and galaxy count <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/asset/hubble/xdf-moon-comparison/">NASA Hubble deep field and Moon scale graphic <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c78">← Finding your way in the sky</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Angular scale</span></nav><section data-path="depth"><small>How far away? · 1 / 3</small><a class="row" href="read-quest-proper-motion.html?trail=depth"><small>Proper motion</small><span>Why does a star’s position change over the years?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-parallax.html"><small>Stellar parallax</small><span>How can a change of viewpoint reveal a star’s distance?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-planet-lane.html"><small>The ecliptic</small><span>Why do the planets follow one broad lane across the sky?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-twilight-depth.html"><small>Twilight</small><span>How long after sunset does the faint sky come out?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Angular scale</span></nav><section data-path="depth"><small>How far away? · 1 / 3</small><a class="row" href="read-quest-proper-motion.html?trail=depth"><small>Proper motion</small><span>Why does a star’s position change over the years?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-parallax.html"><small>Stellar parallax</small><span>How can a change of viewpoint reveal a star’s distance?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-planet-lane.html"><small>The ecliptic</small><span>Why do the planets follow one broad lane across the sky?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-twilight-depth.html"><small>Twilight</small><span>How long after sunset does the faint sky come out?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const input=document.getElementById('repeat-field'),lab=document.getElementById('full-phase');
+ const remember=keyboard=>{
+  try{history.replaceState({...history.state,skyRuler:input.checked,skyRulerReturn:keyboard},'')}catch{}
+ };
+ input.addEventListener('change',()=>remember(false));
+ lab.addEventListener('click',e=>{
+  if(!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey)remember(!e.detail);
+ });
+ window.addEventListener('pageshow',e=>{
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const saved=history.state;
+  if(typeof saved?.skyRuler!=='boolean')return;
+  input.checked=saved.skyRuler;
+  if(saved.skyRulerReturn){
+   remember(false);
+   requestAnimationFrame(()=>{if(document.activeElement===document.body)lab.focus({preventScroll:true})});
+  }
+ });
+})();
+</script>
+</body></html>

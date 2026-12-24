@@ -4,12 +4,109 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-world-earthshine-crescent.html"><meta property="og:type" content="article"><meta property="og:title" content="Earthlight on the crescent Moon · Why can you see the rest of a thin crescent?"><meta property="og:description" content="A slim crescent sometimes cradles a faint grey disc. That soft second light took a detour from the Sun to Earth and then to the Moon."><meta property="og:url" content="https://www.voidastra.com/read-world-earthshine-crescent.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why can you see the rest of a thin crescent?","description":"A slim crescent sometimes cradles a faint grey disc. That soft second light took a detour from the Sun to Earth and then to the Moon.","url":"https://www.voidastra.com/read-world-earthshine-crescent.html","mainEntityOfPage":"https://www.voidastra.com/read-world-earthshine-crescent.html","inLanguage":"en-GB","articleSection":"Moonlight and Mercury","citation":["https://science.nasa.gov/moon/moon-phases/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Earthlight on the crescent Moon","item":"https://www.voidastra.com/read-world-earthshine-crescent.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener moon"><div class="art"><img class="atlas-globe" src="meridian/moon.webp" alt="Illustration of The Moon with simulated sunlight" fetchpriority="high"><em>The Moon · Illustration</em></div>
-<div class="intro"><small>Earthlight on the crescent Moon</small><h1>Why can you see the rest of a thin crescent?</h1><p>A slim crescent sometimes cradles a faint grey disc. That soft second light took a detour from the Sun to Earth and then to the Moon.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#orbit">Change an orbit ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">NASA Earth Observatory Earthshine record</small>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why can you see the rest of a thin crescent?","description":"A slim crescent sometimes cradles a faint grey disc. That soft second light took a detour from the Sun to Earth and then to the Moon.","url":"https://www.voidastra.com/read-world-earthshine-crescent.html","mainEntityOfPage":"https://www.voidastra.com/read-world-earthshine-crescent.html","inLanguage":"en-GB","articleSection":"Moonlight and Mercury","citation":["https://science.nasa.gov/moon/moon-phases/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Earthlight on the crescent Moon","item":"https://www.voidastra.com/read-world-earthshine-crescent.html"}]}</script><style>
+#earthlight {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(15px,3vw,50px);align-items:center;
+  padding-block:5.8rem 2.4rem;
+  background:radial-gradient(ellipse at 73% 42%,#14253f 0,transparent 48%),#06080e;
+}
+#earthlight::after{display:none}
+#earthlight .intro{width:auto;grid-area:1 / 1;overflow-wrap:anywhere}
+.glow-frame{
+  margin:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;
+  color:#fdf7ed;min-width:0;text-align:center
+}
+.glow-frame svg{grid-area:1 / 1;width:min(100%,64svh,660px);height:auto;display:block;overflow:visible}
+.glow-control{
+  grid-area:2 / 1;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;
+  cursor:pointer;min-height:48px;max-width:100%;border-radius:28px;
+  background:#142036;border:1px solid #81a6d880;padding:.5rem 1rem;
+  font:600 1rem/1.25 system-ui,sans-serif;overflow-wrap:anywhere
+}
+#earthshine{grid-area:2 / 1;position:relative;z-index:1;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
+#earthshine,.glow-control{-webkit-tap-highlight-color:transparent}
+.glow-switch{flex:none;width:38px;border:1px solid #bacde8;border-radius:20px;padding:3px}
+.glow-switch::before{display:block;content:"";width:16px;height:16px;border-radius:50%;background:#c9ddff}
+#earthshine:focus-visible + .glow-control{outline:3px solid #ffdc99;outline-offset:4px}
+#earthshine:checked + .glow-control .glow-switch{background:#ffde9e;border-color:#ffde9e}
+#earthshine:checked + .glow-control .glow-switch::before{transform:translateX(14px);background:#191c2a}
+#earthshine:not(:checked) ~ svg .reflected{opacity:0}
+.glow-frame figcaption{font:400 .85rem/1.45 system-ui,sans-serif;color:#c4cfe1;margin:.65rem 0 0}
+@media(prefers-reduced-motion:no-preference){
+  .glow-frame .reflected{transition:opacity .55s ease}
+  .glow-switch::before{transition:transform .2s ease}
+}
+@media(max-width:840px){
+  #earthlight{grid-template-columns:minmax(0,1fr);padding-block:3.5rem 1rem;background:radial-gradient(ellipse 85% 330px at 52% 185px,#182a44,transparent),#06080e}
+  #earthlight .intro{grid-area:auto}
+  .glow-frame svg{width:min(100%,47svh,420px)}
+}
+@media(forced-colors:active){
+ .glow-switch{forced-color-adjust:none;border-color:CanvasText;background:Canvas}
+ .glow-switch::before{background:CanvasText}
+}
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener moon" id="earthlight">
+  <figure class="glow-frame">
+    <input id="earthshine" type="checkbox" aria-describedby="earthshine-note" autocomplete="off">
+    <label class="glow-control" for="earthshine">
+      <span class="glow-switch" aria-hidden="true"></span>Show earthshine
+    </label>
+    <svg viewBox="0 0 300 300" role="img" aria-labelledby="glow-title glow-desc">
+      <title id="glow-title">Waxing crescent, north up</title>
+      <desc id="glow-desc">The thin arc on the right receives direct sunlight. Switch on earthshine to reveal the rest of the disc in dim reflected light.</desc>
+      <defs>
+        <clipPath id="arc"><path d="M200 24 A122 122 0 0 1 200 268 A98.70007331374359 122 0 0 0 200 24Z"/></clipPath>
+        <image id="lunar-map" href="meridian/phase.webp" x="78" y="24" width="244" height="244"/>
+        <radialGradient id="glow-space" cx=".5" cy=".5" r=".5">
+          <stop stop-color="#ffdb9f" stop-opacity=".34"/><stop offset=".81" stop-color="#97b8ff" stop-opacity=".13"/><stop offset="1" stop-color="#6289ea" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="150" cy="150" r="150" fill="url(#glow-space)"/>
+      <g transform="translate(-50 4)">
+        <circle cx="200" cy="146" r="122" fill="#070b14"/>
+        <g class="reflected"><circle cx="200" cy="146" r="122" fill="#14223b"/><use href="#lunar-map" opacity=".33"/></g>
+        <g clip-path="url(#arc)"><circle cx="200" cy="146" r="122" fill="#fbe9cd"/><use href="#lunar-map" opacity=".78"/></g>
+      </g>
+    </svg>
+    <figcaption id="earthshine-note">Illustration · Earthshine exaggerated</figcaption>
+  </figure>
+  <div class="intro">
+    <small>Moonlight &nbsp; / &nbsp; Two paths</small>
+    <h1>Why can you see the rest of a thin crescent?</h1>
+    <p>Sunlight paints the bright rim. The softer glow takes a longer route, bouncing off Earth before it reaches the Moon.</p>
+    <div class="actions"><a class="pill" href="#explained">Read on ↓</a><a id="open-crescent" href="lab.html?run=phases,10#phases">Turn this crescent ↗</a></div>
+    <noscript><p>Use the switch here without scripts. The Lab needs JavaScript to open at this phase.</p></noscript>
+  </div>
+</div>
+<div class="copy" id="explained"><small class="mission">NASA Science · Moon phases</small>
 <p>The bright curve marks the part of the lunar near side under direct sunshine. Meanwhile Earth, seen from the Moon, is close to full and shines on much of the lunar night side. Some light reflected from the clouds, water and land goes from Earth to that dark lunar surface and scatters back to us.</p><h2>What the evidence shows</h2><p>NASA’s phase guide includes a photograph showing both levels of light in the same frame. A thin crescent offers good geometry for noticing Earthshine.</p>
+<p>The illustration uses the Lab’s waxing crescent, one tenth of the way through an idealised cycle. About 10% of the visible disc receives direct sunlight. The switch brightens the rest for comparison. Neither view predicts how bright the Moon will look tonight.</p>
 <aside><small>A closer look</small><p>A picture can exaggerate or mute the contrast depending on exposure. The glow’s naked-eye visibility also varies with haze and twilight.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/moon/moon-phases/">NASA lunar phases and Earthshine photograph <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c26">← Moonlight and Mercury</a> &nbsp; <a href="planets.html#moon">Fly to The Moon ↗</a></p></div>
-<p class="context"><a href="worlds.html#moon">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Earthlight on the crescent Moon</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-world-tranquillitatis-pit.html"><small>Shade in the Sea of Tranquillity</small><span>Could a hole have a milder lunar night?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-world-mercury-scarps.html"><small>Mercury’s young cliffs</small><span>Why do some of Mercury’s newest-looking cliffs cross craters?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-moon.html"><small>The Moon</small><span>Why is the Moon slipping away from Earth?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<p class="context"><a href="worlds.html#moon">Lunar map adapted from Solar System Scope · CC BY 4.0 ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Earthlight on the crescent Moon</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-world-tranquillitatis-pit.html"><small>Shade in the Sea of Tranquillity</small><span>Could a hole have a milder lunar night?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-world-mercury-scarps.html"><small>Mercury’s young cliffs</small><span>Why do some of Mercury’s newest-looking cliffs cross craters?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-moon.html"><small>The Moon</small><span>Why is the Moon slipping away from Earth?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const input=document.getElementById('earthshine'),lab=document.getElementById('open-crescent');
+ const remember=keyboard=>{
+  try{history.replaceState({...history.state,glow:input.checked,glowReturn:keyboard},'')}catch{}
+ };
+ input.addEventListener('change',()=>remember(false));
+ lab.addEventListener('click',e=>{
+  if(!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey)remember(!e.detail);
+ });
+ window.addEventListener('pageshow',e=>{
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const saved=history.state;
+  if(typeof saved?.glow!=='boolean')return;
+  input.checked=saved.glow;
+  if(saved.glowReturn){
+   remember(false);
+   requestAnimationFrame(()=>{if(document.activeElement===document.body)lab.focus({preventScroll:true})});
+  }
+ });
+})();
+</script>
+</body></html>

@@ -4,12 +4,159 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-near-solar-limb-shade.html"><meta property="og:type" content="article"><meta property="og:title" content="The Sun’s dimmer edge · What makes the edge of the solar disc look cooler?"><meta property="og:description" content="Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas."><meta property="og:url" content="https://www.voidastra.com/read-near-solar-limb-shade.html"><meta property="og:image" content="https://www.voidastra.com/parallax/daystar.webp">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What makes the edge of the solar disc look cooler?","description":"Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas.","url":"https://www.voidastra.com/read-near-solar-limb-shade.html","mainEntityOfPage":"https://www.voidastra.com/read-near-solar-limb-shade.html","inLanguage":"en-GB","articleSection":"Inside the Sun","citation":["https://articles.adsabs.harvard.edu/pdf/1994SoPh..153...91N"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"},"image":"https://www.voidastra.com/parallax/daystar.webp"}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"The Sun’s dimmer edge","item":"https://www.voidastra.com/read-near-solar-limb-shade.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener daystar"><div class="art"><img class="star-picture" src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>The Sun’s dimmer edge</small><h1>What makes the edge of the solar disc look cooler?</h1><p>Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html">Explore Space Lab ↗</a></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What makes the edge of the solar disc look cooler?","description":"Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas.","url":"https://www.voidastra.com/read-near-solar-limb-shade.html","mainEntityOfPage":"https://www.voidastra.com/read-near-solar-limb-shade.html","inLanguage":"en-GB","articleSection":"Inside the Sun","citation":["https://solar-center.stanford.edu/art/explainlyle.html","https://articles.adsabs.harvard.edu/pdf/1994SoPh..153...91N"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"},"image":"https://www.voidastra.com/parallax/daystar.webp"}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"The Sun’s dimmer edge","item":"https://www.voidastra.com/read-near-solar-limb-shade.html"}]}</script><style>
+.daystar .art.solar-wait{background:radial-gradient(circle closest-side,#ff550039 62%,#df340624 72%,#ae230400 94%)}
+.solar-wait .star-picture{opacity:0}
+.solar-wait::before{content:"";position:absolute;inset:18%;border-radius:50%;box-shadow:0 0 2px 1px #ffce5d,0 0 9px 2px #ff7000bb,inset 0 0 3px #ffd276;background:
+ radial-gradient(ellipse at 43% 24%,#7b2308 0.7%,#b43b0666 1.6%,transparent 3%),
+ radial-gradient(ellipse at 39% 27%,#b84405 0.5%,transparent 2%),
+ radial-gradient(ellipse at 72% 43%,#902704 0.6%,#b6410477 1.4%,transparent 2.2%),
+ radial-gradient(ellipse at 56% 70%,#ffce36,transparent 34%),
+ radial-gradient(ellipse at 34% 45%,#ffbc27,transparent 40%),
+ radial-gradient(circle closest-side,#ff9412,#ff8a00 72%,#f16500 96%,#ffc64a)}
+.solar-wait::after{content:"";position:absolute;left:68%;top:13%;width:8%;height:19%;border:1px solid #ff8b2199;border-bottom-color:transparent;border-radius:50%;transform:rotate(39deg);box-shadow:0 -2px 7px #ff630040}
+</style>
+<style>
+#limbpath{container:limb / inline-size;scroll-margin-top:10px;margin:2rem 0;color:#e1ebfb;font:1rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+#limbpath>small{letter-spacing:.07em;color:#ffd492;text-transform:uppercase;font:600 .72rem/1.35 system-ui,sans-serif}
+#limbpath h2{font-size:clamp(1.55rem,4vw,2.35rem);margin:.25rem 0 .7rem;line-height:1.12}
+#limbpath .lp-view{margin:auto;display:grid;grid-template-columns:.86fr 1.11fr 1.03fr;gap:8px;max-width:490px;padding:.35rem .55rem .7rem;background:radial-gradient(ellipse at 10% 10%,#281832,transparent 48%),#0b1120;border:1px solid #3a4960;border-radius:18px}
+#limbpath .lp-plot{grid-column:1/-1;grid-row:1;display:block;margin:auto;width:100%;max-width:395px}
+#limbpath input,#limbpath label{min-width:0;margin:0;grid-row:2;grid-column:var(--slot);min-height:44px;cursor:pointer}
+#limbpath input{width:100%;height:100%;opacity:0;z-index:1}
+#limbpath label{font-weight:560;background:#121d30;color:#d9e7ff;border:1px solid #4d627f;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:.3rem 0}
+#limbpath input:checked+label{background:#ffcf90;color:#241405;border-color:#ffcf90}
+#limbpath input:focus+label,#limbpath summary:focus-visible{outline:2px solid #abdbff;outline-offset:2px}
+#limbpath .lp-view p{grid-column:1/-1;grid-row:3;margin:0;text-align:center;text-wrap:balance;font:1rem/1.33 system-ui,sans-serif;color:#fff2db;min-height:2.7em}
+#limbpath .lp-head{grid-row:4;grid-column:1/-1;border-top:1px solid #3c4459;padding-top:.45rem;color:#c9d5e8;text-align:center;font-size:.92rem}
+#limbpath .lp-results{grid-column:1/-1;grid-row:5}
+#limbpath .lp-bar{display:grid;grid-template-columns:2.35em minmax(0,1fr) 3.35em;gap:.6em;align-items:center;line-height:1.45;font-variant-numeric:tabular-nums}
+#limbpath .lp-bar:last-child{margin-top:.35rem}
+#limbpath .lp-bar i{background:#334158;display:block;border-radius:6px;height:8px}
+#limbpath .lp-bar b{display:block;background:#83d5ff;border-radius:6px;height:100%}
+#limbpath .lp-bar:last-child b{background:#ff987e}
+#limbpath .lp-bar strong{text-align:right;font-weight:600}
+#limbpath .lp-state{display:none}
+#limbpath p{margin:.8rem 0}
+#limbpath summary{min-height:44px;border-block:1px solid var(--line);padding:.75rem 0;cursor:pointer;color:#ffdb9d}
+@container limb (max-width:16em){
+#limbpath input,#limbpath label{grid-column:1/-1;grid-row:calc(1 + var(--slot))}
+#limbpath .lp-view p{grid-row:5}
+#limbpath .lp-head{grid-row:6}
+#limbpath .lp-results{grid-row:7}
+#limbpath .lp-bar{grid-template-columns:1fr auto;gap:.2em}
+#limbpath .lp-bar i{grid-column:1/-1;grid-row:2}
+}
+@media(forced-colors:active){#limbpath input:checked+label{border:4px double ButtonText}}
+#limbpath .lp-sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#lp1:checked~svg .lp-1,#lp1:checked~.lp-1{display:block}
+#lp2:checked~svg .lp-2,#lp2:checked~.lp-2{display:block}
+#lp3:checked~svg .lp-3,#lp3:checked~.lp-3{display:block}
+
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener daystar"><div class="art"><img class="star-picture" src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"><script>
+(()=>{
+ const img=document.currentScript.previousElementSibling;
+ const frame=img.parentElement;
+ const show=()=>frame.classList.remove('solar-wait');
+ const ready=()=>{
+  if(!img.naturalWidth)return;
+  if(!img.decode)return show();
+  img.decode().then(show,()=>{if(img.naturalWidth)show()});
+ };
+ frame.classList.add('solar-wait');
+ if(img.complete)ready();
+ else img.addEventListener('load',ready,{once:true});
+})();
+</script>
+<em>Concept illustration · VOID</em></div>
+<div class="intro"><small>The Sun’s dimmer edge</small><h1>What makes the edge of the solar disc look cooler?</h1><p>Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas.</p><div class="actions"><a class="pill" href="#limbpath">Trace the light ↓</a><a href="lab.html">Space Lab ↗</a></div></div></div>
 <div class="copy" id="explained"><small class="mission">Kitt Peak solar spectrophotometry</small>
-<p>The photosphere has no hard surface. Light trying to escape to space is repeatedly absorbed or scattered, so the visible layer is the one above which it can usually make that last journey. Along an angled path, that point is reached high in the atmosphere, before the line of sight penetrates the warmer layers underneath.</p><h2>What the evidence shows</h2><p>Measured profiles from the centre to the limb show that the fall in brightness depends on wavelength. Comparing those profiles gives a concrete constraint on the temperature gradient and opacity of the layers that contribute to sunlight.</p>
+<p>The photosphere has no hard surface. Light trying to escape to space is repeatedly absorbed or scattered, so the visible layer is the one above which it can usually make that last journey. Along an angled path, that point is reached high in the atmosphere, before the line of sight penetrates the warmer layers underneath.</p><section id="limbpath" aria-labelledby="lp-title">
+<small>Sunlight · Model and measurements</small>
+<h2 id="lp-title">Look across the Sun</h2>
+<div class="lp-view" role="radiogroup" aria-label="Where to sample the solar disc">
+<input type="radio" id="lp1" name="lp-position" style="--slot:1" aria-describedby="lp-note1 lp-values1" autocomplete="off" checked><label style="--slot:1" for="lp1">Centre</label>
+<input type="radio" id="lp2" name="lp-position" style="--slot:2" aria-describedby="lp-note2 lp-values2" autocomplete="off" ><label style="--slot:2" for="lp2">Off-centre</label>
+<input type="radio" id="lp3" name="lp-position" style="--slot:3" aria-describedby="lp-note3 lp-values3" autocomplete="off" ><label style="--slot:3" for="lp3">Near limb</label>
+
+<svg class="lp-plot" viewBox="0 0 300 230" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="lp-halo"><stop stop-color="#ff9710"/><stop offset=".8" stop-color="#ff6200" stop-opacity=".4"/><stop offset="1" stop-color="#ff3500" stop-opacity="0"/></radialGradient>
+<radialGradient id="lp-sun"><stop stop-color="#fff2b4"/><stop offset=".5" stop-color="#ffcd5a"/><stop offset=".82" stop-color="#ff9330"/><stop offset=".97" stop-color="#ce400c"/><stop offset="1" stop-color="#a42c0a"/></radialGradient>
+<linearGradient id="lp-layer" x2="0" y2="1"><stop stop-color="#351930"/><stop offset=".35" stop-color="#94334a"/><stop offset=".72" stop-color="#e66d25"/><stop offset="1" stop-color="#ffd25c"/></linearGradient>
+<radialGradient id="lp-flash"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#ffc852" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="71" cy="59" r="59" fill="url(#lp-halo)"/>
+<circle cx="71" cy="59" r="49" fill="url(#lp-sun)"/>
+<path d="M71 59H120" stroke="#4a210d" stroke-width="1.3"/>
+<path d="M180 13V104" stroke="#37435c"/>
+<g fill="#d9e4f7" font-family="system-ui,sans-serif" font-size="15">
+<text x="194" y="23">Disc view</text>
+<text x="194" y="75">of the radius</text>
+<text x="194" y="94">from centre</text>
+</g>
+<rect x="5" y="118" width="290" height="108" rx="9" fill="url(#lp-layer)"/>
+<g stroke="#ffe9cb" opacity=".25" stroke-dasharray="3 5" fill="none"><path d="M10 153H290M10 189H290"/></g>
+<g font-family="system-ui,sans-serif" font-size="15" font-weight="600">
+<text x="16" y="141" fill="#ffe5ce">Cooler</text>
+<text x="16" y="214" fill="#451406">Hotter</text>
+</g>
+<g class="lp-state lp-1">
+<circle class="lp-target" cx="71.000" cy="59" r="5" stroke="white" stroke-width="1.8" fill="#28110c"/>
+<text x="194" y="53" fill="#ffdb93" font-size="25" font-weight="600" font-family="system-ui,sans-serif">0%</text>
+<path d="M232 118V204.0000H290" fill="none" stroke="#fff7db" stroke-width="1" stroke-dasharray="3 3" opacity=".8"/>
+<circle cx="232" cy="204.0000" r="24" fill="url(#lp-flash)"/>
+<g transform="translate(232 204.0000) rotate(-0.00000)">
+<path d="M0 0V-96" stroke="#280f19" stroke-width="5" opacity=".55"/>
+<path class="lp-ray" d="M0 0V-96" stroke="#fffce0" stroke-width="2.4"/>
+<path d="M-6 -88L0 -100L6 -88Z" fill="#fffce0" stroke="#261121" stroke-width=".8"/>
+</g>
+<circle class="lp-source" cx="232" cy="204.0000" r="5.2" fill="#fffbdc" stroke="#4b1324" stroke-width="2"/>
+</g><g class="lp-state lp-2">
+<circle class="lp-target" cx="102.850" cy="59" r="5" stroke="white" stroke-width="1.8" fill="#28110c"/>
+<text x="194" y="53" fill="#ffdb93" font-size="25" font-weight="600" font-family="system-ui,sans-serif">65%</text>
+<path d="M232 118V183.3543H290" fill="none" stroke="#fff7db" stroke-width="1" stroke-dasharray="3 3" opacity=".8"/>
+<circle cx="232" cy="183.3543" r="24" fill="url(#lp-flash)"/>
+<g transform="translate(232 183.3543) rotate(-40.54160)">
+<path d="M0 0V-96" stroke="#280f19" stroke-width="5" opacity=".55"/>
+<path class="lp-ray" d="M0 0V-96" stroke="#fffce0" stroke-width="2.4"/>
+<path d="M-6 -88L0 -100L6 -88Z" fill="#fffce0" stroke="#261121" stroke-width=".8"/>
+</g>
+<circle class="lp-source" cx="232" cy="183.3543" r="5.2" fill="#fffbdc" stroke="#4b1324" stroke-width="2"/>
+</g><g class="lp-state lp-3">
+<circle class="lp-target" cx="117.550" cy="59" r="5" stroke="white" stroke-width="1.8" fill="#28110c"/>
+<text x="194" y="53" fill="#ffdb93" font-size="25" font-weight="600" font-family="system-ui,sans-serif">95%</text>
+<path d="M232 118V144.8535H290" fill="none" stroke="#fff7db" stroke-width="1" stroke-dasharray="3 3" opacity=".8"/>
+<circle cx="232" cy="144.8535" r="24" fill="url(#lp-flash)"/>
+<g transform="translate(232 144.8535) rotate(-71.80513)">
+<path d="M0 0V-96" stroke="#280f19" stroke-width="5" opacity=".55"/>
+<path class="lp-ray" d="M0 0V-96" stroke="#fffce0" stroke-width="2.4"/>
+<path d="M-6 -88L0 -100L6 -88Z" fill="#fffce0" stroke="#261121" stroke-width=".8"/>
+</g>
+<circle class="lp-source" cx="232" cy="144.8535" r="5.2" fill="#fffbdc" stroke="#4b1324" stroke-width="2"/>
+</g>
+</svg>
+<p class="lp-state lp-1" id="lp-note1">Looking straight down reveals deeper, hotter gas.</p>
+<p class="lp-state lp-2" id="lp-note2">At an angle, light escapes from a higher, cooler layer.</p>
+<p class="lp-state lp-3" id="lp-note3">Cooler gas dominates. The limb looks dimmer.</p>
+
+<div class="lp-head">Intensity relative to disc centre</div>
+<div class="lp-state lp-1 lp-results" id="lp-values1"><span class="lp-sr">0% of the radius from centre. Relative intensity. </span><div class="lp-bar"><span>Blue</span><i aria-hidden="true"><b style="width:100.0000%"></b></i><strong>100%</strong></div><div class="lp-bar"><span>Red</span><i aria-hidden="true"><b style="width:100.0000%"></b></i><strong>100%</strong></div></div>
+<div class="lp-state lp-2 lp-results" id="lp-values2"><span class="lp-sr">65% of the radius from centre. Relative intensity. </span><div class="lp-bar"><span>Blue</span><i aria-hidden="true"><b style="width:83.5137%"></b></i><strong>84%</strong></div><div class="lp-bar"><span>Red</span><i aria-hidden="true"><b style="width:88.7455%"></b></i><strong>89%</strong></div></div>
+<div class="lp-state lp-3 lp-results" id="lp-values3"><span class="lp-sr">95% of the radius from centre. Relative intensity. </span><div class="lp-bar"><span>Blue</span><i aria-hidden="true"><b style="width:48.5286%"></b></i><strong>49%</strong></div><div class="lp-bar"><span>Red</span><i aria-hidden="true"><b style="width:62.7770%"></b></i><strong>63%</strong></div></div>
+
+</div>
+<p>Each arrow shows light leaving a small patch of the photosphere, drawn flat. Follow it back to the dot. A slanting ray crosses more gas for each step down, so we see less deeply.</p>
+<details><summary>Where do the percentages come from?</summary>
+<p>Neckel and Labs measured sunlight across the disc with the McMath Solar Telescope at Kitt Peak. These estimates use their fitted curves for blue light at 443.885 nm and red light at 640.970 nm, based on observations in 1986 and 1987.</p>
+<p>Each colour starts at 100% at the centre. Near the limb, blue light loses a larger fraction of its intensity than red light does. The bars compare relative changes, so they don’t tell you which colour is brighter in absolute terms.</p>
+<p>The disc and layers are diagrams. The arrow assumes uniform opacity per unit distance to illustrate the geometry. Real sunlight comes from a range of depths. The dot marks a representative depth within that range.</p>
+</details>
+</section>
+<h2>What the evidence shows</h2><p>Measured profiles from the centre to the limb show that the fall in brightness depends on wavelength. Comparing those profiles gives a concrete constraint on the temperature gradient and opacity of the layers that contribute to sunlight.</p>
 <aside><small>A closer look</small><p>The brightness is averaged over many moving structures and comes from a range of depths. It supplies a useful profile rather than a sharply defined physical boundary.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://articles.adsabs.harvard.edu/pdf/1994SoPh..153...91N">Neckel and Labs solar limb measurements via NASA ADS <b aria-hidden="true">↗</b></a></section>
+<section class="references"><h2>Go to the evidence</h2><a href="https://solar-center.stanford.edu/art/explainlyle.html">Stanford Solar Center · Why the limb darkens <b aria-hidden="true">↗</b></a><a href="https://articles.adsabs.harvard.edu/pdf/1994SoPh..153...91N">Neckel and Labs solar limb measurements via NASA ADS <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c64">← Inside the Sun</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
 <div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">The Sun’s dimmer edge</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-near-solar-poles-reverse.html"><small>The Sun’s changing magnetic poles</small><span>Why can the Sun spend months between magnetic north and south?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-near-solar-supergranules.html"><small>The Sun’s nearly invisible larger cells</small><span>Why does the Sun have a cellular pattern that barely shows in brightness?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

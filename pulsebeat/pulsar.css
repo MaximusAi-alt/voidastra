@@ -31,9 +31,9 @@
 #pulsar figcaption {
   display: flex;
   justify-content: space-between;
-  gap: .4rem 1rem;
+  gap: .15rem .45rem;
   flex-wrap: wrap;
-  padding: .6rem .8rem;
+  padding: .36rem .55rem;
   border-top: 1px solid #91a6de45;
   color: var(--pulsar-signal);
   font-size: .86rem;
@@ -42,8 +42,8 @@
 #pulsar figcaption span::before {
   display: inline-block;
   content: "";
-  width: .88rem;
-  margin-inline-end: .4rem;
+  width: .7rem;
+  margin-inline-end: .24rem;
   vertical-align: .22em;
   border-top: 2px solid var(--pulsar-signal);
 }
@@ -92,3 +92,40 @@
 @media (prefers-reduced-motion: reduce) {
   #pulsar #pulsarSweep { display: none; }
 }
+
+/* Keep the trace, slider and feedback together when text grows. */
+#pulsar .vary output { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#pulsar .readout strong { white-space: nowrap; }
+#pulsar .readout span { text-wrap: balance; }
+#pulsar .pulse-count {
+  margin-block: .7rem;
+  padding: .85rem clamp(12px, 3vw, 22px);
+  border-radius: 14px;
+  border: 1px solid #91a6de50;
+  background: radial-gradient(ellipse at 0 0, #223450, #101829 65%);
+  overflow-wrap: anywhere;
+}
+#pulsar .pulse-count strong { color: var(--pulsar-signal); }
+#pulsar .pulse-ruler {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 1.3rem .4rem .55rem;
+  border-top: 2px solid #91a6de;
+  color: var(--pulsar-amber);
+  font-variant-numeric: tabular-nums;
+}
+#pulsar .pulse-ruler span { position: relative; padding-top: .4rem; text-align: center; }
+#pulsar .pulse-ruler span::before, #pulsar .pulse-ruler span:last-child::after {
+  content: "";
+  position: absolute;
+  width: .4rem; height: .4rem;
+  left: 0; top: -1px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--pulsar-signal);
+  box-shadow: 0 0 0 .18rem #91a6de36, 0 0 .65rem #91a6de;
+}
+#pulsar .pulse-ruler span:last-child::after { left: 100%; }
+#pulsar .pulse-answer { color: var(--pulsar-match); }
+#pulsar:not([data-solved]) .pulse-answer { display: none; }
+#pulsar .pulse-count strong, #pulsar summary { font-size: 1rem; line-height: 1.4; }

@@ -29,6 +29,48 @@
  let band=0,zoom=false,press=null;
  const linkedBand=()=>['#hubble','#webb'].indexOf(location.hash);
  let requested=linkedBand();
+ const lesson=q('#pulse-lesson');
+ if(lesson){
+  const link=q('#interval-lab'),choices=q('#interval-choices'),answer=q('#interval-answer');
+  const buttons=Array.from(choices.querySelectorAll('button'));
+  const feedback=[
+   'Count the gaps. Five peaks make four intervals.',
+   'Correct. Four gaps in two seconds give 0.50 s each, or 2 Hz.',
+   'Two intervals fit between zero and one second.'
+  ];
+  let picked=-1;
+  function pick(i){
+   picked=i;
+   buttons.forEach((el,j)=>{
+    el.setAttribute('aria-pressed',String(i===j));
+    el.toggleAttribute('data-right',i===j&&j===1);
+   });
+   answer.textContent=feedback[i];
+   answer.toggleAttribute('data-right',i===1);
+  }
+  choices.hidden=false;
+  buttons.forEach((el,i)=>el.onclick=()=>pick(i));
+  link.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return;
+   try{history.replaceState({...history.state,crabLesson:{picked,band,zoom,keyboard:e.detail===0}},'')}catch{}
+  });
+  const saved=performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&history.state?.crabLesson;
+  if(saved){
+   if(saved.band===0||saved.band===1)requested=saved.band;
+   zoom=saved.zoom===true;
+   if(buttons[saved.picked])pick(saved.picked);
+   window.addEventListener('pageshow',()=>{
+    const {crabLesson,...rest}=history.state||{};
+    try{history.replaceState(rest,'')}catch{}
+    requestAnimationFrame(()=>{
+     if(document.activeElement!==document.body)return;
+     if(saved.keyboard)link.focus({preventScroll:true});
+     const box=link.getBoundingClientRect();
+     if(box.top<0||box.bottom>innerHeight)link.scrollIntoView({block:'nearest'});
+    });
+   },{once:true});
+  }
+ }
  window.addEventListener('hashchange',()=>{
    requested=linkedBand();
    if(requested>=0&&images.every(i=>i.complete&&i.naturalWidth))show(requested);

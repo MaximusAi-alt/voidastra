@@ -4,12 +4,194 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-quest-proper-motion.html"><meta property="og:type" content="article"><meta property="og:title" content="Proper motion · Why does a star’s position change over the years?"><meta property="og:description" content="A star’s apparent position can change both because our viewpoint moves and because the star moves through space."><meta property="og:url" content="https://www.voidastra.com/read-quest-proper-motion.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does a star’s position change over the years?","description":"A star’s apparent position can change both because our viewpoint moves and because the star moves through space.","url":"https://www.voidastra.com/read-quest-proper-motion.html","mainEntityOfPage":"https://www.voidastra.com/read-quest-proper-motion.html","inLanguage":"en-GB","articleSection":"The art of observation","citation":["https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Proper motion","item":"https://www.voidastra.com/read-quest-proper-motion.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Proper motion</small><h1>Why does a star’s position change over the years?</h1><p>A star’s apparent position can change both because our viewpoint moves and because the star moves through space.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html">Explore Space Lab ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">Astronomical observing</small>
-<p>Proper motion describes the gradual angular movement across the sky. Parallax produces an additional apparent shift associated with the observer’s orbit. A series of precise observations over time allows astronomers to fit these effects together instead of mistaking one for the other.</p><h2>What the evidence shows</h2><p>ESA’s Gaia explanation explicitly describes the combined effect of proper motion and parallax in its stellar measurements. The mission uses repeated observations to build a catalogue of positions and motions.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does a star’s position change over the years?","description":"A star’s apparent position can change both because our viewpoint moves and because the star moves through space.","url":"https://www.voidastra.com/read-quest-proper-motion.html","mainEntityOfPage":"https://www.voidastra.com/read-quest-proper-motion.html","inLanguage":"en-GB","articleSection":"The art of observation","citation":["https://www.astronomy.ohio-state.edu/thompson.1847/1144/Lecture6.html","https://ssd.jpl.nasa.gov/astro_par.html","https://www.esa.int/articles/about-us/directorates/science/gaia/proper-motion","https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Proper motion","item":"https://www.voidastra.com/read-quest-proper-motion.html"}]}</script><style>
+#drift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,50px);padding-block:5rem 2rem;background:radial-gradient(ellipse at 76% 42%,#111e35,transparent 48%),#06080e}
+#drift::after{display:none}
+#drift .intro{grid-area:1 / 1;width:auto;overflow-wrap:anywhere}
+#track{width:min(100%,550px);margin:auto;text-align:center;color:#f3f6ff;font:1rem/1.36 system-ui,sans-serif}
+#epochs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#epochs svg{grid-area:1 / 1 / 2 / -1;width:min(100%,62svh);justify-self:center;display:block;pointer-events:none}
+#epochs svg text{font:550 18px system-ui,sans-serif;font-variant-numeric:tabular-nums;fill:currentColor}
+#epochs svg .axis{font-size:16px;fill:#bdd0ec}
+#epochs .data,#epochs .note{display:none}
+#epochs label,#epochs input{grid-row:3;grid-column:var(--slot);cursor:pointer}
+#epochs input{opacity:0;width:100%;height:100%;margin:0;z-index:1}
+#epochs label{display:grid;min-height:46px;place-items:center;border:1px solid #506889;border-radius:12px;background:#101a2e;padding:4px 0;font-weight:600}
+#epochs input:checked+label{background:#ffdb9a;color:#120d07;border-color:#ffdb9a}
+#epochs input:focus+label,#track a:focus-visible{outline:3px solid #97daff;outline-offset:2px}
+#months{grid-area:2 / 1 / 3 / -1;color:#d2def5;font-size:.91rem;margin-top:3px}
+#epochs .note{grid-column:1/-1;min-height:2.78em;align-content:center;margin:.25rem 0 0;color:#e0ebff;text-wrap:balance}
+#track a{display:inline-flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:4px;color:#ffda95;font-weight:600}
+#series table{width:100%;font-variant-numeric:tabular-nums;text-align:right;border-collapse:collapse;font-size:1rem}
+#series th,#series td{padding:.45rem .15rem;border-bottom:1px solid #465672}
+#series th{color:#ffe3b5}
+#series caption{text-align:left;padding-bottom:.65rem;color:#c7dcf9}
+@media(max-width:840px){
+ #drift{grid-template-columns:minmax(0,1fr);padding-block:4rem 1rem;background:radial-gradient(ellipse 75% 325px at 50% 215px,#10243d,transparent),#06080e}
+ #drift .intro{grid-area:auto}
+ #epochs svg{width:min(100%,58svh,460px)}
+}
+@media(forced-colors:active){#epochs input:checked+label{border:4px double ButtonText}#epochs svg{forced-color-adjust:none}}
+#series{container:offsets / inline-size}
+#series td{white-space:nowrap;font-variant-numeric:tabular-nums}
+@container offsets (width < 17rem){
+ #series table,#series tbody,#series tr,#series caption{display:block}
+ #series thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #series tbody th,#series td{display:flex;flex-wrap:wrap;justify-content:space-between;text-align:left;gap:.1em .35em;width:100%}
+ #series tbody th{padding-top:1rem}
+ #series td::before,#series tbody th::before{content:attr(data-col);white-space:normal;color:#d3e3fa}
+}
+.track-sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#time-0:checked~svg .set-0,#time-0:checked~.set-0{display:block}
+#time-6:checked~svg .set-6,#time-6:checked~.set-6{display:block}
+#time-12:checked~svg .set-12,#time-12:checked~.set-12{display:block}
+#time-18:checked~svg .set-18,#time-18:checked~.set-18{display:block}
+#time-24:checked~svg .set-24,#time-24:checked~.set-24{display:block}
+
+</style>
+<style>
+#stride{margin:2rem 0 1rem;border:1px solid #394966;border-radius:18px;overflow-wrap:anywhere;color:#edf1fa;font:1rem/1.4 system-ui,sans-serif;background:radial-gradient(ellipse at 94% 0,#192943,transparent 64%),#080f1d;scroll-margin-top:1rem}
+#stride summary{min-height:48px;list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:1rem;color:#fff5dc;font:500 clamp(1.32rem,3vw,1.7rem)/1.16 var(--type)}
+#stride summary::-webkit-details-marker{display:none}
+#stride summary::after{content:'+';font:1.65rem/1 system-ui;color:#ffda90}
+#stride[open] summary::after{content:'−'}
+#stride summary:focus-visible,#stride a:focus-visible,#stride input:focus+label{outline:3px solid #91d9ff;outline-offset:2px}
+#stride>p,#stride #units-note{margin:0 1rem .85rem;color:#d2deef}
+#stride .races{display:grid;grid-template-columns:minmax(0,1fr);margin:0 .65rem;row-gap:7px;position:relative;font-variant-numeric:tabular-nums}
+#stride .races input,#stride .races label{grid-column:1;grid-row:var(--lane);cursor:pointer;min-width:0}
+#stride .races input{opacity:0;width:100%;height:100%;margin:0;z-index:1}
+#stride label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.1rem .45rem;padding:.48rem .75rem .8rem;min-height:62px;background:#101b30;border:1px solid #3b506f;border-radius:12px}
+#stride label strong{font-weight:550}
+#stride input:checked+label{border-color:#ffd089;background:#352718}
+#stride label span{color:#bdddf9}
+#stride input:checked+label span{color:#ffdb9a}
+#stride .rail{height:3px;display:block;width:100%;background:#5c69896b;position:relative;margin:8px 3px 0;flex-basis:100%}
+#stride .rail::before{content:'';position:absolute;inset:-3px 0;background:linear-gradient(90deg,#788dab 1px,transparent 1px) left/25% 100%;border-right:1px solid #788dab}
+#stride .rail i{position:absolute;display:block;width:var(--length);height:100%;left:0;background:linear-gradient(90deg,#2783ca,#92ddff)}
+#stride .rail i::after{content:'';position:absolute;width:9px;height:9px;right:-4.5px;top:-3px;border-radius:50%;background:#f5fdff;box-shadow:0 0 4px 2px #56cfff,0 0 11px 4px #468bff}
+#stride input:checked+label .rail i{background:linear-gradient(90deg,#f88032,#ffda7c)}
+#stride input:checked+label .rail i::after{box-shadow:0 0 4px 2px #ffc05a,0 0 12px 4px #ed653f}
+#stride .ruler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 calc(.75rem + 4px);color:#c0cfea;font-size:.86rem;gap:4px}
+#stride .ruler span:nth-child(2){text-align:center}
+#stride .ruler span:last-child{text-align:right}
+#stride .reading{display:none;text-align:center}
+#stride .reading p{margin:.5rem 0 0;text-wrap:balance}
+#stride .reading a{display:inline-flex;margin-top:7px;align-items:center;min-height:44px;color:var(--gold);font-weight:600;padding:5px 0;text-decoration:underline;text-underline-offset:4px}
+#stride .reading strong{color:#ffe5ae}
+#stride #units-note{border-top:1px solid #475a79;padding-top:.8rem;font-size:.94rem;line-height:1.55;margin-top:.45rem}
+#stride #units-note p{margin:0 0 .7rem}
+#stride #units-note p:last-child{margin-bottom:0}
+@media(forced-colors:active){#stride input:checked+label{border:4px double ButtonText}#stride .rail i{background:CanvasText}}
+#pc4:checked~#case4{display:block}
+#pc10:checked~#case10{display:block}
+#pc20:checked~#case20{display:block}
+
+</style>
+<noscript><style>#stride .reading a{display:none}</style></noscript>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener" id="drift"><div id="track">
+<div id="epochs" role="radiogroup" aria-labelledby="months"><input style="--slot:1" type="radio" id="time-0" name="months" autocomplete="off" aria-label="0 months" aria-describedby="note-0" checked><label style="--slot:1" for="time-0">0</label>
+<input style="--slot:2" type="radio" id="time-6" name="months" autocomplete="off" aria-label="6 months" aria-describedby="note-6" ><label style="--slot:2" for="time-6">6</label>
+<input style="--slot:3" type="radio" id="time-12" name="months" autocomplete="off" aria-label="12 months" aria-describedby="note-12" ><label style="--slot:3" for="time-12">12</label>
+<input style="--slot:4" type="radio" id="time-18" name="months" autocomplete="off" aria-label="18 months" aria-describedby="note-18" ><label style="--slot:4" for="time-18">18</label>
+<input style="--slot:5" type="radio" id="time-24" name="months" autocomplete="off" aria-label="24 months" aria-describedby="note-24" ><label style="--slot:5" for="time-24">24</label>
+<svg viewBox="0 0 360 290" role="img" aria-labelledby="drift-title drift-summary">
+<title id="drift-title">One simulated star over two years</title><desc id="drift-summary">The top row shows annual parallax. The second shows steady motion across the sky. The star on the third row is the sum of these offsets, on the same horizontal scale. Selected values are available with the month controls.</desc>
+<defs>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#0b1327"/><stop offset=".58" stop-color="#081025"/><stop offset="1" stop-color="#142444"/></linearGradient>
+<radialGradient id="blue-star"><stop stop-color="white"/><stop offset=".065" stop-color="#beefff"/><stop offset=".21" stop-color="#60b7ff" stop-opacity=".74"/><stop offset="1" stop-color="#184dc7" stop-opacity="0"/></radialGradient>
+<g id="sun-point"><circle r="45" fill="url(#blue-star)"/><path d="M0-26L2-2L32 0L2 2L0 26L-2 2L-32 0L-2-2Z" fill="#edfaff"/></g>
+</defs>
+<rect x="1" y="1" width="358" height="288" rx="18" fill="url(#night)" stroke="#3f5779"/>
+<g fill="#b4d7ff" id="field-stars"><circle cx="279" cy="168" r="0.45" opacity="0.7"/><circle cx="221" cy="68" r="0.6" opacity="0.7"/><circle cx="300" cy="146" r="0.6" opacity="0.76"/><circle cx="7" cy="121" r="0.85" opacity="0.29"/><circle cx="117" cy="97" r="1.1" opacity="0.45"/><circle cx="108" cy="141" r="0.45" opacity="0.72"/><circle cx="190" cy="79" r="0.6" opacity="0.2"/><circle cx="281" cy="191" r="0.85" opacity="0.42"/><circle cx="280" cy="51" r="0.85" opacity="0.46"/><circle cx="314" cy="212" r="0.45" opacity="0.76"/><circle cx="113" cy="126" r="0.45" opacity="0.3"/><circle cx="238" cy="205" r="0.6" opacity="0.68"/><circle cx="266" cy="76" r="0.85" opacity="0.42"/><circle cx="196" cy="54" r="0.6" opacity="0.51"/><circle cx="170" cy="230" r="0.6" opacity="0.56"/><circle cx="29" cy="84" r="0.6" opacity="0.34"/><circle cx="111" cy="204" r="0.6" opacity="0.72"/><circle cx="143" cy="107" r="1.1" opacity="0.24"/><circle cx="227" cy="88" r="0.6" opacity="0.63"/><circle cx="217" cy="38" r="1.1" opacity="0.38"/><circle cx="211" cy="281" r="1.1" opacity="0.34"/><circle cx="263" cy="166" r="0.6" opacity="0.46"/><circle cx="148" cy="267" r="1.1" opacity="0.6"/><circle cx="233" cy="171" r="1.1" opacity="0.38"/><circle cx="126" cy="72" r="0.45" opacity="0.41"/><circle cx="13" cy="58" r="0.6" opacity="0.7"/><circle cx="8" cy="226" r="0.45" opacity="0.32"/><circle cx="236" cy="175" r="0.6" opacity="0.2"/><circle cx="91" cy="73" r="0.6" opacity="0.66"/><circle cx="126" cy="19" r="0.85" opacity="0.54"/><circle cx="171" cy="206" r="1.1" opacity="0.51"/><circle cx="243" cy="229" r="0.6" opacity="0.26"/><circle cx="325" cy="18" r="1.1" opacity="0.21"/><circle cx="291" cy="68" r="0.45" opacity="0.66"/><circle cx="123" cy="148" r="1.1" opacity="0.24"/><circle cx="31" cy="138" r="0.6" opacity="0.4"/><circle cx="249" cy="6" r="0.6" opacity="0.31"/><circle cx="81" cy="39" r="0.6" opacity="0.31"/><circle cx="121" cy="60" r="0.45" opacity="0.51"/><circle cx="337" cy="199" r="0.45" opacity="0.69"/><circle cx="143" cy="191" r="0.6" opacity="0.44"/><circle cx="255" cy="223" r="1.1" opacity="0.24"/><circle cx="334" cy="279" r="1.1" opacity="0.52"/><circle cx="325" cy="205" r="1.1" opacity="0.43"/><circle cx="121" cy="169" r="0.6" opacity="0.7"/><circle cx="137" cy="219" r="0.6" opacity="0.38"/><circle cx="209" cy="179" r="0.45" opacity="0.46"/><circle cx="101" cy="129" r="0.6" opacity="0.31"/><circle cx="184" cy="25" r="0.45" opacity="0.66"/><circle cx="216" cy="68" r="1.1" opacity="0.31"/><circle cx="17" cy="160" r="1.1" opacity="0.2"/><circle cx="72" cy="218" r="1.1" opacity="0.55"/><circle cx="103" cy="100" r="1.1" opacity="0.58"/><circle cx="145" cy="65" r="0.45" opacity="0.66"/><circle cx="137" cy="57" r="1.1" opacity="0.57"/><circle cx="40" cy="12" r="0.45" opacity="0.26"/><circle cx="250" cy="106" r="0.85" opacity="0.38"/><circle cx="27" cy="115" r="0.45" opacity="0.38"/><circle cx="168" cy="252" r="0.45" opacity="0.62"/><circle cx="70" cy="216" r="0.45" opacity="0.23"/><circle cx="114" cy="120" r="1.1" opacity="0.27"/><circle cx="99" cy="20" r="0.45" opacity="0.72"/><circle cx="269" cy="81" r="0.85" opacity="0.34"/><circle cx="65" cy="276" r="0.6" opacity="0.56"/><circle cx="153" cy="80" r="1.1" opacity="0.28"/><circle cx="62" cy="219" r="1.1" opacity="0.71"/><circle cx="59" cy="99" r="1.1" opacity="0.6"/><circle cx="167" cy="43" r="0.85" opacity="0.22"/><circle cx="238" cy="231" r="0.85" opacity="0.69"/><circle cx="223" cy="13" r="1.1" opacity="0.72"/><circle cx="185" cy="192" r="1.1" opacity="0.6"/><circle cx="351" cy="253" r="0.45" opacity="0.74"/><circle cx="132" cy="146" r="1.1" opacity="0.38"/><circle cx="228" cy="247" r="0.45" opacity="0.68"/><circle cx="254" cy="180" r="1.1" opacity="0.74"/><circle cx="26" cy="91" r="0.85" opacity="0.4"/><circle cx="317" cy="21" r="0.6" opacity="0.55"/><circle cx="28" cy="227" r="0.6" opacity="0.53"/><circle cx="306" cy="87" r="1.1" opacity="0.67"/><circle cx="42" cy="202" r="0.45" opacity="0.58"/><circle cx="71" cy="109" r="0.45" opacity="0.29"/><circle cx="139" cy="196" r="0.6" opacity="0.65"/><circle cx="343" cy="265" r="0.6" opacity="0.76"/><circle cx="301" cy="94" r="0.6" opacity="0.43"/><circle cx="148" cy="47" r="1.1" opacity="0.44"/><circle cx="343" cy="92" r="1.1" opacity="0.49"/><circle cx="159" cy="168" r="0.6" opacity="0.49"/><circle cx="130" cy="72" r="1.1" opacity="0.6"/><circle cx="223" cy="62" r="1.1" opacity="0.39"/><circle cx="110" cy="221" r="0.85" opacity="0.74"/><circle cx="260" cy="111" r="0.85" opacity="0.54"/><circle cx="329" cy="224" r="0.45" opacity="0.46"/><circle cx="8" cy="113" r="0.45" opacity="0.45"/><circle cx="226" cy="256" r="0.45" opacity="0.58"/><circle cx="344" cy="248" r="0.6" opacity="0.72"/><circle cx="207" cy="206" r="0.45" opacity="0.64"/><circle cx="111" cy="59" r="0.6" opacity="0.57"/><circle cx="219" cy="190" r="0.6" opacity="0.38"/><circle cx="131" cy="187" r="1.1" opacity="0.73"/><circle cx="257" cy="153" r="0.6" opacity="0.2"/><circle cx="238" cy="266" r="0.85" opacity="0.28"/><circle cx="243" cy="149" r="1.1" opacity="0.7"/><circle cx="304" cy="269" r="0.45" opacity="0.61"/><circle cx="299" cy="172" r="0.85" opacity="0.3"/><circle cx="158" cy="34" r="0.85" opacity="0.36"/><circle cx="116" cy="87" r="0.6" opacity="0.22"/><circle cx="225" cy="107" r="0.6" opacity="0.43"/><circle cx="301" cy="191" r="1.1" opacity="0.47"/><circle cx="250" cy="102" r="1.1" opacity="0.52"/><circle cx="159" cy="97" r="0.85" opacity="0.51"/><circle cx="34" cy="78" r="0.85" opacity="0.67"/><circle cx="246" cy="274" r="0.85" opacity="0.72"/><circle cx="103" cy="182" r="1.1" opacity="0.49"/><circle cx="52" cy="188" r="0.6" opacity="0.51"/><circle cx="127" cy="128" r="1.1" opacity="0.74"/><circle cx="83" cy="133" r="1.1" opacity="0.46"/><circle cx="305" cy="138" r="0.85" opacity="0.25"/><circle cx="126" cy="80" r="0.6" opacity="0.3"/><circle cx="55" cy="121" r="0.6" opacity="0.5"/></g>
+<path d="M180 41V246" fill="none" stroke="#889ec4" stroke-dasharray="3 5"/>
+<g text-anchor="middle" class="ruler">
+<text class="axis" x="36" y="275">−0.50″</text><text class="axis" x="180" y="275">0</text><text class="axis" x="324" y="275">+0.50″</text>
+</g><text x="18" y="31" color="#86ddff">Annual parallax</text><path d="M36 61H324 M36.0 57v8M64.8 57v8M93.6 57v8M122.4 57v8M151.2 57v8M180.0 57v8M208.8 57v8M237.6 57v8M266.4 57v8M295.2 57v8M324.0 57v8" stroke="#8eacd0" opacity=".58" fill="none"/><text x="18" y="113" color="#ffce89">Proper motion</text><path d="M36 143H324 M36.0 139v8M64.8 139v8M93.6 139v8M122.4 139v8M151.2 139v8M180.0 139v8M208.8 139v8M237.6 139v8M266.4 139v8M295.2 139v8M324.0 139v8" stroke="#8eacd0" opacity=".58" fill="none"/><text x="18" y="195" color="#fffbf4">Together</text><path d="M36 225H324 M36.0 221v8M64.8 221v8M93.6 221v8M122.4 221v8M151.2 221v8M180.0 221v8M208.8 221v8M237.6 221v8M266.4 221v8M295.2 221v8M324.0 221v8" stroke="#8eacd0" opacity=".58" fill="none"/><g class="data set-0" data-month="0"><text x="342" y="31" text-anchor="end" color="#86ddff">−0.25″</text><path d="M180 61H108.0" stroke="#86ddff" stroke-width="3"/><circle cx="108.0" cy="61" r="13" fill="#86ddff" opacity=".14"/><circle class="mark" cx="108.0" cy="61" r="6" fill="#86ddff" stroke="#fff"/><text x="342" y="113" text-anchor="end" color="#ffce89">0.00″</text><path d="M180 143H180.0" stroke="#ffce89" stroke-width="3"/><circle cx="180.0" cy="143" r="13" fill="#ffce89" opacity=".14"/><circle class="mark" cx="180.0" cy="143" r="6" fill="#ffce89" stroke="#fff"/><text x="342" y="195" text-anchor="end" color="#fffbf4">−0.25″</text><path d="M180 225H108.0" stroke="#fffbf4" stroke-width="3"/><use href="#sun-point" transform="translate(108.0 225)"/><circle class="mark" cx="108.0" cy="225" r="6" fill="#fffbf4" stroke="#fff"/></g><g class="data set-6" data-month="6"><text x="342" y="31" text-anchor="end" color="#86ddff">+0.25″</text><path d="M180 61H252.0" stroke="#86ddff" stroke-width="3"/><circle cx="252.0" cy="61" r="13" fill="#86ddff" opacity=".14"/><circle class="mark" cx="252.0" cy="61" r="6" fill="#86ddff" stroke="#fff"/><text x="342" y="113" text-anchor="end" color="#ffce89">+0.05″</text><path d="M180 143H194.4" stroke="#ffce89" stroke-width="3"/><circle cx="194.4" cy="143" r="13" fill="#ffce89" opacity=".14"/><circle class="mark" cx="194.4" cy="143" r="6" fill="#ffce89" stroke="#fff"/><text x="342" y="195" text-anchor="end" color="#fffbf4">+0.30″</text><path d="M180 225H266.4" stroke="#fffbf4" stroke-width="3"/><use href="#sun-point" transform="translate(266.4 225)"/><circle class="mark" cx="266.4" cy="225" r="6" fill="#fffbf4" stroke="#fff"/></g><g class="data set-12" data-month="12"><text x="342" y="31" text-anchor="end" color="#86ddff">−0.25″</text><path d="M180 61H108.0" stroke="#86ddff" stroke-width="3"/><circle cx="108.0" cy="61" r="13" fill="#86ddff" opacity=".14"/><circle class="mark" cx="108.0" cy="61" r="6" fill="#86ddff" stroke="#fff"/><text x="342" y="113" text-anchor="end" color="#ffce89">+0.10″</text><path d="M180 143H208.8" stroke="#ffce89" stroke-width="3"/><circle cx="208.8" cy="143" r="13" fill="#ffce89" opacity=".14"/><circle class="mark" cx="208.8" cy="143" r="6" fill="#ffce89" stroke="#fff"/><text x="342" y="195" text-anchor="end" color="#fffbf4">−0.15″</text><path d="M180 225H136.8" stroke="#fffbf4" stroke-width="3"/><use href="#sun-point" transform="translate(136.8 225)"/><circle class="mark" cx="136.8" cy="225" r="6" fill="#fffbf4" stroke="#fff"/></g><g class="data set-18" data-month="18"><text x="342" y="31" text-anchor="end" color="#86ddff">+0.25″</text><path d="M180 61H252.0" stroke="#86ddff" stroke-width="3"/><circle cx="252.0" cy="61" r="13" fill="#86ddff" opacity=".14"/><circle class="mark" cx="252.0" cy="61" r="6" fill="#86ddff" stroke="#fff"/><text x="342" y="113" text-anchor="end" color="#ffce89">+0.15″</text><path d="M180 143H223.2" stroke="#ffce89" stroke-width="3"/><circle cx="223.2" cy="143" r="13" fill="#ffce89" opacity=".14"/><circle class="mark" cx="223.2" cy="143" r="6" fill="#ffce89" stroke="#fff"/><text x="342" y="195" text-anchor="end" color="#fffbf4">+0.40″</text><path d="M180 225H295.2" stroke="#fffbf4" stroke-width="3"/><use href="#sun-point" transform="translate(295.2 225)"/><circle class="mark" cx="295.2" cy="225" r="6" fill="#fffbf4" stroke="#fff"/></g><g class="data set-24" data-month="24"><text x="342" y="31" text-anchor="end" color="#86ddff">−0.25″</text><path d="M180 61H108.0" stroke="#86ddff" stroke-width="3"/><circle cx="108.0" cy="61" r="13" fill="#86ddff" opacity=".14"/><circle class="mark" cx="108.0" cy="61" r="6" fill="#86ddff" stroke="#fff"/><text x="342" y="113" text-anchor="end" color="#ffce89">+0.20″</text><path d="M180 143H237.6" stroke="#ffce89" stroke-width="3"/><circle cx="237.6" cy="143" r="13" fill="#ffce89" opacity=".14"/><circle class="mark" cx="237.6" cy="143" r="6" fill="#ffce89" stroke="#fff"/><text x="342" y="195" text-anchor="end" color="#fffbf4">−0.05″</text><path d="M180 225H165.6" stroke="#fffbf4" stroke-width="3"/><use href="#sun-point" transform="translate(165.6 225)"/><circle class="mark" cx="165.6" cy="225" r="6" fill="#fffbf4" stroke="#fff"/></g></svg>
+<div id="months">Model · Months since the start</div><p class="note set-0" id="note-0"><span class="track-sr">Annual parallax −0.25 arcseconds, Proper motion 0.00 arcseconds, Together −0.25 arcseconds. </span>At the start, only parallax shifts the star left of centre.</p><p class="note set-6" id="note-6"><span class="track-sr">Annual parallax +0.25 arcseconds, Proper motion +0.05 arcseconds, Together +0.30 arcseconds. </span>Half a year later, parallax swings right. The star has also drifted 0.05″.</p><p class="note set-12" id="note-12"><span class="track-sr">Annual parallax −0.25 arcseconds, Proper motion +0.10 arcseconds, Together −0.15 arcseconds. </span>Parallax returns to its starting point. The star is now 0.10″ farther right than at the start.</p><p class="note set-18" id="note-18"><span class="track-sr">Annual parallax +0.25 arcseconds, Proper motion +0.15 arcseconds, Together +0.40 arcseconds. </span>Compare with month 6. Parallax is the same, but the star has drifted another 0.10″.</p><p class="note set-24" id="note-24"><span class="track-sr">Annual parallax −0.25 arcseconds, Proper motion +0.20 arcseconds, Together −0.05 arcseconds. </span>After two years, the repeating shift cancels out of the comparison. The star has drifted 0.20″.</p></div>
+<a href="read-quest-parallax.html?trail=depth">Why does parallax repeat? ↗</a></div>
+<div class="intro"><small>Proper motion</small><h1>Why does a star’s position change over the years?</h1><p>Choose two dates a year apart. The Earth returns to the same side of its orbit, but the star has moved across the sky.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html?run=parallax,50,both#parallax">Measure the parallax ↗</a></div></div></div><div class="copy" id="explained"><small class="mission">Astronomical observing</small>
+<p>Proper motion describes the gradual angular movement across the sky. Parallax produces an additional apparent shift associated with the observer’s orbit. A series of precise observations over time allows astronomers to fit these effects together instead of mistaking one for the other.</p><h2>Follow one star for two years</h2>
+<p>These are invented numbers for one direction on the sky. Each row uses the same fixed zero and the same angular scale. The symbol ″ means arcseconds. Positive offsets point right.</p>
+<p>The first row isolates the changing viewpoint. We assume a circular orbit and sample the two extremes of a 0.25″ parallax. The second row shows a steady drift of 0.10″ per year. Add those offsets for the apparent position in the last row.</p>
+<p>At month 6 the total offset is +0.30″. At month 18 it is +0.40″. Since the annual contribution is identical on both dates, the difference isolates one year of proper motion.</p>
+<div id="series"><table><caption>Simulated offsets in arcseconds</caption><thead><tr><th scope="col">Month</th><th scope="col">Parallax</th><th scope="col">Drift</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row" data-col="Month">0</th><td data-col="Parallax">−0.25</td><td data-col="Drift">0.00</td><td data-col="Total">−0.25</td></tr><tr><th scope="row" data-col="Month">6</th><td data-col="Parallax">+0.25</td><td data-col="Drift">+0.05</td><td data-col="Total">+0.30</td></tr><tr><th scope="row" data-col="Month">12</th><td data-col="Parallax">−0.25</td><td data-col="Drift">+0.10</td><td data-col="Total">−0.15</td></tr><tr><th scope="row" data-col="Month">18</th><td data-col="Parallax">+0.25</td><td data-col="Drift">+0.15</td><td data-col="Total">+0.40</td></tr><tr><th scope="row" data-col="Month">24</th><td data-col="Parallax">−0.25</td><td data-col="Drift">+0.20</td><td data-col="Total">−0.05</td></tr></tbody></table></div>
+<details id="stride"><summary>Turn drift into speed</summary>
+<p id="choose-distance">Keep the drift at 0.10″ per year. Choose a distance to see how far the star travels in that direction.</p>
+<div class="races" role="radiogroup" aria-labelledby="choose-distance">
+<input type="radio" name="stride" id="pc4" style="--lane:1" aria-describedby="calc4" autocomplete="off" checked>
+<label style="--lane:1;--length:20%" for="pc4"><strong>4 parsecs</strong><span>1.90 km/s</span><i aria-hidden="true" class="rail"><i></i></i></label><input type="radio" name="stride" id="pc10" style="--lane:2" aria-describedby="calc10" autocomplete="off" >
+<label style="--lane:2;--length:50%" for="pc10"><strong>10 parsecs</strong><span>4.74 km/s</span><i aria-hidden="true" class="rail"><i></i></i></label><input type="radio" name="stride" id="pc20" style="--lane:3" aria-describedby="calc20" autocomplete="off" >
+<label style="--lane:3;--length:100%" for="pc20"><strong>20 parsecs</strong><span>9.48 km/s</span><i aria-hidden="true" class="rail"><i></i></i></label>
+<div class="ruler" aria-hidden="true"><span>0</span><span>1</span><span>2 AU</span></div>
+<div class="reading" id="case4"><p id="calc4"><strong>0.4 AU</strong> in one year<br>Parallax 0.25″ · Full gap 0.50″</p>
+<a href="lab.html?run=parallax,50,both#parallax">See the 0.50″ gap in Space Lab ↗</a></div><div class="reading" id="case10"><p id="calc10"><strong>1.0 AU</strong> in one year<br>Parallax 0.10″ · Full gap 0.20″</p>
+<a href="lab.html?run=parallax,20,both#parallax">See the 0.20″ gap in Space Lab ↗</a></div><div class="reading" id="case20"><p id="calc20"><strong>2.0 AU</strong> in one year<br>Parallax 0.05″ · Full gap 0.10″</p>
+<a href="lab.html?run=parallax,10,both#parallax">See the 0.10″ gap in Space Lab ↗</a></div></div>
+<div id="units-note"><p>The two-year example uses 4 parsecs. At 10 or 20 parsecs we’re imagining a different star with the same angular drift. Doubling the distance doubles the sideways speed needed for the same angular drift.</p>
+<p>Each bar shows a year of travel along one direction across the sky. Motion perpendicular to that direction and motion towards or away from us are still unknown.</p>
+<p>One astronomical unit (AU) is about the distance from Earth to the Sun. Multiply the drift in arcseconds per year by the distance in parsecs to get AU per year. Each AU per year is about 4.74 km/s.</p></div></details><h2>What the evidence shows</h2><p>Gaia observed stars repeatedly to separate annual parallax from proper motion. Real measurements include uncertainty, and stars can also move in the other direction across the sky. The model above illustrates the principle with a single coordinate.</p>
 <aside><small>A closer look</small><p>Proper motion gives movement across the sky, not the full three-dimensional velocity. A distance and line-of-sight speed provide additional information.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way">ESA · Proper motion <b aria-hidden="true">↗</b></a></section>
+<section class="references"><h2>Go to the evidence</h2><a href="https://www.astronomy.ohio-state.edu/thompson.1847/1144/Lecture6.html">Ohio State · Proper motion and velocity <b aria-hidden="true">↗</b></a><a href="https://ssd.jpl.nasa.gov/astro_par.html">JPL · Astronomical units and time <b aria-hidden="true">↗</b></a><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/proper-motion">ESA · Angular motion per year <b aria-hidden="true">↗</b></a><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/how-does-gaia-study-the-milky-way">ESA · Proper motion <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c43">← The art of observation</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Proper motion</span></nav><section data-path="depth"><small>How far away? · 2 / 3</small><a class="row" href="read-quest-parallax.html?trail=depth"><small>Stellar parallax</small><span>How can a change of viewpoint reveal a star’s distance?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-transit-dips.html"><small>Planetary transits</small><span>How can a tiny dip in starlight reveal a planet?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-quest-radial-velocity.html"><small>Radial velocity</small><span>Can a star’s wobble reveal an unseen planet?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Proper motion</span></nav><section data-path="depth"><small>How far away? · 2 / 3</small><a class="row" href="read-quest-parallax.html?trail=depth"><small>Stellar parallax</small><span>How can a change of viewpoint reveal a star’s distance?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-transit-dips.html"><small>Planetary transits</small><span>How can a tiny dip in starlight reveal a planet?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-quest-radial-velocity.html"><small>Radial velocity</small><span>Can a star’s wobble reveal an unseen planet?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const root=document.getElementById('track');
+ root.addEventListener('click',event=>{
+  const link=event.target.closest('a');
+  if(!link||event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  try{history.replaceState({...history.state,trackMonth:[root.querySelector('input:checked').id,!event.detail]},'')}catch{}
+ });
+ window.addEventListener('pageshow',event=>{
+  const saved=history.state?.trackMonth;
+  if(!Array.isArray(saved))return;
+  try{const state={...history.state};delete state.trackMonth;history.replaceState(state,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const selected=document.getElementById(saved[0]);
+  if(!selected||!root.contains(selected))return;
+  selected.checked=true;
+  requestAnimationFrame(()=>{
+   const link=root.querySelector('a');
+   if(saved[1]&&document.activeElement===document.body)link.focus({preventScroll:true});
+   link.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+<script>
+(()=>{
+ const panel=document.getElementById('stride');
+ panel.querySelector('summary').addEventListener('click',()=>{
+  requestAnimationFrame(()=>{
+   if(!panel.open)return;
+   const action=panel.querySelector('.races').getBoundingClientRect();
+   if(action.bottom>innerHeight&&panel.getBoundingClientRect().top>20){
+    panel.scrollIntoView({block:'start',behavior:'instant'});
+   }
+  });
+ });
+ panel.addEventListener('click',e=>{
+  if(!e.target.closest('a')||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  const id=panel.querySelector('input:checked').id;
+  const month=document.querySelector('#epochs input:checked').id;
+  try{history.replaceState({...history.state,strideVisit:[id,month,!e.detail]},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const saved=history.state?.strideVisit;
+  if(!Array.isArray(saved))return;
+  try{const state={...history.state};delete state.strideVisit;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const pick=document.getElementById(saved[0]),month=document.getElementById(saved[1]);
+  if(!pick||!panel.contains(pick))return;
+  panel.open=true;
+  pick.checked=true;
+  if(month&&month.name==='months')month.checked=true;
+  requestAnimationFrame(()=>{
+   const link=[...panel.querySelectorAll('a')].find(a=>a.getClientRects().length);
+   if(!link)return;
+   if(saved[2]&&document.activeElement===document.body)link.focus({preventScroll:true});
+   link.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+</body></html>

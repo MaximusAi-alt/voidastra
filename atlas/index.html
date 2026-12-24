@@ -9,9 +9,9 @@
  <title>VOID — Explore the Carina Nebula</title>
  <meta name="description" content="Zoom from Roman’s photograph of the Carina Nebula to the Cosmic Cliffs seen by Webb. A first look at VOID, an astronomy app for iPhone.">
  <link rel="icon" href="assets/mark.svg">
- <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="style.css?v=star1">
  <script defer src="field.js"></script>
- <script defer src="viewer.js"></script>
+ <script defer src="viewer.js?v=star1"></script>
 <link rel="canonical" href="https://www.voidastra.com/atlas/">
 </head>
 <body>
@@ -32,7 +32,7 @@
    <div class="field">
     <picture>
      <source media="(max-width: 760px) and (orientation: portrait)" srcset="assets/sky-portrait.webp?v=3">
-     <img id="wide" src="assets/sky-wide.webp?v=3" alt="Blue light fills a cavity in the Carina Nebula. On its lower rim a dark ridge rises behind thousands of stars." fetchpriority="high">
+     <img id="wide" decoding="sync" src="assets/sky-wide.webp?v=3" alt="Blue light fills a cavity in the Carina Nebula. On its lower rim a dark ridge rises behind thousands of stars." fetchpriority="high">
     </picture>
     <canvas id="sky-image" hidden role="img" aria-label="Roman’s wide view of Gum 31 in the Carina Nebula. Webb observed a small section of the lower rim."></canvas>
    </div>
@@ -147,6 +147,11 @@
     </figure>
     <div class="readout">
      <div id="features-copy">
+      <div class="guide-step" role="group" aria-label="Feature controls" hidden>
+       <button id="previous" aria-label="Previous feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <button id="next" aria-label="Next feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+       <button id="see-scale"><span>Measure to star</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
       <div id="guide-pages" aria-live="polite" aria-atomic="true">
        <article>
         <div class="eyebrow">01 <i></i> 03</div>
@@ -157,6 +162,7 @@
         <div class="eyebrow">02 <i></i> 03</div>
         <h3>Webb’s fingerprint</h3>
         <p>Count the points around this star. Six long spikes come from the shape of Webb’s mirror. The two shorter, horizontal spikes come from a support holding its smaller mirror.</p>
+        <a id="star-link" href="../telescope.html#ngc3324"><span>Read the Roman and Webb notes</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
        </article>
        <article>
         <div class="eyebrow">03 <i></i> 03</div>
@@ -164,18 +170,15 @@
         <p>Follow the pale wisps into the blue. Ultraviolet light from young stars heats the cloud, sending gas and dust streaming away from its edge.</p>
        </article>
       </div>
-      <div class="guide-step" hidden>
-       <button id="previous" aria-label="Previous feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-       <button id="next" aria-label="Next feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-       <button id="see-scale">How big is it? <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
      </div>
      <div id="measurement" hidden>
-      <div class="eyebrow">Across the sky</div>
+      <div id="pair-label" hidden><span><b>A</b> <span></span></span><i aria-hidden="true"></i><span><b>B</b> <span></span></span></div>
+      <div class="eyebrow">Projected span</div>
       <h3><output id="reading" aria-live="off"></output> <span id="units">light-years</span></h3>
-      <p id="move-help">Drag either point or use the arrow keys. Tap the photograph to move the nearest point.</p>
-      <p class="method">An estimate at <a href="sources.html#scale">Carina’s distance</a> of 7,600 light-years. The photograph can’t tell us how far apart those points are in depth.</p>
-      <div class="measure-actions"><button id="across">Full width</button><button id="reset-rule">Reset</button></div>
+
+      <p class="method">Both points are placed at <a href="sources.html#scale">Carina’s estimated distance</a> of 7,600 light-years. Depth is unknown.</p>
+      <p id="move-help">Drag a point or use the arrow keys. Tap the image to move the nearer point.</p>
+      <div class="measure-actions"><button id="across">Full width</button><button id="reset-rule">Reset</button><button id="restore-points" hidden>Restore my points</button></div>
       <span id="spoken-distance" class="sr" role="status"></span>
      </div>
      <button class="share" id="share-guide" hidden><svg aria-hidden="true"><use href="#link-icon"/></svg> <span>Copy link</span></button>

@@ -2,7 +2,173 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Did Voyager catch Uranus on an unusually wild day? · VOID</title><meta name="description" content="Voyager 2 found fierce radiation belts around Uranus and surprisingly few particles elsewhere inside its magnetic bubble. The solar wind had surged just as the spacecraft arrived."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
-<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-uranus.html"><meta property="og:title" content="Did Voyager catch Uranus on an unusually wild day?"><meta property="og:description" content="Voyager 2 found fierce radiation belts around Uranus and surprisingly few particles elsewhere inside its magnetic bubble. The solar wind had surged just as the spacecraft arrived."><meta property="og:url" content="https://www.voidastra.com/read-uranus.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-uranus.html","name":"Did Voyager catch Uranus on an unusually wild day?","description":"Voyager 2 found fierce radiation belts around Uranus and surprisingly few particles elsewhere inside its magnetic bubble. The solar wind had surged just as the spacecraft arrived.","inLanguage":"en-GB","headline":"Did Voyager catch Uranus on an unusually wild day?","articleSection":"Sun & planets","mainEntityOfPage":"https://www.voidastra.com/read-uranus.html","citation":["https://www.nasa.gov/science-research/heliophysics/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/","https://www.nature.com/articles/s41550-024-02389-3"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Uranus","item":"https://www.voidastra.com/read-uranus.html"}]}</script></head>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-uranus.html"><meta property="og:title" content="Did Voyager catch Uranus on an unusually wild day?"><meta property="og:description" content="Voyager 2 found fierce radiation belts around Uranus and surprisingly few particles elsewhere inside its magnetic bubble. The solar wind had surged just as the spacecraft arrived."><meta property="og:url" content="https://www.voidastra.com/read-uranus.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-uranus.html","name":"Did Voyager catch Uranus on an unusually wild day?","description":"Voyager 2 found fierce radiation belts around Uranus and surprisingly few particles elsewhere inside its magnetic bubble. The solar wind had surged just as the spacecraft arrived.","inLanguage":"en-GB","headline":"Did Voyager catch Uranus on an unusually wild day?","articleSection":"Sun & planets","mainEntityOfPage":"https://www.voidastra.com/read-uranus.html","citation":["https://www.nasa.gov/science-research/heliophysics/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/","https://www.nature.com/articles/s41550-024-02389-3"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Uranus","item":"https://www.voidastra.com/read-uranus.html"}]}</script><style>#wind-shift{padding:clamp(12px,3vw,28px);margin:0 0 2.3rem;border:1px solid #92dbee44;border-radius:18px;color:#e4edf9;background:radial-gradient(ellipse at 89% 22%,#11567455,transparent 54%),radial-gradient(ellipse at 0 28%,#85391c40,transparent 39%),#080f1a;overflow-wrap:anywhere;container-type:inline-size}
+#wind-shift h2{margin:.42em 0 .28em;font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.15}
+#wind-shift small{letter-spacing:.11em}
+#wind-shift p{margin:.4rem 0 0;font-size:1rem;line-height:1.43}
+#wind-shift fieldset{border:0;position:relative;min-width:0;margin:1rem auto 0;padding:0;max-width:530px}
+.wind-sr{position:absolute;width:1px!important;height:1px!important;clip-path:inset(50%);white-space:nowrap;padding:0!important;margin:0;overflow:hidden}
+.wind-plot{margin-bottom:.35rem}
+.wind-plot svg{width:100%;display:block}
+.wind-names{display:flex;justify-content:space-between;gap:.4rem;flex-wrap:wrap;font-size:.91rem;color:#ffcc89;margin-bottom:.4rem}
+.wind-names span+span{color:#9ceaf5}
+#wind-boundary,#wind-dot{transform:translateX(140px)}
+#wind-shift:has(#u16:checked) .wind-plot :is(#wind-boundary,#wind-dot){transform:translateX(30px)}
+#wind-shift:has(#u21:checked) .wind-plot :is(#wind-boundary,#wind-dot){transform:translateX(90px)}
+#wind-shift:has(#u16:checked) .wind-plot #wind-flow{width:30px}
+#wind-shift:has(#u21:checked) .wind-plot #wind-flow{width:90px}
+.wind-row{display:grid;grid-template-columns:.84fr 1.14fr 1fr;align-items:center;text-align:right;gap:4px;font-size:.92rem;line-height:1.28;padding:3px 8px;font-variant-numeric:tabular-nums;border:1px solid transparent}
+.wind-row span:first-child{text-align:left}
+.wind-top{font-size:.85rem;color:#c1cedb}
+label.wind-row{min-height:44px;border-radius:10px;border-color:#bccfe92b;background:#06101b77;cursor:pointer;margin-top:4px}
+label.wind-row span:first-child{display:flex;gap:.35em;align-items:center}
+#wind-shift .wind-radio{appearance:none;-webkit-appearance:none;flex:none;cursor:pointer;display:block;padding:0;margin:0;width:max(13px,.84em);height:max(13px,.84em);border:1px solid #c7d7e8;border-radius:50%;background:transparent;scroll-margin-block:80px}
+#wind-shift .wind-radio:checked{background:#ffdc96;border-color:#ffdc96;box-shadow:inset 0 0 0 2px #17222e}
+label.wind-row:has(:checked){color:#ffe2ac;border-color:#efc582aa;background:#e4953121}
+label.wind-row:focus-within{outline:2px solid #97ecff;outline-offset:1px}
+#wind-shift .wind-radio:focus{outline:none}
+@media(forced-colors:active){#wind-shift .wind-radio{appearance:auto}}
+.wind-captions{padding-top:.36rem}
+.wind-captions p{display:none;color:#ffe8c4}
+#wind-shift:has(#u16:checked) .wind-captions #w16,#wind-shift:has(#u21:checked) .wind-captions #w21,#wind-shift:has(#u24:checked) .wind-captions #w24{display:block}
+#wind-shift .wind-note{font-size:.94rem;color:#c1d9e8;margin-top:.72rem}
+#wind-shift summary{padding:.84rem 0 .48rem;color:var(--gold);cursor:pointer}
+#wind-shift summary:focus-visible{outline:3px solid #97ecff}
+@container (max-width:15rem){.wind-top{display:none}.wind-table::before{content:"Wind pressure in nPa · Distance in Uranus radii";display:block;font-size:.8rem;color:#c1cedb;line-height:1.3;margin-bottom:.5rem}label.wind-row{display:flex;gap:.3rem .8rem;flex-wrap:wrap;text-align:left;padding:8px}.wind-row span:first-child{width:100%}}
+@supports not selector(:has(input:checked)){.wind-plot,.wind-captions{display:none}}
+</style><style>#outer-path[hidden]{display:none}
+#outer-path{display:block;margin:-.8rem 0 2rem;max-width:100%;color:#e3ebf6;container-type:inline-size;overflow-wrap:anywhere}
+#experiment-start+#outer-path{margin-top:1.25rem}
+.op-head{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem .6rem;flex-wrap:wrap}
+.op-head strong{font:1.32rem/1.15 var(--type);letter-spacing:-.035em}
+.op-head span,.op-note{color:#b5c5db;font-size:.81rem;line-height:1.3}
+#outer-path ol{display:grid;list-style:none;margin:.75rem 0 .4rem;padding:0;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(transparent 20px,#779aca66 20px 21px,transparent 21px) center top/80% 42px no-repeat}
+#outer-path li{margin:0;min-width:0}
+#outer-path li>*{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;gap:4px;min-height:68px;color:#c2d5ef;font-size:.81rem;line-height:1.25;padding:0 0 4px}
+#outer-path li svg{background:#06080e;border-radius:50%;width:42px;height:42px}
+#outer-path li [aria-current]{color:#ffdb99;font-weight:600}
+#outer-path li [aria-current]:after{content:"";width:17px;height:2px;background:#ffdb99;border-radius:3px}
+#outer-path li a:hover{color:#fff;text-decoration:underline}
+#outer-path a:focus-visible{outline:2px solid #acebff;outline-offset:1px;border-radius:8px}
+.op-note{text-align:right;margin:.25rem 0 .7rem;font-size:.76rem}
+#outer-path .op-next{display:flex;align-items:center;justify-content:space-between;gap:.64rem;padding:.74rem .85rem;border:1px solid #a2cdff40;background:linear-gradient(110deg,#14243b,#101724);border-radius:12px;color:#f5f8ff;font:1.26rem/1.15 var(--type);letter-spacing:-.025em}
+#outer-path .op-next small{display:block;color:#f7d7a2;font:600 .71rem/1.4 system-ui,sans-serif;letter-spacing:.09em;margin-bottom:.27rem}
+.op-next b{font:1.4rem/1 system-ui;color:#f7d7a2}
+#outer-path .op-next:hover{border-color:#f7d7a2}
+@container(max-width:17.4rem){
+ #outer-path ol{display:grid;grid-template-columns:100%;background:none;gap:0}
+ #outer-path li>*{flex-direction:row;align-items:center;text-align:left;min-height:48px;gap:.38em;padding:2px 4px}
+ #outer-path li svg{flex:none}
+ #outer-path li [aria-current]:after{display:none}
+ #outer-path li [aria-current]{background:#ffe2aa12;border-radius:6px}
+ .op-head strong{font-size:1.06rem}
+ .op-note{text-align:left;font-size:.68rem}
+ #outer-path .op-next{padding:.4rem;font-size:.92rem}
+ #outer-path .op-next small{font-size:.62rem}
+ .op-next b{font-size:1rem}
+}
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="opener uranus"><div class="art"><img class="atlas-globe" src="meridian/uranus.webp" alt="Illustration of Uranus with simulated sunlight" fetchpriority="high"><em>Uranus · Illustration</em></div><div class="intro"><small>Uranus</small><h1>Did Voyager catch Uranus on an unusually wild day?</h1><p>Voyager 2 found fierce radiation belts around Uranus and surprisingly few particles elsewhere inside its magnetic bubble. The solar wind had surged just as the spacecraft arrived.</p><div class="actions"><a class="pill" href="planets.html#uranus">Fly to Uranus ↗</a><a href="compare.html?a=uranus">Compare size ↗</a></div></div></div>
-<div class="copy"><small class="mission">Voyager 2</small><p>The solar wind is a stream of charged particles flowing out from the Sun. Where it meets a planet’s own magnetic field, it presses against the boundary of the magnetosphere, the region where the planetary field dominates. Stronger wind pressure pushes that boundary closer to the planet. A rapid squeeze can also change how charged particles move inside. Some plasma may escape, while changes in the magnetic environment can help feed high-energy electrons into trapped radiation belts. A single flyby catches those processes at one moment, like measuring one unusually high tide.</p><h2>How we know</h2><p>Voyager 2 sampled the solar wind before crossing the boundary of Uranus’s magnetosphere in January 1986. A later analysis lined up the measurements from the approach with the crossing and found a sharp rise in wind pressure. A few days earlier, the pressure had been roughly twenty times lower. The researchers estimated that Uranus spends less than five per cent of the time as compressed as it was during the encounter. That makes the low plasma readings and intense radiation belts plausible short-lived effects of the same disturbance.</p><aside><small>Still open</small><p>A longer record would show how the radiation belts evolve across quieter and stormier stretches. It could also test whether Uranus’s moons routinely supply ions to their surroundings. A temporary loss of plasma weakens the old argument for geologically inactive moons and leaves their present activity open.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://www.nasa.gov/science-research/heliophysics/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/">NASA’s reanalysis of the Voyager 2 encounter <b aria-hidden="true">↗</b></a><a href="https://www.nature.com/articles/s41550-024-02389-3">Study of the compressed Uranus magnetosphere <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#uranus">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Uranus</span></nav><p class="context"><a href="library.html#c0">← Sun &amp; planets</a> &nbsp; · &nbsp; <a href="lab.html#orbit">Change an orbit ↗</a></p><section data-path="voyager"><small>Beyond Jupiter · 3 / 5</small><a class="row" href="read-neptune.html?trail=voyager"><small>Neptune</small><span>What makes a storm on blue Neptune look dark?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-miranda.html"><small>Miranda</small><span>Could slow-moving ice reshape Miranda?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-ariel.html"><small>Ariel</small><span>Why is Ariel’s trailing side rich in carbon ice?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="copy"><section id="wind-shift" aria-labelledby="wind-title">
+<small>Voyager 2 · January 1986</small>
+<h2 id="wind-title">Eight days, one flyby</h2>
+<p id="wind-how">Pick a date to compare measured wind pressure with the estimated magnetic boundary.</p>
+<fieldset aria-describedby="wind-how">
+<legend class="wind-sr">Compare solar wind pressure and estimated boundary distance in January 1986</legend>
+<div class="wind-plot">
+<div class="wind-names" aria-hidden="true"><span>Solar wind →</span><span>Uranus</span></div>
+<svg viewBox="0 0 340 118" role="img" aria-labelledby="wind-description">
+<title id="wind-description">Scale diagram. The bright marker shows the estimated sunward boundary of the magnetosphere. Its distance from Uranus’s centre fell from about 28 to 17 planetary radii.</title>
+<defs>
+ <radialGradient id="w-world" cx=".28" cy=".35" r=".72"><stop stop-color="#defffc"/><stop offset=".48" stop-color="#88dedf"/><stop offset=".84" stop-color="#3a809e"/><stop offset="1" stop-color="#15354e"/></radialGradient>
+ <radialGradient id="w-glow"><stop stop-color="#66e1f5" stop-opacity=".52"/><stop offset="1" stop-color="#438ce6" stop-opacity="0"/></radialGradient>
+ <linearGradient id="w-dawn">
+  <stop stop-color="#ff9f45" stop-opacity=".06"/><stop offset=".48" stop-color="#ed9652" stop-opacity=".22"/><stop offset=".5" stop-color="#f8e4b2" stop-opacity=".52"/><stop offset=".51" stop-color="#57e1f0" stop-opacity=".33"/><stop offset="1" stop-color="#3d82db" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="w-blue"><stop stop-color="#5dd9ff" stop-opacity=".19"/><stop offset="1" stop-color="#2d87d8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="w-beam"><stop stop-color="#ffd39a" stop-opacity="0"/><stop offset="1" stop-color="#ffcb87"/></linearGradient>
+ <pattern id="w-wind" width="47" height="47" patternUnits="userSpaceOnUse">
+  <path d="M3 6h31M16 14h27M0 22h17M4 34h39M12 42h23" stroke="url(#w-beam)" stroke-width="1.3"/>
+  <path d="M26 17h2M42 4h1M10 30h1M19 40h2" stroke="#ffcd8c" stroke-linecap="round"/>
+ </pattern>
+ <pattern id="w-tick" width="10" height="6" patternUnits="userSpaceOnUse"><path d="M0 0V6" stroke="#a4d8f6" stroke-width="1.8"/></pattern>
+</defs>
+<g fill="#a8d9ff">
+ <circle cx="179" cy="18" r=".9"/><circle cx="249" cy="66" r=".6"/><circle cx="270" cy="22" r="1"/><circle cx="225" cy="31" r=".65"/><circle cx="293" cy="77" r=".9"/><circle cx="200" cy="60" r=".8"/><circle cx="166" cy="77" r=".5"/>
+</g>
+<rect x="0" y="10" width="140" height="73" fill="url(#w-wind)" id="wind-flow"/>
+<g id="wind-boundary">
+ <rect x="0" y="5" width="166" height="84" fill="url(#w-blue)"/>
+ <rect x="-23" y="5" width="46" height="84" fill="url(#w-dawn)"/>
+ <path d="M0 4V95" stroke="#ffedba" stroke-width="2"/>
+ <path d="M-5 0H5L0 6Z" fill="#ffedba"/>
+</g>
+<circle cx="310" cy="47" r="30" fill="url(#w-glow)"/>
+<circle id="wind-planet" cx="310" cy="47" r="10" fill="url(#w-world)"/>
+<path d="M310 60V95M30 95H310" stroke="#91bbd9" opacity=".74"/>
+<rect x="30" y="96" width="280" height="6" fill="url(#w-tick)"/>
+<path d="M30 95v11M90 95v11M140 95v11M310 95v11" stroke="#b5e5ff" stroke-width="1.6"/>
+<circle id="wind-dot" cx="0" cy="95" r="4" stroke="#110e17" fill="#ffe6a1"/>
+</svg>
+</div>
+<div class="wind-table">
+<div class="wind-row wind-top" aria-hidden="true"><span>Date</span><span>Pressure</span><span>Boundary</span></div>
+<label class="wind-row" for="u16"><span><input class="wind-radio" type="radio" name="wind-day" id="u16" value="16">16 Jan</span><span><i class="wind-sr">Solar wind pressure about </i>0.001 nPa</span><span><i class="wind-sr">Estimated boundary </i>28 radii</span></label>
+<label class="wind-row" for="u21"><span><input class="wind-radio" type="radio" name="wind-day" id="u21" value="21">21 Jan</span><span><i class="wind-sr">Solar wind pressure about </i>0.005 nPa</span><span><i class="wind-sr">Estimated boundary </i>22 radii</span></label>
+<label class="wind-row" for="u24"><span><input class="wind-radio" type="radio" name="wind-day" id="u24" value="24" checked>24 Jan</span><span><i class="wind-sr">Solar wind pressure about </i>0.018 nPa</span><span><i class="wind-sr">Estimated boundary </i>17 radii</span></label>
+</div>
+<div class="wind-captions">
+<p id="w16">Eight days before the flyby, the weaker wind would have left the boundary much farther out.</p>
+<p id="w21">Three days before the flyby, the pressure had risen fivefold since 16 January. The boundary was closer in.</p>
+<p id="w24">The wind squeezed the boundary inward. Voyager crossed it on 24 January, its only visit to Uranus.</p>
+</div>
+</fieldset>
+<p class="wind-note">Voyager sampled the wind. The gold marker shows the boundary’s estimated distance from the planet’s centre.</p>
+<details><summary>How to read the scale</summary>
+<p>The gap between ticks is one Uranus radius, about 25,559 km. The marker tracks the boundary on the side facing the Sun. The diagram shows distance along that line, without mapping the shape of the magnetic field.</p>
+<p>Pressure is in nanopascals (nPa). The values are rounded. The last reading comes from just before Voyager reached the bow shock, where the incoming wind slows down.</p>
+<p>Researchers estimated the boundary positions from pressure. Only on 24 January did Voyager pass through the boundary itself. There’s a gap in the wind record between 16 and 21 January.</p>
+</details>
+</section><nav id="outer-path" aria-label="Beyond Jupiter experiments"><div class="op-head"><strong>Beyond Jupiter</strong><span>Stop 3 of 5</span></div><ol><li><a href="read-assist.html?trail=voyager#experiment-start" aria-label="Jupiter · Try a gravity assist"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="15" fill="#f3c799"/><path d="M11 12q10 5 25 2M9 18q12 6 29 3M10 27q12 6 26 2" stroke="#a45739" stroke-width="3"/><ellipse cx="29" cy="26" rx="4" ry="2.2" fill="#9a4339"/></svg>Jupiter</a></li><li><a href="read-saturn.html?trail=voyager#ring-scan" aria-label="Saturn · Scan Saturn’s rings"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-24 23 21)"><ellipse cx="23" cy="21" rx="21" ry="6" stroke="#d9b07c" stroke-width="2.6"/><circle cx="23" cy="21" r="12" fill="#ebc992"/><path d="M2 21a21 6 0 0 0 42 0" stroke="#fff0c9" stroke-width="2.6"/></g></svg>Saturn</a></li><li><span aria-current="step"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><ellipse cx="23" cy="21" rx="7" ry="20" transform="rotate(22 23 21)" stroke="#8cdeeb"/><circle cx="23" cy="21" r="12" fill="#8bdadd"/><path d="M15 27q11 0 14-15" stroke="#cef9ff" stroke-opacity=".68" stroke-width="2"/></svg>Uranus</span></li><li><a href="read-neptune.html?trail=voyager#muse-view" aria-label="Neptune · Switch wavelengths"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="12" fill="#6d9df3"/><g transform="rotate(-15 23 21)"><ellipse cx="27" cy="19" rx="4.6" ry="2.9" fill="#193a78"/><path d="M13 26q7 2 18 0m-16-2h4" stroke="#e1efff" stroke-width="1.5"/></g></svg>Neptune</a></li><li><a href="read-triton.html?trail=voyager#ice-plume" aria-label="Triton · Look beneath Triton’s ice"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="10" fill="#debdba"/><path d="M14 19l5 2 5-3 3-6q6 4 5 10l-8 4-1 5q-8-1-9-12" fill="#c5dff2"/><path d="M17 25l6-4 5 2" stroke="#937788" stroke-width="1.6"/></svg>Triton</a></li></ol><div class="op-note">VOID illustrations · Sizes not to scale</div><a class="op-next" href="read-neptune.html?trail=voyager#muse-view"><span><small>Neptune · VLT / MUSE</small>Switch wavelengths</span><b aria-hidden="true">→</b></a></nav><script>(()=>{
+ const nav=document.getElementById('outer-path');
+ const params=new URLSearchParams(location.search);
+ if(params.get('trail')!=='voyager'){nav.hidden=true;return}
+ const links=[...nav.querySelectorAll('a')];
+ if(params.get('q')){
+  const raw=params.get('q').slice(0,100);
+  const q=/[\uD800-\uDBFF]$/.test(raw)?raw.slice(0,-1):raw;
+  for(const a of links){
+   const destination=new URL(a.href);
+   if(destination.searchParams.get('trail')==='voyager'){
+    destination.searchParams.set('q',q);
+    a.search=destination.search;
+   }
+  }
+ }
+ nav.addEventListener('click',e=>{
+  const target=e.target.closest('a');
+  if(!target||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  try{
+   const state={...history.state,outerStop:{index:links.indexOf(target),keys:e.detail===0}};
+   // A keyboard activation can navigate before the cutaway's next animation frame.
+   const cut=document.getElementById('ice-engine');
+   if(cut)state.tritonCutaway=cut.open;
+   history.replaceState(state,'');
+  }catch{}
+ });
+ addEventListener('pageshow',e=>{
+  const visit=history.state?.outerStop;
+  if(!visit)return;
+  try{const state={...history.state};delete state.outerStop;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const link=links[visit.index];
+  if(!link)return;
+  requestAnimationFrame(()=>{
+   if(visit.keys)link.focus({preventScroll:true});
+   link.scrollIntoView({behavior:'instant',block:'nearest'});
+  });
+ });
+})();
+</script>
+<small class="mission">Voyager 2</small><p>The solar wind is a stream of charged particles flowing out from the Sun. Where it meets a planet’s own magnetic field, it presses against the boundary of the magnetosphere, the region where the planetary field dominates. Stronger wind pressure pushes that boundary closer to the planet. A rapid squeeze can also change how charged particles move inside. Some plasma may escape, while changes in the magnetic environment can help feed high-energy electrons into trapped radiation belts. A single flyby catches those processes at one moment, like measuring one unusually high tide.</p><h2>How we know</h2><p>Voyager 2 sampled the solar wind before crossing the boundary of Uranus’s magnetosphere in January 1986. A later analysis lined up the measurements from the approach with the crossing and found a sharp rise in wind pressure. Just before the encounter, the solar wind pressure was about 18 times what Voyager had recorded eight days earlier. The researchers estimated that Uranus spends less than five per cent of the time as compressed as it was during the encounter. That makes the low plasma readings and intense radiation belts plausible short-lived effects of the same disturbance.</p><aside><small>Still open</small><p>A longer record would show how the radiation belts evolve across quieter and stormier stretches. It could also test whether Uranus’s moons routinely supply ions to their surroundings. A temporary loss of plasma weakens the old argument for geologically inactive moons and leaves their present activity open.</p></aside>
+<section class="references"><h2>Go to the evidence</h2><a href="https://www.nasa.gov/science-research/heliophysics/mining-old-data-from-nasas-voyager-2-solves-several-uranus-mysteries/">NASA’s reanalysis of the Voyager 2 encounter <b aria-hidden="true">↗</b></a><a href="https://www.nature.com/articles/s41550-024-02389-3">Jasinski and colleagues · Pressure and boundary estimates (Fig. 1) <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#uranus">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Uranus</span></nav><p class="context"><a href="library.html#c0">← Sun &amp; planets</a> &nbsp; · &nbsp; <a href="lab.html#orbit">Change an orbit ↗</a></p><section data-path="voyager"><small>Beyond Jupiter · 3 / 5</small><a class="row" href="read-neptune.html?trail=voyager"><small>Neptune</small><span>What makes a storm on blue Neptune look dark?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-miranda.html"><small>Miranda</small><span>Could slow-moving ice reshape Miranda?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-ariel.html"><small>Ariel</small><span>Why is Ariel’s trailing side rich in carbon ice?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

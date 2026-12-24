@@ -139,7 +139,7 @@
 </div>
 </section>
 </main>
-<footer><noscript><a class="point-return to-inner" href="ringfall/dust.html#inner" aria-label="From ice to dust · Inner ridge">← From ice to dust</a><a class="point-return to-gap" href="ringfall/dust.html#gap" aria-label="From ice to dust · Gap">← From ice to dust</a><a class="point-return to-outer" href="ringfall/dust.html#outer" aria-label="From ice to dust · Outer ridge">← From ice to dust</a><a class="library-return" href="discover.html">Discover</a><a href="ringfall/dust.html">← From ice to dust</a><a href="ringfall/#rings">← Ringfall film</a></noscript><a href="./#tauri">Field notes</a><a id="more-mm" href="discover.html#stories">Explore millimetre light →</a></footer>
+<footer><noscript><a href="read-tauri.html">‹ HL Tauri article</a></noscript><noscript><a class="point-return to-inner" href="ringfall/dust.html#inner" aria-label="From ice to dust · Inner ridge">← From ice to dust</a><a class="point-return to-gap" href="ringfall/dust.html#gap" aria-label="From ice to dust · Gap">← From ice to dust</a><a class="point-return to-outer" href="ringfall/dust.html#outer" aria-label="From ice to dust · Outer ridge">← From ice to dust</a><a class="library-return" href="discover.html">Discover</a><a href="ringfall/dust.html">← From ice to dust</a><a href="ringfall/#rings">← Ringfall film</a></noscript><a href="./#tauri">Field notes</a><a id="more-mm" href="discover.html#stories">Explore millimetre light →</a></footer>
 <dialog id="offline" aria-labelledby="offline-title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="offline-title">Source record</h2><label for="address">You’re offline. Save this address for later.</label><textarea rows="4" id="address" readonly></textarea></dialog>
 <section id="obs-drawer" data-field="hl" aria-labelledby="obs-title">
 <div class="obs-top"><h2 id="obs-title">Observation details</h2><a id="obs-close" href="#obs-trigger" aria-label="Close observation details">×</a></div>
@@ -156,5 +156,49 @@
  <b aria-hidden="true">↗</b></a>
 <div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
 </div></section>
-</body>
+<script data-article="tauri">
+(()=>{
+ const star=document.currentScript.dataset.article;
+ if(star!=='tauri'&&star!=='cliffs')return;
+ // Match the Library's input limit without leaving half a surrogate pair.
+ function context(args){
+  const out=new URLSearchParams();
+  const q=(args.get('q')||'').slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+  if(q.trim())out.set('q',q);
+  if(args.get('trail')==='stars')out.set('trail','stars');
+  return out.toString();
+ }
+ const args=new URLSearchParams(location.search);
+ const saved=history.state?.question;
+ let query;
+ if(args.get('from')==='question'&&args.getAll('from').length===1){
+  query=context(args);
+ }else if(!location.search&&saved?.star===star&&typeof saved.query==='string'){
+  query=context(new URLSearchParams(saved.query));
+ }else return;
+ const slot=document.querySelector(star==='tauri'?'header nav a[href="discover.html"]':'#cliffs header nav a:first-child');
+ if(!slot||slot.id)return;
+ slot.id='scene-return';
+ slot.href='read-'+star+'.html'+(query?'?'+query:'');
+ slot.textContent='‹ Article';
+ slot.setAttribute('aria-label','Article · Return to the '+(star==='tauri'?'HL Tauri':'Cosmic Cliffs')+' question');
+ // Keep context on this visit, including new native inspection fragments.
+ // A direct visit to the shared observation keeps its normal navigation.
+ function remember(){
+  try{
+   const url=new URL(location.href);
+   url.search='';
+   history.replaceState({...history.state,question:{star,query}},'',url.href);
+  }catch{} // Local file viewers can reject a URL rewrite. The link still works.
+ }
+ remember();
+ window.addEventListener('popstate',remember);
+ window.addEventListener('hashchange',remember);
+ // Distinguish leaving the comparison from returning to the article.
+ if(star==='cliffs'){
+  const zoom=document.querySelector('#cliffs #back');
+  if(zoom)zoom.replaceChildren(zoom.querySelector('svg'),'Zoom out');
+ }
+})();
+</script></body>
 </html>

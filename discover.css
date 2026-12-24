@@ -212,3 +212,14 @@ h4{font-size:1em;font-weight:500;margin:8px 0 3px}
 @media(forced-colors:active){.cut-main{border:1px solid LinkText}}
 
 .cinema-note{color:var(--sub);font-size:.85rem;margin:-4px 0 14px}
+
+#pulse-match a{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin:20px 0 28px;padding:18px clamp(16px,3vw,32px);text-decoration:none;
+ background:radial-gradient(ellipse at 100% 130%,#20475d,transparent 70%),#101b2b;
+ border:1px solid #89c8db54;border-radius:16px;color:#fffaf2
+}
+#pulse-match small{display:block;font-size:.8rem;letter-spacing:.05em;color:#bdebf5}
+#pulse-match strong{display:block;font:500 clamp(1.42rem,3.7vw,2.1rem)/1.15 Spectral,Georgia,serif;margin-top:6px;text-wrap:balance}
+#pulse-match i{color:#ffdcab;font-size:1.5rem;font-style:normal}
+#pulse-match a:hover{border-color:#bdebf5}

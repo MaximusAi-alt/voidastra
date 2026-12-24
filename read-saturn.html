@@ -2,7 +2,193 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How do Saturn’s rings give away its hidden core? · VOID</title><meta name="description" content="As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
-<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-saturn.html"><meta property="og:title" content="How do Saturn’s rings give away its hidden core?"><meta property="og:description" content="As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet."><meta property="og:url" content="https://www.voidastra.com/read-saturn.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-saturn.html","name":"How do Saturn’s rings give away its hidden core?","description":"As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet.","inLanguage":"en-GB","headline":"How do Saturn’s rings give away its hidden core?","articleSection":"Sun & planets","mainEntityOfPage":"https://www.voidastra.com/read-saturn.html","citation":["https://authors.library.caltech.edu/records/3cfjn-nw512","https://iopscience.iop.org/article/10.3847/PSJ/ac0e2a","https://www.caltech.edu/about/news/saturn-makes-waves-in-its-own-rings"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Saturn","item":"https://www.voidastra.com/read-saturn.html"}]}</script></head>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-saturn.html"><meta property="og:title" content="How do Saturn’s rings give away its hidden core?"><meta property="og:description" content="As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet."><meta property="og:url" content="https://www.voidastra.com/read-saturn.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-saturn.html","name":"How do Saturn’s rings give away its hidden core?","description":"As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet.","inLanguage":"en-GB","headline":"How do Saturn’s rings give away its hidden core?","articleSection":"Sun & planets","mainEntityOfPage":"https://www.voidastra.com/read-saturn.html","citation":["https://authors.library.caltech.edu/records/3cfjn-nw512","https://iopscience.iop.org/article/10.3847/PSJ/ac0e2a","https://www.caltech.edu/about/news/saturn-makes-waves-in-its-own-rings"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Saturn","item":"https://www.voidastra.com/read-saturn.html"}]}</script><style>#ring-scan{padding:clamp(12px,3vw,26px);margin:0 0 2.1rem;border-radius:18px;border:1px solid #f5cd8c42;overflow-wrap:anywhere;background:radial-gradient(ellipse at 80% -8%,#81482452,transparent 52%),radial-gradient(ellipse at 0 48%,#17396580,transparent 60%),#0a0d16;color:#e6ecf7}
+#ring-scan h2{font-size:clamp(1.55rem,4.1vw,2.6rem);line-height:1.12;margin:.38em 0}
+#ring-scan p{font-size:1rem;margin:8px 0 0;line-height:1.4}
+#ring-scan small{letter-spacing:.125em}
+#ring-chart{width:100%;display:block;margin:.6rem auto 0;max-width:510px}
+#ring-scan.ready #ring-chart{touch-action:pan-y pinch-zoom;cursor:crosshair}
+.ring-reading,.ring-pick{display:flex;gap:6px;align-items:center;justify-content:space-between}
+.ring-reading,#ring-controls{max-width:510px;margin-inline:auto}
+.ring-reading{font-size:.94rem;padding-bottom:.35rem;color:#c4e6f9;line-height:1.2;flex-wrap:wrap}
+.ring-reading strong{color:#aff1ff;font:1.65rem/1.15 var(--type);font-variant-numeric:tabular-nums}
+#ring-controls label{display:block;font-size:.92rem;margin-top:4px}
+#ring-pos{display:block;width:100%;height:44px;padding:0;margin:0;accent-color:#f4c886;cursor:ew-resize}
+.ring-pick{margin:5px 0 .72rem;flex-wrap:wrap}
+.ring-pick button{flex:1 1 6rem;border-radius:12px;border:1px solid #ffcf874d;min-height:44px;padding:3px;color:#ffdcab;font-size:.94rem}
+.ring-pick button[aria-pressed=true]{color:#140e08;background:#f6d099}
+#ring-scan :focus-visible{outline:3px solid #a8eaff;outline-offset:2px}
+#ring-result{color:#e1eaf4}
+#ring-scan summary{padding:.84rem 0 .45rem;color:var(--gold);cursor:pointer}
+#ring-scan details[open] summary{padding-bottom:0}
+#ring-scan details p{margin:.75rem 0}
+</style><style>#outer-path[hidden]{display:none}
+#outer-path{display:block;margin:-.8rem 0 2rem;max-width:100%;color:#e3ebf6;container-type:inline-size;overflow-wrap:anywhere}
+#experiment-start+#outer-path{margin-top:1.25rem}
+.op-head{display:flex;align-items:baseline;justify-content:space-between;gap:.3rem .6rem;flex-wrap:wrap}
+.op-head strong{font:1.32rem/1.15 var(--type);letter-spacing:-.035em}
+.op-head span,.op-note{color:#b5c5db;font-size:.81rem;line-height:1.3}
+#outer-path ol{display:grid;list-style:none;margin:.75rem 0 .4rem;padding:0;grid-template-columns:repeat(5,minmax(0,1fr));background:linear-gradient(transparent 20px,#779aca66 20px 21px,transparent 21px) center top/80% 42px no-repeat}
+#outer-path li{margin:0;min-width:0}
+#outer-path li>*{display:flex;flex-direction:column;align-items:center;justify-content:start;text-align:center;gap:4px;min-height:68px;color:#c2d5ef;font-size:.81rem;line-height:1.25;padding:0 0 4px}
+#outer-path li svg{background:#06080e;border-radius:50%;width:42px;height:42px}
+#outer-path li [aria-current]{color:#ffdb99;font-weight:600}
+#outer-path li [aria-current]:after{content:"";width:17px;height:2px;background:#ffdb99;border-radius:3px}
+#outer-path li a:hover{color:#fff;text-decoration:underline}
+#outer-path a:focus-visible{outline:2px solid #acebff;outline-offset:1px;border-radius:8px}
+.op-note{text-align:right;margin:.25rem 0 .7rem;font-size:.76rem}
+#outer-path .op-next{display:flex;align-items:center;justify-content:space-between;gap:.64rem;padding:.74rem .85rem;border:1px solid #a2cdff40;background:linear-gradient(110deg,#14243b,#101724);border-radius:12px;color:#f5f8ff;font:1.26rem/1.15 var(--type);letter-spacing:-.025em}
+#outer-path .op-next small{display:block;color:#f7d7a2;font:600 .71rem/1.4 system-ui,sans-serif;letter-spacing:.09em;margin-bottom:.27rem}
+.op-next b{font:1.4rem/1 system-ui;color:#f7d7a2}
+#outer-path .op-next:hover{border-color:#f7d7a2}
+@container(max-width:17.4rem){
+ #outer-path ol{display:grid;grid-template-columns:100%;background:none;gap:0}
+ #outer-path li>*{flex-direction:row;align-items:center;text-align:left;min-height:48px;gap:.38em;padding:2px 4px}
+ #outer-path li svg{flex:none}
+ #outer-path li [aria-current]:after{display:none}
+ #outer-path li [aria-current]{background:#ffe2aa12;border-radius:6px}
+ .op-head strong{font-size:1.06rem}
+ .op-note{text-align:left;font-size:.68rem}
+ #outer-path .op-next{padding:.4rem;font-size:.92rem}
+ #outer-path .op-next small{font-size:.62rem}
+ .op-next b{font-size:1rem}
+}
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="opener saturn"><div class="art"><img class="atlas-globe" src="meridian/saturn.webp" alt="Illustration of Saturn with simulated sunlight" fetchpriority="high"><em>Saturn · Illustration</em></div><div class="intro"><small>Saturn</small><h1>How do Saturn’s rings give away its hidden core?</h1><p>As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet.</p><div class="actions"><a class="pill" href="planets.html#saturn">Fly to Saturn ↗</a><a href="compare.html?a=saturn">Compare size ↗</a></div></div></div>
-<div class="copy"><small class="mission">Cassini / VIMS</small><p>When material inside Saturn shifts rhythmically, it slightly changes the gravitational pull felt by its rings. At certain distances the tugs come in step with the motion of the orbiting ring particles. The small pushes add up and gather particles into a spiral wave of alternating denser and thinner bands. A moon can raise waves by the same basic process. Waves driven by Saturn itself carry the characteristic rhythm of the oscillation inside the planet. Some of those rhythms require a region where heavier material becomes more abundant with depth, so that displaced material tends to settle back towards where it started.</p><h2>How we know</h2><p>Cassini’s Visual and Infrared Mapping Spectrometer measured how much starlight passed through the C ring as the spacecraft’s line of sight crossed it. Repeated crossings let researchers measure how the resulting wave patterns rotated. Some matched frequencies expected from Saturn’s own oscillations. Researchers compared those frequencies and Cassini’s measurements of Saturn’s gravity with interior models. In their best-fitting picture, rock and ice blend gradually into the surrounding hydrogen and helium, with the transition reaching roughly 60 per cent of Saturn’s radius.</p><aside><small>Still open</small><p>A diffuse interior allows several possible histories. Heavy material may have been spread through the young planet as it formed, or mixed out of a more compact core over time. More measured wave frequencies could help distinguish interior structures that fit the available data.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://authors.library.caltech.edu/records/3cfjn-nw512">Saturn core study and supporting material <b aria-hidden="true">↗</b></a><a href="https://iopscience.iop.org/article/10.3847/PSJ/ac0e2a">Cassini ring modes and interior modelling <b aria-hidden="true">↗</b></a><a href="https://www.caltech.edu/about/news/saturn-makes-waves-in-its-own-rings">Caltech on how Saturn drives waves in its rings <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#saturn">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Saturn</span></nav><p class="context"><a href="library.html#c0">← Sun &amp; planets</a> &nbsp; · &nbsp; <a href="lab.html">Open Space Lab ↗</a></p><section data-path="voyager"><small>Beyond Jupiter · 2 / 5</small><a class="row" href="read-uranus.html?trail=voyager"><small>Uranus</small><span>Did Voyager catch Uranus on an unusually wild day?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-enceladus.html"><small>Enceladus</small><span>What does Enceladus vent from its ocean?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-titan.html"><small>Titan</small><span>What happens when it rains on Titan?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="copy"><section id="ring-scan" aria-labelledby="ring-title">
+<small>Illustrative model · VOID</small>
+<h2 id="ring-title">A star behind the rings</h2>
+<p id="ring-guide">Gold bands are denser. See how the blue line dips beneath each one.</p>
+<svg id="ring-chart" viewBox="0 0 320 184" role="img" aria-labelledby="ring-desc">
+<title id="ring-desc">An invented strip of Saturn’s C ring above a graph of transmitted starlight. Light falls from 82% in thin regions to 22% through each of three dense bands. Position runs left to right.</title>
+<defs>
+ <linearGradient id="ring-sheet" gradientUnits="userSpaceOnUse" x1="10" x2="110" spreadMethod="repeat">
+ <stop stop-color="#131724"/><stop offset=".18" stop-color="#343040"/><stop offset=".32" stop-color="#806055"/><stop offset=".5" stop-color="#dfaa73"/><stop offset=".68" stop-color="#806055"/><stop offset=".82" stop-color="#343040"/><stop offset="1" stop-color="#131724"/>
+ </linearGradient>
+ <linearGradient id="ring-light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#95e8ff" stop-opacity=".38"/><stop offset="1" stop-color="#357ab3" stop-opacity="0"/></linearGradient>
+ <radialGradient id="ring-flare"><stop stop-color="#fff"/><stop offset=".08" stop-color="#d6faff" stop-opacity=".97"/><stop offset=".28" stop-color="#89d7ff" stop-opacity=".57"/><stop offset="1" stop-color="#448bef" stop-opacity="0"/></radialGradient>
+ <pattern id="ring-grit" patternUnits="userSpaceOnUse" width="31" height="27"><path d="M1 0V27M5 0V27M16 0V27M24 0V27" stroke="#271721" opacity=".26"/><path d="M9 0V27M21 0V27M29 0V27" stroke="#fff1cb" opacity=".24" stroke-dasharray="3 2 9 1 1 2"/><path d="M3 0V27M12 0V27M18 0V27M26 0V27" stroke="#fff" stroke-dasharray=".8 6 1 4 1 7" opacity=".6"/></pattern>
+ <clipPath id="ring-window"><rect x="10" y="4" width="300" height="84" rx="7"/></clipPath>
+</defs>
+<g clip-path="url(#ring-window)">
+ <rect x="10" width="300" height="90" fill="url(#ring-sheet)"/>
+ <rect x="10" width="300" height="90" fill="url(#ring-grit)"/>
+ <g id="ring-star" transform="translate(110 46)" opacity=".819">
+  <circle r="42" fill="url(#ring-flare)"/>
+  <path d="M0-33L1.7-2 26 0 1.7 2 0 33-1.7 2-26 0-1.7-2Z" fill="white"/>
+  <circle r="4" fill="#fff"/>
+ </g>
+</g>
+<g id="ring-locator" transform="translate(110 46)" fill="none" stroke-linecap="round">
+ <path d="M-5-9Q-12 0-5 9M5-9Q12 0 5 9" stroke="#0c152b" stroke-width="4" opacity=".84"/>
+ <path d="M-5-9Q-12 0-5 9M5-9Q12 0 5 9" stroke="white" stroke-width="1.5"/>
+</g>
+<path d="M10 100H310M10 136H310M10 172H310" stroke="#92c9ef" opacity=".21"/>
+<path d="M10 172L 10,113.05 12.5,113.52 15,114.90 17.5,117.08 20,119.93 22.5,123.27 25,126.91 27.5,130.66 30,134.38 32.5,137.93 35,141.23 37.5,144.20 40,146.83 42.5,149.09 45,151.00 47.5,152.57 50,153.81 52.5,154.76 55,155.42 57.5,155.81 60,155.93 62.5,155.81 65,155.42 67.5,154.76 70,153.81 72.5,152.57 75,151.00 77.5,149.09 80,146.83 82.5,144.20 85,141.23 87.5,137.93 90,134.38 92.5,130.66 95,126.91 97.5,123.27 100,119.93 102.5,117.08 105,114.90 107.5,113.52 110,113.05 112.5,113.52 115,114.90 117.5,117.08 120,119.93 122.5,123.27 125,126.91 127.5,130.66 130,134.38 132.5,137.93 135,141.23 137.5,144.20 140,146.83 142.5,149.09 145,151.00 147.5,152.57 150,153.81 152.5,154.76 155,155.42 157.5,155.81 160,155.93 162.5,155.81 165,155.42 167.5,154.76 170,153.81 172.5,152.57 175,151.00 177.5,149.09 180,146.83 182.5,144.20 185,141.23 187.5,137.93 190,134.38 192.5,130.66 195,126.91 197.5,123.27 200,119.93 202.5,117.08 205,114.90 207.5,113.52 210,113.05 212.5,113.52 215,114.90 217.5,117.08 220,119.93 222.5,123.27 225,126.91 227.5,130.66 230,134.38 232.5,137.93 235,141.23 237.5,144.20 240,146.83 242.5,149.09 245,151.00 247.5,152.57 250,153.81 252.5,154.76 255,155.42 257.5,155.81 260,155.93 262.5,155.81 265,155.42 267.5,154.76 270,153.81 272.5,152.57 275,151.00 277.5,149.09 280,146.83 282.5,144.20 285,141.23 287.5,137.93 290,134.38 292.5,130.66 295,126.91 297.5,123.27 300,119.93 302.5,117.08 305,114.90 307.5,113.52 310,113.05 L310 172Z" fill="url(#ring-light)"/>
+<polyline id="ring-line" points="10,113.05 12.5,113.52 15,114.90 17.5,117.08 20,119.93 22.5,123.27 25,126.91 27.5,130.66 30,134.38 32.5,137.93 35,141.23 37.5,144.20 40,146.83 42.5,149.09 45,151.00 47.5,152.57 50,153.81 52.5,154.76 55,155.42 57.5,155.81 60,155.93 62.5,155.81 65,155.42 67.5,154.76 70,153.81 72.5,152.57 75,151.00 77.5,149.09 80,146.83 82.5,144.20 85,141.23 87.5,137.93 90,134.38 92.5,130.66 95,126.91 97.5,123.27 100,119.93 102.5,117.08 105,114.90 107.5,113.52 110,113.05 112.5,113.52 115,114.90 117.5,117.08 120,119.93 122.5,123.27 125,126.91 127.5,130.66 130,134.38 132.5,137.93 135,141.23 137.5,144.20 140,146.83 142.5,149.09 145,151.00 147.5,152.57 150,153.81 152.5,154.76 155,155.42 157.5,155.81 160,155.93 162.5,155.81 165,155.42 167.5,154.76 170,153.81 172.5,152.57 175,151.00 177.5,149.09 180,146.83 182.5,144.20 185,141.23 187.5,137.93 190,134.38 192.5,130.66 195,126.91 197.5,123.27 200,119.93 202.5,117.08 205,114.90 207.5,113.52 210,113.05 212.5,113.52 215,114.90 217.5,117.08 220,119.93 222.5,123.27 225,126.91 227.5,130.66 230,134.38 232.5,137.93 235,141.23 237.5,144.20 240,146.83 242.5,149.09 245,151.00 247.5,152.57 250,153.81 252.5,154.76 255,155.42 257.5,155.81 260,155.93 262.5,155.81 265,155.42 267.5,154.76 270,153.81 272.5,152.57 275,151.00 277.5,149.09 280,146.83 282.5,144.20 285,141.23 287.5,137.93 290,134.38 292.5,130.66 295,126.91 297.5,123.27 300,119.93 302.5,117.08 305,114.90 307.5,113.52 310,113.05" fill="none" stroke="#a9e5ff" stroke-width="2.2" stroke-linejoin="round"/>
+<path id="ring-thread" d="M110 81V172" stroke="#fff" stroke-width="1.25" stroke-dasharray="3 3"/>
+<circle id="ring-spot" cx="110" cy="113.05" r="5.1" fill="white" stroke="#0f2c45" stroke-width="2.2"/>
+</svg>
+<div class="ring-reading">Starlight through the ring <strong id="ring-value">82%</strong></div>
+<div id="ring-controls" hidden>
+<label for="ring-pos">Move the star across the strip</label>
+<input id="ring-pos" type="range" min="0" max="120" value="40" step="1" aria-describedby="ring-guide">
+<div class="ring-pick"><button type="button" data-scan="40" aria-label="Thin band, 82% transmitted">Thin band</button><button type="button" data-scan="60" aria-label="Dense band, 22% transmitted">Dense band</button></div>
+</div>
+<p id="ring-result" >Thin bands let 82% through in this model. Dense bands let through just 22%.</p>
+<details><summary>What did Cassini measure?</summary>
+<p>As a star passed behind Saturn’s C ring, Cassini recorded its brightness. A dip marks a place where more starlight was blocked. Astronomers call this kind of crossing an occultation.</p>
+<p>Here the bands repeat evenly and the numbers are invented. The graph runs from no light at the bottom to all the star’s light at the top. White brackets mark the star’s position. The chart is a model, not a Cassini recording.</p>
+<p>A single dip cannot tell us what set a wave in motion. Researchers compared many crossings to track how fast each pattern turned. That helped them distinguish a moon’s pull from vibrations inside Saturn.</p>
+</details>
+</section><nav id="outer-path" aria-label="Beyond Jupiter experiments"><div class="op-head"><strong>Beyond Jupiter</strong><span>Stop 2 of 5</span></div><ol><li><a href="read-assist.html?trail=voyager#experiment-start" aria-label="Jupiter · Try a gravity assist"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="15" fill="#f3c799"/><path d="M11 12q10 5 25 2M9 18q12 6 29 3M10 27q12 6 26 2" stroke="#a45739" stroke-width="3"/><ellipse cx="29" cy="26" rx="4" ry="2.2" fill="#9a4339"/></svg>Jupiter</a></li><li><span aria-current="step"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-24 23 21)"><ellipse cx="23" cy="21" rx="21" ry="6" stroke="#d9b07c" stroke-width="2.6"/><circle cx="23" cy="21" r="12" fill="#ebc992"/><path d="M2 21a21 6 0 0 0 42 0" stroke="#fff0c9" stroke-width="2.6"/></g></svg>Saturn</span></li><li><a href="read-uranus.html?trail=voyager#wind-shift" aria-label="Uranus · Compare the solar wind"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><ellipse cx="23" cy="21" rx="7" ry="20" transform="rotate(22 23 21)" stroke="#8cdeeb"/><circle cx="23" cy="21" r="12" fill="#8bdadd"/><path d="M15 27q11 0 14-15" stroke="#cef9ff" stroke-opacity=".68" stroke-width="2"/></svg>Uranus</a></li><li><a href="read-neptune.html?trail=voyager#muse-view" aria-label="Neptune · Switch wavelengths"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="12" fill="#6d9df3"/><g transform="rotate(-15 23 21)"><ellipse cx="27" cy="19" rx="4.6" ry="2.9" fill="#193a78"/><path d="M13 26q7 2 18 0m-16-2h4" stroke="#e1efff" stroke-width="1.5"/></g></svg>Neptune</a></li><li><a href="read-triton.html?trail=voyager#ice-plume" aria-label="Triton · Look beneath Triton’s ice"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="10" fill="#debdba"/><path d="M14 19l5 2 5-3 3-6q6 4 5 10l-8 4-1 5q-8-1-9-12" fill="#c5dff2"/><path d="M17 25l6-4 5 2" stroke="#937788" stroke-width="1.6"/></svg>Triton</a></li></ol><div class="op-note">VOID illustrations · Sizes not to scale</div><a class="op-next" href="read-uranus.html?trail=voyager#wind-shift"><span><small>Uranus · Voyager 2</small>Compare the solar wind</span><b aria-hidden="true">→</b></a></nav><script>(()=>{
+ const nav=document.getElementById('outer-path');
+ const params=new URLSearchParams(location.search);
+ if(params.get('trail')!=='voyager'){nav.hidden=true;return}
+ const links=[...nav.querySelectorAll('a')];
+ if(params.get('q')){
+  const raw=params.get('q').slice(0,100);
+  const q=/[\uD800-\uDBFF]$/.test(raw)?raw.slice(0,-1):raw;
+  for(const a of links){
+   const destination=new URL(a.href);
+   if(destination.searchParams.get('trail')==='voyager'){
+    destination.searchParams.set('q',q);
+    a.search=destination.search;
+   }
+  }
+ }
+ nav.addEventListener('click',e=>{
+  const target=e.target.closest('a');
+  if(!target||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  try{
+   const state={...history.state,outerStop:{index:links.indexOf(target),keys:e.detail===0}};
+   // A keyboard activation can navigate before the cutaway's next animation frame.
+   const cut=document.getElementById('ice-engine');
+   if(cut)state.tritonCutaway=cut.open;
+   history.replaceState(state,'');
+  }catch{}
+ });
+ addEventListener('pageshow',e=>{
+  const visit=history.state?.outerStop;
+  if(!visit)return;
+  try{const state={...history.state};delete state.outerStop;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const link=links[visit.index];
+  if(!link)return;
+  requestAnimationFrame(()=>{
+   if(visit.keys)link.focus({preventScroll:true});
+   link.scrollIntoView({behavior:'instant',block:'nearest'});
+  });
+ });
+})();
+</script>
+<small class="mission">Cassini / VIMS</small><p>When material inside Saturn shifts rhythmically, it slightly changes the gravitational pull felt by its rings. At certain distances the tugs come in step with the motion of the orbiting ring particles. The small pushes add up and gather particles into a spiral wave of alternating denser and thinner bands. A moon can raise waves by the same basic process. Waves driven by Saturn itself carry the characteristic rhythm of the oscillation inside the planet. Some of those rhythms require a region where heavier material becomes more abundant with depth, so that displaced material tends to settle back towards where it started.</p><h2>How we know</h2><p>Cassini’s Visual and Infrared Mapping Spectrometer measured how much starlight passed through the C ring as the spacecraft’s line of sight crossed it. Repeated crossings let researchers measure how the resulting wave patterns rotated. Some matched frequencies expected from Saturn’s own oscillations. Researchers compared those frequencies and Cassini’s measurements of Saturn’s gravity with interior models. In their best-fitting picture, rock and ice blend gradually into the surrounding hydrogen and helium, with the transition reaching roughly 60 per cent of Saturn’s radius.</p><aside><small>Still open</small><p>A diffuse interior allows several possible histories. Heavy material may have been spread through the young planet as it formed, or mixed out of a more compact core over time. More measured wave frequencies could help distinguish interior structures that fit the available data.</p></aside>
+<section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/1304.3735">Hedman &amp; Nicholson · Cassini’s C ring scans <b aria-hidden="true">↗</b></a><a href="https://authors.library.caltech.edu/records/3cfjn-nw512">Saturn core study and supporting material <b aria-hidden="true">↗</b></a><a href="https://iopscience.iop.org/article/10.3847/PSJ/ac0e2a">Cassini ring modes and interior modelling <b aria-hidden="true">↗</b></a><a href="https://www.caltech.edu/about/news/saturn-makes-waves-in-its-own-rings">Caltech on how Saturn drives waves in its rings <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#saturn">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Saturn</span></nav><p class="context"><a href="library.html#c0">← Sun &amp; planets</a> &nbsp; · &nbsp; <a href="lab.html">Open Space Lab ↗</a></p><section data-path="voyager"><small>Beyond Jupiter · 2 / 5</small><a class="row" href="read-uranus.html?trail=voyager"><small>Uranus</small><span>Did Voyager catch Uranus on an unusually wild day?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-enceladus.html"><small>Enceladus</small><span>What does Enceladus vent from its ocean?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-titan.html"><small>Titan</small><span>What happens when it rains on Titan?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>(()=>{
+ const el=id=>document.getElementById('ring-'+id);
+ const chart=el('chart'),range=el('pos'),picks=el('controls').querySelectorAll('button');
+ function update(){
+  const i=Number(range.value),x=10+2.5*i;
+  const light=Math.exp(-.85+.65*Math.cos(Math.PI*i/20)),pct=Math.round(100*light)+'%';
+  for(const id of ['star','locator'])el(id).setAttribute('transform','translate('+x+' 46)');
+  el('star').setAttribute('opacity',light.toFixed(4));
+  el('thread').setAttribute('d','M'+x+' 81V172');
+  el('spot').setAttribute('cx',x);
+  el('spot').setAttribute('cy',(172-72*light).toFixed(2));
+  el('value').textContent=pct;
+  range.setAttribute('aria-valuetext',Math.round(100*i/120)+'% across, '+pct+' of starlight transmitted');
+  for(const button of picks)button.setAttribute('aria-pressed',String(i%40===Number(button.dataset.scan)%40));
+  el('result').textContent=i%40===0?'Thin bands let 82% through in this model. Dense bands let through just 22%.':
+   i%40===20?'Only 22% of the light gets through here. Each dip lines up with a dense band.':
+   'At this point '+pct+' of the light gets through. The dips mark denser material.';
+ }
+ function choose(i){range.value=String(i);update()}
+ for(const button of picks)button.addEventListener('click',()=>choose(Number(button.dataset.scan)));
+ range.addEventListener('input',update);
+ function sample(e){
+  const rect=chart.getBoundingClientRect();
+  choose(Math.round(((e.clientX-rect.left)*320/rect.width-10)/2.5));
+ }
+ let touch=null;
+ chart.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  touch={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false};
+  chart.setPointerCapture(e.pointerId);
+ });
+ chart.addEventListener('pointermove',e=>{
+  if(!touch||e.pointerId!==touch.id)return;
+  if(!touch.drag){
+   const dx=Math.abs(e.clientX-touch.x),dy=Math.abs(e.clientY-touch.y);
+   if(Math.max(dx,dy)<6)return;
+   if(dy>dx){touch=null;return}
+   touch.drag=true;
+  }
+  sample(e);
+ });
+ chart.addEventListener('pointerup',e=>{
+  if(touch&&e.pointerId===touch.id){sample(e);touch=null}
+ });
+ chart.addEventListener('lostpointercapture',e=>{if(touch&&e.pointerId===touch.id)touch=null});
+ addEventListener('pageshow',update);
+ update();el('controls').hidden=false;el('scan').classList.add('ready');
+})();
+</script></body></html>

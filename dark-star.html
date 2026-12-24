@@ -15,6 +15,27 @@
 <link rel="stylesheet" href="cinema/watch.css">
 <script defer src="cinema/watch.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","url":"https://www.voidastra.com/dark-star.html","name":"Dark Star","description":"Watch a ridge fall away to reveal an imagined black hole. Follow the arc of light in this eight-second film, then explore the radio image of Sagittarius A*.","thumbnailUrl":"https://www.voidastra.com/cinema/frames/arc-1920.jpg","contentUrl":"https://www.voidastra.com/cinema/Dark-Star-4K.mp4","uploadDate":"2026-12-15","duration":"PT8S","mainEntityOfPage":"https://www.voidastra.com/dark-star.html"}</script>
+<style>
+.radio{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:3vw;background:#000;margin-top:2rem;border-block:1px solid var(--rule)}
+.radio-photo,.radio-text{min-width:0}
+.radio-photo img{display:block;width:100%;height:auto;max-width:490px;margin:auto}
+.radio-text{padding:2rem 3vw 1.25rem 0}
+.radio h2{font-size:clamp(2rem,4vw,3.6rem);margin-block:.48rem 1rem}
+.radio p:not(.eyebrow){color:#ccd6e6;margin-block:.65rem;max-width:48ch}
+.radio summary{padding:0;cursor:pointer;font-weight:550;line-height:1.4}
+.radio details{border-block:1px solid var(--rule);padding-block:.2rem;margin-block:1rem .55rem}
+.radio-go{color:var(--accent);font-weight:550}
+.radio-go span{font-size:1.35em}
+.reel:has(#story[href="gravity.html#ring"]) + .radio:has(details:not([open])) .radio-go{display:none}
+.reel:has(+ .radio details[open]) #story[href="gravity.html#ring"]{visibility:hidden}
+.radio-by{display:flex;flex-wrap:wrap;column-gap:1rem;color:var(--muted);font-size:.84rem}
+.radio-by a{text-decoration:underline;text-underline-offset:.23em}
+@media(max-width:760px){
+ .radio{grid-template-columns:100%;margin-inline:calc(-1 * var(--pad));gap:0}
+ .radio-photo img{width:min(78vw,320px)}
+ .radio-text{padding:0 var(--pad) .65rem}
+}
+</style>
 </head>
 <body style="--accent:#ffc292">
 <header><a href="./" aria-label="VOID home"><img width="86" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
@@ -39,8 +60,24 @@
  <div class="insight"><div><h2 id="chapter">In shadow</h2><p id="copy">A thin amber glow outlines the crest of a dark, uneven ridge.</p></div>
  <a id="story" href="read-horizon.html"><span>Read about black holes</span> ↗</a></div>
 </div>
+<section class="radio" aria-labelledby="radio-title">
+ <div class="radio-photo">
+  <img src="gravity/eso2208-eht-mwa.jpg" width="1280" height="1280" loading="lazy" decoding="async" fetchpriority="low" alt="A broad orange ring with brighter patches surrounds a dim centre.">
+ </div>
+ <div class="radio-text">
+  <p class="eyebrow">Radio reconstruction · 2017</p>
+  <h2 id="radio-title">Sagittarius A*</h2>
+  <p>The film imagines a black hole. This one sits at the centre of the Milky Way.</p>
+  <p>Look for the dim centre. Hot gas around the black hole emits radio waves, tracing a bright ring around its shadow.</p>
+  <details><summary>Is the ring in every image?</summary>
+   <p>The Event Horizon Telescope team averaged thousands of images that fit the same data. They fall into four groups. Three show a ring. Can you spot the exception?</p>
+  </details>
+  <a class="radio-go" href="gravity.html#ring">Explore the four groups <span aria-hidden="true">→</span></a>
+  <div class="radio-by"><a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div>
+ </div>
+</section>
 <div class="notes">
- <section><p class="eyebrow">Behind the film</p><h2>The light around a black hole</h2><p id="about">Watch a ridge fall away to reveal an imagined black hole. Follow the arc of light in this eight-second film, then explore the radio image of Sagittarius A*.</p><p>The ridge and the glowing disc are imagined. The Event Horizon Telescope link opens a separate reconstruction from radio observations of Sagittarius A*. Dreamina Seedance 2.5 generated the film at 854 × 480. VOID upscaled it to HD and 4K.</p>
+ <section><p class="eyebrow">Behind the film</p><h2>The light around a black hole</h2><p id="about">As the ridge slips away, watch the upper arc of light. A second arc closes the circle in the last two seconds.</p><p>The ridge and disc are imagined. Dreamina Seedance 2.5 generated the film at 854 × 480. VOID upscaled it to HD and 4K.</p>
  
  <p class="originals">Film files &nbsp; <a href="cinema/Dark-Star-4K.mp4">4K · 37 MB</a> &nbsp; <a href="cinema/Dark-Star-1080p.mp4">HD · 14 MB</a></p>
  </section>

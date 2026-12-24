@@ -124,3 +124,28 @@ html:has(#lt[open]),body:has(#lt[open]){overflow:hidden;overscroll-behavior:none
 #lt #lt-confirm{grid-column:1/-1}
 #lt #lt-confirm:empty{display:none}
 #lt #lt-copy button[type=submit]{grid-column:1/-1}
+
+#kv-dialog{position:fixed;inset:0;margin:auto;width:min(28rem,calc(100% - 24px));max-width:100%;padding:0;max-height:calc(100dvh - 32px);color:#f9f6f2;background:#0e1220;border:1px solid #404657;border-radius:20px;overflow:hidden;font:400 1rem/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif;box-shadow:0 16px 90px #0009}
+#kv-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#kv-dialog::backdrop{background:#030511bf;backdrop-filter:blur(8px)}
+#kv-dialog .kv-head{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid #343848}
+#kv-dialog h2{font:500 1.45rem/1.15 Spectral,Georgia,serif;margin:0;overflow-wrap:anywhere;color:inherit}
+#kv-dialog :is(a,button){display:flex;align-items:center;min-height:44px;font:inherit;color:#ffdea9;appearance:none;border:0;background:none;text-decoration:none;padding:0;cursor:pointer;touch-action:manipulation}
+#kv-dialog #kv-body{padding:14px 16px;overflow:auto;overscroll-behavior:contain}
+#kv-dialog p{color:inherit;margin:0 0 .75rem;overflow-wrap:anywhere}
+#kv-dialog #kv-save{justify-content:center;width:100%;background:#ffdda6;color:#19121c;font-weight:600;border-radius:14px;padding:8px}
+#kv-dialog #kv-save:disabled{color:#d0d3de;background:#24293b;cursor:default}
+#kv-dialog #kv-feedback{margin-top:.5rem;color:#ffdda6;font-size:.9rem}
+#kv-dialog #kv-list{list-style:none;margin:0;padding:0}
+#kv-dialog li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #343848;padding:8px 0}
+#kv-dialog li a{color:white;overflow-wrap:anywhere}
+#kv-dialog .kv-note{color:#b9c1d3;font-size:.85rem;margin:14px 0 0}
+#kv-dialog :focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:370px){#lt[data-pair] #lt-name{font-size:1.06rem}}
+#kv-dialog li button{flex:none;white-space:nowrap;font-size:.9rem}
+#kv-dialog li a{min-width:0}
+#kv-dialog .kv-head{gap:.5rem}
+#kv-dialog #kv-now{color:#d9deeb}
+#kv-dialog #kv-list li a{display:block;align-content:center}
+#kv-dialog #kv-list small{display:block;color:#bbc4da;font-size:.79rem;line-height:1.5}
+@media(max-width:420px){#kv-dialog li{gap:8px;flex-wrap:wrap}#kv-dialog li a{flex:1 1 130px}}

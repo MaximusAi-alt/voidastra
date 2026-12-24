@@ -1,0 +1,22 @@
+#encke{margin:1.4rem auto 2rem;max-width:720px;scroll-margin-top:14px;overflow-wrap:anywhere}
+#encke small{color:#ffdaa4;letter-spacing:.13em;font:600 .75rem/1.45 system-ui,sans-serif;text-transform:uppercase}
+#encke h2{margin:.45rem 0 .6rem;font:500 clamp(1.72rem,5vw,2.55rem)/1.1 Spectral,Georgia,serif;letter-spacing:-.02em}
+#encke p{font-size:1rem;line-height:1.45;margin:.7rem 0 1rem;color:#e5e9f3}
+#encke figure{margin:0}
+#encke video{background:#0d182e;display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:14px;object-fit:contain;outline:1px solid #aecaf744}
+#encke [hidden]{display:none!important}
+#ec-stops{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+#ec-stops button{font:500 .9rem/1.2 system-ui,sans-serif;min-height:44px;border-radius:14px;padding:.4rem .55rem;flex:1 1 auto;cursor:pointer;border:1px solid #7288ab;background:#0d1323;color:white;touch-action:manipulation}
+#ec-stops button[aria-pressed=true]{background:#bcdefd;color:#121e32}
+#encke :focus-visible{outline:2px solid #ffda9a;outline-offset:2px}
+#encke #ec-status{color:#cee8ff;font-size:.96rem}
+#encke figcaption{font-size:.83rem;line-height:1.5;border-bottom:1px solid #91afd644;color:#c8cfdb;padding:.6rem 0 1rem}
+#encke figcaption span,#encke figcaption a{display:block;margin:0;min-height:0;font:inherit;padding:0}
+#encke figcaption a{color:#ffda9a;text-decoration:underline;text-underline-offset:3px;padding:.55rem 0}
+#encke summary{cursor:pointer;color:#ffda9a;line-height:1.4;min-height:44px}
+#encke details{margin-top:1rem}
+
+#encke #ec-resume{min-height:44px;display:flex;align-items:center;gap:.55em;justify-content:center;background:transparent;border:0;cursor:pointer;font:500 .94rem system-ui,sans-serif;color:#ffda9a;padding:.35rem .2rem}
+#encke #ec-resume::before{content:"";width:0;height:0;border-left:10px solid;border-block:6px solid transparent}
+#encke #ec-resume:not([hidden])+#ec-status{margin-top:0}
+#encke button{-webkit-tap-highlight-color:transparent}

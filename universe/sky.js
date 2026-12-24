@@ -71,7 +71,7 @@
     };
   }
 
-  function drawMist(canvas, simplified) {
+  function drawMist(canvas, simplified, orbital) {
     const width = simplified ? 1024 : 1280;
     const height = width / 2;
     const mist = document.createElement("canvas");
@@ -129,12 +129,18 @@
         const transmission = 1 - dust * (0.31 + 0.59 * dustVeil);
         const bright = envelope * transmission * (14 + 47 * turbulent + 145 * knots * ribbon);
         const colorNoise = noise(x * 4 + 25, y * 4, z * 4);
-        const heat = clamp(0.67 - 1.85 * x * z + 1.05 * (colorNoise - 0.51) - distance * 0.81);
+        const warmth = clamp(0.67 - 1.85 * x * z + 1.05 * (colorNoise - 0.51) - distance * 0.81);
+        const heat = orbital ? 0.06 + 0.65 * warmth : warmth;
         const blueHalo = envelope * (1 - heat) * clamp(0.29 - 1.9 * distance) * (17 + turbulent * 48);
         const rust = envelope * transmission * heat * heat * (0.26 + knots) * 36;
         pixels[offset] = 2 + bright * mix(0.30, 1.70, heat) + rust + grain;
         pixels[offset + 1] = 3 + bright * mix(0.73, 0.89, heat) + blueHalo * 0.24 + 1.5 * grain;
         pixels[offset + 2] = 8 + bright * mix(1.68, 0.29, heat) + blueHalo + 2 * grain;
+        if (orbital) {
+          const cloud = envelope * transmission * (6 + 33 * knots);
+          pixels[offset + 1] += cloud * .36;
+          pixels[offset + 2] += cloud * (1.24 - .85 * heat);
+        }
         pixels[offset + 3] = 255;
       }
     }
@@ -207,11 +213,11 @@
     }
   }
 
-  function makeField(maxSize, narrow) {
+  function makeField(maxSize, narrow, orbital) {
     const canvas = document.createElement("canvas");
     canvas.width = maxSize;
     canvas.height = maxSize / 2;
-    drawMist(canvas, narrow);
+    drawMist(canvas, narrow, orbital);
     drawStars(canvas);
     return canvas;
   }
@@ -298,7 +304,7 @@
     };
   }
 
-  window.makeSky = function (canvas) {
+  window.makeSky = function (canvas, orbital = false) {
     const narrow = matchMedia("(max-width: 700px)").matches;
     const gl = canvas.getContext("webgl", {
       alpha: false,
@@ -308,7 +314,7 @@
       powerPreference: "low-power"
     });
     const smallTexture = !gl || navigator.deviceMemory <= 4 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 4096;
-    const field = makeField(smallTexture ? 2048 : 4096, narrow);
+    const field = makeField(smallTexture ? 2048 : 4096, narrow, orbital);
     if (!gl) return makeFlatFallback(canvas, field);
 
     let draw = prepareWebGL(gl, field);

@@ -101,7 +101,7 @@
  </section>
  <div class="guide-route" role="navigation" aria-label="Universe Field Guide">
 <a href="./#guide">← Field guide</a><a class="here" href="./#notes-cosmic-cliffs">Field notes · 01 / 03</a><a id="guide-next" href="crab.html">Crab Nebula →</a></div>
-<footer><a id="find" href="atlas/support.html#find"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 19.5h4"/></svg>Find in VOID</a><a href="observations.html">Side by side</a><a href="atlas/sources.html">Image sources</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#cliffs">← Read First Light · Cosmic Cliffs</a></div></noscript>
+<footer><noscript><a href="read-cliffs.html">‹ Cosmic Cliffs article</a></noscript><a id="find" href="atlas/support.html#find"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 19.5h4"/></svg>Find in VOID</a><a href="observations.html">Side by side</a><a href="atlas/sources.html">Image sources</a><a href="atlas/support.html">Support</a><a href="atlas/privacy.html">Privacy</a></footer><noscript><div style="text-align:center;padding:8px 5% 20px"><a style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline" href="read-film.html#cliffs">← Read First Light · Cosmic Cliffs</a></div></noscript>
 </main>
 <dialog id="app-search" aria-labelledby="app-name" aria-describedby="app-route">
  <div class="sheet-top">
@@ -137,5 +137,49 @@
  <b aria-hidden="true">↗</b></a>
 <div class="obs-offline" hidden><label for="obs-url">Offline · save this source address</label><textarea id="obs-url" readonly rows="4"></textarea><button type="button">Copy address</button><span role="status"></span></div>
 </div></section>
-</body>
+<script data-article="cliffs">
+(()=>{
+ const star=document.currentScript.dataset.article;
+ if(star!=='tauri'&&star!=='cliffs')return;
+ // Match the Library's input limit without leaving half a surrogate pair.
+ function context(args){
+  const out=new URLSearchParams();
+  const q=(args.get('q')||'').slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+  if(q.trim())out.set('q',q);
+  if(args.get('trail')==='stars')out.set('trail','stars');
+  return out.toString();
+ }
+ const args=new URLSearchParams(location.search);
+ const saved=history.state?.question;
+ let query;
+ if(args.get('from')==='question'&&args.getAll('from').length===1){
+  query=context(args);
+ }else if(!location.search&&saved?.star===star&&typeof saved.query==='string'){
+  query=context(new URLSearchParams(saved.query));
+ }else return;
+ const slot=document.querySelector(star==='tauri'?'header nav a[href="discover.html"]':'#cliffs header nav a:first-child');
+ if(!slot||slot.id)return;
+ slot.id='scene-return';
+ slot.href='read-'+star+'.html'+(query?'?'+query:'');
+ slot.textContent='‹ Article';
+ slot.setAttribute('aria-label','Article · Return to the '+(star==='tauri'?'HL Tauri':'Cosmic Cliffs')+' question');
+ // Keep context on this visit, including new native inspection fragments.
+ // A direct visit to the shared observation keeps its normal navigation.
+ function remember(){
+  try{
+   const url=new URL(location.href);
+   url.search='';
+   history.replaceState({...history.state,question:{star,query}},'',url.href);
+  }catch{} // Local file viewers can reject a URL rewrite. The link still works.
+ }
+ remember();
+ window.addEventListener('popstate',remember);
+ window.addEventListener('hashchange',remember);
+ // Distinguish leaving the comparison from returning to the article.
+ if(star==='cliffs'){
+  const zoom=document.querySelector('#cliffs #back');
+  if(zoom)zoom.replaceChildren(zoom.querySelector('svg'),'Zoom out');
+ }
+})();
+</script></body>
 </html>

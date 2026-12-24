@@ -96,6 +96,7 @@
  });
  const wake=()=>{if(!request&&!document.hidden)request=requestAnimationFrame(frame)};
  scene=window.createWorlds($('worlds'),data,wake);
+ sky.addEventListener('webglcontextrestored',()=>{lastSky=[];wake()});
  space.dataset.renderer=scene.mode;
  let seed=451;
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
@@ -140,7 +141,9 @@
      g.fillStyle=fire;g.fillRect(x-7*r,y-7*r,r*14,r*14);
    }
    for(const a of belt){
-     const [x,y,z]=view(plus(a,p,-1));if(z<3)continue;
+     const X=a[0]-p[0],Y=a[1]-p[1],Z=a[2]-p[2];
+     const z=X*front[0]+Y*front[1]+Z*front[2];if(z<3)continue;
+     const x=X*right[0]+Z*right[2],y=X*up[0]+Y*up[1]+Z*up[2];
      const u=midX+x*focal/z,v=midY-y*focal/z;
      if(u<0||u>w||v<0||v>h)continue;
      const sz=clamp((.07+.32*a[3])*focal/z,.5,7);
@@ -152,7 +155,7 @@
        const X=wrap(a[0]-p[0]),Y=wrap(a[1]-p[1]),Z=wrap(a[2]-p[2]),z=X*front[0]+Y*front[1]+Z*front[2];
        if(z<2||z>107)continue;
        const u=(X*right[0]+Z*right[2])*focal/z,v=-(X*up[0]+Y*up[1]+Z*up[2])*focal/z;
-       if(Math.abs(u)>midX||Math.abs(v)>midY)continue;
+       if(u< -midX||u>w-midX||v< -midY||v>h-midY)continue;
        const tail=clamp(moved/z,0,.16);
        g.globalAlpha=clamp((108-hypot(X,Y,Z))*.05,0,1)*a[3]*.83*Math.min(1,moved*3);
        g.beginPath();g.moveTo(midX+u,midY+v);g.lineTo(midX+u*(1-tail),midY+v*(1-tail));g.stroke();
@@ -219,6 +222,7 @@
    $('cruise').setAttribute('aria-pressed',mode==='cruise');
    $('progress').hidden=!(mode==='pause'||moving);
    $('speed').textContent=speed+'×';$('speed').setAttribute('aria-label','Flight speed '+speed+' times. Change speed');
+   space.classList.toggle('close-view',magnification>1.001);
    $('minus').disabled=magnification<=.52;
    $('plus').disabled=magnification>=2.75;
    tiles.forEach((b,i)=>{if(i===active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
@@ -459,6 +463,6 @@
  size();restore();
  if(window.ResizeObserver)new ResizeObserver(size).observe(space);else addEventListener('resize',size);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   try{skyDraw=window.makeSky(sky);lastSky=[];wake()}catch{sky.hidden=true}
+   try{skyDraw=window.makeSky(sky,true);lastSky=[];wake()}catch{sky.hidden=true}
  }));
 })();

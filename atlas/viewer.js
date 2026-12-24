@@ -217,9 +217,19 @@
   }
   const guide=$('#guide'), observation=$('#observation'), plate=$('#plate');
   const features=$('#features'),lens=$('#lens'),lensCanvas=$('#lens canvas');
+  const starLink=$('#star-link');
+  if(starLink&&'decode' in Image.prototype&&CSS.supports('clip-path','circle(20px at 10px 10px)')){
+    starLink.href='../telescope.html?field=carina&focus=star';
+    starLink.querySelector('span').textContent='Compare the spikes with Roman';
+  }
   const spots=Array.from(document.querySelectorAll('.spot'));
   const pages=Array.from(document.querySelectorAll('#guide-pages article'));
   const ruler=$('#ruler'), pins=Array.from(document.querySelectorAll('.pin'));
+  const names={pillar:'Pillar','webb-star':'Star',mist:'Mist'};
+  const markers=spots.map(({dataset:d})=>({name:names[d.id],x:+d.x,y:+d.y}));
+  const markerAt=([x,y])=>markers.find(m=>m.x===x&&m.y===y);
+  const nextMarker=()=>markers[(selected+1)%markers.length];
+  let savedPoints=null;
   const initialPoints=()=>[[.193,.309],[.757,.315]];
   const web=/^https?:$/.test(location.protocol);
   let selected=0,measuring=false,points=initialPoints(),copyTimer,announcement;
@@ -243,6 +253,7 @@
   }
   function inspect(index){
     selected=(index+spots.length)%spots.length;
+    $('#see-scale span').textContent='Measure to '+nextMarker().name.toLowerCase();
     spots.forEach((el,i)=>{
       el.setAttribute('aria-pressed',i===selected);
       pages[i].hidden=selected!==i;
@@ -258,6 +269,12 @@
     return [a/n,b/n,1/n];
   }
   function measureSpans(){
+    const matches=points.map(markerAt);
+    const pair=$('#pair-label');
+    pair.hidden=!matches.every(Boolean)||matches[0]===matches[1];
+    ruler.toggleAttribute('data-pair',!pair.hidden);
+    if(!pair.hidden)pair.querySelectorAll('span span').forEach((el,i)=>el.textContent=matches[i].name);
+    $('#restore-points').hidden=!savedPoints;
     const [a,b]=points.map(sightline);
     // Chord at a common distance of 7,600 light-years (NASA, linked on Sources).
     const span=7600*Math.hypot(...a.map((c,i)=>c-b[i]));
@@ -269,14 +286,14 @@
       const pin=pins[i];
       locate(pin,x,y);
       pin.style.setProperty('--inset',Math.max(0,12-x*w)-Math.max(0,12-(1-x)*w)+'px');
-      pin.setAttribute('aria-label',(i?'End':'Start')+' point '+(i?'B':'A')+', '+Math.round(x*100)+'% across, '+Math.round(y*100)+'% down');
+      pin.setAttribute('aria-label',(i?'End':'Start')+' point '+(i?'B':'A')+', '+Math.round(x*100)+'% across, '+Math.round(y*100)+'% down'+(matches[i]?', '+matches[i].name:''));
       ruler.querySelectorAll('line').forEach(line=>{
         line.setAttribute('x'+(i+1),x*100+'%');
         line.setAttribute('y'+(i+1),y*100+'%');
       });
     });
     clearTimeout(announcement);
-    announcement=setTimeout(()=>{$('#spoken-distance').textContent=value+' '+$('#units').textContent+' across.'},220);
+    announcement=setTimeout(()=>{$('#spoken-distance').textContent=value+' '+$('#units').textContent+' projected at Carina’s distance.'},220);
   }
   const waiting=$('#guide-wait'), recovery=$('#guide-recovery'), retryGuide=$('#retry-guide');
   function mode(measure){
@@ -296,7 +313,26 @@
   $('#previous').onclick=()=>inspect(selected-1);
   $('#next').onclick=()=>inspect(selected+1);
   $('#measure').onclick=()=>mode(true);
-  $('#see-scale').onclick=()=>{mode(true);(waiting.hidden?pins[0]:$('#measure')).focus({preventScroll:true})};
+  $('#see-scale').onclick=()=>{
+    // Preserve a free measurement when starting a guided one.
+    const defaults=initialPoints();
+    if(!points.every(markerAt)&&points.some(([x,y],i)=>x!==defaults[i][0]||y!==defaults[i][1])){
+      savedPoints=points.map(p=>p.slice());
+    }
+    points=[markers[selected],nextMarker()].map(({x,y})=>[x,y]);
+    mode(true);
+    (waiting.hidden?pins[0]:$('#measure')).focus({preventScroll:true});
+    if(plate.getBoundingClientRect().top<12)plate.scrollIntoView({block:'start'});
+    else if($('#measurement .method').getBoundingClientRect().bottom>innerHeight&&plate.clientWidth<600){
+      $('#guide-options').scrollIntoView({block:'start'});
+    }
+  };
+  $('#restore-points').onclick=()=>{
+    if(!savedPoints)return;
+    points=savedPoints;savedPoints=null;measureSpans();
+    pins[0].focus({preventScroll:true});
+    plate.scrollIntoView({block:'start'});
+  };
   $('#discover').onclick=()=>mode(false);
   $('#across').onclick=()=>{points=[[0,.5],[1,.5]];measureSpans()};
   $('#reset-rule').onclick=()=>{points=initialPoints();measureSpans()};
@@ -393,7 +429,8 @@
     try {
       await navigator.clipboard.writeText(link.href);
       clearTimeout(copyTimer);
-      $('#share-notice').textContent='Link copied. It works while the preview is live.';
+      const label={compare:'Comparison',sky:'View',guide:'Feature',measure:'Measurement'}[fragment.split('-')[0]];
+      $('#share-notice').textContent=label+' link copied.';
       copyTimer=setTimeout(()=>$('#share-notice').textContent='',3500);
     }catch{
       const field=$('#share-address');
@@ -413,13 +450,19 @@
     ? 'measure-'+points.flat().map(n=>Math.round(n*10000)).join('-')
     : 'guide-'+spots[selected].dataset.id;
   $('#share-guide').onclick=()=>share(guideKey());
-  $('#share-view').onclick=()=>{holdView();share(viewKey())};
+  $('#share-view').onclick=()=>{
+    // Preserve requests that are waiting for a photograph or a retry.
+    // During a normal animation the visitor can still capture the visible frame.
+    if(!queued&&pendingSplit===null&&resumeAfterLoad===null&&!retryZoom)holdView();
+    share(returnKey());
+  };
 
   // Back restores this tab. Reload follows the original link.
   document.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     if(!e.target.closest('a[href]:not(#dive,#open-app)'))return;
     const carina={sky:returnKey(),guide:guideKey(),selected};
+    if(e.detail===0&&starLink?.contains(e.target))carina.restoreStarFocus=true;
     try{history.replaceState({...history.state,carina},'')}catch{}
   },true);
   const returning=performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&history.state?.carina;
@@ -462,6 +505,11 @@
     if(Number.isInteger(returning.selected)&&spots[returning.selected])inspect(returning.selected);
     restoreSharedView(returning.guide,false);
     queued=returning.sky;
+    if(returning.restoreStarFocus)window.addEventListener('pageshow',()=>{
+      if(document.activeElement===document.body&&starLink?.getClientRects().length){
+        starLink.focus({preventScroll:true});
+      }
+    },{once:true});
   }else restoreSharedView();
 
   // Feather only inside the measured Webb footprint.
@@ -875,7 +923,17 @@
     if(!ready&&!backup?.complete&&!$('.notice').textContent)notice('Loading Carina…',true);
   },500);
   diveLabel.textContent='Zoom to the cliffs';
-  function useOverview(photo){
+  // The load event can precede WebKit's first drawable WebP frame.
+  // Keep the calibrated picture in place until its pixels are available.
+  let overviewRequest=0;
+  async function useOverview(photo){
+    const request=++overviewRequest;
+    try{await photo.decode?.()}
+    catch{
+      // A picture source may have changed during rotation or a retry.
+      if(!photo.complete||!photo.naturalWidth)return;
+    }
+    if(request!==overviewRequest||!photo.naturalWidth)return;
     overview=photo;
     if(ready){paint();return}
     diveLabel.textContent='Zoom to the cliffs';
@@ -893,7 +951,8 @@
     backup.onerror=()=>{
       if(img.naturalWidth)return;
       if(ready){notice('The wide photograph is unavailable. Reload to try again.');return}
-      queued=null;
+      // Retrying the photograph should resume the requested view. New
+      // navigation can still replace or cancel that request before start().
       diveLabel.textContent='Retry Carina';
       notice('Carina’s photograph is unavailable.');
       dive.onclick=e=>{
@@ -913,6 +972,6 @@
     e.preventDefault();queued='dive';notice('Loading Carina…',true);
   };
   if(img.complete){
-    if(img.naturalWidth)start();else loadBackup();
+    if(img.naturalWidth)useOverview(img);else loadBackup();
   }
 })();

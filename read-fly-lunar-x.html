@@ -2,9 +2,105 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>What makes the fleeting X on the Moon? · VOID</title><meta name="description" content="Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
-<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-fly-lunar-x.html"><meta property="og:title" content="What makes the fleeting X on the Moon?"><meta property="og:description" content="Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness."><meta property="og:url" content="https://www.voidastra.com/read-fly-lunar-x.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-fly-lunar-x.html","name":"What makes the fleeting X on the Moon?","description":"Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness.","inLanguage":"en-GB","headline":"What makes the fleeting X on the Moon?","articleSection":"Reading the sky","mainEntityOfPage":"https://www.voidastra.com/read-fly-lunar-x.html","citation":["https://science.nasa.gov/image-article/apod-2016-december-10-the-lunar-x/","https://science.nasa.gov/moon/viewing-tips/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Lunar terminator","item":"https://www.voidastra.com/read-fly-lunar-x.html"}]}</script></head>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-fly-lunar-x.html"><meta property="og:title" content="What makes the fleeting X on the Moon?"><meta property="og:description" content="Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness."><meta property="og:url" content="https://www.voidastra.com/read-fly-lunar-x.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-fly-lunar-x.html","name":"What makes the fleeting X on the Moon?","description":"Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness.","inLanguage":"en-GB","headline":"What makes the fleeting X on the Moon?","articleSection":"Reading the sky","mainEntityOfPage":"https://www.voidastra.com/read-fly-lunar-x.html","citation":["https://science.nasa.gov/image-article/apod-2016-december-10-the-lunar-x/","https://science.nasa.gov/moon/viewing-tips/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Lunar terminator","item":"https://www.voidastra.com/read-fly-lunar-x.html"}]}</script><style>
+#rim{
+  width:min(calc(100% - 2 * var(--g)),660px);margin:1.4rem auto 0;scroll-margin-top:8px;
+  padding:clamp(12px,3vw,26px);border:1px solid #63799980;border-radius:20px;
+  background:radial-gradient(ellipse at 100% 0%,#26385b,#101929 54%,#0b1120);
+  overflow-wrap:anywhere;color:#edf3ff;font:1rem/1.4 system-ui,sans-serif
+}
+#rim small{color:#ffda98;letter-spacing:.12em;font-size:.75rem}
+#rim h2{font:500 clamp(1.64rem,4vw,2.6rem)/1.07 var(--type);margin:.45rem 0 .85rem;text-wrap:balance}
+#rim svg{display:block;width:100%;border-radius:12px;margin-bottom:.8rem}
+#rim label{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem .55rem;font-weight:600}
+#degrees{font-variant-numeric:tabular-nums;color:#ffda98}
+#elevation{display:block;min-width:0;width:100%;height:44px;margin:6px 0;padding:0;accent-color:#ffcf82}
+#rim .angles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#rim button{appearance:none;border:1px solid #627ca2;background:#121c31;color:#ebf1ff;min-height:44px;cursor:pointer;font:inherit;border-radius:12px}
+#rim button[aria-pressed=true]{background:#ffda98;color:#0e1520;border-color:#ffda98;font-weight:650}
+#rim :is(button,input,a):focus-visible{outline:3px solid #a7ddff;outline-offset:3px}
+#rim p{margin:.7rem 0;line-height:1.4}
+#rim-result{color:#ffe1ac;font-weight:550;font-variant-numeric:tabular-nums}
+#rim .rim-limit{color:#bfcee5;font-size:.92rem}
+#rim-lab{display:inline-flex;align-items:center;min-height:44px;color:#ffda98}
+</style>
+</head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener moon"><div class="art"><img class="atlas-globe" src="meridian/moon.webp" alt="Illustration of The Moon with simulated sunlight" fetchpriority="high"><em>The Moon · Illustration</em></div>
-<div class="intro"><small>Lunar terminator</small><h1>What makes the fleeting X on the Moon?</h1><p>Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness.</p><div class="actions"><a class="pill" href="planets.html#moon">Fly to The Moon ↗</a><a href="lab.html?run=phases,25#phases">Compare the quarter Moons ↗</a></div></div></div>
+<div class="intro"><small>Lunar terminator</small><h1>What makes the fleeting X on the Moon?</h1><p>Sunlight catches several high ridges near the Moon’s day–night boundary, briefly joining their bright edges into an X against the surrounding darkness.</p><div class="actions"><a class="pill" href="#rim">Move the Sun ↓</a><a href="planets.html#moon">Fly to the Moon ↗</a></div></div></div>
+<section id="rim" aria-labelledby="rim-name">
+  <small>Idealised crater · Side view</small>
+  <h2 id="rim-name">When does light reach the floor?</h2>
+  <svg viewBox="0 0 400 216" role="img" aria-labelledby="rim-head rim-desc">
+    <title id="rim-head">How a crater rim casts a shadow</title>
+    <desc id="rim-desc">Sunlight arrives from the left. A ray grazing the near rim divides the gold sunlit surface from the blue shadow. The reading below describes the floor.</desc>
+    <defs>
+      <linearGradient id="space-fill" x2="0" y2="1"><stop stop-color="#090f21"/><stop offset="1" stop-color="#3c4360"/></linearGradient>
+      <linearGradient id="rock-fill" x2="0" y2="1"><stop stop-color="#394967"/><stop offset="1" stop-color="#0c1426"/></linearGradient>
+      <radialGradient id="sun-halo"><stop stop-color="#ffedb0" stop-opacity=".8"/><stop offset=".32" stop-color="#ffad50" stop-opacity=".24"/><stop offset="1" stop-color="#ff9240" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="216" fill="url(#space-fill)"/>
+    <g stroke="#a2bddc" opacity=".13" stroke-dasharray="2 6"><path d="M0 52H400M0 104H400M0 156H400M80 0V216M186 0V216M292 0V216"/></g>
+    <path d="M0 130L80 104 128 156H292L348 104H400V216H0Z" fill="url(#rock-fill)"/>
+    <path id="umbra" d="M80 104L128 156H292L324.924 125.428Z" fill="#060b18"/>
+    <path d="M80 104L128 156H292L348 104" stroke="#8298c1" stroke-width="3" fill="none"/>
+    <path d="M0 130L80 104" stroke="#ffda8d" stroke-width="4"/>
+    <path id="lit-rock" d="M324.924 125.428L348 104H400" fill="none" stroke="#ffda8d" stroke-width="4" stroke-linejoin="round"/>
+    <path id="rim-ray" d="M22.221 98.945L80 104 324.924 125.428" stroke="#ffd08a" stroke-width="2" fill="none"/>
+    <g id="rim-sun" transform="translate(22.221 98.945)"><circle r="46" fill="url(#sun-halo)"/><circle r="10" fill="#fff2b9"/></g>
+    <g fill="#f6f7ff" font-size="21" text-anchor="middle"><text x="80" y="36">Rim</text><path d="M80 47V92" stroke="#c7dcff" stroke-width="1.5"/><text x="210" y="197">Floor</text></g>
+  </svg>
+  <div class="rim-input" hidden>
+    <label for="elevation">Sun angle <output id="degrees" for="elevation">5°</output></label>
+    <input id="elevation" type="range" min="5" max="45" step="1" value="5" aria-describedby="rim-hint">
+    <div class="angles"><button type="button" data-sun="5">5°</button><button type="button" data-sun="20">20°</button><button type="button" data-sun="45">45°</button></div>
+  </div>
+  <p id="rim-result" role="status" aria-atomic="true">At 5°, sunlight catches the far wall but the whole floor stays in shadow.</p>
+  <p id="rim-hint">Follow the gold ray over the rim. The higher the Sun rises above the horizon, the shorter the shadow.</p>
+  <p class="rim-limit">This simple bowl illustrates one shadow. The real X comes from several crater walls seen from above.</p>
+  <a id="rim-lab" href="lab.html?run=phases,25#phases">Compare the quarter Moons ↗</a>
+</section>
 <div class="copy" id="explained"><small class="mission">Lunar terminator observing</small>
 <p>At the terminator, the Sun sits low in the lunar sky. The edge of a crater can catch daylight while its floor and the nearby plain remain in shadow. As the boundary moves, the shapes assembled by those lit edges change. That makes this region especially revealing in binoculars or a telescope even though most of the lunar terrain has hardly changed.</p><h2>What the evidence shows</h2><p>A NASA Astronomy Picture of the Day record shows the X formed by rims around the craters Blanchinus, La Caille and Purbach. It appears during a short window before first quarter. The date attached to a lunar photograph is less useful for reproducing that view than the local angle of sunlight.</p><aside><small>A closer look</small><p>The timing and exact view can vary. Look at the terminator in successive views to see how moving illumination connects and then dissolves the figure.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/image-article/apod-2016-december-10-the-lunar-x/">NASA Lunar X observation <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/moon/viewing-tips/">NASA Moon viewing guide <b aria-hidden="true">↗</b></a></section><p class="context"><a href="library.html#c21">← Reading the sky</a></p></div><p class="context"><a href="worlds.html#moon">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Lunar terminator</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-fly-early-by-four.html"><small>Sidereal time</small><span>Why do stars cross due south earlier each evening?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-fly-orion-sword.html"><small>Orion’s Sword</small><span>Which hazy point below Orion’s Belt is a nebula?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-moon.html"><small>The Moon</small><span>Why is the Moon slipping away from Earth?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/image-article/apod-2016-december-10-the-lunar-x/">NASA Lunar X observation <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/moon/viewing-tips/">NASA Moon viewing guide <b aria-hidden="true">↗</b></a></section><p class="context"><a href="library.html#c21">← Reading the sky</a></p></div><p class="context"><a href="worlds.html#moon">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Lunar terminator</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-fly-early-by-four.html"><small>Sidereal time</small><span>Why do stars cross due south earlier each evening?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-fly-orion-sword.html"><small>Orion’s Sword</small><span>Which hazy point below Orion’s Belt is a nebula?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-moon.html"><small>The Moon</small><span>Why is the Moon slipping away from Earth?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const root=document.getElementById('rim'),get=id=>document.getElementById(id);
+ const sun=get('elevation'),presets=root.querySelectorAll('button[data-sun]');
+ function draw(){
+  const angle=sun.valueAsNumber,t=angle*Math.PI/180,m=Math.tan(t);
+  // Coordinates are drawing units. Rim (80,104), floor x=128..292 at y=156.
+  // Stop the grazing ray at the nearer intersection with floor or far slope.
+  const reach=52/m,wall=268*52/(52+56*m);
+  const hitsFloor=reach<=212,x=80+(hitsFloor?reach:wall),y=hitsFloor?156:104+wall*m;
+  const sx=80-58*Math.cos(t),sy=104-58*Math.sin(t);
+  get('rim-sun').setAttribute('transform','translate('+sx+' '+sy+')');
+  get('rim-ray').setAttribute('d','M'+sx+' '+sy+'L80 104 '+x+' '+y);
+  get('umbra').setAttribute('d','M80 104L128 156'+(hitsFloor?'':'H292')+'L'+x+' '+y+'Z');
+  get('lit-rock').setAttribute('d','M'+x+' '+y+(hitsFloor?'H292':'')+'L348 104H400');
+  get('degrees').textContent=angle+'°';
+  sun.setAttribute('aria-valuetext',angle+' degrees above the horizon');
+  for(const b of presets)b.setAttribute('aria-pressed',String(Number(b.dataset.sun)===angle));
+  get('rim-result').textContent=hitsFloor
+    ?'Sunlight reaches about '+Math.round(100*(292-x)/164)+'% of the floor’s width.'
+    :'The far rim is lit. The floor is in shadow.';
+ }
+ for(const b of presets)b.onclick=()=>{sun.value=b.dataset.sun;draw()};
+ sun.oninput=draw;
+ draw();root.querySelector('.rim-input').hidden=false;
+ get('rim-lab').addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;
+  try{history.replaceState({...history.state,rimView:[sun.valueAsNumber,!e.detail]},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const saved=history.state?.rimView;
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  if(!Array.isArray(saved)||!Number.isInteger(saved[0])||saved[0]<5||saved[0]>45)return;
+  sun.value=saved[0];draw();
+  requestAnimationFrame(()=>{
+   const link=get('rim-lab');
+   if(saved[1]&&document.activeElement===document.body)link.focus({preventScroll:true});
+   link.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+</body></html>

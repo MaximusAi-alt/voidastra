@@ -38,6 +38,10 @@
  const seek=panel.querySelector('#months'),buttons=Array.from(panel.querySelectorAll('[data-span]'));
  function change(n){
   const c=compare(n);
+  const next=document.querySelector('#orbit .next');
+  next.href=n===12?'#sweep':'#sweep-'+n;
+  next.firstChild.nodeValue='Compare '+(n===12?'a year':c.duration)+' at each end ';
+  panel.querySelector('#share-sweep span').textContent='Share '+c.duration+' at each end';
   seek.value=String(n);seek.setAttribute('aria-valuetext',c.announcement);
   seek.style.setProperty('--level',(n-1)/23*100+'%');
   panel.querySelector('#sweep-reading').textContent=c.announcement;
@@ -53,7 +57,7 @@
  function remember(){
   const key='sweep-'+seek.valueAsNumber;
   document.body.dataset.selection=key;
-  try{history.replaceState({view:key},'','#'+key)}catch{}
+  try{history.replaceState({question:history.state?.question,view:key},'','#'+key)}catch{}
  }
  function restore(){
   const match=/^#sweep(?:-([0-9]{1,2}))?$/.exec(location.hash);

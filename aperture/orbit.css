@@ -118,3 +118,17 @@
 #top.ap-still .ap-stars{animation-play-state:paused}
 #top.ap-still :is(.ap-logo,.ap-spark){animation:none}
 #top.ap-still #ap-earth{transition:none}
+
+/* Reflow only when the available width runs short relative to the reader's type. */
+@media(max-width:700px){
+ #eventide .ev-footer,#eventide .launch .ev-cta{container:opening / inline-size}
+ @container opening (max-width:16.8rem){
+  .launch .ev-play,.launch .ev-real{max-width:100%;padding:.28em .55em;gap:.34em;line-height:1.2}
+  .launch .ev-play small,.launch .ev-play svg{flex:none;white-space:nowrap}
+  .ev-footer .ev-films{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.56rem .4rem;padding-block:.62rem}
+  .ev-footer .ev-films a{min-width:0;align-self:stretch;gap:8px}
+  .ev-footer .ev-films a span{line-height:1.12}
+  .ev-footer .ev-more{width:100%;display:grid;grid-template-columns:100%;gap:0}
+  .ev-footer .ev-more a{border-top:1px solid #d7ddfc30;padding:.35em 0;gap:.35em;line-height:1.35;text-align:center}
+ }
+}

@@ -36,10 +36,12 @@ window.createWorlds=function(canvas,records,invalidate) {
  // Flatten the two small Martian moons in object space, also transforming
  // their normals so the light rolls across the correct limb.
  vec3 warp(vec3 v){return v+pole*(shortAxis-1.)*dot(pole,v);}
+ float detail;
  float band(float r) {
    if(r<1.19||r>2.33)return 0.;
    if(ring>1.5) return .65*(1.-smoothstep(.002,.014,abs(r-1.95)))+.43*(1.-smoothstep(.003,.016,abs(r-1.79)))+.27*(1.-smoothstep(.003,.013,abs(r-2.15)));
-   float w=.83+.08*sin(r*193.)+.04*sin(r*671.)+.06*cos(r*1327.)+.04*cos(r*38.);
+   float w=.83+.08*sin(r*193.)+.04*cos(r*38.);
+   if(detail>.001)w+=detail*(.04*sin(r*671.)+.06*cos(r*1327.));
    float grain=.93+.07*sin(r*126.+sin(r*36.)*5.);
    float b=r<1.51?.27:r<1.94?1.:r<2.025?.075:r<2.29?.73:.12;
    if(abs(r-2.21)<.009||abs(r-1.41)<.018)b*=.33;
@@ -54,6 +56,7 @@ window.createWorlds=function(canvas,records,invalidate) {
    vec3 miss=localBody-axis*localRay;
    float d=length(miss);
    float aa=clamp(length(body)/focus,.0003,.35);
+   detail=1.-smoothstep(.001,.005,aa);
    float z=axis-sqrt(max(0.,1.-d*d));
    float a=0.;vec3 rgb=vec3(0.);
    if(axis>0. && d<1.16){
@@ -75,15 +78,23 @@ window.createWorlds=function(canvas,records,invalidate) {
          eclipse=1.-.74*shade;
        }
      }
-     float glow=pow(1.-face,3.6);
-     float limb=smoothstep(-.47,.5,daylight);
-     vec3 aircolor=normalize(tone)*vec3(1.05,1.35,1.75);
-     vec3 ink=c*(.034+.053*pow(face,.6)+1.1*diffuse*eclipse);
-     ink+=glow*(air*aircolor+vec3(.07))*(.14+limb*.89);
+     // Separate surface illumination, grazing light and the much thinner outer limb.
+     // The colours are illustrative, with all three driven by the same sun direction.
+     float edge=1.-clamp(face,0.,1.);
+     float glow=edge*edge*edge;
+     float limb=smoothstep(-.28,.42,daylight);
+     float dusk=1.-smoothstep(.01,.25,abs(daylight));
+     vec3 aircolor=normalize(tone)*vec3(.89,1.19,1.68);
+     vec3 scattering=mix(aircolor,vec3(1.0,.60,.31),.54*dusk);
+     float ambient=.027+.049*face;
+     vec3 ink=c*(ambient+1.09*diffuse*eclipse);
+     ink+=air*scattering*(.044*edge+glow*.57)*(.08+limb*.99);
+     ink+=glow*(.025+.045*limb)+air*glow*glow*limb*vec3(.38,.52,.56);
      float cover=1.-smoothstep(1.-aa,1.+aa,d);
-     float haze=air*exp(-max(d-1.,0.)*46.)*(.16+.73*limb);
+     float gap=max(d-1.,0.);
+     float haze=air*(.06+.91*limb)*(.76*exp(-gap*81.)+.24*exp(-gap*25.));
      a=cover+(1.-cover)*haze;
-     rgb=mix(aircolor,ink,cover/max(.001,a));
+     rgb=mix(scattering,ink,cover/max(.001,a));
    }
    if(ring>.5 && abs(dot(ray,pole))>.0001){
      float k=dot(body,pole)/dot(ray,pole);
@@ -198,7 +209,7 @@ window.createWorlds=function(canvas,records,invalidate) {
  }
  function basic(o,item){
    const {x,y,r,i}=o;
-   ctx.save();ctx.translate(x,y);
+   ctx.save();ctx.translate(x,y);ctx.imageSmoothingQuality="high";
    const sat=i===5,ice=i===6;
    if(i===9||i===10)ctx.scale(1,i===9?.76:.82);
    function ring(half){
@@ -214,6 +225,14 @@ window.createWorlds=function(canvas,records,invalidate) {
    }
    ctx.globalAlpha=o.fade;
    if(sat||ice)ring(Math.PI);
+   const [sx,sy,sz]=o.sun,air=atmosphere[i],light=Math.atan2(-sy,sx);
+   if(air>.05&&r>8){
+     ctx.save();ctx.rotate(light);
+     const halo=ctx.createRadialGradient(.032*r,0,r*.95,.032*r,0,1.048*r);
+     halo.addColorStop(0,tones[i]);halo.addColorStop(.37,tones[i]);halo.addColorStop(1,tones[i]+'00');
+     ctx.globalAlpha=o.fade*air*.8;ctx.fillStyle=halo;
+     ctx.fillRect(-1.12*r,-1.12*r,2.24*r,2.24*r);ctx.restore();
+   }
    ctx.save();ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.clip();
    ctx.fillStyle=tones[i];ctx.fillRect(-r,-r,2*r,2*r);
    if(item?.ready){
@@ -222,13 +241,31 @@ window.createWorlds=function(canvas,records,invalidate) {
      const n=Math.min(500,Math.ceil(2*r));
      for(let j=0;j<n;j++){
        const f=2*(j+.5)/n-1,x0=(mid+Math.asin(f)/(2*Math.PI)+2)%1;
-       const hh=r*(.79+.21*Math.sqrt(1-f*f));
+       const hh=r*1.42;
        ctx.drawImage(img,x0*(img.width-3),0,3,img.height,2*j*r/n-r,-hh,2*r/n+1,2*hh);
      }
    }
-   const k=ctx.createRadialGradient(-.5*r,-.35*r,0,-.65*r,-.43*r,r*1.56);
-   k.addColorStop(0,'#fff0');k.addColorStop(.47,'#0001');k.addColorStop(.78,'#010611b8');k.addColorStop(1,'#010615f5');
-   ctx.fillStyle=k;ctx.fillRect(-r,-r,r*2,r*2);ctx.restore();
+   ctx.rotate(light);
+   const phase=Math.max(-1,Math.min(1,-sz));
+   const k=ctx.createRadialGradient(.35*r,0,0,.35*r,0,r*1.37);
+   k.addColorStop(0,'#03061100');k.addColorStop(.5,'#02061114');k.addColorStop(1,'#0205139c');
+   ctx.fillStyle=k;ctx.fillRect(-1.5*r,-1.5*r,3*r,3*r);
+   // The projected terminator has a signed semi-axis equal to the phase cosine.
+   // Overlap translucent ellipses to soften the night edge without reading file pixels.
+   ctx.fillStyle='#010410';
+   for(let j=0;j<10;j++){
+     const x=Math.min(1,Math.max(-1,-phase+(4.5-j)*.032));
+     ctx.globalAlpha=o.fade*.22;
+     ctx.beginPath();ctx.moveTo(-r,-r);ctx.lineTo(0,-r);
+     ctx.ellipse(0,0,Math.max(.0001,Math.abs(x))*r,r,0,-Math.PI/2,Math.PI/2,x<0);
+     ctx.lineTo(-r,r);ctx.closePath();ctx.fill();
+   }
+   if(air>.05&&r>8){
+     const rim=ctx.createRadialGradient(-.09*r,0,.8*r,-.09*r,0,1.105*r);
+     rim.addColorStop(0,tones[i]+'00');rim.addColorStop(.78,tones[i]+'24');rim.addColorStop(1,tones[i]);
+     ctx.globalAlpha=o.fade*air*.77;ctx.fillStyle=rim;ctx.fillRect(-1.5*r,-1.5*r,3*r,3*r);
+   }
+   ctx.restore();
    if(sat||ice)ring(0);ctx.restore();
  }
  function draw(bodies,w,h,dpr,focal,cx,cy){
@@ -240,13 +277,25 @@ window.createWorlds=function(canvas,records,invalidate) {
    }else{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h)}
    for(const o of bodies){
      const {x,y,r,i}=o,item=cache.get(i);
-     const scale=i===5||i===6?2.85:1.48;
-     const pad=r*scale*(1+Math.abs(x-cx)/focal+Math.abs(y-cy)/focal);
-     if(x+pad<0||x-pad>w||y+pad<0||y-pad>h||o.fade<=0)continue;
-     if(!gl){basic(o,item);continue}
+     if(o.fade<=0)continue;
+     const outer=i===5||i===6?2.34:1.16;
+     if(!gl){
+       const pad=r*outer;
+       if(x+pad>=0&&x-pad<=w&&y+pad>=0&&y-pad<=h)basic(o,item);
+       continue;
+     }
+     let x1=0,y1=0,x2=width,y2=height;
+     const [bx,by,bz]=o.body,q=bz*bz-outer*outer;
+     if(bz>outer){
+       const factor=focal*dpr/q;
+       const mx=cx*dpr+bx*bz*factor,my=(h-cy)*dpr+by*bz*factor;
+       const rx=outer*Math.sqrt(q+bx*bx)*factor+2,ry=outer*Math.sqrt(q+by*by)*factor+2;
+       x1=Math.max(0,Math.floor(mx-rx));x2=Math.min(width,Math.ceil(mx+rx));
+       y1=Math.max(0,Math.floor(my-ry));y2=Math.min(height,Math.ceil(my+ry));
+       if(x2<=x1||y2<=y1)continue;
+     }
      upload(item||cache.values().next().value);
-     const x1=Math.max(0,Math.floor((x-pad)*dpr)),y1=Math.max(0,Math.floor((h-y-pad)*dpr));
-     gl.scissor(x1,y1,Math.max(1,Math.min(width,Math.ceil((x+pad)*dpr))-x1),Math.max(1,Math.min(height,Math.ceil((h-y+pad)*dpr))-y1));
+     gl.scissor(x1,y1,x2-x1,y2-y1);
      gl.uniform3fv(uniform.body,o.body);gl.uniform3fv(uniform.sun,o.sun);
      gl.uniform3fv(uniform.pole,o.pole);gl.uniform3fv(uniform.zero,o.zero);
      const c=parseInt(tones[i].slice(1),16);

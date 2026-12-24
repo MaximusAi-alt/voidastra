@@ -37,6 +37,23 @@
     // Local file readers can disallow URL replacement. Filtering still works there.
     try { history.replaceState(null, '', location.href.split('#')[0] + next); } catch {}
   }
+function contextualActivity(words,libraryQuery=''){
+ if(/^(?:earth ?shine|earth ?light)(?: on (?:the )?moon)?$/.test(words))
+  return ['Moon · Illustration','Reveal earthshine','read-world-earthshine-crescent.html'+libraryQuery,null,'article'];
+ if(/^(?:(?:hubble )?(?:xdf|extreme deep field)|(?:full )?moon angular (?:size|diameter)|angular (?:size|diameter) of (?:the )?(?:full )?moon)$/.test(words))
+  return ['Hubble XDF · Scale diagram','Compare the deep field with the Moon','read-field-moon-ruler.html'+libraryQuery,null,'article'];
+ const crescent=words.match(/^(waxing|waning) crescent(?: moon)?$/);
+ if(crescent){
+  const waxing=crescent[1]==='waxing';
+  return ['Space Lab · Phase model',waxing?'See the waxing crescent':'See the waning crescent','lab.html?run=phases,'+(waxing?'10':'90')+'#phases',null,'preset'];
+ }
+ if(/^(?:(?:nasa |nicer )?sextant(?: mission| experiment)?|(?:x ray )?pulsar navigation|navigation (?:by|with|using) pulsars?)$/.test(words))
+  return ['SEXTANT · 2D model','Navigate with two pulsars','read-field-sextant-pulsars.html'+libraryQuery+'#pulse-map','field-sextant-pulsars'];
+ if(/^(?:crab (?:nebula )?pulsar|(?:time |count )?five pulses)$/.test(words))
+  return ['Crab story · Simulation','Time five pulses','crab.html#pulse-lesson','crab'];
+ if(/^(?:pulse timing|pulsar timing|pulse spacing|pulsar period|pulse period|time a pulsar)$/.test(words))
+  return ['Space Lab · Simulation','Align the timing markers','lab.html#pulsar',null];
+}
   function filter(open = [], showChart = false) {
     for(const item of picks) item.hidden = item !== picked;
     byId('stories-label').firstChild.nodeValue=picked?'Related story ':'Sky stories ';
@@ -44,6 +61,14 @@
     // Normalise common catalogue spacing without merging unrelated terms.
     const normal=fold(query.value).replace(/\b(?:messier|m) +(\d+)\b/g,'m$1').replace(/\bngc(\d+)\b/g,'ngc $1');
     const terms = normal.split(' ');
+    const activity=!picked&&!band.value&&!kind.value&&contextualActivity(normal);
+    const match=byId('pulse-match');
+    match.hidden=!activity;
+    if(activity){
+      match.querySelector('small').textContent=activity[0];
+      match.querySelector('strong').textContent=activity[1];
+      match.querySelector('a').href=activity[2];
+    }else match.querySelector('a').removeAttribute('href');
     const companion=terms.includes('m32')||normal.includes('ngc 221')?'m32':terms.includes('m110')||normal.includes('ngc 205')?'m110':'';
     const main=byId('story-m31'),detail=byId('mosaic-link');
     if(main&&detail){
@@ -93,6 +118,7 @@
       ?'Films combine different kinds of imagery. Choose All bands to see films.'
       :'Try a shorter search or clear the filters to see everything.';
     byId('count').textContent = [
+      activity && '1 activity',
       stories && (stories === 1 ? '1 story' : stories + ' stories'),
       filmCount && (filmCount === 1 ? '1 film' : filmCount + ' films'),
       records && (records === 1 ? '1 collection' : records + ' collections')
@@ -102,7 +128,7 @@
     byId('cosmos').hidden = entries.slice(0,2).every(c => c.node.hidden);
     chart.hidden = entries.slice(0,2).some(c => c.node.hidden);
     chart.open = !chart.hidden && showChart;
-    byId('empty').hidden = !!(stories || records || filmCount);
+    byId('empty').hidden = !!(activity || stories || records || filmCount);
   }
   function restore() {
     const saved = options();
@@ -141,7 +167,7 @@
     const exactFilm=films.find(({node})=>!node.hidden && fold(node.querySelector('.cut-main strong').textContent)===fold(query.value));
     const sceneNames=films.filter(({node})=>!node.hidden).flatMap(({scenes})=>scenes.filter(({words})=>words.split(' ').includes(fold(query.value))).map(({a})=>a));
     const uniqueScene=sceneNames.length===1&&byId('stories').hidden?sceneNames[0]:null;
-    const row=uniqueScene || exactFilm?.node.querySelector('.cut-main') || (hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
+    const row=document.querySelector("#pulse-match:not([hidden]) a") || uniqueScene || exactFilm?.node.querySelector('.cut-main') || (hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
     row.focus({preventScroll:true});
     row.scrollIntoView({block:'center'});
   });
@@ -165,4 +191,20 @@
   restore();
   window.addEventListener('pageshow',restore);
   window.addEventListener('hashchange',restore);
+document.addEventListener('click',e=>{
+ const a=e.target.closest?.('#pulse-match a');
+ if(!a||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
+});
+window.addEventListener('pageshow',e=>{
+ const link=history.state?.pulseLink;
+ if(!link)return;
+ try{const state={...history.state};delete state.pulseLink;history.replaceState(state,'')}catch{}
+ if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+ requestAnimationFrame(()=>{
+  const a=document.querySelector('#pulse-match a');
+  if(a?.getAttribute('href')===link&&a.offsetWidth&&document.activeElement===document.body)a.focus({preventScroll:true});
+ });
+});
+
 })();

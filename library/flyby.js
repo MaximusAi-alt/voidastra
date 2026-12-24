@@ -1,28 +1,27 @@
 (()=>{
- const el=id=>document.getElementById(id);
- let solar=true;
- const format=v=>v.toFixed(1)+' km/s';
+ const byId=id=>document.getElementById(id);
+ const turn=byId('turn');
+ const buttons=document.querySelectorAll('.av-presets button');
+ const speed=v=>v.toFixed(1);
  function draw(){
-  const deg=Number(el('turn').value),angle=deg*Math.PI/180;
-  const u=solar?12:0,x=8*Math.sin(angle),y=8*Math.cos(angle);
-  const before=Math.hypot(u,8),after=Math.hypot(u+x,y);
-  const origin=solar?30:174,scale=14;
-  const cx=origin+u*scale,r=scale*8;
-  el('start').setAttribute('cx',origin);
-  el('arc').setAttribute('d','M'+(cx-r)+' 154 a'+r+' '+r+' 0 0 1 '+2*r+' 0');
-  el('before').setAttribute('d','M'+origin+' 154 l'+u*scale+' '+(-r));
-  el('after').setAttribute('d','M'+origin+' 154 l'+(u+x)*scale+' '+(-y*scale));
-  el('solar').setAttribute('aria-pressed',String(solar));
-  el('local').setAttribute('aria-pressed',String(!solar));
-  el('vin').textContent=format(before);
-  el('vout').textContent=format(after);
-  const label=deg===0?'0° · Straight ahead':Math.abs(deg)+'° '+(deg>0?'right':'left');
-  el('angle').textContent=label;
-  el('turn').setAttribute('aria-valuetext',label);
-  el('result').textContent=!solar?'Both speeds stay at 8 km/s in the planet’s frame. Switch to the Sun to see the effect of the turn.':!deg?'No turn. The two arrows coincide.':'From the Sun, you '+(deg>0?'gain ':'lose ')+format(Math.abs(after-before))+'.';
+  const deg=Number(turn.value);
+  const a=deg*Math.PI/180;
+  const vx=8*Math.sin(a),vy=8*Math.cos(a);
+  const label=deg===0?'No turn':Math.abs(deg)+'° '+(deg>0?'right':'left');
+  byId('angle').textContent=label;
+  turn.setAttribute('aria-valuetext',label);
+  for(const btn of buttons)btn.setAttribute('aria-pressed',String(deg===Number(btn.dataset.deg)));
+  for(const [frame,u,x] of [['planet',0,82],['sun',12,12]]){
+   const dx=u+vx;
+   byId('exit-'+frame).setAttribute('d','M'+x+' 80l'+(7*dx).toFixed(4)+' '+(-7*vy).toFixed(4));
+   byId('speed-'+frame).textContent=speed(Math.hypot(dx,vy));
+  }
+  byId('result').textContent=deg===0?
+   'With no turn, the arrows overlap in each view. Both observers see the craft keep its original speed.':
+   label+'. From the Sun, speed '+(deg>0?'rises':'falls')+' from 14.4 to '+speed(Math.hypot(12+vx,vy))+' km/s. From the planet, it’s 8 km/s before and after.';
  }
- for(const id of ['solar','local'])el(id).onclick=()=>{solar=id==='solar';draw()};
- for(const id of ['slow','boost'])el(id).onclick=()=>{solar=true;el('turn').value=id==='slow'?-90:90;draw()};
- el('turn').oninput=draw;
- draw();el('interactive').hidden=false;
+ for(const btn of buttons)btn.addEventListener('click',()=>{turn.value=btn.dataset.deg;draw()});
+ turn.addEventListener('input',draw);
+ addEventListener('pageshow',draw);
+ draw();byId('interactive').hidden=false;
 })();

@@ -4,12 +4,153 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-quest-radial-velocity.html"><meta property="og:type" content="article"><meta property="og:title" content="Radial velocity · Can a star’s wobble reveal an unseen planet?"><meta property="og:description" content="A planet and star tug on each other, producing a small change in the star’s motion along our line of sight."><meta property="og:url" content="https://www.voidastra.com/read-quest-radial-velocity.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Can a star’s wobble reveal an unseen planet?","description":"A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.","url":"https://www.voidastra.com/read-quest-radial-velocity.html","mainEntityOfPage":"https://www.voidastra.com/read-quest-radial-velocity.html","inLanguage":"en-GB","articleSection":"The art of observation","citation":["https://science.nasa.gov/exoplanets/how-we-find-and-characterize/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Radial velocity","item":"https://www.voidastra.com/read-quest-radial-velocity.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Radial velocity</small><h1>Can a star’s wobble reveal an unseen planet?</h1><p>A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#doppler">Read a Doppler shift ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">Astronomical observing</small>
-<p>That motion shifts the wavelengths of features in the star’s spectrum. Repeated precise spectra can reveal a pattern consistent with an orbiting companion. The technique measures a line-of-sight effect, so the orbital orientation affects what can be inferred about the companion.</p><h2>What the evidence shows</h2><p>NASA describes radial velocity as a way to find planets through their gravitational influence on a star. It can complement transit observations by adding information about the planet’s mass.</p>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Can a star’s wobble reveal an unseen planet?","description":"A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.","url":"https://www.voidastra.com/read-quest-radial-velocity.html","mainEntityOfPage":"https://www.voidastra.com/read-quest-radial-velocity.html","inLanguage":"en-GB","articleSection":"The art of observation","citation":["https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/spectrum/doppler_derive.html","https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm","https://ssd.jpl.nasa.gov/astro_par.html","https://science.nasa.gov/exoplanets/how-we-find-and-characterize/","https://exoplanetarchive.ipac.caltech.edu/docs/poet_calculations.html"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Radial velocity","item":"https://www.voidastra.com/read-quest-radial-velocity.html"}]}</script><link rel="stylesheet" href="starshift/orbit.css?v=compare1"><script defer src="starshift/orbit.js"></script><style>
+#linezoom{--ice:#b6deff;--wheat:#ffda98;scroll-margin-top:12px;margin:0 0 1.8rem;overflow-wrap:anywhere;background:radial-gradient(ellipse at 10% 4%,#182239,transparent 60%),#090c16;border-radius:18px;color:#e1eafa;border:1px solid #3d4962;font:1rem/1.4 system-ui,sans-serif}
+#linezoom summary{display:flex;gap:8px;align-items:center;justify-content:space-between;list-style:none;font:500 clamp(1.3rem,3vw,1.65rem)/1.2 var(--type);color:#fff3da;cursor:pointer;min-height:48px;padding:.9rem}
+#linezoom summary::-webkit-details-marker{display:none}
+#linezoom summary::after{content:'+';color:var(--wheat);font:1.55rem/1 system-ui}
+#linezoom[open] summary::after{content:'−'}
+#linezoom p{margin:0 .85rem .8rem}
+#linezoom .spectro{margin:0 .75rem .55rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;--step:-34%}
+#linezoom .spectro>*{min-width:0;grid-column:1/-1}
+#linezoom input,#linezoom label{cursor:pointer;grid-row:1;min-height:44px}
+#linezoom input{opacity:0;margin:0;width:100%;height:100%;z-index:1}
+#linezoom #nearward,#linezoom #nearward+label{grid-column:1}
+#linezoom #farward,#linezoom #farward+label{grid-column:2}
+#linezoom label{display:flex;justify-content:center;align-items:center;text-align:center;border-radius:12px;border:1px solid #536581;background:#131c2d;padding:.25rem .3rem;font-weight:550}
+#linezoom input:checked+label{color:#101723;background:var(--ice)}
+#linezoom #farward:checked+label,#linezoom #magnifier:checked+label{background:var(--wheat)}
+#linezoom input:focus+label,#linezoom summary:focus-visible,#linezoom a:focus-visible{outline:2px solid white;outline-offset:2px}
+#linezoom .spectral-axis{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;font-size:.9rem;color:#b8c7e0;text-align:center;margin-top:4px}
+#linezoom .spectral-axis span:first-child{text-align:left}
+#linezoom .spectral-axis span:last-child{text-align:right}
+#linezoom .strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 .3em;font-size:.96rem;font-variant-numeric:tabular-nums}
+#linezoom .strip strong{font-weight:600;color:#fff}
+#linezoom em{display:inline;font:inherit;color:inherit}
+#linezoom .strip span{color:var(--ice)}
+@media(max-width:390px){#linezoom .strip span{flex-basis:100%}}
+#linezoom #farward:checked~.strip span{color:var(--wheat)}
+#linezoom .spectrum-model{width:100%;height:28px;margin:0 0 .35rem;position:relative;border-radius:5px;background:linear-gradient(#751429,#ff5e44 48%,#e43623 68%,#771328);box-shadow:0 0 16px #d2182829}
+#linezoom .spectrum-model::after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px dashed white;transform:translateX(-.5px)}
+#linezoom .spectrum-model i{position:absolute;inset:0 auto 0 calc(50% + var(--step));width:4px;transform:translateX(-50%);background:#120615;box-shadow:0 0 4px #270515}
+#linezoom #farward:checked~.strip{--step:34%}
+#linezoom #magnifier,#linezoom #magnifier+label{grid-row:5}
+#linezoom #magnifier+label::before{content:'+';font-size:1.1em;margin-right:.5rem}
+#linezoom #magnifier:checked+label::before{content:'−'}
+#linezoom #magnifier:not(:checked)~.peak i{left:calc(50% + var(--step)/500)}
+#linezoom .lens-note{grid-row:6;margin:0;text-align:center;text-wrap:balance;color:#dae2ef;font-size:.95rem}
+#linezoom .plus,#linezoom #farward:checked~.minus,#linezoom #farward:checked~.strip .minus,#linezoom .zoomed,#linezoom #magnifier:checked~p .natural{display:none}
+#linezoom #farward:checked~.strip .plus,#linezoom #magnifier:checked~p .zoomed{display:inline}
+#linezoom a.minus,#linezoom #farward:checked~a.plus{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--wheat);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:center}
+#linezoom p.model-note{color:#c6d5eb;font-size:.95rem;line-height:1.5}
+@media(forced-colors:active){#linezoom input:checked+label{border:4px double ButtonText}#linezoom .spectrum-model i{background:CanvasText}}
+</style>
+<noscript><style>#linezoom .spectro a{display:none!important}</style></noscript>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
+<div class="intro"><small>Radial velocity</small><h1>Can a star’s wobble reveal an unseen planet?</h1><p>A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.</p><div class="actions"><a class="pill" href="#wobble">Tilt the orbit ↓</a><a href="lab.html#doppler">Read a Doppler shift ↗</a></div></div></div>
+<div class="copy" id="explained"><section id="wobble" aria-labelledby="rv-title">
+<small>Model · Circular orbit</small>
+<h2 id="rv-title">Make the signal disappear</h2>
+<p>The star circles a shared centre at 10&nbsp;m/s. How much of that motion is towards us or away from us?</p>
+<div class="rv-plot">
+<svg viewBox="0 0 320 152" role="img" aria-labelledby="rv-graphic rv-desc">
+<title id="rv-graphic">The star’s orbit on the sky and its radial velocity over one orbit</title>
+<desc id="rv-desc">At 60 degrees the projected orbit is an oval. The velocity varies between minus and plus 8.66 metres per second. The star is moving away.</desc>
+<defs>
+<radialGradient id="rv-light"><stop stop-color="#fff"/><stop offset=".17" stop-color="#fffbd9"/><stop offset=".24" stop-color="#ffca7a"/><stop offset=".43" stop-color="#ffb048" stop-opacity=".32"/><stop offset="1" stop-color="#ff9336" stop-opacity="0"/></radialGradient>
+<linearGradient id="rv-shift" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="32" y2="120"><stop stop-color="#ff935c"/><stop offset=".5" stop-color="#f7eeda"/><stop offset="1" stop-color="#61bcff"/></linearGradient>
+</defs>
+<g fill="#e4e9fb" font-size="13" text-anchor="middle"><text x="57" y="18">Sky view</text><text x="228" y="18">Radial velocity · m/s</text>
+<text x="57" y="142">Star’s path</text><text x="160" y="142">0</text><text x="235" y="142">½</text><text x="310" text-anchor="end" y="142">1 orbit</text></g>
+<g stroke="#889bb3" fill="none"><path id="rv-line" d="M13 76h88" stroke-width="1.6" visibility="hidden"/><ellipse id="rv-ring" cx="57" cy="76" rx="44" ry="22" stroke-width="1.6"/><path d="M53 76h8M57 72v8"/><path d="M160 32h150M160 120h150M235 32v88" opacity=".35" stroke-dasharray="3 4"/><path d="M160 32v88M160 76h150"/></g>
+<g fill="#d2deeb" text-anchor="end" font-size="13"><text x="154" y="36">+10</text><text x="154" y="80">0</text><text x="154" y="124">−10</text></g>
+<circle id="rv-star" fill="url(#rv-light)" cx="88.113" cy="91.556" r="21"/>
+<polyline id="rv-wave" points="160,37.895 161.5,37.970 163,38.195 164.5,38.570 166,39.092 167.5,39.760 169,40.571 170.5,41.521 172,42.608 173.5,43.827 175,45.172 176.5,46.640 178,48.223 179.5,49.915 181,51.711 182.5,53.602 184,55.582 185.5,57.643 187,59.776 188.5,61.973 190,64.225 191.5,66.524 193,68.860 194.5,71.224 196,73.607 197.5,76.000 199,78.393 200.5,80.776 202,83.140 203.5,85.476 205,87.775 206.5,90.027 208,92.224 209.5,94.357 211,96.418 212.5,98.398 214,100.289 215.5,102.085 217,103.777 218.5,105.360 220,106.828 221.5,108.173 223,109.392 224.5,110.479 226,111.429 227.5,112.240 229,112.908 230.5,113.430 232,113.805 233.5,114.030 235,114.105 236.5,114.030 238,113.805 239.5,113.430 241,112.908 242.5,112.240 244,111.429 245.5,110.479 247,109.392 248.5,108.173 250,106.828 251.5,105.360 253,103.777 254.5,102.085 256,100.289 257.5,98.398 259,96.418 260.5,94.357 262,92.224 263.5,90.027 265,87.775 266.5,85.476 268,83.140 269.5,80.776 271,78.393 272.5,76.000 274,73.607 275.5,71.224 277,68.860 278.5,66.524 280,64.225 281.5,61.973 283,59.776 284.5,57.643 286,55.582 287.5,53.602 289,51.711 290.5,49.915 292,48.223 293.5,46.640 295,45.172 296.5,43.827 298,42.608 299.5,41.521 301,40.571 302.5,39.760 304,39.092 305.5,38.570 307,38.195 308.5,37.970 310,37.895" fill="none" stroke="url(#rv-shift)" stroke-width="2.4" stroke-linejoin="round"/>
+<path id="rv-cursor" d="M178.75 32v88" stroke="#ffecbb" stroke-dasharray="2 3"/>
+<circle id="rv-dot" cx="178.75" cy="49.056" r="4.4" fill="#fff" stroke="#172232" stroke-width="1.4"/>
+</svg>
+<p id="rv-state"><strong>+6.12 m/s</strong> · Moving away</p>
+</div>
+<div id="rv-controls" hidden>
+<label for="rv-angle">Orbit tilt <output for="rv-angle" id="rv-deg">60°</output></label>
+<input type="range" id="rv-angle" min="0" max="90" step="1" value="60">
+<div class="rv-presets"><button type="button" data-rv="0" aria-pressed="false">Face on</button><button type="button" data-rv="90" aria-pressed="false">Edge on</button></div>
+<label for="rv-phase">Time through orbit <output id="rv-percent" for="rv-phase">12.5%</output></label>
+<input type="range" id="rv-phase" min="0" max="100" step=".5" value="12.5">
+</div>
+<p id="rv-explain">At 60°, the peak radial speed is 8.66&nbsp;m/s. Face on, it falls to zero. Edge on, it reaches the full 10&nbsp;m/s.</p>
+<details><summary>How to read the curve</summary>
+<p>The cross marks the centre of mass. The glowing dot is the star, with its path enlarged. The companion is out of view. The white point tracks the same instant on the graph.</p>
+<p>Above zero the star recedes and its spectral lines shift to longer wavelengths. Below zero it approaches and the lines shift to shorter wavelengths. At zero it has no motion along our line of sight.</p>
+<p>We hold the star’s speed fixed and subtract the system’s overall motion. Tilt is measured from face on. For this circular orbit, radial velocity is 10 m/s × sin(tilt) × cos(360° × fraction of orbit). Time starts at the peak away from us when the orbit is tilted.</p>
+<p>This is an illustrative orbit. Real spectra contain noise, and a star’s own activity can mimic a planet’s signal.</p>
+</details>
+</section>
+<details id="linezoom">
+<summary>How small is the shift?</summary>
+<p>One Space Lab step is 500 times the star’s peak radial speed in an edge-on orbit.</p>
+<div class="spectro">
+<input type="radio" name="sense" id="nearward" checked autocomplete="off"><label for="nearward">Towards us</label>
+<input type="radio" name="sense" id="farward" autocomplete="off"><label for="farward">Away</label>
+<div class="spectral-axis" aria-hidden="true"><span>Shorter</span><span>At rest</span><span>Longer</span></div>
+<div class="strip lab-step">
+<div class="spectrum-model" aria-hidden="true"><i></i></div>
+<strong>Lab step · 5 km/s</strong><span>≈ 0.01095 nm <em class="minus">shorter</em><em class="plus">longer</em></span>
+</div>
+<input type="checkbox" id="magnifier" autocomplete="off"><label for="magnifier">Star shift at 500×</label>
+<div class="strip peak">
+<div class="spectrum-model" aria-hidden="true"><i></i></div>
+<strong>Star · 10 m/s</strong><span>≈ 0.00002189 nm <em class="minus">shorter</em><em class="plus">longer</em></span>
+</div>
+<p class="lens-note"><span class="natural">Same scale. The star’s line barely leaves the dashed rest mark.</span><span class="zoomed">Only the lower scale changes. The star’s speed stays the same.</span></p>
+<a class="minus" href="lab.html?run=doppler,-5#doppler">Try −5 km/s in Space Lab ↗</a>
+<a class="plus" href="lab.html?run=doppler,5#doppler">Try +5 km/s in Space Lab ↗</a>
+</div>
+<p class="model-note">This comparison uses the edge-on peaks whatever tilt you chose above. The dark bars mark the centre of a hydrogen line. Both strips are red even when the line shifts towards shorter, bluer wavelengths. Line widths are illustrative.</p>
+<p class="model-note">We model hydrogen alpha as one line at 656.28 nanometres (nm) in air. At these speeds, multiply that wavelength by the radial velocity divided by the speed of light to estimate the shift. The Lab slider moves in steps of 5,000 m/s, so it can’t select the star’s 10 m/s.</p>
+</details>
+<small class="mission">Astronomical observing</small>
+<p>The star’s motion towards or away from us shifts the wavelengths of features in the star’s spectrum. Repeated precise spectra can reveal a pattern consistent with an orbiting companion. The technique measures a line-of-sight effect, so the orbital orientation affects what can be inferred about the companion.</p><h2>What the evidence shows</h2><p>NASA describes radial velocity as a way to find planets through their gravitational influence on a star. It can complement transit observations by adding information about the planet’s mass.</p>
+<section class="rv-compare" aria-labelledby="rv-methods">
+<small>Space Lab · Two clues</small>
+<h2 id="rv-methods">Motion or missing light?</h2>
+<p>A star’s motion shifts its spectral lines. To make the shift easy to see, the Doppler lab uses speeds such as 100&nbsp;km/s. That’s 10,000 times the star’s speed in this model.</p>
+<p>During a transit, a planet blocks some of its star’s light. In a separate model, double the planet’s radius. How much deeper is the dip?</p>
+<a href="lab.html#transit">Catch a hidden planet <span aria-hidden="true">↗</span></a>
+</section>
 <aside><small>A closer look</small><p>Stellar activity and other signals can imitate or obscure a small wobble. Confirmation depends on the observations and the model used.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/exoplanets/how-we-find-and-characterize/">NASA · Radial velocity <b aria-hidden="true">↗</b></a></section>
+<section class="references"><h2>Go to the evidence</h2><a href="https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/spectrum/doppler_derive.html">NASA · Doppler shift <b aria-hidden="true">↗</b></a><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm">NIST · Hydrogen wavelengths <b aria-hidden="true">↗</b></a><a href="https://ssd.jpl.nasa.gov/astro_par.html">JPL · Speed of light <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/exoplanets/how-we-find-and-characterize/">NASA · Radial velocity <b aria-hidden="true">↗</b></a><a href="https://exoplanetarchive.ipac.caltech.edu/docs/poet_calculations.html">NASA Exoplanet Archive · Velocity amplitude <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c43">← The art of observation</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Radial velocity</span></nav><section data-path="motion"><small>Hidden motion · 2 / 3</small><a class="row" href="read-beyond-luhman-doppler-clouds.html?trail=motion"><small>Luhman 16 B</small><span>Can a cloud leave a moving mark in starlight?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-microlensing.html"><small>Gravitational microlensing</small><span>How can a foreground system act as a cosmic magnifying glass?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-quest-interferometer-baselines.html"><small>Earth-rotation synthesis</small><span>How does Earth’s rotation help a telescope see sideways?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Radial velocity</span></nav><section data-path="motion"><small>Hidden motion · 2 / 3</small><a class="row" href="read-beyond-luhman-doppler-clouds.html?trail=motion"><small>Luhman 16 B</small><span>Can a cloud leave a moving mark in starlight?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-microlensing.html#lens"><small>Gravitational microlensing</small><span>How can a foreground system act as a cosmic magnifying glass?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-quest-interferometer-baselines.html"><small>Earth-rotation synthesis</small><span>How does Earth’s rotation help a telescope see sideways?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const panel=document.getElementById('linezoom'),get=id=>document.getElementById(id);
+ panel.querySelector('summary').addEventListener('click',()=>requestAnimationFrame(()=>{
+  if(panel.open&&panel.querySelector('.spectro').getBoundingClientRect().bottom>innerHeight&&panel.getBoundingClientRect().top>16)
+   panel.scrollIntoView({behavior:'instant',block:'start'});
+ }));
+ panel.addEventListener('click',e=>{
+  if(!e.target.closest('a')||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+  const save=[get('farward').checked,get('magnifier').checked,get('rv-angle').value,get('rv-phase').value,!e.detail];
+  try{history.replaceState({...history.state,lineReturn:save},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const save=history.state?.lineReturn;
+  if(!Array.isArray(save))return;
+  try{const s={...history.state};delete s.lineReturn;history.replaceState(s,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   panel.open=true;
+   get(save[0]?'farward':'nearward').checked=true;
+   get('magnifier').checked=save[1];
+   get('rv-angle').value=save[2];
+   get('rv-phase').value=save[3];
+   get('rv-phase').dispatchEvent(new Event('input',{bubbles:true}));
+   const link=panel.querySelector(save[0]?'a.plus':'a.minus');
+   if(save[4]&&document.activeElement===document.body)link.focus({preventScroll:true});
+   link.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+</body></html>

@@ -47,7 +47,14 @@
   return planes;
  }
  let active,planes,maps,images,hd=false,swap=false,full=false;
- let flight=0;
+ let flight=0,guided=false,pending=null,failed=null;
+ const shortView=matchMedia('(max-width:780px) and (max-height:700px) and (orientation:portrait)');
+ shortView.addEventListener?.('change',()=>{if(active)tell()});
+ const clues={
+  crab:'Compare the wisps around the pulsar.',
+  carina:'Compare the spikes around this star.',
+  m31:'Compare the faint oval of M110 in both views.'
+ };
  let restingX,restingY;
  let width,height,scale,base,cx,cy,lx,ly,radius,zoom=1,generation=0,scheduled=0,noticeTimer,animation;
  const points=new Map();
@@ -90,6 +97,7 @@
   });
   inner.style.clipPath=full?'none':'circle('+radius+'px at '+lx+'px '+ly+'px)';
   ring.style.transform='translate3d('+(lx-radius)+'px,'+(ly-radius)+'px,0)';
+  ring.classList.toggle('at-edge',ly+radius>height||radius<60||lx<radius*.8||lx>width-radius*.8);
   const readout=+(zoom.toFixed(2))+'×';
   if(id('zoom').textContent!==readout)id('zoom').textContent=readout;
   zoomOut.setAttribute('aria-disabled',String(zoom<=1));
@@ -129,7 +137,23 @@
   glass.classList.toggle('compact-label',radius<112);
   cancelAnimationFrame(scheduled);paint();
  }
+ // Only named features have reproducible destinations. Hand positions and
+ // optional higher resolution are local to this visit.
+ function address(focused=false){
+  const url=new URL(location.href);
+  url.searchParams.set('field',active);
+  if(focused)url.searchParams.set('focus',fields[active].feature);
+  else url.searchParams.delete('focus');
+  if(url.href!==location.href){
+   try{history.replaceState(history.state,'',url)}
+   catch{/* Some file readers forbid query changes. Keep the viewer usable. */}
+  }
+ }
+ function explore(){
+  if(guided){guided=false;address();tell()}
+ }
  function aim(next,x=lx,y=ly,dx=0,dy=0){
+  explore();
   const old=scale;
   zoom=clamp(next,1,4);scale=base*zoom;
   cx+=(x-width/2)*(1/old-1/scale)-dx/scale;
@@ -151,7 +175,8 @@
   id('expand').setAttribute('aria-pressed',String(full));
   id('expand').setAttribute('aria-label',full?'Return to the lens':'Fill view with '+front);
   id('expand').querySelector('span').textContent=full?'Lens':'Fill view';
-  id('help').textContent=(full?front+' fills the view':back+' outside · '+front+' inside')+'  /  '+(full?'Pinch or use + to zoom':'Drag the lens or tap the sky');
+  if(guided&&!full&&shortView.matches)id('help').textContent=front+' inside · '+clues[active];
+  else id('help').textContent=(full?front+' fills the view':back+' outside · '+front+' inside')+'  /  '+(full?'Pinch or use + to zoom':'Drag the lens or tap the sky');
   glass.setAttribute('aria-label',fields[active].title+' telescope view');
  }
  function mount(){
@@ -181,11 +206,43 @@
   id('target').querySelector('span').textContent=meta.target;
   document.title=meta.title+' · Telescope · VOID Astra';
  }
+ const retry=id('retry');
+ let preview=null;
+ function unavailable(key){
+  const i=preview?.key===key?preview.index:-1;
+  retry.hidden=false;
+  retry.removeAttribute('aria-disabled');
+  main.classList.add('recover');
+  if(i<0){
+   message('Comparison unavailable.');
+   return;
+  }
+  main.classList.add('single');
+  outer.replaceChildren(preview.photo);
+  const names=fields[key].names;
+  message(names[i]+' only · '+names[1-i]+' unavailable');
+ }
  async function select(key,{detail=false,saveField=false,focus}={}){
   const step=++generation,meta=fields[key];
+  if(!active){
+   // Retry preserves an incoming feature link on the same field.
+   if(startField===key&&failed===key)focus=query.get('focus');
+   if(preview?.key!==key){
+    preview=null;
+    main.classList.remove('single');
+    outer.replaceChildren();
+   }
+   if(key!==failed&&key!==pending){
+    retry.hidden=true;
+    main.classList.remove('recover');
+   }
+   retry.setAttribute('aria-disabled','true');
+  }
   const focusOnArrival=focus===meta.feature;
+  pending=null;failed=null;
 
   if(key===active&&detail===hd){message('');hdButton.setAttribute('aria-disabled',String(hd));return}
+  pending=key;
   if(!active){
    describe(key);
    main.classList.add('opening');
@@ -194,22 +251,26 @@
   hdButton.setAttribute('aria-disabled','true');
   try{
    const geometry=layers(key,meta.ratio);
-   const pair=await Promise.all((detail?meta.large:meta.src).map((url,i)=>requestImage(url,detail?[4000,3483]:meta.sizes[i],meta.alt[i])));
+   const pair=await Promise.all((detail?meta.large:meta.src).map(async(url,i)=>{
+    if(!active&&preview?.key===key&&preview.index===i)return preview.photo;
+    const photo=await requestImage(url,detail?[4000,3483]:meta.sizes[i],meta.alt[i]);
+    // A valid plate may finish decoding after the other one has failed.
+    if(!active&&step===generation){
+     preview={key,index:i,photo};
+     if(failed===key)unavailable(key);
+    }
+    return photo;
+   }));
    if(focusOnArrival)await document.fonts?.ready;
    if(step!==generation)return;
+   pending=null;
    const fresh=active!==key;
-   if(fresh){swap=false;full=false;points.clear()}
+   if(fresh){guided=false;swap=false;full=false;points.clear()}
    active=key;maps=geometry;planes=limits(maps);images=pair;hd=detail;
-   if(saveField){
-    const url=new URL(location.href);
-    url.searchParams.set('field',key);
-    if(fresh)url.searchParams.delete('focus');
-    if(url.href!==location.href){
-     try{history.replaceState(history.state,'',url)}
-     catch{/* Local file previews can deny changing their address. */}
-    }
-   }
-   main.classList.remove('opening');
+   if(saveField)address(guided||focusOnArrival);
+   const fromRetry=document.activeElement===retry;
+   preview=null;retry.hidden=true;
+   main.classList.remove('opening','recover','single');
    main.classList.add('ready');
    glass.tabIndex=0;
    glass.setAttribute('aria-describedby','help keys');
@@ -223,6 +284,8 @@
    controls.hidden=false;
    if(restoreFieldFocus)id(key).focus({preventScroll:true});
    mount();layout(fresh);message(hd?'HD loaded':saveField?meta.title+' opened.':'',1800);
+   if(fromRetry)glass.focus({preventScroll:true});
+   if(panel.open)introduce();
    if(focusOnArrival)focusFeature(true);
    else if(fresh&&!reduce.matches&&ring.animate){
     animation?.cancel();
@@ -231,10 +294,14 @@
   }catch{
    if(step!==generation)return;
 
+   pending=null;failed=key;
+   if(panel.open)notesStatus();
+   if(!active){unavailable(key);return}
    message(detail?'HD unavailable. Standard images retained. Choose HD to retry.':'Could not open '+meta.title+'. Choose a field to retry.');
    hdButton.setAttribute('aria-disabled',String(hd));
   }
  }
+ retry.onclick=()=>{if(!active&&failed)select(failed,{saveField:true})};
  for(const k of Object.keys(fields))id(k).onclick=()=>select(k,{detail:k===active&&hd,saveField:true});
  hdButton.onclick=()=>{if(hdButton.getAttribute('aria-disabled')==='false')select('crab',{detail:true})};
  id('swap').onclick=()=>{swap=!swap;mount()};
@@ -248,13 +315,22 @@
   }
  }
  id('expand').onclick=expand;
- function cancelFlight(){cancelAnimationFrame(flight);flight=0;animation?.cancel()}
+ function cancelFlight(){
+  if(flight){cancelAnimationFrame(flight);flight=0;explore()}
+  animation?.cancel();
+ }
  // Keep both plates in one camera. Target coordinates refer to the published
  // reference frame, including the same bright star as the Cliffs field guide.
  function focusFeature(immediate=false){
+  // A new explicit Find supersedes a different field that is still decoding.
+  if(pending&&pending!==active){
+   generation++;pending=null;
+   hdButton.setAttribute('aria-disabled',String(hd));
+   message('');
+  }
   cancelFlight();
   const field=fields[active],u=field.u,v=field.ratio*field.v;
-  full=false;swap=false;mount();
+  guided=true;full=false;swap=false;mount();
   const x=restingX,y=restingY;
   const a=[cx,cy,zoom,lx,ly],z=hd?2.1:field.z;
   const b=[u-(x-width/2)/(base*z),v-(y-height/2)/(base*z),z,x,y];
@@ -266,12 +342,13 @@
    if(t===1)moveLens(width/2+(u-cx)*scale,height/2+(v-cy)*scale);
    cancelAnimationFrame(scheduled);paint();
    flight=t<1?requestAnimationFrame(tick):0;
+   if(t===1&&immediate!==true)address(true);
   }
   tick(start);
  }
  id('target').onclick=focusFeature;
  for(const e of ['pointerdown','wheel','keydown','click'])main.addEventListener(e,cancelFlight,true);
- function reset(){full=false;swap=false;points.clear();mount();layout(true)}
+ function reset(){address();guided=false;full=false;swap=false;points.clear();mount();layout(true)}
  id('resetView').onclick=reset;
  zoomIn.onclick=()=>{if(zoom<4)aim(zoom*1.35)};
  zoomOut.onclick=()=>{if(zoom>1)aim(zoom/1.35)};
@@ -279,6 +356,7 @@
   if(!active||e.metaKey||e.ctrlKey||e.altKey)return;
   const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
   if(Object.hasOwn(keys,e.key)){
+   explore();
    const [x,y]=keys[e.key],step=Math.max(12,radius*.16);
    if(e.shiftKey||full)aim(zoom,lx,ly,-step*x,-step*y);
    else{moveLens(lx+step*x,ly+step*y);queue()}
@@ -301,6 +379,7 @@
  glass.onpointerdown=e=>{
   if(!active||e.button!==0||points.size>=2)return;
   if(main.scrollHeight>innerHeight+2&&e.pointerType==='touch'&&local(e).y>main.querySelector('.caption').offsetTop)return;
+  explore();
   glass.setPointerCapture(e.pointerId);
   const p=local(e);points.set(e.pointerId,p);
   if(points.size===2){mode='pinch';return}
@@ -342,6 +421,58 @@
   if(e.key==='Escape'&&!e.defaultPrevented&&full&&!panel.open)expand();
  });
  const notes=id('notes'),panel=document.createElement('dialog');
+ const featureNotes={
+  crab:{span:.36,bands:['Visible light','Infrared'],note:'Detail crops · Which view brings out the wisps?',action:'Find the wisps'},
+  carina:{span:.135,bands:['Visible and near-infrared','Near-infrared'],note:'Approximate alignment · Compare the star’s spikes.',action:'Find the star'},
+  m31:{span:.19,bands:['Optical','Infrared'],note:'Detail crops · Where does M110 stand out?',action:'Find M110'}
+ };
+ // Use the lens's existing transforms and decoded plates. The two small
+ // canvases share a centre and extent in the reference plane.
+ function notesStatus(){
+  const label=notes.querySelector('.label');
+  const other=pending||failed;
+  label.textContent=other&&other!==active
+   ?(pending?'Loading ':'Unavailable · ')+fields[other].title
+   :'Telescope / Image notes';
+ }
+ function introduce(){
+  const key=active||pending||failed;
+  const article=id(({crab:'m1',carina:'ngc3324',m31:'andromeda'})[key]);
+  const intro=id('field-intro'),field=fields[active],data=featureNotes[active];
+  if(!article)return;
+  id('notesTitle').textContent=fields[key].title;
+  notesStatus();
+  // Reuse the original story link immediately after Find. Other records
+  // retain their own link after the credits, as in the static edition.
+  const story=article.querySelector('.story');
+  if(intro.nextElementSibling!==article){
+   const previous=document.activeElement;
+   const prior=intro.nextElementSibling?.querySelector('.story');
+   if(prior)prior.parentNode.append(prior);
+   intro.after(article);
+   article.querySelector('h3').after(story);
+   if(prior&&prior===previous)story.focus({preventScroll:true});
+   else if(article.contains(previous))previous.focus({preventScroll:true});
+  }
+  if(!field)return;
+  intro.querySelectorAll('figure').forEach((figure,i)=>{
+   const canvas=figure.querySelector('canvas'),ctx=canvas.getContext('2d');
+   const [a,b,c,d,e,f]=maps[i],source=images[i],s=canvas.width/data.span;
+   const w=source.naturalWidth,h=source.naturalHeight;
+   if(ctx){
+    ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.setTransform(a*s/w,b*s/w,c*s/h,d*s/h,canvas.width/2+(e-field.u)*s,canvas.height/2+(f-field.ratio*field.v)*s);
+    ctx.drawImage(source,0,0);
+   }else canvas.hidden=true;
+   figure.querySelector('strong').textContent=field.names[i];
+   figure.querySelector('span').textContent=data.bands[i];
+  });
+  id('crop-note').textContent=data.note;
+  const link=id('visit-feature');
+  link.querySelector('span').textContent=data.action;
+  link.href='telescope.html?field='+active+'&focus='+field.feature;
+  intro.hidden=false;
+ }
  const fragment=document.getElementById(location.hash.slice(1));
  if(typeof panel.showModal==='function'&&!(fragment&&notes.contains(fragment))){
   panel.setAttribute('aria-labelledby','notesTitle');
@@ -350,12 +481,19 @@
   id('details').onclick=e=>{
    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
    e.preventDefault();// Bring the selected field's provenance to the top, preserving access to all records.
-   const article=id(({crab:'m1',carina:'ngc3324',m31:'andromeda'})[active]);
-   if(article)id('directions').after(article);
+   introduce();
    panel.append(notes);panel.showModal();panel.scrollTop=0;
   };
   id('back').onclick=e=>{if(panel.open){e.preventDefault();panel.close()}};
-  panel.onclose=()=>{id('details').focus({preventScroll:true})};
+  id('visit-feature').onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!panel.open)return;
+   e.preventDefault();
+   panel.close();
+   glass.focus({preventScroll:true});focusFeature();
+  };
+  panel.onclose=()=>{
+   if(!panel.open&&document.activeElement===document.body)id('details').focus({preventScroll:true});
+  };
   panel.append(notes);
  }
  if(!('decode' in Image.prototype)||!CSS.supports('clip-path','circle(20px at 10px 10px)')){

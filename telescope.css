@@ -245,3 +245,74 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:29rem){nav button small{display:none}}
 #notice.visually-hidden{width:1px;height:1px;padding:0;clip-path:inset(50%)}
 #observatory:not(.ready) #notice{max-width:calc(100% - 32px)}
+
+/* Keep the telescope name inside the small aperture without covering its centre. */
+@media(orientation:portrait) and (max-width:780px){
+ #glass.compact-label #ring:not(.at-edge) span{
+  display:flex;align-items:center;gap:5px;bottom:6%;padding:3px 9px;
+  font:600 .67rem/1.2 system-ui,sans-serif;letter-spacing:.085em;
+  background:#030914ed;color:#fff4dc;border:1px solid #ffd59796;box-shadow:0 1px 5px #0006
+ }
+ #glass.compact-label #ring span::before{content:"";width:5px;height:5px;flex:none;border-radius:50%;background:var(--gold)}
+ #observatory #target{border-color:#ffda9eb8;background:#23190ef5;color:#ffe2ae}
+ #observatory #target:is(:focus-visible,:hover){background:#48311d}
+}
+@media(max-width:430px) and (orientation:portrait){
+ #title{font-size:min(16.75vw,clamp(2.25rem,10.2vw,3.6rem))}
+}
+@media(max-width:340px) and (max-height:620px){
+ .desk #target{font-size:.76rem}
+}
+
+dialog #notes{padding-inline:clamp(16px,5vw,48px)}
+dialog #back{z-index:1;padding-block:12px;outline-offset:-3px;border-bottom:1px solid var(--line)}
+dialog #notes .label{margin:1.2em 0 .4em;letter-spacing:.16em}
+dialog #notes h2{margin:.2em 0 .54em;font-size:min(15vw,clamp(2rem,5vw,3rem))}
+.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.samples figure{margin:0}
+.samples canvas{display:block;width:100%;height:auto;border-radius:8px;background:#03060b}
+.samples figcaption{display:grid;gap:.1em;margin-top:.55em;line-height:1.3}
+.samples strong{font-weight:580;color:var(--ice)}
+.samples figure+figure strong{color:var(--gold)}
+.samples span,#notes #crop-note{font-size:.86rem;color:#ccd6e0}
+#notes #crop-note{line-height:1.36;margin:.9em 0}
+#notes #visit-feature{display:flex;align-items:center;justify-content:center;gap:.65em;padding:.42em .65em;text-decoration:none;background:#ffe1af;color:#16110b;font-weight:600;border-radius:32px}
+#notes #visit-feature:hover{background:#fff1d8}
+#visit-feature svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+#field-intro:not([hidden])+article{margin-top:1.3rem;padding-top:0}
+#field-intro:not([hidden])+article h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;margin:0}
+#field-intro:not([hidden])+article p:first-of-type{margin-top:.6em}
+#field-intro{container:samples / inline-size}
+@container samples (max-width:14rem){
+ .samples{grid-template-columns:100%;gap:1em}
+ #notes #visit-feature{border-radius:18px}
+}
+
+dialog #back{padding-left:6px;scroll-margin-top:1rem}
+dialog #notes a:not(#back){scroll-margin-top:6rem}
+
+/* Keep a decoded plate useful while the matching exposure is missing. */
+#reports{display:contents}
+#observatory.single #glass:before,.recover #lede{display:none}
+#observatory.single #field img{width:100%!important;height:100%!important}
+#observatory.single:before{background:linear-gradient(#030812ee,transparent 34%,#03081230 50%,#030812e8 78%,#030812)}
+#observatory.recover #reports{display:grid;grid-row:2;align-self:end;justify-self:center;justify-items:center;gap:8px;padding:8px 0 16px}
+#observatory.recover #notice{position:static;transform:none;max-width:100%;width:auto;padding:6px 12px;border:1px solid var(--line);font-size:.88rem}
+#retry{background:#ffdfab;color:#14100c;font-weight:600;min-height:46px;padding:8px 20px;border-radius:32px;box-shadow:0 3px 18px #03081277}
+#retry[aria-disabled=true]{opacity:.85}
+@media(max-height:540px) and (orientation:landscape){
+ #observatory.recover #reports{display:flex;flex-wrap:wrap;justify-content:center;padding-block:5px}
+}
+
+#field-intro:not([hidden])+article{margin-top:.45rem;border-top:0}
+#notes #field-intro:not([hidden])+article .story{
+ display:flex;justify-content:center;min-height:46px;text-align:center;text-wrap:balance;
+ color:var(--ice);font-size:.94rem;font-weight:550;text-decoration:none;
+ border-radius:24px;background:#aedfff0c;border:1px solid #b5e6ff38;
+ padding:.44em .6em;line-height:1.3;
+}
+#notes #field-intro:not([hidden])+article .story:is(:hover,:focus-visible){background:#aedfff1c;border-color:var(--ice)}
+#field-intro:not([hidden])+article p:first-of-type{margin-top:1.1em;padding-top:.85em;border-top:1px solid var(--line)}
+
+/* Leave room for the sticky return link on a direct image record. */
+#notes article:target{scroll-margin-top:4.5rem}

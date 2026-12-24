@@ -4,9 +4,77 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-field-aperture-edges.html"><meta property="og:type" content="article"><meta property="og:title" content="Aperture photometry · Why can a small circle around a star miss some of its light?"><meta property="og:description" content="The telescope spreads starlight beyond the bright core, so astronomers correct small-circle measurements for the fraction that falls outside."><meta property="og:url" content="https://www.voidastra.com/read-field-aperture-edges.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why can a small circle around a star miss some of its light?","description":"The telescope spreads starlight beyond the bright core, so astronomers correct small-circle measurements for the fraction that falls outside.","url":"https://www.voidastra.com/read-field-aperture-edges.html","mainEntityOfPage":"https://www.voidastra.com/read-field-aperture-edges.html","inLanguage":"en-GB","articleSection":"Reading the data","citation":["https://hst-docs.stsci.edu/acsdhb/chapter-5-acs-data-analysis/5-1-photometry"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Aperture photometry","item":"https://www.voidastra.com/read-field-aperture-edges.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Aperture photometry</small><h1>Why can a small circle around a star miss some of its light?</h1><p>The telescope spreads starlight beyond the bright core, so astronomers correct small-circle measurements for the fraction that falls outside.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#brightness">Match two stars ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">Hubble ACS encircled energy calibration</small>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why can a small circle around a star miss some of its light?","description":"The telescope spreads starlight beyond the bright core, so astronomers correct small-circle measurements for the fraction that falls outside.","url":"https://www.voidastra.com/read-field-aperture-edges.html","mainEntityOfPage":"https://www.voidastra.com/read-field-aperture-edges.html","inLanguage":"en-GB","articleSection":"Reading the data","citation":["https://hst-docs.stsci.edu/acsdhb/chapter-5-acs-data-analysis/5-1-photometry"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Aperture photometry","item":"https://www.voidastra.com/read-field-aperture-edges.html"}]}</script><style>#aperture{margin:30px auto 0;padding:22px max(18px,4%);width:min(100%,860px);background:radial-gradient(ellipse at 16% 38%,#29193188,transparent 67%),linear-gradient(125deg,#111524,#080e1c);border-block:1px solid #ababc036;scroll-margin-top:8px;font-size:1rem;container-type:inline-size}
+#aperture h2{font-size:clamp(1.65rem,5vw,2.65rem);letter-spacing:-.038em;line-height:1.04;margin:8px 0 10px}
+#aperture fieldset{border:0;margin:0;padding:0;min-inline-size:0}
+#aperture legend{padding:0;color:#e4dfe9;line-height:1.35;max-width:100%}
+.ap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;align-items:center;position:relative;margin:6px 0 12px}
+.ap-grid input{position:absolute;clip-path:inset(50%);padding:0;width:1px;height:1px;left:50%;top:50%;margin:0}
+.ap-grid label{cursor:pointer;text-align:center;color:#fbe3c3;background:#ffffff06;border:1px solid #dedaf657;border-radius:28px;padding:6px;min-height:44px;display:grid;position:relative;place-items:center;font-weight:600}
+.ap-grid input:checked+label{background:#ffda9d;color:#191321;border-color:transparent;text-decoration:underline;text-underline-offset:.18em;box-shadow:inset 0 -3px #e39d45}
+.ap-grid input:focus+label,#aperture summary:focus-visible{outline:3px solid #91e2ff;outline-offset:1px}
+.ap-star{width:100%;height:clamp(135px,48vw,230px);grid-column:1/-1;grid-row:1;display:block}
+.ap-board{grid-column:1/-1;font-variant-numeric:tabular-nums}
+.ap-r1,.ap-r2,.ap-r3{display:none}
+#ap1:checked~.ap-star .ap-r1,#ap2:checked~.ap-star .ap-r2,#ap3:checked~.ap-star .ap-r3{display:inline}
+#ap1:checked~.ap-board .ap-r1,#ap2:checked~.ap-board .ap-r2,#ap3:checked~.ap-board .ap-r3{display:block}
+.ap-meter{height:8px;background:#96caff;border-radius:6px;overflow:hidden;margin:4px 0 6px}
+.ap-meter i{display:block;height:100%;background:#ffcf87;border-right:2px solid #10131d}
+.ap-raw,.ap-totals{display:flex;justify-content:space-between;gap:0 10px;flex-wrap:wrap;align-items:baseline}
+.ap-raw b{font-size:1.33rem}
+.ap-totals{color:#96caff;margin-bottom:10px;flex-direction:row-reverse}
+.ap-totals span:last-child{color:#ffcf87}
+.ap-result strong{color:#ffdfa8}
+#aperture details{border-top:1px solid #ffffff2b}
+#aperture summary{padding:12px 0 8px;min-height:44px;color:var(--gold);cursor:pointer}
+#aperture details p{color:#dce1ef;line-height:1.6;margin:10px 0}
+@container(min-width:37rem){
+.ap-grid{grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,.33fr));gap:12px 10px;margin-block:14px}
+.ap-star{grid-column:1;grid-row:1/3;height:auto}
+.ap-board{grid-column:2/-1;grid-row:2}
+.ap-grid input{left:70%}
+}
+@media(forced-colors:active){.ap-grid input:checked+label{border:3px solid Highlight;text-decoration:underline}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
+<div class="intro"><small>Aperture photometry</small><h1>Why can a small circle around a star miss some of its light?</h1><p>The telescope spreads starlight beyond the bright core, so astronomers correct small-circle measurements for the fraction that falls outside.</p><div class="actions"><a class="pill" href="#aperture">Measure the star ↓</a><a href="lab.html#brightness">Match two stars ↗</a></div></div></div>
+<section id="aperture" tabindex="-1" aria-labelledby="ap-title">
+<small>Interactive model · Photometry</small>
+<h2 id="ap-title">How much light slips away?</h2>
+<fieldset><legend>Change the circle’s radius. At 1× it catches half the starlight.</legend>
+<div class="ap-grid"><input id="ap1" name="ap-radius" type="radio" aria-describedby="ap-sum1" checked><label for="ap1">1×<span class="sr"> the half-light radius</span></label><input id="ap2" name="ap-radius" type="radio" aria-describedby="ap-sum2"><label for="ap2">2×<span class="sr"> the half-light radius</span></label><input id="ap3" name="ap-radius" type="radio" aria-describedby="ap-sum3"><label for="ap3">3×<span class="sr"> the half-light radius</span></label><svg aria-hidden="true" viewBox="-160 -105 320 210" class="ap-star" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="ap-core">
+<stop stop-color="#fffff7"/><stop offset=".10" stop-color="#fff8d4"/><stop offset=".23" stop-color="#ffc474"/><stop offset=".38" stop-color="#f58350" stop-opacity=".86"/><stop offset=".63" stop-color="#bf4779" stop-opacity=".56"/><stop offset=".87" stop-color="#64298b" stop-opacity=".26"/><stop offset="1" stop-color="#682c9d" stop-opacity="0"/>
+</radialGradient>
+<pattern id="ap-mesh" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14V0H14" stroke="#f2e5ff" opacity=".20" fill="none"/></pattern>
+</defs>
+<circle r="100" fill="url(#ap-core)"/><path d="M-154 -98H154V98H-154Z" fill="url(#ap-mesh)"/>
+<g stroke="#fff3cd" stroke-dasharray="1 5" stroke-linecap="round" fill="none" opacity=".69"><circle r="28"/><circle r="56"/><circle r="84"/></g>
+<g stroke="#fff3dc" fill="none" stroke-width="1.4"><path opacity=".7" d="M-119 0h27M92 0h27M0 -105v13M0 105v-13"/>
+<g class="ap-r1"><circle r="28"/><circle cx="28" r="3" fill="#fff"/></g>
+<g class="ap-r2"><circle r="56"/><circle cx="56" r="3" fill="#fff"/></g>
+<g class="ap-r3"><circle r="84"/><circle cx="84" r="3" fill="#fff"/></g></g></svg><div class="ap-board"><div class="ap-result ap-r1">
+<div class="ap-raw">Raw counts <b>576</b></div>
+<div class="ap-meter" aria-hidden="true"><i style="width:88.88889%"></i></div>
+<div class="ap-totals"><span>Sky <b>−64</b></span><span>Starlight <b>512</b></span></div>
+<div id="ap-sum1"><span class="sr">576 raw counts minus 64 sky counts. </span>512 of 1,024 star counts inside. <strong>512 missed.</strong></div>
+</div><div class="ap-result ap-r2">
+<div class="ap-raw">Raw counts <b>1,216</b></div>
+<div class="ap-meter" aria-hidden="true"><i style="width:78.94737%"></i></div>
+<div class="ap-totals"><span>Sky <b>−256</b></span><span>Starlight <b>960</b></span></div>
+<div id="ap-sum2"><span class="sr">1216 raw counts minus 256 sky counts. </span>960 of 1,024 star counts inside. <strong>64 missed.</strong></div>
+</div><div class="ap-result ap-r3">
+<div class="ap-raw">Raw counts <b>1,598</b></div>
+<div class="ap-meter" aria-hidden="true"><i style="width:63.95494%"></i></div>
+<div class="ap-totals"><span>Sky <b>−576</b></span><span>Starlight <b>1,022</b></span></div>
+<div id="ap-sum3"><span class="sr">1598 raw counts minus 576 sky counts. </span>1,022 of 1,024 star counts inside. <strong>2 missed.</strong></div>
+</div></div></div>
+</fieldset>
+<details><summary>Why subtract the sky?</summary>
+<p>Even an empty patch of sky contributes light. Double the radius and you get four times the sky counts. Going from 2× to 3× adds just 62 star counts but another 320 sky counts.</p>
+<p>Subtracting the sky leaves only the starlight inside the circle. At 1×, divide those 512 counts by the fraction captured (½) to recover the star’s total of 1,024.</p>
+<p>This illustration uses a smooth circular Gaussian, a model of how a point of light spreads out. At radius <i>r</i> in half-light units, the missed fraction is 1 ÷ 2<sup>(r²)</sup>. The uniform sky contributes 64 × <i>r</i>² counts. Colours emphasise the faint edges. The model assumes a perfectly known sky and ignores noise. For real Hubble measurements, use the calibration below.</p>
+</details></section><div class="copy" id="explained"><small class="mission">Hubble ACS encircled energy calibration</small>
 <p>A small radius helps avoid counting nearby sources and too much background. It also excludes some of the star’s own pattern of light. An aperture correction uses isolated stars or a calibrated optical model to estimate how much of the total belongs inside the chosen radius. The needed factor can vary by filter and detector.</p><h2>What the evidence shows</h2><p>Hubble’s Advanced Camera for Surveys publishes encircled-energy values from calibration measurements. Its handbook describes comparing the small aperture with a reference circle half an arcsecond in radius, then using the calibrated correction to reach the reference scale for total flux. This gives crowded and isolated measurements a common footing.</p>
 <aside><small>A closer look</small><p>If the star is blended with a close neighbour, a standard aperture correction cannot undo the contamination. That usually requires a separate fit or a clearer exposure.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://hst-docs.stsci.edu/acsdhb/chapter-5-acs-data-analysis/5-1-photometry">STScI Hubble ACS aperture photometry handbook <b aria-hidden="true">↗</b></a></section>

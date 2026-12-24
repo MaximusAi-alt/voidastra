@@ -4,12 +4,138 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html"><meta property="og:type" content="article"><meta property="og:title" content="Luhman 16 B · Can a cloud leave a moving mark in starlight?"><meta property="og:description" content="Dark and bright patches on a nearby brown dwarf have a measurable effect on the shapes of its infrared spectral lines."><meta property="og:url" content="https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Can a cloud leave a moving mark in starlight?","description":"Dark and bright patches on a nearby brown dwarf have a measurable effect on the shapes of its infrared spectral lines.","url":"https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html","mainEntityOfPage":"https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html","inLanguage":"en-GB","articleSection":"Nearby stars","citation":["https://crossfield.ku.edu/luhman16.shtml"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Luhman 16 B","item":"https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Luhman 16 B</small><h1>Can a cloud leave a moving mark in starlight?</h1><p>Dark and bright patches on a nearby brown dwarf have a measurable effect on the shapes of its infrared spectral lines.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#doppler">Measure a Doppler shift ↗</a></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Can a cloud leave a moving mark in starlight?","description":"Dark and bright patches on a nearby brown dwarf have a measurable effect on the shapes of its infrared spectral lines.","url":"https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html","mainEntityOfPage":"https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html","inLanguage":"en-GB","articleSection":"Nearby stars","citation":["https://arxiv.org/abs/1401.8145","https://crossfield.ku.edu/luhman16.shtml"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Luhman 16 B","item":"https://www.voidastra.com/read-beyond-luhman-doppler-clouds.html"}]}</script><style>
+#cloudspin{margin:2rem 0;scroll-margin-top:10px;font:1rem/1.4 system-ui,sans-serif;color:#e0e9f6}
+#cloudspin>small{font:600 .74rem/1.3 system-ui,sans-serif;letter-spacing:.105em;color:#ffcf90;text-transform:uppercase}
+#cloudspin h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:.25rem 0 .7rem;line-height:1.12}
+#cloudspin .cs-dial{max-width:480px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:7px;margin:auto;padding:0 .55rem .6rem;background:radial-gradient(ellipse at 50% 10%,#241932 0%,#080e1e 65%);border:1px solid #39435d;border-radius:18px;color:#fff}
+#cloudspin .cs-plot{grid-row:1;grid-column:1/-1;display:block;width:100%;max-width:382px;margin:0 auto}
+#cloudspin input,#cloudspin label{grid-row:2;grid-column:var(--slot);min-width:0;cursor:pointer;margin:0;min-height:44px}
+#cloudspin input{width:100%;height:100%;opacity:0;z-index:1}
+#cloudspin label{display:flex;align-items:center;justify-content:center;background:#121c2f;color:#deecff;font:600 1rem/1.2 system-ui,sans-serif;border:1px solid #485d78;border-radius:12px}
+#cloudspin input:checked+label{background:#ffce8b;color:#210f05;border-color:#ffcf8b}
+#cloudspin input:focus+label,#cloudspin :focus-visible{outline:2px solid #93d9ff;outline-offset:2px}
+#cloudspin .cs-step,#cloudspin .cs-note{display:none}
+#cloudspin .cs-note{grid-column:1/-1;grid-row:3;font:1rem/1.33 system-ui,sans-serif;margin:.25rem .1rem;text-align:center;text-wrap:balance;min-height:4em}
+#cloudspin .cs-note b{display:block;color:#ffdfad}
+#cloudspin p{margin:.8rem 0}
+#cloudspin .cs-key{color:#c6d4e6}
+#cloudspin summary{color:var(--gold);padding:.7rem 0;min-height:44px;border-block:1px solid var(--line);cursor:pointer}
+#cloudspin a{text-decoration:underline;text-underline-offset:3px;color:#ffdb9e}
+@media(forced-colors:active){#cloudspin input:checked+label{border:4px double ButtonText}}
+#cs1:checked~svg .cs-at1,#cs1:checked~#cs-note1{display:block}
+#cs2:checked~svg .cs-at2,#cs2:checked~#cs-note2{display:block}
+#cs3:checked~svg .cs-at3,#cs3:checked~#cs-note3{display:block}
+#cs4:checked~svg .cs-at4,#cs4:checked~#cs-note4{display:block}
+#cs5:checked~svg .cs-at5,#cs5:checked~#cs-note5{display:block}
+
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
+<div class="intro"><small>Luhman 16 B</small><h1>Can a cloud leave a moving mark in starlight?</h1><p>Dark and bright patches on a nearby brown dwarf have a measurable effect on the shapes of its infrared spectral lines.</p><div class="actions"><a class="pill" href="#cloudspin">Follow the patch ↓</a><a href="lab.html#doppler">Measure a Doppler shift ↗</a></div></div></div>
 <div class="copy" id="explained"><small class="mission">VLT CRIRES Doppler imaging</small>
-<p>On a rotating sphere, the approaching side shifts a line towards shorter wavelengths and the receding side shifts it towards longer ones. A relatively dark patch contributes less light at the speed of its particular location. Follow the change as it crosses the surface and you can infer where the patch sits.</p><h2>What the evidence shows</h2><p>Crossfield and colleagues used high-resolution VLT spectra across roughly one rotation of Luhman 16 B. They reconstructed a map of uneven brightness, including a broad darker region that helps explain the dwarf’s changing light.</p>
+<p>On a rotating sphere, the approaching side shifts a line towards shorter wavelengths and the receding side shifts it towards longer ones. A relatively dark patch contributes less light at the speed of its particular location. Follow the change as it crosses the surface and you can infer where the patch sits.</p><section id="cloudspin" aria-labelledby="cs-title">
+<small>Rotation · Schematic model</small>
+<h2 id="cs-title">Follow the dark patch</h2>
+<div class="cs-dial" role="radiogroup" aria-label="Five moments as the patch crosses the visible face">
+<input id="cs1" name="cloud-time" type="radio" style="--slot:1" aria-label="Moment 1 of 5" aria-describedby="cs-note1" autocomplete="off" checked><label for="cs1" style="--slot:1">1</label>
+<input id="cs2" name="cloud-time" type="radio" style="--slot:2" aria-label="Moment 2 of 5" aria-describedby="cs-note2" autocomplete="off" ><label for="cs2" style="--slot:2">2</label>
+<input id="cs3" name="cloud-time" type="radio" style="--slot:3" aria-label="Moment 3 of 5" aria-describedby="cs-note3" autocomplete="off" ><label for="cs3" style="--slot:3">3</label>
+<input id="cs4" name="cloud-time" type="radio" style="--slot:4" aria-label="Moment 4 of 5" aria-describedby="cs-note4" autocomplete="off" ><label for="cs4" style="--slot:4">4</label>
+<input id="cs5" name="cloud-time" type="radio" style="--slot:5" aria-label="Moment 5 of 5" aria-describedby="cs-note5" autocomplete="off" ><label for="cs5" style="--slot:5">5</label>
+
+<svg class="cs-plot" viewBox="0 0 300 290" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="cs-glow"><stop stop-color="#fe9858" stop-opacity=".55"/><stop offset=".69" stop-color="#ff6516" stop-opacity=".22"/><stop offset="1" stop-color="#ed4c00" stop-opacity="0"/></radialGradient>
+<radialGradient id="cs-amber" cx=".44" cy=".42" r=".6"><stop stop-color="#ffe2a4"/><stop offset=".53" stop-color="#ffb45c"/><stop offset=".76" stop-color="#df6440"/><stop offset=".91" stop-color="#76253e"/><stop offset="1" stop-color="#34132c"/></radialGradient>
+<radialGradient id="cs-shade"><stop stop-color="#271429"/><stop offset=".72" stop-color="#481e2a"/><stop offset="1" stop-color="#832d25"/></radialGradient>
+<linearGradient id="cs-spectrum" gradientUnits="userSpaceOnUse" x1="63" x2="237"><stop stop-color="#66bcff"/><stop offset=".5" stop-color="#fff3d4"/><stop offset="1" stop-color="#ff9364"/></linearGradient>
+<linearGradient id="cs-fade" x2="0" y2="1"><stop stop-color="#ffe09b" stop-opacity=".28"/><stop offset="1" stop-color="#ffa955" stop-opacity=".04"/></linearGradient>
+</defs>
+<circle cx="150" cy="97" r="132" fill="url(#cs-glow)"/>
+<circle cx="150" cy="97" r="87" fill="url(#cs-amber)" stroke="#ffb57c" stroke-width="1.1"/>
+<g stroke="#5d1823" stroke-opacity=".36" fill="none" stroke-width=".8">
+<ellipse cx="150" cy="97" rx="43.5" ry="87"/><ellipse cx="150" cy="97" rx="75.34" ry="87"/>
+<path d="M150 10V184 M63 97H237 M74.66 53.5H225.34 M74.66 140.5H225.34 M106.5 21.66H193.5 M106.5 172.34H193.5"/>
+</g>
+<g stroke="#ffa666" fill="none"><path d="M91 27Q150 -19 209 27m-10 -1 10 1 -3 -10" stroke-width="1.4"/></g>
+<path d="M63 254H237" stroke="url(#cs-spectrum)" stroke-width="2"/>
+<path d="M150 193V259" stroke="#d6e7ff" opacity=".4" stroke-dasharray="2 3"/>
+<path d="M63 254 A87 54 0 0 1 237 254" fill="none" stroke="#d5dff7" stroke-width="1.5" stroke-dasharray="3 3"/>
+<g class="cs-step cs-at1">
+<path d="M63 254 A87 54 0 0 1 65.96 240.02 L66.01 240.90 L66.14 241.57 L66.35 242.06 L66.64 242.36 L67.02 242.50 L67.47 242.50 L68.00 242.37 L68.60 242.13 L69.26 241.79 L69.99 241.36 L70.77 240.86 L71.59 240.28 L72.46 239.64 L73.37 238.94 L74.31 238.18 L75.27 237.36 L76.24 236.50 L77.22 235.59 L78.20 234.64 L79.18 233.65 L80.14 232.62 L81.07 231.56 L81.98 230.46 L82.85 229.35 L83.68 228.21 L84.46 227.05 L85.18 225.89 L85.85 224.71 L86.45 223.54 L86.97 222.37 L87.43 221.21 L87.80 220.07 L88.10 218.95 L88.31 217.86 L88.44 216.82 L88.48 215.82 A87 54 0 0 1 237 254Z" fill="url(#cs-fade)"/>
+<path d="M63 254 A87 54 0 0 1 65.96 240.02 L66.01 240.90 L66.14 241.57 L66.35 242.06 L66.64 242.36 L67.02 242.50 L67.47 242.50 L68.00 242.37 L68.60 242.13 L69.26 241.79 L69.99 241.36 L70.77 240.86 L71.59 240.28 L72.46 239.64 L73.37 238.94 L74.31 238.18 L75.27 237.36 L76.24 236.50 L77.22 235.59 L78.20 234.64 L79.18 233.65 L80.14 232.62 L81.07 231.56 L81.98 230.46 L82.85 229.35 L83.68 228.21 L84.46 227.05 L85.18 225.89 L85.85 224.71 L86.45 223.54 L86.97 222.37 L87.43 221.21 L87.80 220.07 L88.10 218.95 L88.31 217.86 L88.44 216.82 L88.48 215.82 A87 54 0 0 1 237 254" fill="none" class="light" stroke="#ffd077" stroke-width="2.2"/>
+<ellipse class="spot" cx="77.223" cy="97" rx="11.259" ry="22.517" fill="url(#cs-shade)" stroke="#ffebbf" stroke-width="1.25"/>
+<path d="M77.223 119.517V235.592" stroke="#fff5e5" stroke-dasharray="3 3"/>
+<circle class="trace" cx="77.223" cy="235.592" r="3" stroke="#413658" fill="#fff"/>
+</g><g class="cs-step cs-at2">
+<path d="M63 254 A87 54 0 0 1 88.48 215.82 L88.56 216.74 L88.78 217.57 L89.15 218.30 L89.66 218.92 L90.31 219.44 L91.09 219.85 L92.01 220.16 L93.04 220.37 L94.19 220.48 L95.45 220.50 L96.80 220.43 L98.23 220.28 L99.74 220.06 L101.31 219.75 L102.94 219.38 L104.60 218.95 L106.28 218.45 L107.98 217.90 L109.68 217.29 L111.37 216.63 L113.03 215.92 L114.65 215.16 L116.22 214.37 L117.73 213.53 L119.17 212.66 L120.52 211.76 L121.77 210.83 L122.92 209.87 L123.96 208.89 L124.87 207.89 L125.66 206.88 L126.31 205.87 L126.82 204.85 L127.19 203.83 L127.41 202.83 L127.48 201.84 A87 54 0 0 1 237 254Z" fill="url(#cs-fade)"/>
+<path d="M63 254 A87 54 0 0 1 88.48 215.82 L88.56 216.74 L88.78 217.57 L89.15 218.30 L89.66 218.92 L90.31 219.44 L91.09 219.85 L92.01 220.16 L93.04 220.37 L94.19 220.48 L95.45 220.50 L96.80 220.43 L98.23 220.28 L99.74 220.06 L101.31 219.75 L102.94 219.38 L104.60 218.95 L106.28 218.45 L107.98 217.90 L109.68 217.29 L111.37 216.63 L113.03 215.92 L114.65 215.16 L116.22 214.37 L117.73 213.53 L119.17 212.66 L120.52 211.76 L121.77 210.83 L122.92 209.87 L123.96 208.89 L124.87 207.89 L125.66 206.88 L126.31 205.87 L126.82 204.85 L127.19 203.83 L127.41 202.83 L127.48 201.84 A87 54 0 0 1 237 254" fill="none" class="light" stroke="#ffd077" stroke-width="2.2"/>
+<ellipse class="spot" cx="107.982" cy="97" rx="19.501" ry="22.517" fill="url(#cs-shade)" stroke="#ffebbf" stroke-width="1.25"/>
+<path d="M107.982 119.517V217.896" stroke="#fff5e5" stroke-dasharray="3 3"/>
+<circle class="trace" cx="107.982" cy="217.896" r="3" stroke="#413658" fill="#fff"/>
+</g><g class="cs-step cs-at3">
+<path d="M63 254 A87 54 0 0 1 127.48 201.84 L127.57 202.80 L127.82 203.73 L128.25 204.61 L128.84 205.45 L129.59 206.23 L130.50 206.96 L131.55 207.64 L132.75 208.26 L134.08 208.82 L135.53 209.32 L137.08 209.76 L138.74 210.14 L140.48 210.46 L142.30 210.72 L144.17 210.92 L146.09 211.07 L148.04 211.15 L150.00 211.18 L151.96 211.15 L153.91 211.07 L155.83 210.92 L157.70 210.72 L159.52 210.46 L161.26 210.14 L162.92 209.76 L164.47 209.32 L165.92 208.82 L167.25 208.26 L168.45 207.64 L169.50 206.96 L170.41 206.23 L171.16 205.45 L171.75 204.61 L172.18 203.73 L172.43 202.80 L172.52 201.84 A87 54 0 0 1 237 254Z" fill="url(#cs-fade)"/>
+<path d="M63 254 A87 54 0 0 1 127.48 201.84 L127.57 202.80 L127.82 203.73 L128.25 204.61 L128.84 205.45 L129.59 206.23 L130.50 206.96 L131.55 207.64 L132.75 208.26 L134.08 208.82 L135.53 209.32 L137.08 209.76 L138.74 210.14 L140.48 210.46 L142.30 210.72 L144.17 210.92 L146.09 211.07 L148.04 211.15 L150.00 211.18 L151.96 211.15 L153.91 211.07 L155.83 210.92 L157.70 210.72 L159.52 210.46 L161.26 210.14 L162.92 209.76 L164.47 209.32 L165.92 208.82 L167.25 208.26 L168.45 207.64 L169.50 206.96 L170.41 206.23 L171.16 205.45 L171.75 204.61 L172.18 203.73 L172.43 202.80 L172.52 201.84 A87 54 0 0 1 237 254" fill="none" class="light" stroke="#ffd077" stroke-width="2.2"/>
+<ellipse class="spot" cx="150.000" cy="97" rx="22.517" ry="22.517" fill="url(#cs-shade)" stroke="#ffebbf" stroke-width="1.25"/>
+<path d="M150.000 119.517V211.181" stroke="#fff5e5" stroke-dasharray="3 3"/>
+<circle class="trace" cx="150.000" cy="211.181" r="3" stroke="#413658" fill="#fff"/>
+</g><g class="cs-step cs-at4">
+<path d="M63 254 A87 54 0 0 1 172.52 201.84 L172.59 202.83 L172.81 203.83 L173.18 204.85 L173.69 205.87 L174.34 206.88 L175.13 207.89 L176.04 208.89 L177.08 209.87 L178.23 210.83 L179.48 211.76 L180.83 212.66 L182.27 213.53 L183.78 214.37 L185.35 215.16 L186.97 215.92 L188.63 216.63 L190.32 217.29 L192.02 217.90 L193.72 218.45 L195.40 218.95 L197.06 219.38 L198.69 219.75 L200.26 220.06 L201.77 220.28 L203.20 220.43 L204.55 220.50 L205.81 220.48 L206.96 220.37 L207.99 220.16 L208.91 219.85 L209.69 219.44 L210.34 218.92 L210.85 218.30 L211.22 217.57 L211.44 216.74 L211.52 215.82 A87 54 0 0 1 237 254Z" fill="url(#cs-fade)"/>
+<path d="M63 254 A87 54 0 0 1 172.52 201.84 L172.59 202.83 L172.81 203.83 L173.18 204.85 L173.69 205.87 L174.34 206.88 L175.13 207.89 L176.04 208.89 L177.08 209.87 L178.23 210.83 L179.48 211.76 L180.83 212.66 L182.27 213.53 L183.78 214.37 L185.35 215.16 L186.97 215.92 L188.63 216.63 L190.32 217.29 L192.02 217.90 L193.72 218.45 L195.40 218.95 L197.06 219.38 L198.69 219.75 L200.26 220.06 L201.77 220.28 L203.20 220.43 L204.55 220.50 L205.81 220.48 L206.96 220.37 L207.99 220.16 L208.91 219.85 L209.69 219.44 L210.34 218.92 L210.85 218.30 L211.22 217.57 L211.44 216.74 L211.52 215.82 A87 54 0 0 1 237 254" fill="none" class="light" stroke="#ffd077" stroke-width="2.2"/>
+<ellipse class="spot" cx="192.018" cy="97" rx="19.501" ry="22.517" fill="url(#cs-shade)" stroke="#ffebbf" stroke-width="1.25"/>
+<path d="M192.018 119.517V217.896" stroke="#fff5e5" stroke-dasharray="3 3"/>
+<circle class="trace" cx="192.018" cy="217.896" r="3" stroke="#413658" fill="#fff"/>
+</g><g class="cs-step cs-at5">
+<path d="M63 254 A87 54 0 0 1 211.52 215.82 L211.56 216.82 L211.69 217.86 L211.90 218.95 L212.20 220.07 L212.57 221.21 L213.03 222.37 L213.55 223.54 L214.15 224.71 L214.82 225.89 L215.54 227.05 L216.32 228.21 L217.15 229.35 L218.02 230.46 L218.93 231.56 L219.86 232.62 L220.82 233.65 L221.80 234.64 L222.78 235.59 L223.76 236.50 L224.73 237.36 L225.69 238.18 L226.63 238.94 L227.54 239.64 L228.41 240.28 L229.23 240.86 L230.01 241.36 L230.74 241.79 L231.40 242.13 L232.00 242.37 L232.53 242.50 L232.98 242.50 L233.36 242.36 L233.65 242.06 L233.86 241.57 L233.99 240.90 L234.04 240.02 A87 54 0 0 1 237 254Z" fill="url(#cs-fade)"/>
+<path d="M63 254 A87 54 0 0 1 211.52 215.82 L211.56 216.82 L211.69 217.86 L211.90 218.95 L212.20 220.07 L212.57 221.21 L213.03 222.37 L213.55 223.54 L214.15 224.71 L214.82 225.89 L215.54 227.05 L216.32 228.21 L217.15 229.35 L218.02 230.46 L218.93 231.56 L219.86 232.62 L220.82 233.65 L221.80 234.64 L222.78 235.59 L223.76 236.50 L224.73 237.36 L225.69 238.18 L226.63 238.94 L227.54 239.64 L228.41 240.28 L229.23 240.86 L230.01 241.36 L230.74 241.79 L231.40 242.13 L232.00 242.37 L232.53 242.50 L232.98 242.50 L233.36 242.36 L233.65 242.06 L233.86 241.57 L233.99 240.90 L234.04 240.02 A87 54 0 0 1 237 254" fill="none" class="light" stroke="#ffd077" stroke-width="2.2"/>
+<ellipse class="spot" cx="222.777" cy="97" rx="11.259" ry="22.517" fill="url(#cs-shade)" stroke="#ffebbf" stroke-width="1.25"/>
+<path d="M222.777 119.517V235.592" stroke="#fff5e5" stroke-dasharray="3 3"/>
+<circle class="trace" cx="222.777" cy="235.592" r="3" stroke="#413658" fill="#fff"/>
+</g>
+<g font-size="15" font-family="system-ui,sans-serif"><text x="16" y="277" fill="#a1dbff">Towards us</text><text x="150" y="277" fill="#f0e8da" text-anchor="middle">Zero</text><text x="284" y="277" fill="#ffad89" text-anchor="end">Away</text></g>
+</svg>
+<p class="cs-note" id="cs-note1"><b>Approaching</b> The patch dims light on the shorter-wavelength side.</p>
+<p class="cs-note" id="cs-note2"><b>Turning towards centre</b> The dip moves closer to zero as the patch turns.</p>
+<p class="cs-note" id="cs-note3"><b>Crossing the middle</b> The patch moves across our view. Its centre has zero radial speed.</p>
+<p class="cs-note" id="cs-note4"><b>Turning away</b> The dip has crossed to the longer-wavelength side.</p>
+<p class="cs-note" id="cs-note5"><b>Receding</b> Near the edge, the patch looks narrower and dims a smaller area.</p>
+
+</div>
+<p class="cs-key">The gold curve groups the light by speed towards or away from us. The dashed arc shows the same disc without a patch.</p>
+<details><summary>How does this change a spectral line?</summary>
+<p>The <a href="read-quest-radial-velocity.html?trail=motion#linezoom">orbit example</a> shifts a whole line. Here the brown dwarf spins. Light from its two sides reaches us at different wavelengths. A dark region contributes less light at some of those wavelengths, changing the shape of the combined line.</p>
+<p>This is an invented example seen equator-on. One round patch is dimmer than its surroundings. The graph counts light from vertical strips of an otherwise uniform disc. Its dip tracks the light deficit, not an absorption line or a measured spectrum.</p>
+<p>The colours and grid are guides. The patch illustrates the method and gives no location for a cloud on Luhman 16 B.</p>
+</details>
+</section>
+<h2>What the evidence shows</h2><p>Crossfield and colleagues used high-resolution VLT spectra across roughly one rotation of Luhman 16 B. They reconstructed a map of uneven brightness, including a broad darker region that helps explain the dwarf’s changing light.</p>
 <aside><small>A closer look</small><p>The reconstructed patches are brightness contrasts. Their heights, temperatures and cloud composition require observations of how the atmosphere behaves at other wavelengths or over more rotations.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://crossfield.ku.edu/luhman16.shtml">Crossfield and colleagues’ cloud map and original study <b aria-hidden="true">↗</b></a></section>
+<section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/1401.8145">Crossfield et al. · Doppler imaging method <b aria-hidden="true">↗</b></a><a href="https://crossfield.ku.edu/luhman16.shtml">Crossfield and colleagues’ cloud map and original study <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c71">← Nearby stars</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Luhman 16 B</span></nav><section data-path="motion"><small>Hidden motion · 3 / 3</small><a class="row" href="lab.html#doppler"><small>Try it in Space Lab</small><span>Read the Doppler shift</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-beyond-wise0855-water-clouds.html"><small>WISE 0855</small><span>What gives away patchy water clouds on a frigid brown dwarf?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-beyond-yygem-radius.html"><small>YY Geminorum</small><span>Why can two accurately weighed red dwarfs still surprise a model?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Luhman 16 B</span></nav><section data-path="motion"><small>Hidden motion · 3 / 3</small><a class="row" href="lab.html#doppler"><small>Try it in Space Lab</small><span>Read the Doppler shift</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-beyond-wise0855-water-clouds.html"><small>WISE 0855</small><span>What gives away patchy water clouds on a frigid brown dwarf?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-beyond-yygem-radius.html"><small>YY Geminorum</small><span>Why can two accurately weighed red dwarfs still surprise a model?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const panel=document.getElementById('cloudspin');
+ const explainer=panel.querySelector('details'),orbit=explainer.querySelector('a');
+ orbit.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.altKey||e.ctrlKey||e.shiftKey)return;
+  const choice=panel.querySelector('input:checked').id;
+  try{history.replaceState({...history.state,spinVisit:[choice,!e.detail]},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const visit=history.state?.spinVisit;
+  if(!Array.isArray(visit))return;
+  try{const s={...history.state};delete s.spinVisit;history.replaceState(s,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   const input=document.getElementById(visit[0]);
+   if(!input||!panel.contains(input))return;
+   input.checked=true;
+   explainer.open=true;
+   if(visit[1]&&document.activeElement===document.body)orbit.focus({preventScroll:true});
+   orbit.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+</body></html>

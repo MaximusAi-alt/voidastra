@@ -14,14 +14,32 @@
  const lat=v=>!v?'Equator':Math.abs(v)+'° '+(v>0?'N':'S');
  function day(){
   const a=val('latD'),d=val('seasonD'),t=Math.PI/180;
-  const h=24*Math.acos(Math.min(1,Math.max(-1,-Math.tan(a*t)*Math.tan(d*t))))/Math.PI;
+  // In integer tenths of a degree, recognise a tangency before taking acos.
+  const dec=Math.round(d*10),high=900-Math.abs(a*10-dec),low=Math.abs(a*10+dec)-900;
+  const h=high<=0?0:low>=0?24:24*Math.acos(Math.min(1,Math.max(-1,-Math.tan(a*t)*Math.tan(d*t))))/Math.PI;
   const mins=Math.round(h*60),arc=el('arcD');
   arc.setAttribute('stroke-dasharray',h+' 24');arc.setAttribute('transform','rotate('+(-90-7.5*h)+' 200 158)');
+  arc.setAttribute('opacity',h===0?'0':'1');
+  el('noonD').setAttribute('opacity',high>0?'1':'0');
+  el('midD').setAttribute('opacity',low>0?'1':'0');
   write('latOut',lat(a));write('seasonOut',lat(d));
   write('hoursD',Math.floor(mins/60)+' h '+pad(mins%60)+' min');
-  write('spanD',h===24?'Midnight Sun · No sunset':h===0?'Polar night · No sunrise':'Sunrise '+clock(Math.round(720-h*30))+' · Sunset '+clock(Math.round(720+h*30)));
+  const state=high===0||low===0?'Horizon contact':high<0?'Polar night':low>0?'Midnight Sun':'Daylight';
+  const cue=high===0?'Sun touches the horizon at noon.':low===0?'Sun touches the horizon at midnight.':
+    high<0?'At noon, '+(-high/10)+'° below the horizon.':
+    low>0?'At midnight, '+(low/10)+'° above the horizon.':
+    'Sunrise '+clock(Math.round(720-h*30))+' · Sunset '+clock(Math.round(720+h*30));
+  write('spanD',state);write('limitD',cue);
+  el('clockD').setAttribute('aria-label','Local solar time at '+lat(a)+'. '+el('hoursD').textContent+' of daylight. '+cue);
   for(const id of ['latD','seasonD'])el(id).setAttribute('aria-valuetext',lat(val(id))+', '+el('hoursD').textContent+' of daylight');
+  for(const b of document.querySelectorAll('#daylight [data-set]')){
+   const [id,x]=b.dataset.set.split(':');b.setAttribute('aria-current',String(val(id)===Number(x)));
+  }
  }
+ document.addEventListener('DOMContentLoaded',()=>{
+  const row=document.querySelector('#daylight .run-row'),card=document.querySelector('[data-puzzle="daylight"]');
+  if(row&&card)card.after(row);
+ },{once:true});
  let frame=0;
  function turn(){
   const k=val('turnR');

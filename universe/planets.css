@@ -148,3 +148,18 @@ button:disabled{opacity:.42}
  header:has(#compare) .brand img{width:60px}
  header:has(#compare) #exit{gap:4px}
 }
+
+/* Keep labels readable over sunlit terrain. Leave the sky and framing alone at 1×. */
+@media (orientation:portrait) and (max-width:779px){
+ #space.close-view .heading{top:calc(env(safe-area-inset-top) + clamp(56px,7.5svh,74px));isolation:isolate}
+ #space.close-view .heading:before{content:"";position:absolute;z-index:-1;inset:-150px 0 -44px;background:linear-gradient(#03060edb,#03060eca calc(100% - 46px),#03060e00)}
+ #space.close-view #target{font-size:clamp(25px,7.4vw,36px);margin:2px 0}
+ #space.close-view #status{margin:0}
+ #space.close-view #kind{color:#f2f5fb}
+}
+@media(min-width:780px) and (min-height:600px){
+ #space.close-view .heading{isolation:isolate}
+ #space.close-view .heading:before{content:"";position:absolute;inset:-42% -36% -42% -55%;z-index:-1;background:radial-gradient(ellipse farthest-side at 42% 50%,#03060ed9 15%,#03060ebd 66%,#03060e00)}
+ #space.close-view #target{font-size:clamp(32px,5vw,70px)}
+ #space.close-view #kind{color:#f2f5fb}
+}
