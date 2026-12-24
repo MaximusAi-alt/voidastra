@@ -188,7 +188,35 @@
   if(touch&&e.pointerId===touch.id){sample(e);touch=null}
  });
  chart.addEventListener('lostpointercapture',e=>{if(touch&&e.pointerId===touch.id)touch=null});
- addEventListener('pageshow',update);
+ // Return from a flight, size comparison or another stop with the scan intact.
+ const notes=el('scan').querySelector('details');
+ const actions=[...document.querySelectorAll('.opener .actions a')];
+ document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if(!link||event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
+  const url=new URL(link.href);
+  if(url.origin!==location.origin||url.pathname===location.pathname)return;
+  const ringVisit={sample:range.valueAsNumber,notes:notes.open,action:event.detail===0?actions.indexOf(link):-1};
+  try{history.replaceState({...history.state,ringVisit},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  update();
+  const visit=history.state?.ringVisit;
+  if(!visit)return;
+  try{const state={...history.state};delete state.ringVisit;history.replaceState(state,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  if(!Number.isInteger(visit.sample)||visit.sample<0||visit.sample>120)return;
+  notes.open=visit.notes===true;
+  choose(visit.sample);
+  requestAnimationFrame(()=>{
+   update();
+   const link=actions[visit.action];
+   if(link&&document.activeElement===document.body){
+    link.focus({preventScroll:true});
+    link.scrollIntoView({block:'nearest',behavior:'instant'});
+   }
+  });
+ });
  update();el('controls').hidden=false;el('scan').classList.add('ready');
 })();
 </script></body></html>
