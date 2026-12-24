@@ -9,17 +9,17 @@
 <link rel="canonical" href="https://www.voidastra.com/planets.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/flight.css?v=orbits1">
-<link rel="stylesheet" href="universe/planets.css?v=guide1">
+<link rel="stylesheet" href="universe/planets.css?v=fill2">
 <script defer src="universe/sky.js?v=orbital2"></script>
-<script defer src="universe/spheres.js?v=orbital2"></script>
-<script defer src="universe/planets.js?v=return2"></script>
+<script defer src="universe/spheres.js?v=fill1"></script>
+<script defer src="universe/planets.js?v=fill2"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 </head>
 <body>
 <header>
 <a class="brand" href="./"><img src="atlas/assets/void.svg" width="79" height="23" alt="VOID home"></a>
 <a id="compare" href="compare.html">Compare</a>
-<button id="how" aria-label="How to fly" hidden>?</button><a id="exit" href="flight.html">Deep space <span aria-hidden="true">↗</span></a>
+<button id="how" aria-label="How to fly and adjust lighting" hidden>?</button><a id="exit" href="flight.html">Deep space <span aria-hidden="true">↗</span></a>
 </header>
 <main id="cockpit" hidden>
  <div id="space" role="group" tabindex="0" aria-label="Planet view. Drag or press arrow keys to orbit. Pinch or use plus and minus to zoom. Home restores the view.">
@@ -66,6 +66,12 @@
 </dialog>
 <dialog id="manual" aria-labelledby="helpTitle">
  <div class="bar"><h2 id="helpTitle">How to fly</h2><button class="close" aria-label="Close instructions">×</button></div>
+ <div id="lighting" hidden>
+  <button id="fill" type="button" aria-pressed="false" aria-describedby="fill-note">
+   <span aria-hidden="true"></span>Fill light <b aria-hidden="true">Off</b>
+  </button>
+  <p id="fill-note">See surface detail in shadow with simulated light. Reset or leave this orbit to switch it off.</p>
+ </div>
  <p><strong>Pick a planet.</strong> Tap a world on the strip to fly there. The order runs from Mercury to Neptune. Tour all eight makes every stop along the way.</p>
  <p><strong>Visit a moon.</strong> Choose Moons at Earth, Mars or any outer planet. Pick a moon from the strip or take the Moon tour. Tap the planet itself to fly back, or choose Planets. Mercury and Venus have no moons.</p>
  <p><strong>Circle a world.</strong> Tap Orbit to sweep around it, then tap Stop or start dragging. Change the pace with the speed button.</p>

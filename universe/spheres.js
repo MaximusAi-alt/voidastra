@@ -32,7 +32,7 @@ window.createWorlds=function(canvas,records,invalidate) {
  uniform sampler2D albedo;
  uniform vec2 screen;
  uniform vec3 body,sun,pole,zero,tone;
- uniform float focus,air,ring,tex,fade,shortAxis;
+ uniform float focus,air,ring,tex,fade,shortAxis,fillLight;
  // Flatten the two small Martian moons in object space, also transforming
  // their normals so the light rolls across the correct limb.
  vec3 warp(vec3 v){return v+pole*(shortAxis-1.)*dot(pole,v);}
@@ -67,7 +67,21 @@ window.createWorlds=function(canvas,records,invalidate) {
      vec3 east=cross(zero,pole);
      float lat=.5-asin(clamp(dot(normalUV,pole),-1.,1.))/3.14159265;
      float lon=fract(atan(dot(east,normalUV),dot(zero,normalUV))/6.2831853);
-     vec3 c=mix(tone,texture2D(albedo,vec2(lon,lat)).rgb,tex);
+     // Across longitude zero the two neighbours are adjacent in a repeating map.
+     // The raw gradient spans the entire texture and picks the coarsest mip there.
+     vec2 uv=vec2(lon,lat);
+#ifdef WRAPPED_GRADIENT
+     vec2 dx=dFdx(uv),dy=dFdy(uv);
+     dx.x-=floor(dx.x+.5);
+     dy.x-=floor(dy.x+.5);
+     vec3 surface=texture2DGradEXT(albedo,uv,dx,dy).rgb;
+#else
+     // The two equivalent coordinates put their discontinuities half a turn apart.
+     vec3 primary=texture2D(albedo,uv).rgb;
+     vec3 shifted=texture2D(albedo,vec2(fract(lon+.5)-.5,lat)).rgb;
+     vec3 surface=abs(lon-.5)>.25?shifted:primary;
+#endif
+     vec3 c=mix(tone,surface,tex);
      float diffuse=pow(max(0.,(daylight+.06)/1.06),.58);
      float eclipse=1.;
      if(ring>.5&&abs(dot(sun,pole))>.001){
@@ -86,7 +100,9 @@ window.createWorlds=function(canvas,records,invalidate) {
      float dusk=1.-smoothstep(.01,.25,abs(daylight));
      vec3 aircolor=normalize(tone)*vec3(.89,1.19,1.68);
      vec3 scattering=mix(aircolor,vec3(1.0,.60,.31),.54*dusk);
+     // Optional camera-side fill for an illustrated map, never a night-light texture.
      float ambient=.027+.049*face;
+     ambient+=fillLight*(.16+.34*face)*(1.-smoothstep(-.1,.35,daylight));
      vec3 ink=c*(ambient+1.09*diffuse*eclipse);
      ink+=air*scattering*(.044*edge+glow*.57)*(.08+limb*.99);
      ink+=glow*(.025+.045*limb)+air*glow*glow*limb*vec3(.38,.52,.56);
@@ -119,14 +135,16 @@ window.createWorlds=function(canvas,records,invalidate) {
      if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));
      return s;
    };
-   program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vert));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);
+   const grad=gl.getExtension('OES_standard_derivatives')&&gl.getExtension('EXT_shader_texture_lod');
+   const prefix=grad?'#extension GL_OES_standard_derivatives : enable\n#extension GL_EXT_shader_texture_lod : enable\n#define WRAPPED_GRADIENT\n':'';
+   program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vert));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,prefix+frag));gl.linkProgram(program);
    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
    gl.useProgram(program);
    position=gl.getAttribLocation(program,'point');
    buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
    gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
-   for(const key of ['screen','focus','body','pole','zero','sun','tone','air','ring','tex','fade','shortAxis'])uniform[key]=gl.getUniformLocation(program,key);
+   for(const key of ['screen','focus','body','pole','zero','sun','tone','air','ring','tex','fade','shortAxis','fillLight'])uniform[key]=gl.getUniformLocation(program,key);
    gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
    gl.enable(gl.SCISSOR_TEST);
    gl.clearColor(0,0,0,0);
@@ -255,7 +273,7 @@ window.createWorlds=function(canvas,records,invalidate) {
    ctx.fillStyle='#010410';
    for(let j=0;j<10;j++){
      const x=Math.min(1,Math.max(-1,-phase+(4.5-j)*.032));
-     ctx.globalAlpha=o.fade*.22;
+     ctx.globalAlpha=o.fade*(o.fill?.058:.22);
      ctx.beginPath();ctx.moveTo(-r,-r);ctx.lineTo(0,-r);
      ctx.ellipse(0,0,Math.max(.0001,Math.abs(x))*r,r,0,-Math.PI/2,Math.PI/2,x<0);
      ctx.lineTo(-r,r);ctx.closePath();ctx.fill();
@@ -302,6 +320,7 @@ window.createWorlds=function(canvas,records,invalidate) {
      gl.uniform3f(uniform.tone,(c>>16)/255,((c>>8)&255)/255,(c&255)/255);
      gl.uniform1f(uniform.tex,item?.uploaded?1:0);gl.uniform1f(uniform.ring,i===5?1:i===6?2:0);
      gl.uniform1f(uniform.shortAxis,i===9?1.32:i===10?1.22:1);
+     gl.uniform1f(uniform.fillLight,o.fill?1:0);
      gl.uniform1f(uniform.air,atmosphere[i]);gl.uniform1f(uniform.fade,o.fade);
      gl.drawArrays(gl.TRIANGLES,0,3);
    }

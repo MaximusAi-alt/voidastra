@@ -86,6 +86,7 @@
  const points=new Map(),held=new Set();
  const camera={p:[0,0,0],az:0,el:0};
  let w=0,h=0,dpr,fov,focal,skyDraw,scene,lastSky=[],request=0,last=0;
+ let fill=false,night=false;
  let active=5,speed=1,magnification=1,mode='orbit',leg=null,remaining=0,dwell=0,paused='';
  const hashIndex=()=>worlds.findIndex(v=>'#'+v.id===location.hash);
  const tiles=worlds.map((v,i)=>{
@@ -120,6 +121,9 @@
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
    const shift=framing*clamp(2-magnification,0,1);
    const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*.5+moonDrop*shift;
+   // A low-key hint only while facing the night side in a stationary orbit.
+   const dark=mode==='orbit'&&dot(front,worlds[active].sun)>.23;
+   if(night!==dark){night=dark;hint()}
    const bodies=[];
    for(const planet of worlds){
      if(planet.i>=8&&planet.i!==active&&planet.i!==leg?.prev)continue;
@@ -129,7 +133,7 @@
      const r=focal/body[2];
      const x=midX+body[0]*r,y=midY-body[1]*r;
      const fade=clamp((hypot(...body)-1.02)*2.7,0,1);
-     bodies.push({i:planet.i,x,y,r,body,sun:view(planet.sun),pole:view(planet.pole),zero:view(planet.zero),fade,orbit:planet.az-az});
+     bodies.push({fill:fill&&planet.i===active,i:planet.i,x,y,r,body,sun:view(planet.sun),pole:view(planet.pole),zero:view(planet.zero),fade,orbit:planet.az-az});
    }
    bodies.sort((a,b)=>b.body[2]*radius[b.i]-a.body[2]*radius[a.i]);
    projected=bodies;originX=midX;originY=midY;
@@ -194,6 +198,14 @@
    camera.p=plus(worlds[active].position,forward(camera.az,camera.el),-distance(active));
  }
  function hint(){
+   const assist=mode==='orbit'&&(fill||night&&!orbiting&&!canReturn);
+   const visible=assist&&!views(active).some(i=>scene.failed(i));
+   $('hint').toggleAttribute('data-light',visible);
+   $('how').toggleAttribute('data-light',visible);
+   if(visible){
+     $('hint').textContent=fill?'Simulated fill light · Reset to clear':'In shadow · Tap ? for fill light';
+     return;
+   }
    $('hint').textContent=views(active).some(i=>scene.failed(i))?'Surface unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
  }
  function displayOrbit(){
@@ -219,6 +231,7 @@
    }
  }
  function update(){
+   if(mode!=='orbit')fill=false;
    menu();displayOrbit();
    const v=worlds[active],home=worlds[homeOf(active)],moving=mode==='fly'||mode==='hold',moon=active>=8;
    $('target').textContent=v.name;
@@ -240,7 +253,7 @@
    hint();wake();
  }
  function setTarget(i){
-   active=i;magnification=1;orbiting=false;
+   fill=false;active=i;magnification=1;orbiting=false;
    $('compare').href='compare.html?a='+worlds[i].id;
    $('compare').setAttribute('aria-label','Compare the size of '+worlds[i].name);
    space.dataset.surface='loading';
@@ -421,8 +434,25 @@
  $('center').onclick=()=>reset();$('tour').onclick=fly;$('cruise').onclick=cruise;
  $('speed').onclick=()=>{speed=speed===1?3:speed===3?6:1;update()};
  $('plus').onclick=()=>zoom(1.3);$('minus').onclick=()=>zoom(1/1.3);
+ // Chromium may clear focus while restoring the previous entry after popstate.
+ $('manual').addEventListener('close',()=>{
+   if(document.activeElement===document.body&&!document.querySelector('dialog[open]'))
+     $('how').focus({preventScroll:true});
+ });
+ $('fill').onclick=()=>{
+   if(mode!=='orbit')return;
+   fill=!fill;lightControl();hint();wake();
+   $('announce').textContent=fill?'Simulated fill light on':'Fill light off';
+   history.back();
+ };
+ function lightControl(){
+   $('lighting').hidden=mode!=='orbit';
+   $('fill').setAttribute('aria-pressed',String(fill));
+   $('fill').querySelector('b').textContent=fill?'On':'Off';
+ }
  function panel(id){
    brake();const el=$(id);
+   if(id==='manual')lightControl();
    if(id==='record'){
      const v=worlds[active];
      const moon=active>=8,host=worlds[homeOf(active)];
@@ -443,7 +473,7 @@
      if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);
    }
    if(!history.state?.orbitPanel){
-     const pose=mode==='orbit'?{world:worlds[active].id,az:camera.az,el:camera.el,zoom:magnification}:null;
+     const pose=mode==='orbit'?{world:worlds[active].id,az:camera.az,el:camera.el,zoom:magnification,fill}:null;
      history.pushState({orbitPanel:id,pose},'');
    }
    el.showModal();el.scrollTop=0;el.querySelector('.close').focus({preventScroll:true});
@@ -495,6 +525,8 @@
    if(!orbitPanel)return;
    if(!e.persisted&&mode==='orbit'&&pose?.world===worlds[active].id&&
       [pose.az,pose.el,pose.zoom].every(Number.isFinite)){
+     // A source visit can evict this page. Restore the lighting with this orbit only.
+     fill=pose.fill===true;
      magnification=clamp(pose.zoom,.52,2.75);
      camera.az=pose.az;camera.el=clamp(pose.el,-1.45,1.45);
      place();update();
