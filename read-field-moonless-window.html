@@ -44,6 +44,28 @@
  .mh-scale{margin-bottom:12px}.mh-scale p{font-size:.9rem}
  #moon-hours .actions{justify-content:center}
 }
+#moon-hours .intro small{display:inline-block}
+#moon-hours .badge{margin:0 10px 0 0}
+@media(max-width:360px){
+ #moon-hours{padding-top:70px}
+ .mh-art{margin:10px 0}
+ .mh-options{margin:6px 0 9px}
+}
+@media(min-width:540px) and (max-height:500px){
+ #moon-hours{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:0 16px;max-width:980px;padding:70px max(15px,3vw) 10px;align-items:start}
+ #moon-hours .intro{text-align:center}
+ #moon-hours h1{font-size:clamp(2rem,4vw,2.75rem);margin:4px 0 6px}
+ #moon-hours .intro p{font-size:1rem}
+ .mh-art{margin:8px 0;width:100%}
+ .mh-controls{width:100%;align-self:start}
+ .mh-options{margin:6px 0 9px}
+ .mh-scale{margin-bottom:9px}
+}
+@container (min-width:15.6rem) and (max-width:17rem){
+ .mh-controls .mh-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .mh-controls .mh-options label{padding-inline:2px}
+ .mh-controls .mh-options label:last-child{grid-column:auto}
+}
 @media(forced-colors:active){.mh-scene{forced-color-adjust:none}.mh-options label{border-color:ButtonText}}
 @media(max-width:850px){#moon-hours input{top:55%}#moon-hours input[name=slot]{top:75%}}
 .mh-controls{container-type:inline-size;min-width:0;justify-self:stretch}
@@ -99,7 +121,7 @@ a:focus{scroll-margin-block:12px}
 #moon-hours .mh-study a{display:inline-flex;align-items:center;min-height:44px;gap:.6em;color:#ffdc9e;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .mh-study a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 </style><noscript><style>#moon-hours .mh-study a{display:none}</style></noscript></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><section id="moon-hours" aria-labelledby="mh-title">
- <div class="intro"><small>Moonrise &amp; moonset</small><h1 id="mh-title">Find a moonless window</h1><p>Same night hours, three different phases. When can you see the sky without the Moon?</p></div>
+ <div class="intro"><small>Moonrise</small><h1 id="mh-title">Moonless hours</h1><p>Try three phases on the same clock.</p></div>
  <input type="radio" id="phase0" name="phase" aria-label="First quarter" aria-labelledby="phase-heading phase0-label" checked><input type="radio" id="phase1" name="phase" aria-label="Full Moon" aria-labelledby="phase-heading phase1-label"><input type="radio" id="phase2" name="phase" aria-label="Last quarter" aria-labelledby="phase-heading phase2-label"><input type="radio" id="slot0" name="slot" aria-label="Before midnight" aria-labelledby="slot-heading slot0-label"><input type="radio" id="slot1" name="slot" aria-label="After midnight" aria-labelledby="slot-heading slot1-label"><input type="radio" id="slot2" name="slot" aria-label="Neither" aria-labelledby="slot-heading slot2-label"><div class="mh-art"><svg class="mh-scene" viewBox="0 0 400 202" aria-hidden="true">
  <defs><linearGradient id="mh-night" x2="0" y2="1"><stop stop-color="#060d23"/><stop offset=".45" stop-color="#243e7f"/><stop offset=".66" stop-color="#a77395"/><stop offset=".77" stop-color="#f0a575"/><stop offset="1" stop-color="#1c2845"/></linearGradient>
  <radialGradient id="mh-glow"><stop stop-color="#fff8e3" stop-opacity=".79"/><stop offset=".36" stop-color="#c4ccff" stop-opacity=".25"/><stop offset="1" stop-color="#a7bdf8" stop-opacity="0"/></radialGradient>
@@ -130,6 +152,44 @@ a:focus{scroll-margin-block:12px}
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
 <div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Moonset and moonrise</span></nav><section data-path="stargaze"><small>Tonight’s sky · 3 / 4</small><a class="row" href="read-field-adapted-eyes.html?trail=stargaze"><small>Night vision</small><span>Why does the sky improve when you give your eyes time?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-field-globe-darkness.html"><small>Globe at Night</small><span>How can a constellation tell you how dark your sky is?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-adapted-eyes.html"><small>Night vision</small><span>Why does the sky improve when you give your eyes time?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-moon.html"><small>The Moon</small><span>Why is the Moon slipping away from Earth?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>// Keep the Library query and the four chart positions within this reading route.
 document.addEventListener('DOMContentLoaded',()=>{
+ const moonPanel=document.getElementById('moon-hours');
+ const moonChoices='input[name=phase],input[name=slot]';
+ function frameChoice(choice,focusOnly){
+  if(!choice?.matches(moonChoices))return;
+  requestAnimationFrame(()=>{
+   const view=window.visualViewport;
+   if(view&&view.scale!==1)return;
+   if(focusOnly?(choice!==document.activeElement||!choice.matches(':focus-visible')):!choice.checked)return;
+   const height=view?.height||innerHeight;
+   const label=choice.labels[0].getBoundingClientRect();
+   if(focusOnly&&label.top>=6&&label.bottom<=height-6)return;
+   const rect=s=>moonPanel.querySelector(s).getBoundingClientRect();
+   const phase=choice.name==='phase';
+   const buttons=rect(phase?'#phase-heading + .mh-options':'#slot-heading + .mh-options');
+   const end=phase?rect('.mh-example.'+moonPanel.querySelector('[name=phase]:checked').id+' .mh-scale'):rect('.mh-result');
+   let top=buttons.top,bottom=end.bottom;
+   const context=rect(phase?'.mh-scene':'#slot-heading');
+   if(Math.max(context.bottom,bottom)-Math.min(context.top,top)<=height-24){
+    top=Math.min(top,context.top);bottom=Math.max(bottom,context.bottom);
+   }
+   if(bottom-top>height-24){
+    top=buttons.top;bottom=buttons.bottom;
+    if(bottom-top>height-24){top=label.top;bottom=label.bottom}
+   }
+   const dy=top<6?top-12:bottom>height-6?bottom-height+12:0;
+   if(dy)window.scrollBy({top:dy,behavior:'instant'});
+  });
+ }
+ moonPanel.addEventListener('change',event=>frameChoice(event.target,false));
+ moonPanel.addEventListener('focusin',event=>frameChoice(event.target,true));
+ let panelWidth=innerWidth;
+ window.addEventListener('resize',()=>{
+  if(innerWidth===panelWidth)return;
+  panelWidth=innerWidth;
+  const choice=document.activeElement;
+  if(moonPanel.contains(choice))frameChoice(choice,true);
+ });
+
  const back=document.getElementById('back');
  const q=back&&new URL(back.href).searchParams.get('q');
  const stops=new Set([...document.querySelectorAll('.sky-stops a')].map(a=>a.getAttribute('href').split('?')[0]));
