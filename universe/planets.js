@@ -66,6 +66,7 @@
  }
  const homeOf=i=>worlds[i].host??i;
  let local=false,orbiting=false,track=planets,selection='',framing=0;
+ let moonDrop=0;
  let projected=[],originX=0,originY=0,tap=null,canReturn=false;
  function views(i){
    if(i>=8)return [i,homeOf(i)];
@@ -118,7 +119,7 @@
    }
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
    const shift=framing*clamp(2-magnification,0,1);
-   const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*(.5+(w<h?(h<510?.135:.143):.09)*shift);
+   const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*.5+moonDrop*shift;
    const bodies=[];
    for(const planet of worlds){
      if(planet.i>=8&&planet.i!==active&&planet.i!==leg?.prev)continue;
@@ -171,16 +172,23 @@
  function size(){
    w=space.clientWidth;h=space.clientHeight;
    if(!w||!h)return;
+   // Keep the 1× moon clear of the pilot controls. Measure on resize only.
+   const pilotTop=space.querySelector('.pilot').offsetTop;
+   const preferred=h*(w<h?(h<510?.135:.143):.09);
+   moonDrop=clamp(pilotTop-8-h*.5-discRadius(8),0,preferred);
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(w,h));
    for(const c of [dust,sky]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    fov=w<h?1.02:.96;focal=h/(2*Math.tan(fov/2));lastSky=[];
    if(mode==='orbit')place();
    wake();
  }
- function distance(i){
+ function discRadius(i){
    const width=Math.min(w,h*(w<h?.73:.94));
    const frac=i>=8?(w<h?(h<510?.216:.238):.218):i===5?.199:i===6?(w<h?.168:.193):(w<h&&h<540?.305:.334);
-   return radius[i]*hypot(1,focal/(width*frac*magnification));
+   return width*frac;
+ }
+ function distance(i){
+   return radius[i]*hypot(1,focal/(discRadius(i)*magnification));
  }
  function place(){
    camera.p=plus(worlds[active].position,forward(camera.az,camera.el),-distance(active));
