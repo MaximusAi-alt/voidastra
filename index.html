@@ -114,6 +114,18 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
  .g-copy i{transition:transform .18s}
  .g-trail:hover i{transform:translateX(3px)}
 }
+@media(max-width:920px){#library-journeys .g-trail:focus-visible{outline-offset:5px}}
+#tonights-sky{--tone:#ffdcad;grid-column:1/-1;border-top:1px solid #c5dbff30}
+#tonights-sky .g-map{display:block;border-radius:12px;overflow:hidden;height:auto}
+#tonights-sky svg{width:100%;height:auto;max-height:none}
+@media(min-width:921px){
+ #tonights-sky{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;gap:4vw;margin-top:1.45vw;padding:1.8vw 0 0}
+ #tonights-sky strong{margin-top:0}
+}
+@media(max-width:565px){
+ #tonights-sky{padding-top:14px}
+ #tonights-sky .g-map{margin:0 0 8px}
+}
 </style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -430,6 +442,30 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <span class="g-copy"><strong id="i-name">Beneath the ice</strong>
 <span id="i-story">Find water through a magnetic field, a moving shadow and grains of salt.</span>
 <b id="i-start">6 stops · Start with Europa <i aria-hidden="true">→</i></b></span>
+</a>
+<a class="g-trail" id="tonights-sky" aria-labelledby="np-title np-action" aria-describedby="np-blurb" href="read-field-planisphere-window.html?trail=stargaze#night-window">
+<span class="g-map"><svg viewBox="0 0 600 188" focusable="false" aria-hidden="true">
+<defs>
+<linearGradient id="np-evening" x2=".12" y2="1"><stop stop-color="#0b1129"/><stop offset=".54" stop-color="#243969"/><stop offset=".83" stop-color="#95698d"/><stop offset="1" stop-color="#ffb48c"/></linearGradient>
+<radialGradient id="np-halo"><stop stop-color="#ffd896"/><stop offset=".3" stop-color="#ffe3ae" stop-opacity=".48"/><stop offset="1" stop-color="#f9b75e" stop-opacity="0"/></radialGradient>
+<radialGradient id="np-band"><stop stop-color="#4798c4" stop-opacity=".46"/><stop offset="1" stop-color="#3889aa" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="188" fill="url(#np-evening)"/>
+<ellipse cx="160" cy="90" rx="280" ry="61" transform="rotate(-23 160 90)" fill="url(#np-band)"/>
+<path d="M183 90h.1M67 59h.1M239 95h.1M207 97h.1M536 123h.1M111 135h.1M56 17h.1M424 126h.1M200 76h.1M341 120h.1M198 98h.1M381 105h.1M105 128h.1M557 17h.1M343 57h.1M317 80h.1M402 99h.1M388 62h.1M524 18h.1M181 54h.1M289 112h.1M241 6h.1M245 92h.1M527 126h.1M557 32h.1M197 107h.1M356 87h.1M200 3h.1M132 133h.1M111 97h.1M130 104h.1M228 79h.1M425 112h.1M95 62h.1M71 18h.1M214 67h.1M330 19h.1M93 24h.1M24 67h.1M503 5h.1M77 60h.1M200 81h.1M132 34h.1M175 108h.1M561 94h.1M122 22h.1M354 2h.1M81 105h.1M405 100h.1M560 35h.1M15 72h.1M239 122h.1M36 78h.1M532 83h.1" stroke="#e9f4ff" stroke-width="2.4" stroke-linecap="round" opacity=".86"/>
+<circle cx="460" cy="63" r="105" fill="url(#np-halo)" opacity=".58"/>
+<circle cx="460" cy="63" r="42" fill="#162446"/>
+<path fill="#ffeac0" d="M460 21A42 42 0 0 1 460 105A28 42 0 0 0 460 21Z"/>
+<path fill="#50446d" d="M0 90L32 97L63 84L111 139L143 151L204 172L253 148L275 155L318 135L334 139L394 111L434 142L463 129L488 137L550 79L600 107V188H0Z"/>
+<path fill="#1c274b" d="M0 83L23 110L48 106L73 140L114 145L149 171L216 179L247 172L309 152L335 164L374 149L405 155L447 139L461 146L505 141L545 116L563 119L600 88V188H0Z"/>
+<path d="M166 26L241 48L193 145Z" fill="#ffdc8d" fill-opacity=".07" stroke="#ffe1a4" stroke-width="1.8"/><g transform="translate(166 26)"><circle r="18" fill="url(#np-halo)"/><circle r="3.4" fill="#fffdf1"/><path fill="#fff" d="M0 -13L1.5 -1.5L10 0L1.5 1.5L0 13L-1.5 1.5L-10 0L-1.5 -1.5Z"/></g><g transform="translate(241 48)"><circle r="18" fill="url(#np-halo)"/><circle r="3.4" fill="#fffdf1"/><path fill="#fff" d="M0 -13L1.5 -1.5L10 0L1.5 1.5L0 13L-1.5 1.5L-10 0L-1.5 -1.5Z"/></g><g transform="translate(193 145)"><circle r="18" fill="url(#np-halo)"/><circle r="3.4" fill="#fffdf1"/><path fill="#fff" d="M0 -13L1.5 -1.5L10 0L1.5 1.5L0 13L-1.5 1.5L-10 0L-1.5 -1.5Z"/></g>
+<path d="M0 142L22 145L42 154L61 151L108 168L154 178L194 181L262 173L299 167H339L359 170L400 178L473 171L506 159L540 152L600 134V188H0Z" fill="#080d1f"/>
+<g transform="translate(321 147)" fill="#070e20"><path d="M-1 1L-12 22H-9L1 7L0 22H3L4 7L13 22H16L6 1Z"/>
+<g transform="rotate(-29)"><rect x="-12" y="-9" width="33" height="9" rx="2"/><path d="M18 -10H22V2H18ZM-18 -7H-11V-3H-18Z"/></g><circle r="4.5"/></g>
+</svg></span>
+<span class="g-copy"><strong id="np-title">Tonight’s sky</strong>
+<span id="np-blurb">Turn a star chart, trace the Summer Triangle and find a gap in the moonlight.</span>
+<b id="np-action">4 stops · Turn the night sky <i aria-hidden="true">→</i></b></span>
 </a>
 </section>
 <div class="shelves">

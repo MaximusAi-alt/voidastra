@@ -12,7 +12,7 @@ const rows=all('.chapter .row').map(el=>({
 }));
 const interactive=rows.filter(row=>row.el.querySelector('.model-note')).map(row=>{
  const {terms,pick,experiment,guide}=row.el.querySelector('.model-note').dataset;
- return {row,experiment,guide,gravity:guide==='gravity',terms:terms.split('|'),pick:Number(pick)};
+ return {row,experiment,guide,gravity:guide==='gravity',terms:terms.split('|').map(norm),pick:Number(pick)};
 }).sort((a,b)=>a.pick-b.pick);
 const gravity=interactive.filter(item=>item.gravity);
 const experimentsByArticle=interactive.filter(item=>item.experiment);
@@ -41,7 +41,7 @@ function getText(){
  status='pending';
  const script=document.createElement('script');
  const fail=()=>{status='failed';script.remove();search()};
- script.src='parallax/words.js?v=rings1';
+ script.src='parallax/words.js?v=skywords1';
  script.onerror=fail;
  script.onload=()=>{
   const index=window.voidWords;
@@ -477,11 +477,11 @@ function search(){
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
  const hasJump=!$('#jump').hidden;
- $('#empty').hidden=!active||hasJump||!!matched.length||status==='pending';
+ $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  if(activity?.[4]==='preset'&&matched.length)count.textContent='1 activity · '+count.textContent;
- hint.hidden=!active||status==='ready'||outerTitle(query)||onShelf(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
+ hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||onShelf(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
   count.scrollIntoView({block:'start',behavior:'instant'});
@@ -494,9 +494,29 @@ function reveal(){
  const target=document.getElementById(location.hash.slice(1));
  if(target?.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
 }
-function update(){
+// Keep title matches immediate. Give a partially typed shortcut a moment
+// to resolve before loading the full 800-article index.
+const prefixes=new Set();
+for(const name of [...experimentsByArticle.flatMap(item=>item.terms),
+ 'interactive articles','interactive reads','interactive models','hands on articles',
+ 'hands on reads','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
+ for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
+}
+let lookupTimer=0;
+function update(event){
  try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{}
- limit=24;if(q.value.trim()&&status!=='failed')getText();search();
+ limit=24;
+ clearTimeout(lookupTimer);lookupTimer=0;
+ if(q.value.trim()&&status!=='failed'){
+  const term=norm(q.value);
+  if(event?.type==='input'&&status==='idle'&&!onShelf(term)&&prefixes.has(term)){
+   lookupTimer=setTimeout(()=>{
+    lookupTimer=0;
+    if(status==='idle'&&q.value.trim()){getText();search()}
+   },340);
+  }else getText();
+ }
+ search();
 }
 // Restore only the originally chosen reading or journey link on traversal back.
 const shelf=$('#model-reads');
@@ -533,6 +553,7 @@ if(shelf){
  });
 }
 function restore(){
+ clearTimeout(lookupTimer);lookupTimer=0;
  q.value=queryLimit(new URLSearchParams(location.search).get('q')||'');
  if(q.value.trim())getText();search();reveal();
 }
