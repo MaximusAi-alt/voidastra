@@ -21,6 +21,8 @@
  let pair=[],index=0,align=0,animation=0,origin,notice,drag=null;
  function layout(){
    const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+   // Read both label widths before writing disc positions to avoid a forced layout per disc.
+   const widths=tags.map(tag=>tag.offsetWidth);
    const largest=Math.max(...pair.map(w=>w.r)),ratios=pair.map(w=>w.r/largest);
    const t=align/100,wide=W>H*1.32,slant=wide?0:W>H*.91?.48:.95;
    const vx=Math.cos(slant),vy=Math.sin(slant),gap=clamp(Math.min(W,H)*.075,14,36);
@@ -41,6 +43,8 @@
    const mark=box.r[small]*2<12;
    stage.classList.toggle('over',t>.02);
    const ruler=$('ruler'),factor=1/ratios[small];
+   // The final part of the slide uncovers both surfaces without rescaling.
+   const split=factor<1.2, reveal=split?clamp((t-.65)/.35,0,1):0;
    const count=Math.min(15,Math.floor((factor+1)/2));
    const measure=t>.995&&!mark&&factor>=2.8&&factor<30;
    ruler.style.opacity=measure?'1':'0';
@@ -63,6 +67,15 @@
      const X=x+i*box.dx,Y=y+i*box.dy,D=2*box.r[i];
      el.style.width=D+'px';el.style.height=D+'px';el.style.left=(X-D/2)+'px';el.style.top=(Y-D/2)+'px';el.style.zIndex=i===small?'2':'1';
      el.dataset.diameter=D;
+     const crop='calc('+(50*reveal)+'% + '+(.5*reveal)+'px)';
+     // Fade the halo so the join ends at the rims, without clipping a rectangle.
+     if(reveal){
+       const glow=1-reveal;
+       el.style.boxShadow='0 0 32px rgb(138 157 176 / '+(.13*glow)+'),0 0 65px rgb(152 179 222 / '+(.06*glow)+')';
+       el.style.clipPath=i?'inset(-80px -80px -80px '+crop+')':'inset(-80px '+crop+' -80px -80px)';
+     }else if(el.style.clipPath){
+       el.style.clipPath='';el.style.boxShadow='';
+     }
      if(i===small){
        $('locator').hidden=!mark;
        $('locator').style.left=X+'px';$('locator').style.top=Y+'px';
@@ -70,7 +83,7 @@
        $('small').hidden=!mark;
        if(mark)$('small').textContent=pair[i].name+(D<1?' spans less than one screen pixel.':' is inside the dashed marker.');
      }
-     const tag=tags[i],tw=tag.offsetWidth;
+     const tag=tags[i],tw=widths[i];
      const morph=clamp(t*4,0,1),pad=mark&&i===small?12:0;
      const tx=X*(1-morph)+((i?.75:.25)*W)*morph;
      const edge=wide||i?Y+box.r[i]+4+pad:Y-box.r[i]-19-pad;
@@ -82,11 +95,11 @@
      const n=pair[small].id==='moon'?'lunar':pair[small].name;
      $('small').hidden=false;
      const gap=2*Math.abs(pair[0].r-pair[1].r);
-     $('small').textContent=measure?'Each outline is one '+n+' diameter.':'Difference in diameter · about '+fmt(gap,gap<50?1:0)+' km';
+     $('small').textContent=measure?'Each outline is one '+n+' diameter.':(split?'Split view · diameters differ by ≈ ':'Difference in diameter · about ')+fmt(gap,gap<50?1:0)+' km';
    }
    $('align').style.setProperty('--value',align+'%');
    $('align').value=align;
-   $('align').setAttribute('aria-valuetext',align===0?'Separated':align===100?'Centres aligned':Math.round(align)+'% aligned');
+   $('align').setAttribute('aria-valuetext',align===0?'Separated':align===100?(split?'Centres aligned. Left half of '+name(pair[0])+', right half of '+name(pair[1])+'.':'Centres aligned'):Math.round(align)+'% aligned');
    $('apart').setAttribute('aria-pressed',align===0);
    $('together').setAttribute('aria-pressed',align===100);
  }
@@ -107,15 +120,21 @@
    $('index').textContent=index<0?'· Custom':'· 0'+(index+1)+' / 0'+presets.length;
    $('headline').textContent=index<0?pair[0].name+' & '+pair[1].name:presets[index][2];
    const [big,little]=[...pair].sort((l,r)=>r.r-l.r),ratio=big.r/little.r;
+   $('together').textContent=ratio<1.2?'Split view':'Overlay';
    const ratioForDisplay=Number(ratio.toPrecision(little.r<10?2:3));
    const number=ratio<1.2?fmt((ratio-1)*100,1)+'% wider':fmt(ratioForDisplay,ratio>=100?0:ratio>=10?1:2)+'× as wide';
    $('fact').innerHTML=big.name+' is about <strong>'+number+'</strong> '+(ratio<1.2?'than ':'as ')+name(little)+'.';
-   stage.setAttribute('aria-label',pair.map(w=>w.name+', '+width(w)+' mean diameter').join('. ')+'. Drawn at the same scale.');
+   stage.setAttribute('aria-label',pair.map(w=>w.name+', '+width(w)+' mean diameter').join('. ')+'. Drawn at the same scale.'+(ratio<1.2?' Split view shows '+name(pair[0])+' on the left and '+name(pair[1])+' on the right.':''));
    for(const [i,k] of ['a','b'].entries()){
      const w=pair[i];$(k).value=w.id;
      $('n'+k).textContent=w.name;
      $('k'+k).textContent=w.name;
      $('w'+k).textContent=width(w);
+     const map=$('map'+k);
+     map.href='worlds.html#'+w.id;
+     map.querySelector('b').textContent=w.name+' ↗';
+     map.querySelector('small').textContent=w.mapKind;
+     map.setAttribute('aria-label',w.name+' · '+w.mapKind+'. Open 4K portrait and map credits');
      $('fly'+k).href='planets.html#'+w.id;
      $('fly'+k).setAttribute('aria-label','Fly to '+w.name);
      renderDisc(discs[i],w);
@@ -138,10 +157,18 @@
    animation=requestAnimationFrame(advance);
  }
  function read(){
+   const restore=history.state?.atlasReturn;
    const q=new URLSearchParams(location.search);
    const entry=q.get('from')||(!q.has('b')&&q.get('a'));
    origin=worlds.has(entry)?entry:null;
    show(q.get('a'),q.get('b'),q.get('align'));
+   // The previous history entry belongs to this pair. No modal state in shared URLs.
+   const key=restore&&['mapa','mapb'].find(k=>$(k).hash==='#'+restore);
+   if(key){
+     if(!$('about').open)$('about').showModal();
+     $(key).focus({preventScroll:true});
+     $(key).scrollIntoView({block:'nearest'});
+   }
  }
  for(const k of ['a','b'])$(k).onchange=()=>{
    const id=$(k).value,other=k==='a'?1:0;
@@ -177,7 +204,14 @@
  $('align').oninput=e=>{cancelAnimationFrame(animation);align=e.target.valueAsNumber;layout()};
  $('align').onchange=sync;
  $('apart').onclick=()=>slide(0);$('together').onclick=()=>slide(100);
- $('info').onclick=()=>$('about').showModal();
+ const sheet=$('about');
+ $('info').onclick=()=>{sheet.showModal();sheet.scrollTop=0};
+ sheet.onclose=()=>{sync();$('info').focus({preventScroll:true})};
+ $('maps').onclick=e=>{
+   const link=e.target.closest('a');
+   if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   try{history.replaceState({atlasReturn:link.hash.slice(1)},'',url())}catch{}
+ };
  $('share').onclick=async()=>{
    const href=url().href,title='VOID · '+pair.map(w=>w.name).join(' & ');
    if(navigator.share){try{await navigator.share({title,url:href});return}catch(e){if(e.name==='AbortError')return}}

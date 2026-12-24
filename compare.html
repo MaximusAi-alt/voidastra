@@ -10,7 +10,25 @@
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/compare.css">
 <script defer src="universe/globe.js?v=meridian"></script>
-<script defer src="universe/compare.js"></script>
+<script defer src="universe/compare.js?v=credits1"></script>
+<style>
+#about{overflow-wrap:anywhere;scroll-padding-block:6px}
+#about h2{font-size:1.75rem;line-height:1.1}
+#maps{margin:1.2rem 0;border-bottom:1px solid var(--line)}
+#maps h3{margin:0 0 .5rem;font:600 1rem/1.3 system-ui}
+#maps a{scroll-margin-block:12px;display:flex;justify-content:space-between;min-height:48px;flex-wrap:wrap;gap:.2rem .55rem;margin:0;border-top:1px solid var(--line);padding:.5rem 0}
+#maps a:first-of-type{color:var(--gold)}
+#maps small{color:#d1dceb;font-size:.87rem}
+#maps a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+#about .done{width:100%;border:1px solid var(--line);border-radius:30px;font-size:1rem}
+@media(orientation:landscape) and (max-height:420px){
+ #about{padding:14px 20px;max-height:94dvh}
+ #about .eyebrow{display:none}
+ #about h2{font-size:1.4rem}
+ #about p{margin:.6rem 0}
+ #maps{margin:.75rem 0}
+}
+</style>
 </head>
 <body>
 <header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="77" height="23" alt="VOID"></a>
@@ -60,17 +78,22 @@
  <p>NASA JPL data for <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">planets</a> and <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">moons</a>.</p>
 </section>
 <dialog id="about" aria-labelledby="method">
- <form method="dialog"><button aria-label="Close">×</button></form>
+ <form method="dialog" id="dismiss"><button aria-label="Close">×</button></form>
  <p class="eyebrow">Behind the view</p><h2 id="method">One scale for both worlds</h2>
- <p>Each circle is as wide as a sphere with the same volume as that world. We double the mean radius published by NASA’s Jet Propulsion Laboratory and round only for display.</p>
- <p>Drag either world towards the other, move the slider or tap Overlay to align their centres. The smaller world moves in front. Both diameters use the same scale, even when they overlap.</p>
+ <p>Imagine each world as a ball with the same volume. Its width is twice the mean radius from NASA’s Jet Propulsion Laboratory. We round only the labels.</p>
+ <nav id="maps" aria-labelledby="map-title">
+  <h3 id="map-title">4K portraits and map credits</h3>
+  <a id="mapa" href="worlds.html#ganymede"><b></b><small></small></a>
+  <a id="mapb" href="worlds.html#mercury"><b></b><small></small></a>
+ </nav>
+ <p>Drag either world towards the other or move the slider to align their centres. For worlds less than 20% apart in width, Split view shows the first on the left and the second on the right. Compare the rims at the top and bottom. Otherwise, Overlay puts the smaller world in front.</p>
  <p>The artwork, lighting and spacing are illustrative. We leave out rings and simplify irregular shapes. A dashed marker locates tiny worlds without enlarging them. For some pairs, Overlay repeats the smaller diameter in a row across the larger disc. The ends of the row are clipped at the rim.</p>
  <p>Flight changes the scale so you can explore the surface of each world.</p>
  <a href="https://ssd.jpl.nasa.gov/planets/phys_par.html">JPL · Planet radii ↗</a>
  <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL · Moon radii ↗</a>
-<p class="context">Earth illustration by VOID. Map textures from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reprojected with simulated lighting.</p><p><a href="worlds.html">4K portraits and map credits ↗</a></p></dialog>
+<p class="context">Earth illustration by VOID. Map textures from <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reprojected with simulated lighting.</p><button class="done" form="dismiss">Back to comparison</button></dialog>
 <dialog id="link" aria-labelledby="lt"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="lt">Share this pair</h2><input readonly aria-label="Link to this comparison"></dialog>
 <div role="status" id="notice" hidden></div>
-<script id="worlds" type="application/json">[{"id":"mercury","name":"Mercury","parent":null,"r":2439.4,"u":0.435},{"id":"venus","name":"Venus","parent":null,"r":6051.8,"u":0.54},{"id":"earth","name":"Earth","parent":null,"r":6371.0084,"u":0.551},{"id":"mars","name":"Mars","parent":null,"r":3389.5,"u":0.298},{"id":"jupiter","name":"Jupiter","parent":null,"r":69911,"u":0.66},{"id":"saturn","name":"Saturn","parent":null,"r":58232,"u":0.49},{"id":"uranus","name":"Uranus","parent":null,"r":25362,"u":0.32},{"id":"neptune","name":"Neptune","parent":null,"r":24622,"u":0.47},{"id":"moon","name":"The Moon","parent":"earth","r":1737.4,"u":0.5},{"id":"phobos","name":"Phobos","parent":"mars","r":11.08,"u":0.5},{"id":"deimos","name":"Deimos","parent":"mars","r":6.2,"u":0.5},{"id":"io","name":"Io","parent":"jupiter","r":1821.49,"u":0.5},{"id":"europa","name":"Europa","parent":"jupiter","r":1560.8,"u":0.5},{"id":"ganymede","name":"Ganymede","parent":"jupiter","r":2631.2,"u":0.5},{"id":"callisto","name":"Callisto","parent":"jupiter","r":2410.3,"u":0.5},{"id":"titan","name":"Titan","parent":"saturn","r":2574.76,"u":0.5},{"id":"enceladus","name":"Enceladus","parent":"saturn","r":252.1,"u":0.5},{"id":"mimas","name":"Mimas","parent":"saturn","r":198.2,"u":0.5},{"id":"miranda","name":"Miranda","parent":"uranus","r":235.8,"u":0.5},{"id":"ariel","name":"Ariel","parent":"uranus","r":578.9,"u":0.5},{"id":"triton","name":"Triton","parent":"neptune","r":1352.6,"u":0.5}]</script>
+<script id="worlds" type="application/json">[{"id":"mercury","name":"Mercury","parent":null,"r":2439.4,"u":0.435,"mapKind":"Illustrated map"},{"id":"venus","name":"Venus","parent":null,"r":6051.8,"u":0.54,"mapKind":"Illustrated map"},{"id":"earth","name":"Earth","parent":null,"r":6371.0084,"u":0.551,"mapKind":"Illustrated map"},{"id":"mars","name":"Mars","parent":null,"r":3389.5,"u":0.298,"mapKind":"Illustrated map"},{"id":"jupiter","name":"Jupiter","parent":null,"r":69911,"u":0.66,"mapKind":"Illustrated map"},{"id":"saturn","name":"Saturn","parent":null,"r":58232,"u":0.49,"mapKind":"Illustrated map"},{"id":"uranus","name":"Uranus","parent":null,"r":25362,"u":0.32,"mapKind":"Artist’s model"},{"id":"neptune","name":"Neptune","parent":null,"r":24622,"u":0.47,"mapKind":"Artist’s model"},{"id":"moon","name":"The Moon","parent":"earth","r":1737.4,"u":0.5,"mapKind":"Illustrated map"},{"id":"phobos","name":"Phobos","parent":"mars","r":11.08,"u":0.5,"mapKind":"Spacecraft mosaic"},{"id":"deimos","name":"Deimos","parent":"mars","r":6.2,"u":0.5,"mapKind":"Artist’s model"},{"id":"io","name":"Io","parent":"jupiter","r":1821.49,"u":0.5,"mapKind":"Spacecraft mosaic"},{"id":"europa","name":"Europa","parent":"jupiter","r":1560.8,"u":0.5,"mapKind":"Spacecraft mosaic"},{"id":"ganymede","name":"Ganymede","parent":"jupiter","r":2631.2,"u":0.5,"mapKind":"Spacecraft mosaic"},{"id":"callisto","name":"Callisto","parent":"jupiter","r":2410.3,"u":0.5,"mapKind":"Spacecraft mosaic"},{"id":"titan","name":"Titan","parent":"saturn","r":2574.76,"u":0.5,"mapKind":"Artist’s model"},{"id":"enceladus","name":"Enceladus","parent":"saturn","r":252.1,"u":0.5,"mapKind":"Cassini mosaic"},{"id":"mimas","name":"Mimas","parent":"saturn","r":198.2,"u":0.5,"mapKind":"Cassini mosaic"},{"id":"miranda","name":"Miranda","parent":"uranus","r":235.8,"u":0.5,"mapKind":"Artist’s model"},{"id":"ariel","name":"Ariel","parent":"uranus","r":578.9,"u":0.5,"mapKind":"Artist’s model"},{"id":"triton","name":"Triton","parent":"neptune","r":1352.6,"u":0.5,"mapKind":"Voyager 2 mosaic"}]</script>
 </body>
 </html>
