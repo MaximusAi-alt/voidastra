@@ -94,7 +94,10 @@
    a.innerHTML='<span class="icon" aria-hidden="true"><i></i></span><span>'+v.name+'</span>';
    a.onclick=()=>depart(i);return a;
  });
- const wake=()=>{if(!request&&!document.hidden)request=requestAnimationFrame(frame)};
+ // Keep tour timing independent of texture, viewport and camera updates.
+ let dirty=true;
+ const schedule=()=>{if(!request&&!document.hidden)request=requestAnimationFrame(frame)};
+ const wake=()=>{dirty=true;schedule()};
  scene=window.createWorlds($('worlds'),data,wake);
  sky.addEventListener('webglcontextrestored',()=>{lastSky=[];wake()});
  space.dataset.renderer=scene.mode;
@@ -348,11 +351,13 @@
  }
  function frame(now){
    request=0;
+   const repaint=dirty;dirty=false;
    const dt=last?clamp((now-last)*.001,0,.055):0;last=now;
    const prev=camera.p;
    if(mode==='hold'){
      dwell-=dt;
      if(dwell<=0)depart(nextStop(),remaining-1);
+     else if(!repaint&&!orbiting&&!held.size){schedule();return}
    }
    if(orbiting){
      camera.az+=dt*.25*speed;
@@ -362,7 +367,7 @@
    if(mode==='cruise')steer(dt*cruiseRate()*speed);
    if(held.size)rotate(dt*(held.has('ArrowRight')-held.has('ArrowLeft')),dt*(held.has('ArrowUp')-held.has('ArrowDown')));
    draw(mode==='orbit'?0:hypot(...plus(prev,camera.p,-1)));
-   if(orbiting||mode==='fly'||mode==='hold'||mode==='cruise'||held.size)wake();else last=0;
+   if(orbiting||mode==='fly'||mode==='hold'||mode==='cruise'||held.size)schedule();else last=0;
  }
  function separation(){const [a,b]=points.values();return Math.max(1,hypot(a.x-b.x,a.y-b.y))}
  // Trace a tap through the same off-centre lens as the renderer. Resolve the
