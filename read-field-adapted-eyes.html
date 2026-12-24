@@ -60,6 +60,7 @@
 .sky-stops svg{display:block;width:44px;height:40px}
 .sky-stops [aria-current]{background:linear-gradient(#fcca841e,#ffdc9b0c);box-shadow:inset 0 0 0 1px #ffd69273;color:#ffdda5;font-weight:600}
 .sky-stops a:is(:hover,:focus-visible){background:#162540;color:#ffdda5}
+a:focus{scroll-margin-block:12px}
 .sky-stops a:focus-visible{outline:3px solid #a3e1ff;outline-offset:0}
 @media(max-width:565px){.sky-strip{width:calc(100% - 28px);margin-top:18px}.sky-stops>a,.sky-stops>[aria-current]{font-size:.88rem}}
 @container (max-width:22rem){.sky-stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -114,6 +115,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   return hour;
  }
  refresh();
+ // Keyboard Back should resume at the link that opened the next article.
+ document.addEventListener('click',e=>{
+  if(e.detail!==0||e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');
+  if(!a||a.target||a.hasAttribute('download')||a.protocol!==location.protocol||
+     a.origin!==location.origin||a.pathname===location.pathname)return;
+  const skyExit={index:[...document.links].indexOf(a),path:a.pathname};
+  try{history.replaceState({...history.state,skyExit},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const exit=history.state?.skyExit;
+  if(!exit)return;
+  try{const state={...history.state};delete state.skyExit;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const a=Number.isInteger(exit.index)&&document.links[exit.index];
+  if(!a||a.pathname!==exit.path)return;
+  requestAnimationFrame(()=>{
+   if(!a.getClientRects().length)return;
+   if(document.activeElement===document.body)a.focus({preventScroll:true});
+   if(document.activeElement===a)a.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
  if(!chart)return;
  for(const r of controls)r.addEventListener('change',()=>{
   const hour=refresh();

@@ -68,6 +68,7 @@
 @media(forced-colors:active){.sky-stops [aria-current]{outline:2px solid Highlight}}
 </style><style>#triangle .tri-read{min-width:0;width:100%}
 #triangle .ab-view{margin:14px 0 0}
+a:focus{scroll-margin-block:12px}
 .ab-view summary{cursor:pointer;display:block;list-style:none;border:1px solid #49628b;border-radius:16px;overflow:hidden;touch-action:manipulation;background:radial-gradient(ellipse at center 37%,#121b3d,#040713 76%)}
 .ab-view summary::-webkit-details-marker{display:none}
 .ab-view summary:focus-visible{outline:3px solid #a0e4ff;outline-offset:4px}
@@ -141,6 +142,36 @@ document.addEventListener('DOMContentLoaded',()=>{
   return hour;
  }
  refresh();
+ // Remember the finder only on this history entry, leaving shared links unsolved.
+ const corners=[0,1,2].map(i=>document.getElementById('corner'+i));
+ const telescope=document.querySelector('.ab-view');
+ const exits=[...document.querySelectorAll('a[href]')].filter(a=>{
+  const u=new URL(a.href);
+  return u.origin===location.origin&&u.protocol===location.protocol&&u.pathname!==location.pathname&&!a.target&&!a.hasAttribute('download');
+ });
+ document.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const index=exits.indexOf(e.target.closest('a'));
+  if(index<0)return;
+  const finder={index,keyboard:e.detail===0,marks:corners.map(c=>c.checked),open:telescope.open};
+  try{history.replaceState({...history.state,finder},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const saved=history.state?.finder;
+  if(!saved)return;
+  try{const state={...history.state};delete state.finder;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  if(!Array.isArray(saved.marks)||saved.marks.length!==3||!saved.marks.every(x=>typeof x==='boolean'))return;
+  corners.forEach((c,i)=>{c.checked=saved.marks[i]});
+  telescope.open=saved.open===true;
+  const link=Number.isInteger(saved.index)&&exits[saved.index];
+  if(!link)return;
+  requestAnimationFrame(()=>{
+   if(!link.getClientRects().length)return;
+   if(saved.keyboard&&document.activeElement===document.body)link.focus({preventScroll:true});
+   if(document.activeElement===link||document.activeElement===document.body)link.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
  if(!chart)return;
  for(const r of controls)r.addEventListener('change',()=>{
   const hour=refresh();
