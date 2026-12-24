@@ -4,8 +4,126 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-field-globe-darkness.html"><meta property="og:type" content="article"><meta property="og:title" content="Globe at Night · How can a constellation tell you how dark your sky is?"><meta property="og:description" content="Matching the stars you can see to a set of charts gives a rough measure of the faintest stars visible from your site."><meta property="og:url" content="https://www.voidastra.com/read-field-globe-darkness.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How can a constellation tell you how dark your sky is?","description":"Matching the stars you can see to a set of charts gives a rough measure of the faintest stars visible from your site.","url":"https://www.voidastra.com/read-field-globe-darkness.html","mainEntityOfPage":"https://www.voidastra.com/read-field-globe-darkness.html","inLanguage":"en-GB","articleSection":"Finding your way in the sky","citation":["https://globeatnight.org/magnitude-charts/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Globe at Night","item":"https://www.voidastra.com/read-field-globe-darkness.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Globe at Night</small><h1>How can a constellation tell you how dark your sky is?</h1><p>Matching the stars you can see to a set of charts gives a rough measure of the faintest stars visible from your site.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#brightness">Match two stars ↗</a></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How can a constellation tell you how dark your sky is?","description":"Matching the stars you can see to a set of charts gives a rough measure of the faintest stars visible from your site.","url":"https://www.voidastra.com/read-field-globe-darkness.html","mainEntityOfPage":"https://www.voidastra.com/read-field-globe-darkness.html","inLanguage":"en-GB","articleSection":"Finding your way in the sky","citation":["https://globeatnight.org/magnitude-charts/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Globe at Night","item":"https://www.voidastra.com/read-field-globe-darkness.html"}]}</script><style>
+#star-match{display:grid;position:relative;max-width:1380px;margin:auto;padding:115px 5vw 40px;gap:19px 5%;grid-template-columns:minmax(0,1fr) minmax(0,1.29fr);align-items:center}
+#star-match .intro{width:auto;align-self:end}
+#star-match h1{font:400 clamp(2.3rem,5vw,4.95rem)/1.08 var(--type);margin:8px 0}
+#star-match .intro p{font-size:1.12rem;line-height:1.4;color:#e4e9fb}
+#star-match small{font-size:.78rem;color:#ffdca2;letter-spacing:.09em;text-transform:uppercase}
+#star-match figure{margin:0;grid-area:1/2/3/3}
+#star-match figcaption{font-size:.84rem;text-align:center;color:#c3d1eb;line-height:1.35;margin-top:6px}
+.gm-scene{display:block;width:100%;border-radius:19px;outline:1px solid #aabaff2e;outline-offset:-1px}
+.gm-read{align-self:start;min-width:0;container-type:inline-size}
+.gm-read fieldset{display:none;margin:0;min-width:0;border:none;padding:0}
+.gm-read legend{font-weight:600;line-height:1.25;margin-bottom:9px;padding:0;font-size:1.05rem}
+.gm-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.gm-steps label{position:relative;cursor:pointer}
+.gm-steps input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.gm-steps span{display:block;height:100%;text-align:center;padding:2px 0 7px;border-radius:13px;border:1px solid #495779;background:#101a32;color:#eaf2ff;line-height:1.3;font-size:.95rem;font-weight:600}
+.gm-steps svg{display:block;width:100%;margin:3px auto 6px}
+.gm-steps input:checked+span{background:#25304b;box-shadow:inset 0 0 0 1px #ffdc9b;border-color:#ffdc9b;color:#ffdc9b}
+.gm-steps input:focus+span,#star-match .actions a:focus{outline:2px solid #bfe9ff;outline-offset:2px}
+#star-match .actions a{scroll-margin:12px}
+.gm-reply{font-size:1rem;line-height:1.45;color:#d6e0f4;margin:16px 0 0;padding-left:12px;border-left:2px solid #ffda9c}
+.gm-reply strong{color:#ffdc9b}
+.gm-reply p:not(.gm-static),.gm-trace{display:none}
+@supports selector(:has(*)){
+ .gm-read fieldset{display:block}
+ .gm-reply .gm-static{display:none}
+ .gm-read:not(:has(input:checked)) .gm-prompt,.gm-read:has(label:first-child input:checked) .gm-a,.gm-read:has(label:nth-child(2) input:checked) .gm-b,.gm-read:has(label:last-child input:checked) .gm-c,#star-match:has(label:nth-child(2) input:checked) .gm-trace{display:block}
+}
+@media(max-width:900px){
+ #star-match{display:flex;flex-direction:column;align-items:stretch;max-width:555px;padding:76px 16px 18px;gap:12px}
+ #star-match .intro{text-align:center;align-self:stretch}
+ #star-match .intro p{font-size:1rem}
+ #star-match h1{font-size:clamp(2.1rem,8.8vw,3rem);margin:6px 0}
+ .gm-read{width:100%}
+ .gm-reply{margin-top:12px}
+ #star-match .actions{margin-top:14px}
+}
+@media(min-width:540px) and (max-height:500px){
+ #star-match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:9px 16px;padding:68px max(16px,3vw) 16px;max-width:1050px}
+ #star-match .intro{align-self:start;text-align:left}
+ #star-match h1{font-size:clamp(2rem,4.6vw,2.6rem);margin:4px 0}
+ #star-match .intro p{font-size:1rem}
+ #star-match figure{padding-top:12px}
+ #star-match .gm-read{grid-column:1}
+}
+@container(max-width:15rem){
+ .gm-steps{grid-template-columns:1fr}
+ .gm-steps span{display:flex;align-items:center;justify-content:space-evenly;gap:8px;min-height:48px;padding:3px}
+ .gm-steps svg{width:42%;margin:0}
+}
+@media(forced-colors:active){.gm-steps svg,.gm-scene{forced-color-adjust:none}.gm-steps svg{background:#101a32}.gm-steps input:checked+span{border:3px solid Highlight}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><section id="star-match" aria-labelledby="gm-title">
+ <div class="intro"><small>Sky brightness · Practice</small><h1 id="gm-title">Match the sky</h1><p>Find the zigzag. Which chart shows the same faint stars?</p></div>
+ <figure><svg role="img" aria-label="Practice sky. Five bright stars trace two peaks. A faint star sits below the left peak and another just to the right of the taller peak." class="gm-scene" viewBox="0 0 540 274">
+ <defs>
+ <linearGradient id="gm-sky" x2="0" y2="1"><stop stop-color="#060e27"/><stop offset=".58" stop-color="#1c2959"/><stop offset="1" stop-color="#805675"/></linearGradient>
+ <radialGradient id="gm-halo"><stop stop-color="#e0f9ff" stop-opacity=".94"/><stop offset=".16" stop-color="#8ccfff" stop-opacity=".52"/><stop offset=".5" stop-color="#588bff" stop-opacity=".18"/><stop offset="1" stop-color="#4286ff" stop-opacity="0"/></radialGradient>
+ <radialGradient id="gm-sheen" cx=".27" cy="1" r=".6"><stop stop-color="#ffaa80" stop-opacity=".7"/><stop offset="1" stop-color="#b954ba" stop-opacity="0"/></radialGradient>
+ </defs>
+ <path d="M0 0H540V274H0Z" fill="url(#gm-sky)"/><path d="M0 0H540V274H0Z" fill="url(#gm-sheen)"/>
+ <path fill="#272040" d="M0 203L40 213 63 231 82 228 112 240 171 238 195 244 221 239 260 255 327 226 343 230 376 211 417 230 438 229 478 236 518 205 540 197V274H0Z"/>
+ <path fill="#0b1023" d="M0 211L43 236 66 238 107 257 153 258 196 252 266 269 322 241 385 256 429 247 493 245 540 220V274H0Z"/>
+ <polyline points="74,165 164,96 252,144 341,61 465,118" fill="none" stroke="#86bae8" stroke-opacity=".46" stroke-width="1.8"/><g class="gm-stars"><path fill="url(#gm-halo)" d="M19 110h110v110h-110Z"/><path d="M74 145l2 18 15 2 -15 2 -2 18 -2 -18 -15 -2 15 -2Z" fill="#bfeaff" opacity=".82"/><circle cx="74" cy="165" r="5.8" fill="#bfeaff"/><path fill="url(#gm-halo)" d="M109 41h110v110h-110Z"/><path d="M164 76l2 18 15 2 -15 2 -2 18 -2 -18 -15 -2 15 -2Z" fill="#fff1ce" opacity=".82"/><circle cx="164" cy="96" r="5.8" fill="#fff1ce"/><path fill="url(#gm-halo)" d="M197 89h110v110h-110Z"/><path d="M252 124l2 18 15 2 -15 2 -2 18 -2 -18 -15 -2 15 -2Z" fill="#ecf9ff" opacity=".82"/><circle cx="252" cy="144" r="5.8" fill="#ecf9ff"/><path fill="url(#gm-halo)" d="M286 6h110v110h-110Z"/><path d="M341 41l2 18 15 2 -15 2 -2 18 -2 -18 -15 -2 15 -2Z" fill="#bccfff" opacity=".82"/><circle cx="341" cy="61" r="5.8" fill="#bccfff"/><path fill="url(#gm-halo)" d="M410 63h110v110h-110Z"/><path d="M465 98l2 18 15 2 -15 2 -2 18 -2 -18 -15 -2 15 -2Z" fill="#ffdeb1" opacity=".82"/><circle cx="465" cy="118" r="5.8" fill="#ffdeb1"/><circle cx="171" cy="192" r="3.8" fill="#b3d8ff"/><circle cx="408" cy="82" r="3.8" fill="#b3d8ff"/></g>
+ <g class="gm-trace" stroke="#ffdc9b" stroke-width="2.4" fill="none"><circle cx="171" cy="192" r="16"/><circle cx="408" cy="82" r="16"/></g>
+ </svg><figcaption>Illustration · An invented star pattern</figcaption></figure>
+ <div class="gm-read"><fieldset><legend>Choose a chart</legend><div class="gm-steps"><label><input aria-label="Chart A, a zigzag of five bright stars alone" type="radio" name="practice-star"><span><svg aria-hidden="true" viewBox="0 0 540 250"><polyline points="74,165 164,96 252,144 341,61 465,118" fill="none" stroke="#86bae8" stroke-opacity=".46" stroke-width="5"/><g class="gm-stars"><circle cx="74" cy="165" r="13" fill="#bfeaff"/><circle cx="164" cy="96" r="13" fill="#fff1ce"/><circle cx="252" cy="144" r="13" fill="#ecf9ff"/><circle cx="341" cy="61" r="13" fill="#bccfff"/><circle cx="465" cy="118" r="13" fill="#ffdeb1"/></g></svg>Chart A</span></label><label><input aria-label="Chart B, five bright stars, one faint star below the left peak and one beside the right peak" type="radio" name="practice-star"><span><svg aria-hidden="true" viewBox="0 0 540 250"><polyline points="74,165 164,96 252,144 341,61 465,118" fill="none" stroke="#86bae8" stroke-opacity=".46" stroke-width="5"/><g class="gm-stars"><circle cx="74" cy="165" r="13" fill="#bfeaff"/><circle cx="164" cy="96" r="13" fill="#fff1ce"/><circle cx="252" cy="144" r="13" fill="#ecf9ff"/><circle cx="341" cy="61" r="13" fill="#bccfff"/><circle cx="465" cy="118" r="13" fill="#ffdeb1"/><circle cx="171" cy="192" r="7" fill="#b3d8ff"/><circle cx="408" cy="82" r="7" fill="#b3d8ff"/></g></svg>Chart B</span></label><label><input aria-label="Chart C, the same zigzag with five faint stars around it" type="radio" name="practice-star"><span><svg aria-hidden="true" viewBox="0 0 540 250"><polyline points="74,165 164,96 252,144 341,61 465,118" fill="none" stroke="#86bae8" stroke-opacity=".46" stroke-width="5"/><g class="gm-stars"><circle cx="74" cy="165" r="13" fill="#bfeaff"/><circle cx="164" cy="96" r="13" fill="#fff1ce"/><circle cx="252" cy="144" r="13" fill="#ecf9ff"/><circle cx="341" cy="61" r="13" fill="#bccfff"/><circle cx="465" cy="118" r="13" fill="#ffdeb1"/><circle cx="171" cy="192" r="7" fill="#b3d8ff"/><circle cx="408" cy="82" r="7" fill="#b3d8ff"/><circle cx="85" cy="69" r="7" fill="#b3d8ff"/><circle cx="313" cy="182" r="7" fill="#b3d8ff"/><circle cx="461" cy="203" r="7" fill="#b3d8ff"/></g></svg>Chart C</span></label></div></fieldset>
+ <div class="gm-reply" aria-live="polite" aria-atomic="true">
+ <p class="gm-prompt">The five bright stars stay in place. Look between them.</p>
+ <p class="gm-a"><strong>Two missing.</strong> Check below the left peak.</p>
+ <p class="gm-b"><strong>Exact match.</strong> The rings mark both faint stars.</p>
+ <p class="gm-c"><strong>Three extra.</strong> Check the top left corner.</p>
+ <p class="gm-static">Five bright stars form the zigzag. Find one faint point below the left peak and another to the right of the taller peak.</p>
+ </div><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#brightness">Match two stars ↗</a></div></div></section><script>(()=>{
+ const panel=document.getElementById('star-match');
+ const sky=panel.querySelector('.gm-scene');
+ const steps=panel.querySelector('.gm-steps');
+ const reply=panel.querySelector('.gm-reply');
+ function keepSky(event){
+  const radio=event.target;
+  if(!radio.matches('input[name="practice-star"]'))return;
+  requestAnimationFrame(()=>{
+   const view=window.visualViewport;
+   if(view&&view.scale!==1)return;
+   if(event.type==='focusin'?document.activeElement!==radio:!radio.checked)return;
+   const height=view?.height||innerHeight;
+   const image=sky.getBoundingClientRect(),buttons=steps.getBoundingClientRect();
+   const top=Math.min(image.top,buttons.top),bottom=Math.max(image.bottom,buttons.bottom);
+   if(bottom-top>height-16||buttons.bottom<=0||buttons.top>=height)return;
+   const answer=reply.getBoundingClientRect();
+   const end=radio.checked&&answer.bottom-top<=height-16?answer.bottom:bottom;
+   const dy=top<0?top-8:end>height-5?end-height+8:0;
+   if(dy)window.scrollBy({top:dy,behavior:'instant'});
+  });
+ }
+ steps.addEventListener('change',keepSky);
+ steps.addEventListener('focusin',keepSky);
+ // Keyboard Back should resume at the link that opened the brightness experiment.
+ panel.querySelector('.actions [href="lab.html#brightness"]').addEventListener('click',e=>{
+  if(e.detail!==0||e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const a=e.target.closest('a[href]');
+  if(!a||a.target||a.hasAttribute('download')||a.protocol!==location.protocol||
+     a.origin!==location.origin||a.pathname===location.pathname)return;
+  const comparisonExit={index:[...document.links].indexOf(a),path:a.pathname};
+  try{history.replaceState({...history.state,comparisonExit},'')}catch{}
+ });
+ window.addEventListener('pageshow',e=>{
+  const exit=history.state?.comparisonExit;
+  if(!exit)return;
+  try{const state={...history.state};delete state.comparisonExit;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const a=Number.isInteger(exit.index)&&document.links[exit.index];
+  if(!a||a.pathname!==exit.path)return;
+  requestAnimationFrame(()=>{
+   if(!a.getClientRects().length)return;
+   if(document.activeElement===document.body)a.focus({preventScroll:true});
+   if(document.activeElement===a)a.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
 <div class="copy" id="explained"><small class="mission">Globe at Night magnitude charts</small>
 <p>Under a brighter background, faint points lose contrast and disappear before the bright stars do. A chart series keeps the same constellation outline but adds successively fainter stars. You choose the view that most closely matches what you see. Using the same pattern later makes a comparison more informative than simply remembering how many stars seemed visible.</p><h2>What the evidence shows</h2><p>Globe at Night publishes magnitude charts for several constellations, including Orion. They show how the visible pattern fills in as the limiting magnitude increases. Two observers can submit comparable estimates by recording local conditions and choosing charts using the same convention.</p>
 <aside><small>A closer look</small><p>The result depends on your eyesight, the patch of sky and whether the Moon or thin cloud is present. It describes one observation.</p></aside>
