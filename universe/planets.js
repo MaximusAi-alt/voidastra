@@ -442,7 +442,10 @@
      $('film').hidden=$('filmCredit').hidden=moon;
      if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);
    }
-   if(!history.state?.orbitPanel)history.pushState({orbitPanel:id},'');
+   if(!history.state?.orbitPanel){
+     const pose=mode==='orbit'?{world:worlds[active].id,az:camera.az,el:camera.el,zoom:magnification}:null;
+     history.pushState({orbitPanel:id,pose},'');
+   }
    el.showModal();el.scrollTop=0;el.querySelector('.close').focus({preventScroll:true});
  }
  $('explore').onclick=()=>panel('record');$('how').onclick=()=>panel('manual');
@@ -450,9 +453,53 @@
    d.querySelector('button').onclick=()=>history.back();
    d.oncancel=e=>{e.preventDefault();history.back()};
  }
- addEventListener('popstate',()=>{
-   if(history.state?.orbitPanel)panel(history.state.orbitPanel);
-   else document.querySelector('dialog[open]')?.close();
+ // The dialog already owns one history entry. Remember the link in that entry
+ // so a freshly loaded flight page can return to the same part of the guide.
+ $('record').addEventListener('click',e=>{
+   const link=e.target.closest('a[href]');
+   if(!link?.id||history.state?.orbitPanel!=='record'||e.metaKey||e.ctrlKey||e.shiftKey)return;
+   history.replaceState({...history.state,returnLink:link.id},'');
+ });
+ // A focused link can still be hidden underneath the sticky close bar.
+ $('record').addEventListener('focusin',({target:link})=>{
+   if(!link.matches('a[href]'))return;
+   requestAnimationFrame(()=>{
+     if(link!==document.activeElement||!link.matches(':focus-visible,[data-returned]'))return;
+     const dialog=$('record'),r=link.getBoundingClientRect();
+     const top=dialog.querySelector('.bar').getBoundingClientRect().bottom+10;
+     const bottom=dialog.getBoundingClientRect().bottom-12;
+     if(r.top<top)dialog.scrollTop+=Math.floor(r.top-top);
+     else if(r.bottom>bottom)dialog.scrollTop+=Math.ceil(r.bottom-bottom);
+   });
+ });
+ function syncPanel(){
+   const {orbitPanel:id,returnLink}=history.state||{};
+   const open=document.querySelector('dialog[open]');
+   if(id==='record'||id==='manual'){
+     if(open?.id===id)return;
+     panel(id);
+     const link=returnLink&&$(returnLink);
+     if(link&&link.matches('#record a[href]')&&link.getClientRects().length){
+       link.setAttribute('data-returned','');
+       link.addEventListener('blur',()=>link.removeAttribute('data-returned'),{once:true});
+       link.focus();
+     }
+   }else if(open){
+     open.close();
+     $(open.id==='record'?'explore':'how').focus({preventScroll:true});
+   }
+ }
+ addEventListener('popstate',syncPanel);
+ addEventListener('pageshow',e=>{
+   const {orbitPanel,pose}=history.state||{};
+   if(!orbitPanel)return;
+   if(!e.persisted&&mode==='orbit'&&pose?.world===worlds[active].id&&
+      [pose.az,pose.el,pose.zoom].every(Number.isFinite)){
+     magnification=clamp(pose.zoom,.52,2.75);
+     camera.az=pose.az;camera.el=clamp(pose.el,-1.45,1.45);
+     place();update();
+   }
+   syncPanel();
  });
  function restore(){const i=hashIndex();local=i>=8;reset(i<0?5:i)}
  addEventListener('hashchange',restore);
