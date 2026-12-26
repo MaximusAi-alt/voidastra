@@ -13,10 +13,10 @@
 .veil-picture label{display:inline-flex;justify-content:center;align-items:center;gap:10px;border:1px solid #b9c8e34a;background:#0f1626;min-height:46px;border-radius:30px;cursor:pointer;padding:6px 18px;font-size:1rem;color:#fff3dd;margin:9px 0}
 .veil-picture label:has(:focus-visible){outline:2px solid #ffd592;outline-offset:4px}
 .veil-picture input{width:20px;height:20px;accent-color:#fed696;flex:none;margin:0}
-.veil-picture:has(input:checked) .veil-layer{opacity:0}
+.veil-picture:has(#dust:checked) .veil-layer{opacity:0}
 .veil-caption{min-height:2.84em;font-size:.95rem;line-height:1.42;max-width:39ch;margin:auto;color:#e3e8f1}
-.veil-caption span+span,.veil-picture:has(input:checked) .veil-caption span:first-child{display:none}
-.veil-picture:has(input:checked) .veil-caption span+span{display:inline}
+.veil-caption span+span,.veil-picture:has(#dust:checked) .veil-caption span:first-child{display:none}
+.veil-picture:has(#dust:checked) .veil-caption span+span{display:inline}
 @supports not selector(:has(*)){.veil-picture label{display:none}}
 @media(max-width:900px){
 body>header{position:relative}
@@ -28,8 +28,21 @@ body>header{position:relative}
 .veil .intro p{font-size:1.06rem}
 }
 @media(forced-colors:active){.veil-picture svg{forced-color-adjust:none}}
+.veil-picture svg{overflow:hidden}
+.veil-picture:has(#zoom-dust:checked) .dust-scene{transform:matrix(2.65,0,0,2.65,0,60)}
+.veil-picture label{font-size:.92rem;padding:5px 13px;gap:7px}
+.veil-picture label:has(:checked){color:#16141a;background:#ffd59e}
+.veil-picture label:has(:checked) input{accent-color:#43331e;color-scheme:light}
+.veil-picture label+label{margin-left:7px}
+.veil-picture figcaption{margin:.35rem auto 0}
+@media(max-width:350px){.veil-picture label{font-size:.84rem;padding:6px 10px}}
+@media(forced-colors:active){
+.veil-picture svg{background:#06080e}
+body>header>a[aria-label="VOID home"] img{display:none}
+body>header>a[aria-label="VOID home"]:before{content:"VOID";letter-spacing:.12em;font-weight:700}
+.veil-picture label:has(:checked){border:2px solid Highlight}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="veil" id="dust-lane"><figure class="veil-picture">
-<svg viewBox="-460 -258 920 516" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="-460 -258 920 516" role="img" aria-label="An illustrated disc seen from the side. Compare the starlight with and without dust above the disc." xmlns="http://www.w3.org/2000/svg">
 <defs>
 <radialGradient id="vouter"><stop stop-color="#e8ebff"/><stop offset=".35" stop-color="#9c9cdd" stop-opacity=".69"/><stop offset=".8" stop-color="#5a93e6" stop-opacity=".19"/><stop offset="1" stop-color="#6587be" stop-opacity="0"/></radialGradient>
 <radialGradient id="vgal"><stop stop-color="#fffde3"/><stop offset=".29" stop-color="#ffe3b3"/><stop offset=".64" stop-color="#eb986b" stop-opacity=".55"/><stop offset="1" stop-color="#f58b61" stop-opacity="0"/></radialGradient>
@@ -40,7 +53,7 @@ body>header{position:relative}
 <feDisplacementMap in="SourceGraphic" in2="grains" scale="48" xChannelSelector="R" yChannelSelector="G" result="threads"/>
 <feGaussianBlur in="threads" stdDeviation="6" result="fringe"/>
 <feMerge><feMergeNode in="fringe"/><feMergeNode in="threads"/></feMerge>
-</filter></defs>
+</filter></defs><g class="dust-scene">
 <path d="M355 -6h.1M100 -36h.1M84 224h.1M-359 -173h.1M-341 221h.1M-56 3h.1M84 -152h.1M139 10h.1M-460 59h.1M291 78h.1M234 -282h.1M173 -204h.1M-318 -16h.1M222 -82h.1M398 127h.1M76 -203h.1M218 -88h.1M-388 312h.1M-424 -265h.1M274 39h.1M23 -64h.1M54 -7h.1M241 -125h.1M162 -24h.1M-326 -245h.1M240 106h.1M342 18h.1M-455 68h.1M-56 111h.1M-191 -139h.1M245 -17h.1M-46 -228h.1M-453 109h.1M-253 -56h.1M11 -23h.1M-250 243h.1M-282 -107h.1M-199 256h.1M-204 233h.1M-357 -106h.1M-164 235h.1M-117 -311h.1M-59 -135h.1M-14 -7h.1M-159 -46h.1M-242 5h.1M377 93h.1M145 189h.1M-234 -191h.1M-389 208h.1M254 -229h.1M-31 177h.1M206 -67h.1M476 -238h.1M476 -8h.1M4 -6h.1M-313 242h.1M427 103h.1M265 -291h.1M-215 131h.1M374 57h.1M154 -171h.1M263 -3h.1M170 -7h.1M-284 -236h.1M84 71h.1M-97 -165h.1M-295 -151h.1M-163 -8h.1M395 -14h.1M-203 -52h.1M205 -210h.1M374 107h.1M140 21h.1M-159 13h.1M279 -93h.1M113 -237h.1M112 -86h.1M169 -120h.1M-66 -110h.1M124 -98h.1M-128 -19h.1M433 297h.1M-347 222h.1M-36 -239h.1M341 161h.1M-70 -10h.1M215 44h.1M-199 -199h.1M221 -134h.1M-273 206h.1M370 40h.1M-34 65h.1M-405 -41h.1M9 172h.1M-114 -181h.1M334 -148h.1M-124 270h.1M426 177h.1M249 56h.1M117 -179h.1M370 -115h.1M21 -10h.1M234 -198h.1M107 -74h.1M-473 -207h.1M189 -163h.1M-223 241h.1M269 230h.1M307 -8h.1M337 211h.1M57 -281h.1M-44 85h.1M187 14h.1M-45 -149h.1M129 103h.1M-118 125h.1M-234 -15h.1M-110 -24h.1M325 124h.1M-312 -150h.1M-374 70h.1M-4 104h.1M397 271h.1M-86 85h.1M-191 60h.1M294 -314h.1M-248 -232h.1M195 45h.1M307 -95h.1M229 119h.1M249 -131h.1M-32 284h.1M269 15h.1M-118 154h.1M23 251h.1M-188 217h.1M279 110h.1M-346 -28h.1M-218 -331h.1M-441 262h.1M232 -122h.1M-144 162h.1M74 -123h.1M142 218h.1M-256 -131h.1M-356 9h.1M-221 153h.1M199 -223h.1M19 25h.1M446 -238h.1M154 123h.1M288 -75h.1M29 177h.1M-173 -161h.1M37 -173h.1M437 30h.1" stroke="#c2e5ff" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
 <g transform="rotate(-16)">
 <ellipse rx="462" ry="99" fill="url(#vouter)"/>
@@ -60,12 +73,12 @@ body>header{position:relative}
 <path d="M-172 3L-105-3-78 5-30 3 6-2 49 5 72 2 89-6 171 1 125 1 98 4 70 9 21 5-8 9-30 10-107 3Z" fill="#b8654b" opacity=".42"/>
 </g></g>
 <g fill="url(#vstar)"><circle cx="-234" cy="-157" r="24"/><circle cx="147" cy="164" r="17"/><circle cx="-385" cy="3" r="12"/><circle cx="303" cy="80" r="9"/></g>
-</svg>
+</g></svg>
 <figcaption>Edge-on galaxy · Illustration</figcaption>
-<label><input type="checkbox" aria-describedby="veil-note">Hide the dust</label>
+<label><input type="checkbox" id="zoom-dust" aria-describedby="veil-note">Zoom in</label><label><input type="checkbox" id="dust" aria-describedby="veil-note">Hide dust</label>
 <div class="veil-caption" id="veil-note" aria-live="polite"><span>Look for two dark wisps reaching above the band, on either side of the bright centre.</span><span>The same stars shine through. Only the dust in this drawing has changed.</span></div>
 </figure>
-<div class="intro"><small>NGC 891</small><h1>What is dark dust doing above an edge-on galaxy?</h1><p>The main dust lane in NGC 891 marks the galactic disc. Much thinner clouds also appear silhouetted well above it.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="read-field-display-stretch.html">Try image contrast ↗</a><a href="galaxy.html">Tilt a galaxy ↗</a></div></div></div>
+<div class="intro"><small>NGC 891</small><h1>What is dark dust doing above an edge-on galaxy?</h1><p>The main dust lane in NGC 891 marks the galactic disc. Much thinner clouds also appear silhouetted well above it.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="read-field-display-stretch.html">Try image contrast ↗</a><a href="galaxy.html#edge-on">Open the edge-on model ↗</a></div></div></div>
 <div class="copy" id="explained"><small class="mission">Deep optical extinction imaging</small>
 <p>Dust absorbs part of the starlight behind it. At an edge-on angle, material high above a disc can show up where it passes across a bright field of stars. Some clouds can reach those heights if gas is driven out of the disc by clusters of massive stars.</p><h2>What the evidence shows</h2><p>Howk and Savage used the WIYN 3.5-metre telescope to photograph NGC 891 in blue, visual and red light. They found hundreds of dark structures away from the middle of the disc. A gap in the glow can be a sign of something in the way.</p>
 <aside><small>A closer look</small><p>The silhouette establishes that some of the material sits in front of the starlight. Its full shape and whether it is rising, falling or circulating require separate velocity measurements.</p></aside>
