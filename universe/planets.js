@@ -88,6 +88,47 @@
  let w=0,h=0,dpr,fov,focal,skyDraw,scene,lastSky=[],request=0,last=0;
  let fill=false,night=false;
  let active=5,speed=1,magnification=1,mode='orbit',leg=null,remaining=0,dwell=0,paused='';
+ const voyage = ["io", "europa", "enceladus", "titan"].map(id=>worlds.findIndex(world=>world.id===id));
+ let voyageStop=-1;
+ const voyagePanel=$('moonvoyage'), voyageLaunch=$('moonvoyage-start');
+ const voyageNext=$('moonvoyage-next'), voyageSkip=$('moonvoyage-skip');
+ const voyageTabs=voyage.map((index,stop)=>{
+   const tab=document.createElement('button');
+   tab.type='button';
+   tab.textContent=worlds[index].name;
+   tab.style.setProperty('--voyage-tone',tint[index]);
+   tab.onclick=()=>flyVoyage(stop);
+   return tab;
+ });
+ $('moonvoyage-stops').append(...voyageTabs);
+ function flyVoyage(stop){
+   voyageStop=stop;
+   local=true;
+   const index=voyage[stop], world=worlds[index];
+   voyageTabs.forEach((tab,i)=>{
+     if(i===stop)tab.setAttribute('aria-current','step');
+     else tab.removeAttribute('aria-current');
+   });
+   $('moonvoyage-feature').textContent=world.feature;
+   $('moonvoyage-caption').textContent=world.caption;
+   $('moonvoyage-source').href=world.source;
+   voyageNext.textContent=stop+1<voyage.length?'Next: '+worlds[voyage[stop+1]].name+' →':'Finish voyage';
+   voyagePanel.hidden=false;
+   $('cockpit').classList.add('moonvoyage-active');
+   depart(index);
+ }
+ function endVoyage(focus=false){
+   if(voyageStop<0)return;
+   if(mode==='fly'||mode==='pause')reset();
+   voyageStop=-1;
+   voyagePanel.hidden=true;
+   $('cockpit').classList.remove('moonvoyage-active');
+   if(focus)voyageLaunch.focus({preventScroll:true});
+ }
+ voyageLaunch.onclick=()=>{flyVoyage(0);voyageNext.focus({preventScroll:true})};
+ voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):endVoyage(true);
+ voyageSkip.onclick=()=>{reset();voyageNext.focus({preventScroll:true})};
+ $('moonvoyage-exit').onclick=()=>endVoyage(true);
  const hashIndex=()=>worlds.findIndex(v=>'#'+v.id===location.hash);
  const tiles=worlds.map((v,i)=>{
    const a=document.createElement('button');a.dataset.id=v.id;
@@ -206,7 +247,7 @@
      $('hint').textContent=fill?'Simulated fill light · Reset to clear':inCrescent?'Simulated crescent · ? for fill light':'In shadow · Tap ? for fill light';
      return;
    }
-   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Surface unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
+   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Surface unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':voyageStop<0&&canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
  }
  function displayOrbit(){
    $('orbit').setAttribute('aria-pressed',String(orbiting));
@@ -222,6 +263,7 @@
  function chooseSystem(){
    const parent=homeOf(active),host=worlds[parent];
    if(!host.children.length)return;
+   endVoyage();
    if(local){
      local=false;
      depart(parent);
@@ -234,6 +276,11 @@
  function update(){
    if(mode!=='orbit')fill=false;
    menu();displayOrbit();
+   if(voyageStop>=0){
+     const arriving=mode==='fly'||mode==='pause';
+     if(!arriving&&document.activeElement===voyageSkip)voyageNext.focus({preventScroll:true});
+     voyageSkip.disabled=!arriving;
+   }
    const v=worlds[active],home=worlds[homeOf(active)],moving=mode==='fly'||mode==='hold',moon=active>=8;
    $('target').textContent=v.name;
    $('kind').textContent=moon?v.feature:v.kind+' · '+v.au+' AU from the Sun';
@@ -577,6 +624,7 @@
  });
  function restore(){
    const i=hashIndex();
+   endVoyage();
    local=i>=8;
    const crescent=i>=0&&new URLSearchParams(location.search).get('view')==='crescent';
    reset(i<0?5:i,crescent);
@@ -603,9 +651,10 @@
      if(document.body.hasAttribute('data-solar-clear')){
        setClearView(false);
        viewButton.focus({preventScroll:true});
-     }else brake();
+     }else if(voyageStop>=0){endVoyage(true)}
+     else brake();
    }
-   else if(e.key===' '&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();if(['hold','fly','pause'].includes(mode))fly();else cruise()}
+   else if(e.key===' '&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();if(['hold','fly','pause'].includes(mode))fly();else if(voyageStop<0)cruise()}
  });
  addEventListener('keyup',e=>held.delete(e.key));
  addEventListener('blur',brake);

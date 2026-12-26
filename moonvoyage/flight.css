@@ -1,0 +1,64 @@
+.moonvoyage-entry {
+ display:flex;justify-content:center;margin:4px auto -7px;
+}
+#moonvoyage-start {
+ min-height:44px;gap:8px;padding:0 8px;color:#deeafb;font-size:.84rem;font-weight:620;
+}
+#moonvoyage-start > span {font-size:1.3rem;color:#ffddac}
+#moonvoyage-start small {font-size:.72rem;color:#bac9df;font-weight:400}
+#moonvoyage-start:hover {color:#ffddac}
+.moonvoyage-active :is(#strip,.controls,.moonvoyage-entry,#kind) {display:none}
+#moonvoyage {
+ box-sizing:border-box;width:min(100%,36rem);margin:0 auto;padding:0 12px 8px;
+ background:linear-gradient(137deg,#101d2e,#080f1b 58%);border:1px solid #536b845e;
+ border-radius:16px;
+}
+.voyage-top,.voyage-actions {
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.voyage-top > span {
+ color:#dce9f8;font-size:.7rem;font-weight:650;letter-spacing:.13em;text-transform:uppercase;
+}
+#moonvoyage-exit {
+ min-height:44px;padding:0 2px;color:#c9d9ed;font-size:.75rem;gap:7px;white-space:nowrap;
+}
+#moonvoyage-exit span {font-size:1rem}
+#moonvoyage-stops {
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;
+}
+#moonvoyage-stops::before {
+ content:"";height:1px;background:#5e718a;position:absolute;
+ top:10px;left:12.5%;right:12.5%;pointer-events:none;
+}
+#moonvoyage-stops button {
+ position:relative;display:flex;flex-direction:column;align-items:center;justify-content:start;
+ gap:5px;min-height:44px;min-width:0;padding:5px 0 0;color:#c9d9ed;font-size:.7rem;
+}
+#moonvoyage-stops button::before {
+ content:"";box-sizing:border-box;width:11px;height:11px;background:var(--voyage-tone);
+ border:2px solid #132137;border-radius:50%;box-shadow:0 0 0 1px #8299b7;
+}
+#moonvoyage-stops [aria-current] {color:#ffe2b7;font-weight:700}
+#moonvoyage-stops [aria-current]::before {box-shadow:0 0 0 2px #ffe2b7,0 0 10px #ffd9a680}
+.voyage-reading {padding:2px 0 6px}
+.voyage-reading h2 {color:#fff4e5;font:500 clamp(1.1rem,4.3vw,1.45rem)/1.2 Georgia,serif}
+.voyage-reading p {margin:4px 0 0;color:#e0e8f4;font-size:.8rem;line-height:1.35}
+.voyage-actions :is(button,a) {
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+ padding:0 5px;font-size:.76rem;color:#dce9f8;white-space:nowrap;
+}
+#moonvoyage-source {padding-inline:0;text-decoration:underline;text-underline-offset:.2em}
+#moonvoyage-skip:disabled {display:none}
+#moonvoyage-next {
+ margin-left:auto;background:#f3d2a6;color:#182031;font-weight:700;border-radius:22px;padding-inline:11px;
+}
+#moonvoyage :is(a,button):focus-visible,#moonvoyage-start:focus-visible {
+ outline:2px solid #bcdefc;outline-offset:2px;
+}
+.voyage-static {margin:1em 0;line-height:1.5}
+.voyage-static li {margin:.5em 0}
+@media (orientation:landscape) and (max-height:599px) {
+ .moonvoyage-entry {margin:0}
+ .moonvoyage-active .panel {padding-top:58px}
+ .voyage-actions {gap:4px;flex-wrap:wrap}
+}

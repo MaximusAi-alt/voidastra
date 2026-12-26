@@ -182,3 +182,16 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  .start{max-width:calc(100% - 26px)}
 }
 @media(max-height:500px) and (orientation:landscape){.arrival img{top:30%}}
+
+/* Film frames make the chapter rail legible at a glance on small screens. */
+.chapter-still,.swipe-hint{display:none}
+@media(max-width:620px){
+ .swipe-hint{display:inline;color:#aab9c9;font-weight:400;letter-spacing:0;text-transform:none}
+ .chapters{display:flex;overflow-x:auto;gap:8px;padding:2px 2px 9px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;scrollbar-color:#8294aa #202b39;scrollbar-width:thin}
+ .chapters a{flex:0 0 138px;min-width:0;min-height:0;display:grid;grid-template-columns:14px minmax(0,1fr);align-content:start;gap:5px 6px;padding:0 0 8px;overflow:hidden;scroll-snap-align:start;font-size:12px;line-height:1.2}
+ .chapters .chapter-still{display:block;grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+ .chapters .disc{margin:2px 0 0 8px;width:9px;height:9px}
+ .chapters a>span:not(.disc){padding-right:5px;min-height:2.4em}
+ .chapters a time{grid-column:2}
+ .chapters a:focus-visible{outline-offset:-3px}
+}

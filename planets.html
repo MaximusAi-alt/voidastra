@@ -12,8 +12,9 @@
 <link rel="stylesheet" href="universe/planets.css?v=clear-view1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=shade1"></script>
-<script defer src="universe/planets.js?v=clear-view1"></script>
+<script defer src="universe/planets.js?v=moonvoyage1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
+<link rel="stylesheet" href="moonvoyage/flight.css">
 </head>
 <body>
 <header>
@@ -46,6 +47,25 @@
     <button id="cruise"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21 3 3 11l7.3 2.7L13 21zM10.3 13.7 21 3"/></svg><span>Cruise</span></button>
     <button id="speed" aria-label="Change speed">1×</button>
    </div>
+   <div class="moonvoyage-entry">
+    <button id="moonvoyage-start" type="button"><span aria-hidden="true">☾</span> Moon voyage <small>4 stops</small></button>
+   </div>
+   <section id="moonvoyage" aria-label="Moon voyage" hidden>
+    <div class="voyage-top">
+     <span>Moon voyage</span>
+     <button type="button" id="moonvoyage-exit">End voyage <span aria-hidden="true">×</span></button>
+    </div>
+    <nav id="moonvoyage-stops" aria-label="Voyage stops"></nav>
+    <div aria-live="polite" aria-atomic="true" class="voyage-reading">
+     <h2 id="moonvoyage-feature"></h2>
+     <p id="moonvoyage-caption"></p>
+    </div>
+    <div class="voyage-actions">
+     <a id="moonvoyage-source">NASA facts ↗</a>
+     <button type="button" id="moonvoyage-skip">Skip flight</button>
+     <button type="button" id="moonvoyage-next"></button>
+    </div>
+   </section>
    <p class="note">Illustrated Solar System · Sizes and distances not to scale</p>
    <div id="progress" hidden><i></i></div>
  </section>
@@ -55,6 +75,7 @@
 <section class="fallback" id="fallback">
  <p class="eyebrow">Solar System</p>
  <h1>Eight planets and thirteen moons</h1><p>Choose a world for its NASA guide.</p><nav><a id="mercury" href="https://science.nasa.gov/mercury/facts/">Mercury ↗</a><a id="venus" href="https://science.nasa.gov/venus/venus-facts/">Venus ↗</a><a id="earth" href="https://science.nasa.gov/earth/facts/">Earth ↗</a><a id="mars" href="https://science.nasa.gov/mars/facts/">Mars ↗</a><a id="jupiter" href="https://science.nasa.gov/jupiter/jupiter-facts/">Jupiter ↗</a><a id="saturn" href="https://science.nasa.gov/saturn/facts/">Saturn ↗</a><a id="uranus" href="https://science.nasa.gov/uranus/facts/">Uranus ↗</a><a id="neptune" href="https://science.nasa.gov/neptune/neptune-facts/">Neptune ↗</a><a id="moon" href="https://science.nasa.gov/moon/facts/">The Moon ↗</a><a id="phobos" href="https://science.nasa.gov/mars/moons/phobos/">Phobos ↗</a><a id="deimos" href="https://science.nasa.gov/mars/moons/deimos/">Deimos ↗</a><a id="io" href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts/">Io ↗</a><a id="europa" href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">Europa ↗</a><a id="ganymede" href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/">Ganymede ↗</a><a id="callisto" href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/">Callisto ↗</a><a id="titan" href="https://science.nasa.gov/saturn/moons/titan/">Titan ↗</a><a id="enceladus" href="https://science.nasa.gov/saturn/moons/enceladus/">Enceladus ↗</a><a id="mimas" href="https://science.nasa.gov/saturn/moons/mimas/">Mimas ↗</a><a id="miranda" href="https://science.nasa.gov/uranus/moons/miranda/">Miranda ↗</a><a id="ariel" href="https://science.nasa.gov/uranus/moons/ariel/">Ariel ↗</a><a id="triton" href="https://science.nasa.gov/neptune/moons/triton/">Triton ↗</a></nav>
+ <details class="voyage-static"><summary>Read the four-stop moon voyage</summary><ol><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts/">Io ↗</a> — Jupiter and neighbouring moons tug on Io, helping drive extraordinary volcanic activity.</li><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">Europa ↗</a> — Evidence suggests a global saltwater ocean lies beneath Europa’s icy shell.</li><li><a href="https://science.nasa.gov/saturn/moons/enceladus/">Enceladus ↗</a> — Jets of water vapour and ice particles escape Enceladus, offering clues to its hidden ocean.</li><li><a href="https://science.nasa.gov/saturn/moons/titan/">Titan ↗</a> — Titan has lakes and seas of liquid methane and ethane beneath a thick atmosphere.</li></ol></details>
  <a href="worlds.html">View the 4K portraits ↗</a><a href="solar.html">Watch the Solar System flight ↗</a>
 </section>
 <dialog id="record" aria-labelledby="title">
