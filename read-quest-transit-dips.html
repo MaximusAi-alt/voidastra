@@ -54,12 +54,82 @@
 @media(forced-colors:active){#shadowpair input:checked+label{border:4px double ButtonText}}
 </style>
 <noscript><style>#shadowpair .sp-link{display:none!important}</style></noscript>
-</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener transit"><div class="art ink"><img src="library/transit.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Planetary transits</small><h1>How can a tiny dip in starlight reveal a planet?</h1><p>A planet crossing the face of its star can block a small fraction of the light received by a telescope.</p><div class="actions"><a class="pill" href="#shadowpair">Read on ↓</a><a href="lab.html?run=transit,10,0#transit">Catch a hidden planet ↗</a></div></div></div>
-<div class="copy" id="explained"><section id="shadowpair" aria-labelledby="sp-title">
-<small>Model · Planet radius 10% of star</small>
-<h2 id="sp-title">Same planet, different dip</h2>
-<p>Move the planet across two stars. One shines evenly. The other dims towards its edge like the Sun.</p>
+<style>
+body>header{position:relative}
+.orrery{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);grid-template-rows:auto 1fr;gap:0 7%;padding:2.25rem var(--g) 3rem;overflow:clip;overflow-wrap:anywhere;background:radial-gradient(ellipse at 15% 15%,var(--mist),transparent 52%),radial-gradient(ellipse at 75% 40%,#2c366040,transparent 55%),linear-gradient(#070b14,#0d101b 70%,transparent)}
+.orrery .intro{position:relative;isolation:isolate;align-self:start;width:100%}
+.orrery .intro small{color:#ffd494;letter-spacing:.14em;font-size:.74rem;line-height:1.4}
+.orrery .intro h1{font-size:clamp(2.35rem,4.5vw,5.1rem);line-height:1.04;letter-spacing:-.04em;text-wrap:balance;margin:.25em 0 .38em}
+.orb-scene{position:relative;display:block;isolation:isolate;width:100%;height:clamp(162px,16vw,245px);margin:0 0 1.3rem;pointer-events:none}
+.orb-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.orb-scene svg{position:absolute;height:100%;width:100%;overflow:visible;inset:0}
+.orb-scene:before{content:"";position:absolute;inset:50% 0 auto 50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--orb),transparent 67%);opacity:.42}
+.orb-words{font:1.08rem/1.52 system-ui;max-width:42ch;color:#e8edf9}
+.orrery .console{grid-area:1/2/3/3;align-self:center;justify-self:center;width:100%;max-width:520px}
+.orrery #shadowpair{margin:0;padding:0;border:0;background:none;width:100%;max-width:none;text-align:left;scroll-margin-top:100px;overflow-wrap:anywhere}
+.orrery #shadowpair:focus{outline:none}
+.orrery #shadowpair:focus h2{text-decoration:underline;text-underline-offset:.35em}
+.orrery #shadowpair h2{font:620 .79rem/1.4 system-ui;letter-spacing:.108em;text-transform:uppercase;color:var(--orb);margin:0 0 .55rem}
+.orrery #shadowpair>p:first-of-type{margin:0 0 .86rem;max-width:none;font:1rem/1.42 system-ui;color:#e1e8f8}
+@media(max-width:900px){
+ .orrery{display:block;padding:12px 5vw 1.65rem}
+ .orrery .intro,.orrery .console,.orrery .orb-words{width:100%;max-width:500px;margin-inline:auto}
+ .orrery .intro{min-height:clamp(88px,26vw,152px);padding:2px 29% 0 0}
+ .orrery .intro h1{font-size:clamp(1.55rem,7.25vw,2.9rem);margin:.2em 0 .56em;text-wrap:pretty}
+ .orrery .orb-scene{position:absolute;top:0;right:-3%;width:30%;height:clamp(81px,26vw,142px);margin:0;z-index:-1}
+ .orb-scene:before{width:92%}
+ .orrery .orb-words{margin-top:1.15rem}
+ .orrery #shadowpair{scroll-margin-top:clamp(12px,100svh - 452px,clamp(210px,54vw,315px))}
+ .orrery #shadowpair h2{font-size:.75rem;letter-spacing:.095em}
+ .orrery #shadowpair>p:first-of-type{font-size:.96rem}
+ .orrery #shadowpair label{line-height:1.15}
+}
+@media(max-height:510px) and (min-width:540px){
+ .orrery{padding-top:0}
+ .orrery .intro{padding:0;max-width:86%;min-height:auto;margin-inline:0}
+ .orrery .intro h1{font-size:1.68rem;margin:.16em 0 .45em}
+ .orrery .orb-scene{width:12%;height:75px;right:-15%}
+ .orrery .console{max-width:none}
+ .orrery #shadowpair{scroll-margin-top:8px}
+}
+
+.orrery .orb-scene svg{pointer-events:none}
+.orrery .orb-scene:before{content:none}
+.orrery #shadowpair:focus h2{text-decoration:none}
+.orrery #shadowpair:focus-visible h2{text-decoration:underline;text-underline-offset:4px}
+.orrery #shadowpair>p:first-of-type{line-height:1.36}
+@media(max-width:900px){
+ .orrery .orb-scene svg{clip-path:inset(-25% -35% -32% -16%)}
+ .orrery .intro h1{font-size:clamp(1.55rem,7.1vw,2.66rem);text-wrap:balance}
+}
+@media(max-height:510px) and (min-width:540px){.orrery .intro h1{font-size:1.68rem;line-height:1.15}}
+
+.orrery #shadowpair .sp-controls{background:none;padding:0;border:none;gap:7px}
+.orrery #shadowpair .sp-controls label{border-radius:28px}
+.orrery #shadowpair .sp-choices{margin-top:0}
+.orrery #shadowpair .sp-skies>div{width:min(76%,185px)}
+.orrery #shadowpair .sp-blocked strong{color:#fff0d6}
+.orrery #shadowpair .sp-names{color:#d4e8ff}
+.orrery:has(#sp-red:checked){--mist:#79251888!important}
+.orrery #shadowpair .sp-prompt{font-size:.89rem;margin:0}
+@media(max-height:510px) and (min-width:540px){
+ @container pair (min-width:30rem){
+ .orrery #shadowpair .sp-controls{grid-template-columns:repeat(12,minmax(0,1fr));max-width:780px}
+ .orrery #shadowpair .sp-controls :is(.sp-names,.sp-skies,.sp-blocked){grid-column:1/7}
+ .orrery #shadowpair .sp-controls :is(input,label){grid-column:calc(var(--start) + 6)/span var(--span);grid-row:calc(var(--row) - 3);align-self:center}
+ .orrery #shadowpair .sp-controls .sp-prompt{grid-area:1/7/2/13}
+ .orrery #shadowpair .sp-controls .sp-link{grid-area:4/7/5/13}
+ .orrery #shadowpair .sp-skies>div{max-width:105px}
+ }
+}
+
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="orrery" style="--mist:#223f736e;--orb:#b1d9ff"><div class="intro"><div class="orb-scene"><svg viewBox="0 0 190 190" aria-hidden="true" focusable="false"><path d="M-61 36h.1M4 139h.1M164 18h.1M218 151h.1M-15 49h.1M17 21h.1M77 13h.1M198 90h.1M243 21h.1M35 181h.1M-48 158h.1" stroke="#dcefff" stroke-linecap="round" stroke-width="2.3"/><defs><radialGradient id="ss-rim"><stop stop-color="#fff7cd"/><stop offset=".56" stop-color="#ffdf8d"/><stop offset=".7" stop-color="#ffad5b"/><stop offset=".73" stop-color="#ff8247"/><stop offset=".74" stop-color="#ec6024" stop-opacity=".52"/><stop offset="1" stop-color="#dc4a17" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="95" cy="95" r="117" fill="url(#ss-rim)"/>
+  <path d="M-12 72H203" stroke="#c87d45" stroke-dasharray="4 5" opacity=".79"/>
+  <circle cx="139" cy="72" r="8.55" fill="#070815"/></svg></div><small>Transits · Illustration</small><h1>Why does the dip change?</h1></div><div class="console"><section tabindex="-1" id="shadowpair" aria-labelledby="sp-title">
+
+<h2 id="sp-title">Model · Planet radius 10% of star</h2>
+<p>Move the planet towards the edge. Which star loses more light?</p>
 <div class="sp-controls" role="group" aria-label="Compare the fraction of starlight blocked">
 <input type="radio" id="sp-0" name="choice5" aria-label="Centre" aria-describedby="sp-report" style="--start:1;--span:2;--row:5;--tall:5" autocomplete="off" checked><label for="sp-0" style="--start:1;--span:2;--row:5;--tall:5">Centre</label>
 <input type="radio" id="sp-60" name="choice5" aria-label="60% of a star radius from centre" aria-describedby="sp-report" style="--start:3;--span:2;--row:5;--tall:6" autocomplete="off" ><label for="sp-60" style="--start:3;--span:2;--row:5;--tall:6">60%</label>
@@ -92,7 +162,7 @@
 <p>The colours illustrate the selected band. This is a calculation for an imaginary planet. Real stars can have different brightness profiles.</p>
 <a href="read-near-solar-limb-shade.html#limbpath">Why does the Sun dim at the edge? ↗</a>
 </details>
-</section>
+</section></div><div class="orb-words"><p>A planet crossing the face of its star can block a small fraction of the light received by a telescope.</p><div class="actions"><a class="pill" href="#explained">Read the science ↓</a><a href="lab.html?run=transit,10,0#transit">Catch a hidden planet ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1">
 <small class="mission">Astronomical observing</small>
 <p>A graph of brightness over time may show a dip during the crossing. Repeated events can reveal an orbital period, while the dip’s depth helps constrain the planet’s size relative to its star. The signal must be checked against other possible causes of dimming.</p><h2>What the evidence shows</h2><p>NASA describes the transit method as a major route to finding exoplanets and identifies TESS as a mission using it. A transit is detected in the combined light of the system, not as a resolved image of the planet.</p>
 <aside><small>A closer look</small><p>Only suitably aligned orbits produce transits from our viewpoint. A candidate also requires further examination before it is confirmed.</p></aside>
