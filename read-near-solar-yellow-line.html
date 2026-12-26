@@ -63,39 +63,102 @@
  radial-gradient(circle closest-side,#ff9412,#ff8a00 72%,#f16500 96%,#ffc64a)}
 .solar-wait::after{content:"";position:absolute;left:68%;top:13%;width:8%;height:19%;border:1px solid #ff8b2199;border-bottom-color:transparent;border-radius:50%;transform:rotate(39deg);box-shadow:0 -2px 7px #ff630040}
 </style>
-</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener daystar"><div class="art"><img class="star-picture" src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"><script>
-(()=>{
- const img=document.currentScript.previousElementSibling;
- const frame=img.parentElement;
- const show=()=>frame.classList.remove('solar-wait');
- const ready=()=>{
-  if(!img.naturalWidth)return;
-  if(!img.decode)return show();
-  img.decode().then(show,()=>{if(img.naturalWidth)show()});
- };
- frame.classList.add('solar-wait');
- if(img.complete)ready();
- else img.addEventListener('load',ready,{once:true});
-})();
-</script>
-<em>Concept illustration · VOID</em></div>
-<div class="intro"><small>The yellow line that revealed helium</small><h1>How did an eclipse reveal a gas before anyone found it on Earth?</h1><p>In 1868 a bright yellow line appeared in the light from the Sun’s outer layers. Its wavelength put it close to the familiar sodium lines, but at a different position.</p><div class="actions"><a class="pill" href="#sungold">Compare the lines ↓</a><a href="lab.html#doppler">Measure a Doppler shift ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">Historical solar eclipse spectroscopy</small>
-<p>An excited atom emits a pattern of light at wavelengths set by its internal energy levels. A spectroscope spreads that light out so one bright line can be compared with laboratory spectra. An eclipse can block the bright disc for long enough to make much fainter emission from above it stand out.</p><section id="sungold" aria-labelledby="sg-title">
-<small>Model · Wavelengths in air</small>
-<h2 id="sg-title">Which yellow matches?</h2>
-<p>Compare the solar feature with two elements. Look straight down from the bright line.</p>
+<style>
+body>header{position:relative}
+.photons{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 6%;padding:3vw var(--g);overflow-wrap:anywhere;background:radial-gradient(ellipse at 74% 35%,#91381f59,transparent 47%),linear-gradient(#070914,#101120 72%,transparent)}
+.photons .intro{width:auto;align-self:end}
+.photons .intro small{color:#ffc894;letter-spacing:.13em}
+.photons .intro h1{font-size:clamp(2.4rem,4.45vw,5.55rem);margin:.22em 0 .4em;line-height:1.05;text-wrap:balance;letter-spacing:-.043em}
+.photo-lead{font:1.12rem/1.5 system-ui;color:#e1e2ec;max-width:43ch}
+.photons>.plate{width:100%;max-width:525px;grid-area:1/2/3/3;align-self:center;justify-self:center}
+#sungold{border:none;margin:0;padding:0;background:none;width:100%;scroll-margin-top:100px;overflow-wrap:anywhere}
+#sungold h2{font:600 .79rem/1.4 system-ui;letter-spacing:.115em;color:#acd8ff;text-transform:uppercase;margin:0 0 .5rem}
+#sungold:focus{outline:none}
+#sungold:focus h2{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .photons{display:block;padding:8px 5vw 1.4rem;background:radial-gradient(ellipse 90% 340px at 50% 38%,#67213a66,transparent),linear-gradient(#070914,#101120 72%,transparent)}
+ .photons .intro,.photo-lead,.photons>.plate{width:100%;max-width:510px;margin:auto}
+ .photons .intro h1{font-size:clamp(1.55rem,7.66vw,2.85rem);margin:.22em 0 .59em}
+ .photons .intro small{font-size:.75rem}
+ .photo-lead{margin-top:1.3rem}
+ #sungold{scroll-margin-top:clamp(14px,100svh - 450px,clamp(264px,64vw,305px))}
+ #sungold legend{font-size:.96rem}
+}
+@media(max-height:460px) and (min-width:570px) and (max-width:900px){
+ .photons{display:grid;gap:1rem 4%;padding-inline:4vw;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+ .photons .intro,.photo-lead,.photons>.plate{align-self:start;margin:0}
+ .photons .intro h1{font-size:clamp(1.7rem,4.3vw,2.2rem)}
+ #sungold{scroll-margin-top:10px}
+
+}
+
+.photons{position:relative;overflow:clip;background:radial-gradient(ellipse at 20% 22%,#60271877,transparent 51%),linear-gradient(#070a14,#120f18 60%,transparent)}
+.photons .intro{isolation:isolate;position:relative;padding-top:clamp(176px,17vw,275px);align-self:start}
+.photons .intro h1{font-size:clamp(2.25rem,4.1vw,5rem);text-shadow:0 2px 18px #120a13}
+.photons .eclipse{position:absolute;pointer-events:none;z-index:-1;top:0;left:0;width:100%;height:clamp(160px,16vw,255px);overflow:visible}
+#sungold h2{color:#ffdc92;font-size:.81rem;letter-spacing:.09em}
+#sungold .sg-dial{margin:0;border:0;border-radius:0;background:none;padding:0;gap:.66rem}
+#sungold .sg-track{height:clamp(38px,5vw,58px);border-radius:4px;background:linear-gradient(100deg,#070913,#10121e 60%,#0a0d17);box-shadow:inset 0 0 0 1px #635346}
+#sungold .sg-track.sg-zoom{height:72px}
+#sungold .sg-track.sg-sun{margin-top:.3rem}
+#sungold .sg-track.sg-ref{margin-bottom:.2rem}
+#sungold .sg-track.sg-ref::after{position:absolute;top:50%;transform:translateY(-50%);left:5%;font-weight:500;color:#e7e2ea;font-size:.85rem;content:'Sodium'}
+#sungold #sg-he:checked~.sg-plot .sg-ref::after{left:auto;right:6%;content:'Helium'}
+#sungold .sg-cap{font-size:.96rem}
+#sungold .sg-report{text-align:left;min-height:3.35em;text-wrap:pretty}
+#sungold .sg-report strong{display:inline}
+#sungold .sg-zoom,#sungold details .sg-cap,#sungold .sg-ends{margin-inline:0}
+#sungold .sg-scale{font-size:.82rem}
+#sungold .sg-scale span:last-child{overflow-wrap:normal}
+#sungold .sg-bridge{font-size:.96rem;color:#d9d1ca}
+#sungold .sg-next{margin:.4rem 0}
+#sungold details{margin-top:.72rem}
+#sungold p.sg-instruct{margin:.42rem 0 .9rem;max-width:42ch}
+#sungold label{border-radius:30px}
+#sungold input:checked+label{box-shadow:inset 0 -3px #efa448}
+@media(max-width:900px){
+ .photons .intro{padding:10px 0 0}
+ .photons .intro h1{font-size:clamp(1.65rem,7vw,2.6rem);max-width:72%;text-wrap:pretty;margin-top:.28em}
+ .photons .eclipse{top:6%;left:61%;width:51%;height:90%}
+ #sungold .sg-report{font-size:.96rem}
+ #sungold h2{font-size:.75rem}
+}
+@container sungold (max-width:16em){
+ #sungold .sg-track.sg-ref::after{content:none!important}
+ #sungold .sg-scale span:last-child{overflow-wrap:anywhere}
+ #sungold .sg-dial{gap:.48rem}
+}
+@media(forced-colors:active){#sungold .sg-track{border:1px solid CanvasText}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="photons"><div class="intro"><svg class="eclipse" viewBox="0 0 300 215" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="sg-halo">
+<stop offset=".32" stop-color="#ffeca8"/><stop offset=".35" stop-color="#ffd47d"/><stop offset=".4" stop-color="#ff943f" stop-opacity=".7"/>
+<stop offset=".52" stop-color="#ff712d" stop-opacity=".32"/><stop offset=".71" stop-color="#e15732" stop-opacity=".1"/><stop offset="1" stop-color="#ed4b35" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sg-diamond"><stop stop-color="white"/><stop offset=".12" stop-color="#fffad3"/><stop offset=".28" stop-color="#ffd685" stop-opacity=".76"/><stop offset="1" stop-color="#f35d11" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="translate(144 107)">
+<circle r="208" fill="url(#sg-halo)"/>
+<circle r="74" fill="#fff1bd"/>
+<circle cx="-1.5" cy="1.1" r="73.8" fill="#080911"/>
+<g transform="translate(60 -43)">
+<circle r="67" fill="url(#sg-diamond)"/>
+<path fill="#fffadc" d="M0 -34Q1 -1 73 0Q2 1 0 38Q-1 2 -72 0Q-1 -1 0 -34Z"/>
+<circle r="6" fill="white"/></g></g></svg><small>Solar eclipse · 1868</small><h1>Which gas made the yellow line?</h1></div><div class="plate"><section id="sungold" tabindex="-1" aria-labelledby="sg-title">
+
+<h2 id="sg-title">Spectrum model · Wavelengths in air</h2>
+<p class="sg-instruct">Switch elements and look for a match with the sunlight above.</p>
 <div class="sg-dial" role="radiogroup" aria-label="Choose a laboratory reference">
 <input type="radio" id="sg-na" name="element" aria-describedby="na-report" checked autocomplete="off"><label for="sg-na">Sodium</label>
 <input type="radio" id="sg-he" name="element" aria-describedby="he-report" autocomplete="off"><label for="sg-he">Helium</label>
 <div class="sg-plot" aria-hidden="true">
-<div class="sg-cap">Solar feature <span>≈ 587.6 nm</span></div>
+<div class="sg-cap">Sunlight <span>≈ 587.6 nm</span></div>
 <div class="sg-track sg-sun"><i style="--x:12.9100000%"></i><i style="--x:13.0014286%"></i><i style="--x:14.1653571%"></i></div>
 <div class="sg-track sg-ref"><span class="na"><i style="--x:64.1071429%"></i><i style="--x:85.4428571%"></i></span><span class="he"><i style="--x:12.9100000%"></i><i style="--x:13.0014286%"></i><i style="--x:14.1653571%"></i></span></div>
 <div class="sg-scale"><span>587.2</span><span>588.6</span><span>590.0 nm</span></div>
 </div>
-<p class="sg-report na" id="na-report"><strong>Both lines fall to the right.</strong> Sodium’s pair at 589.0 and 589.6 nm has longer wavelengths.</p>
-<p class="sg-report he" id="he-report"><strong>The marks line up.</strong> Helium has a tight group of lines near 587.6 nm. Two are especially close.</p>
+<p class="sg-report na" id="na-report"><strong>No match for sodium.</strong> Both lines sit to the right, at 589.0 and 589.6 nm.</p>
+<p class="sg-report he" id="he-report"><strong>Helium lines up.</strong> Three lines crowd together near 587.6 nm. Can you separate them?</p>
 </div>
 <details>
 <summary>See the helium group at 50×</summary>
@@ -108,7 +171,8 @@
 </details>
 <p class="sg-bridge">An element leaves a pattern of lines. Motion along our line of sight shifts the whole pattern by the same fraction. A single line can be ambiguous.</p>
 <a class="sg-next" href="read-quest-radial-velocity.html?trail=motion#linezoom">See how motion shifts a line ↗</a>
-</section>
+</section></div><div class="photo-lead"><p>In 1868 a bright yellow line appeared in the light from the Sun’s outer layers. Its wavelength put it close to the familiar sodium lines, but at a different position.</p><div class="actions"><a class="pill" href="#explained">Read the discovery ↓</a><a href="lab.html#doppler">Measure a Doppler shift ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1"><small class="mission">Historical solar eclipse spectroscopy</small>
+<p>An excited atom emits a pattern of light at wavelengths set by its internal energy levels. A spectroscope spreads that light out so one bright line can be compared with laboratory spectra. An eclipse can block the bright disc for long enough to make much fainter emission from above it stand out.</p>
 <h2>What the evidence shows</h2><p>In 1868 Jules Janssen studied the Sun’s prominences during a total eclipse. He and Norman Lockyer independently found ways to study them outside an eclipse. Follow-up observations distinguished the yellow feature from sodium. In 1895 William Ramsay isolated helium from a mineral called cleveite here on Earth.</p>
 <aside><small>A closer look</small><p>One unidentified line alone is an invitation to investigate. The larger set of laboratory lines made helium’s identification secure.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable2.htm">NIST · Helium wavelengths <b aria-hidden="true">↗</b></a><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm">NIST · Sodium wavelengths <b aria-hidden="true">↗</b></a><a href="https://www.sciencehistory.org/stories/disappearing-pod/the-great-balloon-escape/">Science History Institute · The 1868 observations <b aria-hidden="true">↗</b></a><a href="https://www.chem.purdue.edu/history/helium.html">Purdue University account of the discovery of helium <b aria-hidden="true">↗</b></a><a href="https://mynasadata.larc.nasa.gov/sites/default/files/2023-04/Solar%20Eclipse%20Discovery%20Cards%20-%20MND%205068_1.pdf">NASA eclipse science card on the detection of helium <b aria-hidden="true">↗</b></a></section>
