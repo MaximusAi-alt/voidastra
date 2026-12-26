@@ -316,3 +316,27 @@ dialog #notes a:not(#back){scroll-margin-top:6rem}
 
 /* Leave room for the sticky return link on a direct image record. */
 #notes article:target{scroll-margin-top:4.5rem}
+/* Short labels key the source names to the two sides of the swap control. */
+#help .passbands{display:block;color:#97a8b8;font-size:max(.75rem,1em);line-height:1.45;letter-spacing:0;margin-bottom:2px;text-wrap:balance}
+#help b{color:var(--ice);font-weight:550}
+#help b:last-child{color:var(--gold)}
+#swap{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#swap span:first-child small,#swap span:first-child strong{color:var(--ice)}
+#swap span:last-child strong{color:var(--gold)}
+#swap[data-peeking]{box-shadow:inset 0 0 0 2px var(--gold);background-color:#523612}
+#swap[data-peeking] svg{color:white}
+#expand[aria-pressed="true"] svg use{display:none}
+#expand[aria-pressed="false"] svg path{display:none}
+#help{overflow-wrap:anywhere}
+@media(max-width:375px){
+ .desk .bands #swap span{min-width:3.74em}
+ #swap small{letter-spacing:.09em}
+}
+@media(min-width:781px) and (min-height:541px){
+ #help .passbands{display:inline;margin-right:1.3em}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .ready #plates{grid-row:6}
+ .ready #help{position:static;clip-path:none;width:auto;height:auto;overflow:visible;grid-row:5;font-size:0;text-align:center}
+ .ready #help .passbands{font-size:.75rem;margin:0}
+}

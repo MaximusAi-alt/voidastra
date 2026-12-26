@@ -164,20 +164,33 @@
   const pair=fields[active].names,back=pair[+swap],front=pair[+!swap];
   const names=id('swap').querySelectorAll('strong');
   names[0].textContent=back;names[1].textContent=front;
-  id('swap').setAttribute('aria-label','Swap telescopes. '+(full?'Switch to '+back+'. Showing '+front:back+' outside, '+front+' in the lens'));
   ring.querySelector('span').textContent=front;
   main.classList.toggle('full',full);
   const tags=id('swap').querySelectorAll('small');
-  tags[0].textContent=full?'Switch to':'Outside';
-  tags[1].textContent=full?'Showing':'Lens';
+  tags[0].textContent=full?'Switch':'Outside';
+  tags[1].textContent=full?'Shown':'Lens';
   ring.hidden=full;
   outer.setAttribute('aria-hidden',String(full));
   id('expand').setAttribute('aria-pressed',String(full));
   id('expand').setAttribute('aria-label',full?'Return to the lens':'Fill view with '+front);
   id('expand').querySelector('span').textContent=full?'Lens':'Fill view';
-  if(guided&&!full&&shortView.matches)id('help').textContent=front+' inside · '+clues[active];
-  else id('help').textContent=(full?front+' fills the view':back+' outside · '+front+' inside')+'  /  '+(full?'Pinch or use + to zoom':'Drag the lens or tap the sky');
-  glass.setAttribute('aria-label',fields[active].title+' telescope view');
+  const bands=featureNotes[active].bands;
+  const long=i=>pair[i]+' '+bands[i].toLowerCase();
+  const description=full?'Showing '+long(+!swap)+'. Switch to '+long(+swap):long(+swap)+' outside, '+long(+!swap)+' inside the lens';
+  id('swap').setAttribute('aria-label','Swap telescopes. '+description+'. Hold for a temporary comparison.');
+  const help=id('help'),row=document.createElement('span');
+  row.className='passbands';
+  const label=i=>{
+   const b=document.createElement('b');
+   const band=bands[i].replace('Visible light','Visible').replace('Visible and near-infrared','Visible + near-IR').replace('Near-infrared','Near-IR');
+   b.textContent=pair[i]+' · '+band;
+   return b;
+  };
+  if(!full)row.append(label(+swap),' / ');
+  row.append(label(+!swap));
+  const hint=guided&&!full&&shortView.matches?clues[active]:full?'Hold the arrows to compare · Pinch to zoom':'Drag the lens · Hold the arrows to compare';
+  help.replaceChildren(row,document.createTextNode(hint));
+  glass.setAttribute('aria-label',fields[active].title+' telescope view. '+description);
  }
  function mount(){
   outer.replaceChildren(images[+swap]);
@@ -304,7 +317,39 @@
  retry.onclick=()=>{if(!active&&failed)select(failed,{saveField:true})};
  for(const k of Object.keys(fields))id(k).onclick=()=>select(k,{detail:k===active&&hd,saveField:true});
  hdButton.onclick=()=>{if(hdButton.getAttribute('aria-disabled')==='false')select('crab',{detail:true})};
- id('swap').onclick=()=>{swap=!swap;mount()};
+ const flip=id('swap');
+ let peek=null,suppressClick=false;
+ function exchange(){swap=!swap;mount()}
+ function endPeek(e){
+  if(!peek||e?.pointerId!=null&&peek.id!==e.pointerId)return;
+  const old=peek;peek=null;clearTimeout(old.timer);
+  if(old.showing){
+   suppressClick=true;
+   flip.removeAttribute('data-peeking');
+   if(active===old.field&&swap!==old.before)exchange();
+  }
+ }
+ // A brief press remains a regular button click. A sustained press borrows
+ // the same two decoded photographs and leaves the camera and URL alone.
+ document.addEventListener('pointerdown',()=>endPeek(),true);
+ flip.addEventListener('pointerdown',e=>{
+  suppressClick=false;
+  if(!e.isPrimary||e.button!==0||pending||points.size)return;
+  try{flip.setPointerCapture(e.pointerId)}catch{return}
+  peek={id:e.pointerId,before:swap,field:active,showing:false};
+  peek.timer=setTimeout(()=>{
+   peek.showing=true;flip.setAttribute('data-peeking','');exchange();
+  },340);
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])flip.addEventListener(name,endPeek);
+ for(const name of ['pagehide','blur'])window.addEventListener(name,()=>endPeek());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)endPeek()});
+ document.addEventListener('keydown',()=>endPeek(),true);
+ flip.addEventListener('contextmenu',e=>{if(peek)e.preventDefault()});
+ flip.onclick=e=>{
+  if(suppressClick&&e.detail){suppressClick=false;return}
+  exchange();
+ };
  function expand(){
   full=!full;tell();queue();
   if(!reduce.matches&&inner.animate){
@@ -362,6 +407,7 @@
    else{moveLens(lx+step*x,ly+step*y);queue()}
   }else if(['+','='].includes(e.key))aim(zoom*1.2);
   else if(e.key==='-')aim(zoom/1.2);
+  else if(e.key===' '){if(!e.repeat)exchange()}
   else if(e.key==='0')reset();
   else if(e.key==='Escape'&&full)expand();
   else return;

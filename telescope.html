@@ -9,9 +9,9 @@
 <meta name="description" content="Compare observations of the Crab Nebula, the Cosmic Cliffs and Andromeda through a movable lens.">
 <link rel="canonical" href="https://www.voidastra.com/telescope.html">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="telescope.css?v=star1">
+<link rel="stylesheet" href="telescope.css?v=prism1">
 <script defer src="atlas/field.js"></script>
-<script defer src="telescope.js?v=story1"></script>
+<script defer src="telescope.js?v=prism1"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -21,7 +21,7 @@
  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 7M4 4v6h6"/></symbol>
  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
- <symbol id="eye" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></symbol>
+ <symbol id="eye" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
 </svg>
 <main id="observatory" tabindex="-1">
  <div id="glass" role="group" aria-label="Crab Nebula photograph" aria-describedby="help">
@@ -50,7 +50,7 @@
  <div class="desk" hidden>
   <div class="bands" role="group" aria-label="Telescope comparison">
    <button id="swap"><span><small>Outside</small><strong>Hubble</strong></span><svg aria-hidden="true"><use href="#arrows"/></svg><span><small>Lens</small><strong>Webb</strong></span></button>
-   <button id="expand" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/></svg><span>Fill view</span></button>
+   <button id="expand" aria-pressed="false"><svg aria-hidden="true"><use href="#eye"/><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg><span>Fill view</span></button>
   </div>
   <button id="target"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg><span>Find wisps</span></button>
   <div class="controls" role="group" aria-label="Zoom and detail">
@@ -62,7 +62,7 @@
   </div>
  </div>
  <p id="help">Explore the images and their sources below.</p>
- <p id="keys" class="visually-hidden" hidden>Use arrow keys to move the lens, Shift with an arrow to pan, plus and minus to zoom, and zero to reset. In the full image, arrow keys pan and Escape returns to the lens.</p>
+ <p id="keys" class="visually-hidden" hidden>Use arrow keys to move the lens, Shift with an arrow to pan, plus and minus to zoom, and zero to reset. Press Space to swap photographs. In the full image, arrow keys pan and Escape returns to the lens.</p>
  <div id="plates">
    <p id="crab-credit"><a href="https://esawebb.org/images/weic2326d/">Hubble</a> · NASA, ESA, A. Loll/J. Hester (Arizona State University) <span></span><a href="https://esawebb.org/images/weic2326e/">Webb</a> · NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
    <p id="carina-credit" hidden><a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164">Roman</a> · NASA, STScI, Caltech/IPAC <span></span><a href="https://esawebb.org/images/weic2205a/">Webb</a> · NASA, ESA, CSA, and STScI</p>
@@ -86,7 +86,7 @@
  <p>Each telescope measures a different range of light. Astronomers assign colours to the filters to bring out structure. Look for features that change between images. Differences in dates, resolution and processing matter too.</p>
  <div id="directions" hidden><h3>Move the lens</h3>
  <p>Drag the circle or tap a new spot. Pinch or use + and − to zoom. A scroll wheel zooms over the image when the sky fits the window. When zoomed in, drag outside the circle to move the field. Swap telescopes to reverse the comparison. Fill view shows the lens image across the entire field.</p>
- <p>With the image focused, use the arrow keys to move the lens. Hold Shift with an arrow to pan when zoomed in. Press 0 to reset, or Escape to leave the full image.</p></div>
+ <p>Tap the arrows between instrument names to swap photographs. Hold them for a quick comparison, then release to return. With the image focused, press Space to swap and use the arrow keys to move the lens. Hold Shift with an arrow to pan when zoomed in. Press 0 to reset, or Escape to leave the full image.</p></div>
  <article id="m1">
  <h3>The Crab Nebula</h3>
  <p>Look at the pale curls near the middle in Webb’s image. They trace light from fast particles spiralling in magnetic fields. In Hubble’s visible light, the tangled gas filaments stand out. These images use the <a href="https://esawebb.org/images/comparisons/weic2326a/">ESA/Webb comparison framing</a>. The two images cannot be used here to measure expansion.</p>
