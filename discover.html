@@ -19,7 +19,7 @@
 #mosaic-link span{margin-left:auto}
 #mosaic-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 </style><link rel="stylesheet" href="signal.css">
-<link rel="stylesheet" href="corona/discover.css">
+<link rel="stylesheet" href="corona/discover.css?v=guide1">
 <script src="corona/discover.js" defer></script>
 </head>
 <body>
@@ -28,18 +28,23 @@
 <main>
 <div class="discover-opening">
   <div class="discover-field">
-    <img srcset="atlas/assets/webb-small.webp 1800w, atlas/assets/webb.webp 3000w" sizes="(max-width: 600px) 600px, 100vw" src="atlas/assets/webb-small.webp" alt="Webb’s infrared view of a steep amber cloud edge with young stars scattered across it" fetchpriority="high">
-    <div class="discover-title">
-      <p>From telescope to sky</p>
-      <h1>Discover</h1>
-    </div>
-    <div class="discover-frame-tools">
-    <a class="discover-frame-credit" href="https://esawebb.org/images/weic2205a/" rel="noreferrer">
-      <strong>Cosmic Cliffs · Webb ↗</strong>
-      <span>NASA, ESA, CSA, and STScI</span>
-    </a>
-    <label class="discover-frame-switch"><input type="checkbox"> Full frame</label>
-    </div>
+   <div class="sky-scene">
+    <div class="discover-title"><p>Through the telescope</p><h1>Discover</h1></div>
+    <div class="sky-row object" role="radiogroup" aria-label="Photograph"><label><input type="radio" name="object" value="carina" checked><span>Cliffs</span></label><label><input type="radio" name="object" value="crab"><span>Crab</span></label><label><input type="radio" name="object" value="m31"><span>Andromeda</span></label></div>
+    <div class="sky-photo in-carina" style="--x:40.57%;--y:19.6%;--ratio:1.72612198"><img srcset="atlas/assets/webb-small.webp 1800w, atlas/assets/webb.webp 3000w" sizes="(max-width: 600px) 600px, 100vw" src="atlas/assets/webb-small.webp" alt="Webb’s infrared view of a steep amber cloud edge with young stars scattered across it" fetchpriority="high"></div>
+<div class="sky-photo in-crab" style="--x:50%;--y:50%;--ratio:1.14798206"><img loading="lazy" src="plates/weic2326e.jpg" alt="Webb’s infrared view of the Crab Nebula, with pale wisps inside a ragged shell"></div>
+<div class="sky-photo in-m31" style="--x:62.293917%;--y:37.331455%;--ratio:1.09090909"><img loading="lazy" src="frames/wise.jpg" alt="Andromeda’s infrared disc, with its faint companion M110 above and to the right of the core"></div>
+
+   </div>
+   <div class="sky-row framing" role="radiogroup" aria-label="View"><label><input type="radio" name="framing" value="cover" checked><span>Close-up</span></label><label><input type="radio" name="framing" value="full"><span>Full frame</span></label><label><input type="radio" name="framing" value="marked"><span><b class="in-carina">Find star</b><b class="in-crab">Find wisps</b><b class="in-m31">Find M110</b></span></label></div>
+   <div class="sky-notes"><div class="sky-question in-carina"><p><strong>Guide ring</strong> Look at the spikes around the bright star. How does their pattern change?</p><a href="telescope.html?field=carina&amp;focus=star">Compare Roman and Webb <span aria-hidden="true">↗</span></a></div>
+<div class="sky-question in-crab"><p><strong>Guide ring</strong> Look for pale curls near the centre of the shell. Which view brings them out?</p><a href="telescope.html?field=crab&amp;focus=wisps">Compare Hubble and Webb <span aria-hidden="true">↗</span></a></div>
+<div class="sky-question in-m31"><p><strong>Guide ring</strong> M110 is the faint oval above and to the right of Andromeda’s core. Can you see it in both views?</p><a href="telescope.html?field=m31&amp;focus=m110">Compare PS1 and WISE <span aria-hidden="true">↗</span></a></div>
+</div>
+   <div class="sky-source in-carina"><a href="https://esawebb.org/images/weic2205a/" rel="noreferrer"><strong>Cosmic Cliffs · Webb ↗</strong> NASA, ESA, CSA, and STScI</a></div>
+<div class="sky-source in-crab"><a href="https://esawebb.org/images/weic2326e/" rel="noreferrer"><strong>Crab Nebula · Webb ↗</strong> NASA, ESA, CSA, STScI, T. Temim (Princeton University)</a></div>
+<div class="sky-source in-m31"><a href="andromeda.html#wise-source" rel="noreferrer"><strong>Andromeda · AllWISE ↗</strong> IPAC/NASA · CDS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">ODbL 1.0</a></div>
+
   </div>
   <nav aria-label="Ways to discover">
     <a href="discover.html#stories">Sky stories <span aria-hidden="true">↓</span></a>
