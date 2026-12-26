@@ -101,9 +101,8 @@
    return tab;
  });
  $('moonvoyage-stops').append(...voyageTabs);
- function flyVoyage(stop){
+ function showVoyage(stop){
    voyageStop=stop;
-   local=true;
    const index=voyage[stop], world=worlds[index];
    voyageTabs.forEach((tab,i)=>{
      if(i===stop)tab.setAttribute('aria-current','step');
@@ -115,14 +114,22 @@
    voyageNext.textContent=stop+1<voyage.length?'Next: '+worlds[voyage[stop+1]].name+' →':'Finish voyage';
    voyagePanel.hidden=false;
    $('cockpit').classList.add('moonvoyage-active');
-   depart(index);
  }
- function endVoyage(focus=false){
-   if(voyageStop<0)return;
-   if(mode==='fly'||mode==='pause')reset();
+ function flyVoyage(stop){
+   showVoyage(stop);
+   local=true;
+   depart(voyage[stop]);
+ }
+ function hideVoyage(){
    voyageStop=-1;
    voyagePanel.hidden=true;
    $('cockpit').classList.remove('moonvoyage-active');
+ }
+ function endVoyage(focus=false){
+   if(voyageStop<0)return;
+   hideVoyage();
+   if(mode==='fly'||mode==='pause')reset();
+   else route();
    if(focus)voyageLaunch.focus({preventScroll:true});
  }
  voyageLaunch.onclick=()=>{flyVoyage(0);voyageNext.focus({preventScroll:true})};
@@ -310,11 +317,17 @@
  }
  function route(){
    const url=new URL(location.href);
+   if(voyageStop<0&&url.searchParams.get('voyage')==='moons')url.searchParams.delete('voyage');
    if(inCrescent)url.searchParams.set('view','crescent');
    else if(url.searchParams.get('view')==='crescent')url.searchParams.delete('view');
    url.hash=worlds[active].id;
-   if(url.href!==location.href){
-     try{history.replaceState(history.state,'',url)}catch{
+   const previous=history.state;
+   const voyageWorld=voyageStop<0?undefined:worlds[voyage[voyageStop]].id;
+   const state={...previous};
+   if(voyageWorld===undefined)delete state.voyageWorld;
+   else state.voyageWorld=voyageWorld;
+   if(url.href!==location.href||voyageWorld!==previous?.voyageWorld){
+     try{history.replaceState(Object.keys(state).length?state:null,'',url)}catch{
        // Some file viewers allow fragment changes only.
        if(location.hash!==url.hash)try{history.replaceState(history.state,'',url.hash)}catch{}
      }
@@ -559,7 +572,7 @@
    }
    if(!history.state?.orbitPanel){
      const pose=mode==='orbit'?{world:worlds[active].id,az:camera.az,el:camera.el,zoom:magnification,fill}:null;
-     history.pushState({orbitPanel:id,pose},'');
+     history.pushState({...history.state,orbitPanel:id,pose},'');
    }
    el.showModal();el.scrollTop=0;el.querySelector('.close').focus({preventScroll:true});
  }
@@ -623,10 +636,16 @@
    syncPanel();
  });
  function restore(){
-   const i=hashIndex();
-   endVoyage();
+   const params=new URLSearchParams(location.search);
+   const linkedVoyage=params.get('voyage')==='moons';
+   const hash=hashIndex();
+   const i=linkedVoyage&&!voyage.includes(hash)?voyage[0]:hash;
+   const stop=voyage.indexOf(i);
+   // A linked voyage opts in explicitly. A plain moon URL needs this entry's saved stop.
+   if(stop>=0&&(linkedVoyage||history.state?.voyageWorld===worlds[i].id))showVoyage(stop);
+   else hideVoyage();
    local=i>=8;
-   const crescent=i>=0&&new URLSearchParams(location.search).get('view')==='crescent';
+   const crescent=i>=0&&params.get('view')==='crescent';
    reset(i<0?5:i,crescent);
  }
  addEventListener('hashchange',restore);

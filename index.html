@@ -126,6 +126,9 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
  #tonights-sky{padding-top:14px}
  #tonights-sky .g-map{margin:0 0 8px}
 }
+#top .bar nav .j-open{color:#ffd299}
+@media(max-width:420px){#top .bar nav{column-gap:8px}#top .bar .light i{display:none}}
+@media(max-width:365px){#top .bar nav{font-size:12px;column-gap:7px}#top .bar .time-link{min-width:0}}
 </style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -138,7 +141,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <span id="first-light" tabindex="-1"></span>
 <div class="sunrise" role="img" aria-label="An illustrated sunrise above the blue rim of a dark planet."></div>
 <header><div class="bar"><a href="./" aria-label="VOID Astra home"><svg class="ap-crest" viewBox="0 0 54 48" aria-hidden="true"><circle cx="27" cy="24" r="15.5" stroke="#fffbf3" stroke-width="2.8"/><path d="M12 27C6 33-1 43 5 42C16 40 48 17 51 7C52 3 44 6 38 9" stroke="#ffce90" stroke-width="1.5"/><path d="M40 24H44M42 22V26" stroke-width="1.5"/></svg><picture class="astra-mark"><source media="(max-width: 960px)" srcset="brand/astra-stack.svg"><img src="brand/astra-wide.svg" width="188" height="22" alt="VOID Astra"></picture></a>
-<nav aria-label="Library"><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
+<nav aria-label="Library"><a class="j-open" href="journal.html">Journal</a><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
 </header>
 <div id="eventide">
  <div class="ev-image" role="img" aria-label="Illustrated Earth at sunrise, opening over the Mediterranean and the Nile"></div>
@@ -457,7 +460,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <span id="i-story">Find water through a magnetic field, a moving shadow and grains of salt.</span>
 <b id="i-start">6 stops · Start with Europa <i aria-hidden="true">→</i></b></span>
 </a>
-<a class="g-trail" id="tonights-sky" aria-labelledby="np-title np-action" aria-describedby="np-blurb" href="read-field-planisphere-window.html?trail=stargaze#night-window">
+<a class="g-trail" id="tonights-sky" aria-labelledby="np-title np-action" aria-describedby="np-blurb" href="read-field-planisphere-window.html?trail=stargaze&amp;pattern=triangle#night-window">
 <span class="g-map"><svg viewBox="0 0 600 188" focusable="false" aria-hidden="true">
 <defs>
 <linearGradient id="np-evening" x2=".12" y2="1"><stop stop-color="#0b1129"/><stop offset=".54" stop-color="#243969"/><stop offset=".83" stop-color="#95698d"/><stop offset="1" stop-color="#ffb48c"/></linearGradient>
@@ -478,8 +481,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <g transform="rotate(-29)"><rect x="-12" y="-9" width="33" height="9" rx="2"/><path d="M18 -10H22V2H18ZM-18 -7H-11V-3H-18Z"/></g><circle r="4.5"/></g>
 </svg></span>
 <span class="g-copy"><strong id="np-title">Tonight’s sky</strong>
-<span id="np-blurb">Turn a star chart, trace the Summer Triangle and find a gap in the moonlight.</span>
-<b id="np-action">4 stops · Turn the night sky <i aria-hidden="true">→</i></b></span>
+<span id="np-blurb">Use the star guide to pick out Vega, Deneb and Altair. Then explore moonrise and how your eyes adapt to the dark.</span>
+<b id="np-action">4 stops · Find the Summer Triangle <i aria-hidden="true">→</i></b></span>
 </a>
 </section>
 <div class="shelves">

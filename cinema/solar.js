@@ -14,18 +14,40 @@ let current = 0;
 let targetTime = null;
 let requested = false;
 
-function showChapter(index, announce = false) {
+// Move only the horizontal strip. Let visitors browse ahead during playback.
+const strip = chapters[0].parentElement;
+// Keep native transcript anchors until the chapter controls are available.
+// Otherwise media loads can pull mobile WebKit down to the text after a deep link.
+const descriptions = chapters.map(cue => document.getElementById(cue.hash.slice(1)));
+for (const item of descriptions) item?.removeAttribute('id');
+let browsing = false;
+for (const type of ['pointerdown','touchstart','wheel','keydown']) {
+  strip.addEventListener(type, () => { browsing = true; }, {passive:true});
+}
+function revealChapter(index, playback) {
+  if (playback && (browsing || strip.contains(document.activeElement))) return;
+  if (!playback) browsing = false;
+  if (strip.scrollWidth <= strip.clientWidth) return;
+  const tile = chapters[index].getBoundingClientRect();
+  const box = strip.getBoundingClientRect();
+  if (tile.left < box.left - 1 || tile.right > box.right + 1)
+    strip.scrollLeft += tile.left - box.left;
+}
+
+function showChapter(index, announce = false, playback = false) {
   current = index;
   if(!requested) previewStop(index);
   const responseBox=document.querySelector('#scene-response');
   if(responseBox)responseBox.textContent='';
   document.querySelector('#manual-scene').hidden=true;
   chapters.forEach((chapter, i) => {
+    descriptions[i]?.classList.toggle('current-scene', i === index);
     if (i === index) chapter.setAttribute("aria-current", "step");
     else chapter.removeAttribute("aria-current");
   });
   const label = chapters[index].getAttribute("aria-label");
   chapterName.textContent = label;
+  revealChapter(index, playback);
   if (announce) status.textContent = label;
 }
 
@@ -96,11 +118,39 @@ movie.controls = false;
 chapterName.hidden = false;
 const initial = chapterFromHash();
 showChapter(Math.max(0, initial));
+// Native lazy loading can fetch the entire strip across the horizontal axis.
+// Reserve the aspect ratio and reuse the matching full-size poster as each tile enters.
+function stillURL(cue) {
+  return cue === chapters[0] ? 'cinema/solar.jpg' : 'cinema/stops/' + cue.hash.slice(1) + '.jpg';
+}
+function loadStill(img) {
+  img.src = stillURL(img.parentElement);
+}
+const stills = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting || !entry.intersectionRect.width) continue;
+    stills.unobserve(entry.target);
+    loadStill(entry.target);
+  }
+}, {root:strip, rootMargin:'0px 24px 0px 0px'}) : null;
+for (const chapter of chapters) {
+  const img = new Image(160, 90);
+  img.alt = '';
+  img.className = 'chapter-still';
+  img.decoding = 'async';
+  chapter.prepend(img);
+  if (stills) stills.observe(img);
+  else { img.loading = 'lazy'; loadStill(img); }
+}
+
 if (initial >= 0) {
   targetTime = times[initial];
   window.addEventListener("load", () => {
     requestAnimationFrame(() => {
-      if (chapterFromHash() === initial) window.scrollTo(0, 0);
+      if (chapterFromHash() === initial) {
+        window.scrollTo(0, 0);
+        if (!browsing && current === initial) revealChapter(initial, false);
+      }
     });
   }, {once: true});
 }
@@ -116,8 +166,18 @@ for (const [index, chapter] of chapters.entries()) {
 
 window.addEventListener("hashchange", () => {
   const index = chapterFromHash();
-  if (index >= 0) select(index);
-  else if (!location.hash) select(0);
+  if (index < 0 && location.hash) return;
+  const nextIndex = Math.max(0, index);
+  select(nextIndex);
+  if (strip.contains(document.activeElement)) chapters[nextIndex].focus({preventScroll:true});
+  requestAnimationFrame(() => {
+    if (browsing || current !== nextIndex) return;
+    revealChapter(nextIndex, false);
+    // Keep the selected chapter reachable after a history traversal.
+    const box = chapters[nextIndex].getBoundingClientRect();
+    if (box.bottom <= 0 || box.top >= innerHeight)
+      chapters[nextIndex].scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+  });
 });
 
 movie.addEventListener("loadedmetadata", applyPendingTime);
@@ -131,7 +191,7 @@ movie.addEventListener("playing", () => {
 movie.addEventListener("timeupdate", () => {
   if (movie.seeking || movie.readyState < 2 || targetTime !== null) return;
   const index = times.findLastIndex(time => movie.currentTime >= time);
-  if (index >= 0 && index !== current) showChapter(index);
+  if (index >= 0 && index !== current) showChapter(index, false, true);
 });
 
 
@@ -330,7 +390,7 @@ movie.addEventListener('playing',()=>{if(notice.textContent==='Reconnecting…')
 function previewStop(index) {
   const cue=chapters[index];
   const label=cue.getAttribute('aria-label').split(',')[0];
-  movie.poster=index?'cinema/stops/'+cue.hash.slice(1)+'.jpg':'cinema/solar.jpg';
+  movie.poster=stillURL(cue);
   const text=index?'Play from '+label:'Play film';
   start.lastElementChild.textContent=text;
   start.setAttribute('aria-label',text+' with sound');

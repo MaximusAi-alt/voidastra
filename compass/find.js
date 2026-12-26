@@ -19,6 +19,18 @@ const experimentsByArticle=interactive.filter(item=>item.experiment);
 const guideFor=s=>/^(?:small worlds|small world)(?: path| trail| journey)?$/.test(s)?"smallworlds":/^tonight(?: s|s)? sky(?: path| trail| journey)?$/.test(s)?'stargaze':/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
 const onShelf=s=>interactiveQuery(s)||!!guideFor(s)||experimentsByArticle.some(item=>item.terms.includes(s));
 const interactiveQuery=s=>/^(?:interactive (?:article|read|model)s?|hands on (?:article|read)s?)$/.test(s);
+const moonVoyageQueries=new Set([
+ 'moon voyage','moon tour','guided moon voyage','guided moon tour',
+ 'tour the moons','tour moons','voyage to the moons'
+].map(norm));
+const starPatternSubjects=[
+ ['polaris','plough'],['north star','plough'],['plough','plough'],
+ ['big dipper','plough'],['summer triangle','triangle']
+];
+const starPatternQueries=new Map(starPatternSubjects.flatMap(([subject,pattern])=>
+ ['find ','find the ','locate ','locate the '].map(action=>[action+subject,pattern])
+));
+const titleOnly=query=>onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 function resultHref(row){
@@ -36,7 +48,7 @@ let status='idle',limit=24,matched=[];
 const outerTitle=query=>/^beyond jupiter(?: path| trail| journey)?$/.test(query);
 function getText(){
  const term=norm(q.value);
- if(outerTitle(term)||onShelf(term))return;
+ if(outerTitle(term)||titleOnly(term))return;
  if(status==='ready'||status==='pending')return;
  status='pending';
  const script=document.createElement('script');
@@ -416,6 +428,13 @@ function modeComparison(query){
  return ['WASP-39 b · Webb','Compare four observing modes','read-'+id+'.html?q='+encodeURIComponent(queryLimit(q.value))+'#coverage',id];
 }
 function contextualActivity(words,libraryQuery=''){
+ const pattern=starPatternQueries.get(words);
+ if(pattern){
+  const label=pattern==='plough'?'Find the Plough and Polaris':'Find the Summer Triangle';
+  return ['Night sky · Star patterns',label,'read-field-planisphere-window.html?pattern='+pattern+'#night-window'];
+ }
+ if(moonVoyageQueries.has(words))
+  return ['Solar System flight · 4 stops','Start Moon Voyage','planets.html?voyage=moons'];
  if(outerTitle(words))
   return ['Beyond Jupiter · 5 stops','Try a gravity assist','read-assist.html'+libraryQuery+'&trail=voyager#experiment-start',null,'article'];
  // Keep general redshift, stellar wobble and Doppler imaging on their own routes.
@@ -446,7 +465,7 @@ function search(){
  resultQuery=query;
  const screening=filmFor(query);
  const keys=[...new Set(designations(query))];
- matched=onShelf(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(query,rows):[];
+ matched=titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(query,rows):[];
  if(!keys.length&&active){
   if(interactiveQuery(query)){
    matched=interactive.map(item=>item.row);
@@ -481,7 +500,7 @@ function search(){
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  if(activity?.[4]==='preset'&&matched.length)count.textContent='1 activity · '+count.textContent;
- hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||onShelf(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
+ hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
   count.scrollIntoView({block:'start',behavior:'instant'});
@@ -497,7 +516,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...experimentsByArticle.flatMap(item=>item.terms),
+for(const name of [...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
@@ -509,7 +528,7 @@ function update(event){
  clearTimeout(lookupTimer);lookupTimer=0;
  if(q.value.trim()&&status!=='failed'){
   const term=norm(q.value);
-  if(event?.type==='input'&&status==='idle'&&!onShelf(term)&&prefixes.has(term)){
+  if(event?.type==='input'&&status==='idle'&&!titleOnly(term)&&prefixes.has(term)){
    lookupTimer=setTimeout(()=>{
     lookupTimer=0;
     if(status==='idle'&&q.value.trim()){getText();search()}

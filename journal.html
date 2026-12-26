@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d14">
+<title>The pulsar inside the Crab Nebula · VOID Journal 01</title>
+<meta name="description" content="Explore the Crab Nebula in Webb and Hubble images, count the turns of a pulsar and find the North Star with an interactive chart.">
+<link rel="canonical" href="https://www.voidastra.com/journal.html">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="preload" href="atlas/assets/Spectral-Medium.woff" as="font" type="font/woff" crossorigin>
+<meta property="og:title" content="A pulse in the dark · VOID Journal">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.voidastra.com/journal.html">
+<meta property="og:image" content="https://www.voidastra.com/plates/weic2326e.jpg">
+<meta property="og:image:alt" content="The Crab Nebula in infrared light. NASA, ESA, CSA, STScI, T. Temim (Princeton University), CC BY 4.0.">
+<style>@font-face{font-family:Spectral;src:url(atlas/assets/Spectral-Medium.woff) format("woff");font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+:root{--night:#070d14;--ivory:#fcf6e7;--warm:#ffc589;--rule:#c2d0db4d;--edge:clamp(20px,5.8vw,120px);--serif:Spectral,Georgia,serif;--mast:76px;color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--ivory);font:1rem/1.55 system-ui,sans-serif}
+figure,h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{text-decoration:underline}
+a:focus-visible,input:focus-visible{outline:3px solid #50bdff;outline-offset:4px}
+.skip{position:fixed;top:-8em;left:1em;background:#fff;color:#111;padding:1em;z-index:99}.skip:focus{top:12px}
+header,.pagehead,.end{display:flex;gap:18px;align-items:center}
+header{flex-wrap:wrap;row-gap:0;padding:0 var(--edge);min-height:var(--mast);border-bottom:1px solid var(--rule)}
+header a,.end a,.line-link,.start,#inside a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.brand img{display:block}.mast{font:500 1.65rem/1 var(--serif);letter-spacing:-.055em;border-left:1px solid var(--rule);padding:3px 0 0 18px}
+.edition,.pagehead,.kicker,.locator,.overline{font-size:.72rem;font-weight:650;line-height:1.4;text-transform:uppercase;letter-spacing:.18em}
+.edition{margin-left:auto;color:var(--warm)}
+.contents{font-size:.89rem;gap:10px;margin-left:2vw}.contents span,.start span{font-size:1.25em}
+.cover{position:relative;isolation:isolate;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto auto;align-items:end;min-height:clamp(650px,calc(100svh - var(--mast) - 66px),1050px);padding:0 var(--edge);background:#030811}
+.field,.field:after,.field img{position:absolute;inset:0;width:100%;height:100%}
+.field{z-index:-1;overflow:hidden}.field img{object-fit:cover;object-position:50% 48%;left:auto;width:84%}
+.field:after{content:"";background:linear-gradient(90deg,#030811 16%,#030811b8 31%,transparent 62%),linear-gradient(0deg,#030811ee,transparent 32%)}
+.switch{position:absolute;width:1px;height:1px;clip-path:inset(50%);bottom:110px}
+#ir:checked~.field .visible,#vis:checked~.field .infra,#ir:checked~.caption #vis-caption,#vis:checked~.caption #ir-caption{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.field img{transition:opacity .45s ease,visibility .45s}}
+.locator{max-width:100%;flex-wrap:wrap;overflow-wrap:anywhere;align-self:start;grid-column:1/-1;display:flex;align-items:center;gap:13px;padding-top:3.3vh;text-shadow:0 1px 5px #000}
+.cross{font:2rem/1 Georgia;color:var(--warm)}.locator i,.pagehead i{display:block;height:1px;background:currentColor;opacity:.5;width:34px}
+.headline{grid-column:1;grid-row:2;padding:35px 0 20px}
+.kicker{color:var(--warm);text-shadow:0 1px 4px #000;display:flex;align-items:center;gap:13px}
+.kicker:before{content:"";width:25px;height:2px;background:currentColor}
+h1,h2{font:500 clamp(4.8rem,8.2vw,10rem)/.91 var(--serif);letter-spacing:-.068em;text-wrap:balance}
+h1{margin:.22em 0 .14em -.04em}
+h1 em{font:italic 1.06em/.9 Georgia,serif;letter-spacing:-.063em;color:#ffd1a0}
+.headline p{font:400 clamp(1.08rem,1.5vw,1.4rem)/1.38 Georgia,serif;max-width:29ch;color:#f5efe6}
+.start{gap:22px;padding:0 22px;height:49px;background:var(--ivory);color:var(--night);font-weight:660;font-size:.9rem;margin-top:24px}
+.selector{grid-row:2;justify-self:end;padding-bottom:20px}
+.overline{margin-bottom:7px;text-align:right;font-size:.65rem;text-shadow:0 0 6px #000}
+.choices{display:flex;border:1px solid #c4d2ec88;background:#020810e6}
+.choices label{display:grid;place-items:center;gap:3px;cursor:pointer;min-width:108px;padding:10px 14px;font:600 .94rem/1.1 system-ui}
+.choices small{font-size:.75rem;font-weight:450}
+#ir:checked~.selector [for=ir],#vis:checked~.selector [for=vis]{background:var(--warm);color:#110e0c}
+#ir:focus-visible~.selector [for=ir],#vis:focus-visible~.selector [for=vis]{outline:3px solid skyblue;outline-offset:4px}
+.caption{grid-column:1/-1;grid-row:3;font-size:.8rem;color:#e1e7f0;line-height:1.5;padding-bottom:20px}
+.caption figcaption{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px}
+.caption span{grid-area:1/1}.caption a{display:inline-flex;align-items:center;min-height:44px}
+#inside,.spread,.sky,.measure,.refs{display:grid;align-items:center}
+#inside{padding:0 var(--edge);grid-template-columns:repeat(3,1fr);border-block:1px solid var(--rule)}
+#inside a{font:500 1.24rem/1.14 var(--serif);letter-spacing:-.035em;gap:1em;min-height:66px}
+#inside a+a{justify-self:center}#inside a:last-child{justify-self:end}
+#inside span{font:.75rem ui-monospace,monospace;color:var(--warm)}
+article,main>section:not(.cover),footer{padding:clamp(40px,6.5vw,110px) max(var(--edge),calc((100vw - 1370px)/2))}
+.pagehead{flex-wrap:wrap;overflow-wrap:anywhere;margin-bottom:clamp(30px,4vw,70px);color:var(--warm)}
+.pagehead i{flex:1}
+.spread,.sky,.measure{grid-template-columns:1fr 1.12fr;gap:clamp(40px,7vw,130px)}
+#story{color:#13202a;background:#f7f1e6;color-scheme:light}
+#story .pagehead{color:#834023}
+.spread{align-items:start}
+h2{font-size:clamp(2.8rem,5.3vw,6rem);line-height:1}
+.copy p,.measure p,.sky p{font:clamp(1.15rem,1.52vw,1.4rem)/1.6 Georgia,serif;max-width:42ch;margin:1.2em 0}
+.copy .lead:first-letter{font:500 4.1em/.8 var(--serif);float:left;margin:.1em .06em -.04em 0;color:#9b4c29}
+.line-link{font-weight:650;border-bottom:1px solid currentColor}
+.detail div{overflow:hidden;aspect-ratio:4/5;background:#152638}
+.detail img{width:100%;height:100%;object-fit:cover;transform:scale(1.52)}
+.detail figcaption{font-size:.86rem;line-height:1.55;margin-top:14px;color:#354553}
+.detail strong{display:block;font:500 1.55rem var(--serif);letter-spacing:-.03em;color:#13202a}
+#seconds{background:radial-gradient(ellipse at right,#202838,transparent 65%),#0d101a}
+.counter{min-width:0;text-align:center}
+.instrument{position:relative;width:min(100%,320px);margin:auto;border-radius:50%;background:radial-gradient(#243346,#0d1623 63%,#101826 68%);box-shadow:0 0 44px #162a3e}
+.instrument svg{display:block;width:100%}
+.divisions{stroke:var(--warm);stroke-width:5;stroke-linecap:round}
+.divisions .remaining{stroke:#485667}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
+.count output{font:500 clamp(3.3rem,9vw,5.4rem)/.98 var(--serif);color:var(--warm);letter-spacing:-.055em}
+#unit{text-transform:uppercase;font-size:.74rem;letter-spacing:.18em}
+#duration{font:1.2rem ui-monospace,monospace;border-top:1px solid var(--rule);padding-top:.5rem;margin-top:.9rem}
+#clock{display:block;width:100%;accent-color:var(--warm);cursor:pointer;height:44px;margin:0}
+#scrub label,.counter small{display:block;font-size:.86rem;color:#cbd5e0;margin-top:1em}
+#seconds .line-link{color:var(--warm);margin-top:1.15em}
+#north{background:#08131e}
+footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-columns:1fr 1fr;gap:5vw}.refs p{margin:1em 0;font-size:.95rem;color:#c8d4e0}.end{justify-content:space-between;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}
+@media(max-width:800px){
+ :root{--mast:62px}header{gap:12px}.brand img{width:77px;height:auto}.mast{font-size:1.35rem;padding-left:12px}.contents{gap:5px;margin:0}.edition{font-size:.62rem;letter-spacing:.1em}
+ .cover{display:flex;align-items:flex-start;flex-direction:column;justify-content:end;min-height:clamp(620px,calc(100svh - var(--mast)),980px)}
+ .field img{width:100%;height:76%;object-position:50% 42%}
+ .field:after{background:linear-gradient(0deg,#030811 25%,#030811da 37%,#03081166 54%,transparent 70%,#0106103b 89%,#030811ad)}
+ .locator{padding-top:20px;margin-bottom:auto;font-size:.66rem}
+ .headline{padding:clamp(135px,27svh,320px) 0 0}
+ h1{font-size:clamp(3.85rem,15.5vw,6.2rem);margin:.24em 0 .16em}
+ .headline p{font-size:1.12rem;max-width:32ch}.start{margin-top:14px;height:46px;padding:0 16px}
+ .selector{width:100%;padding:20px 0 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+ .overline{text-align:left;max-width:11ch;line-height:1.6;margin:0}
+ .choices label{min-width:clamp(78px,25vw,124px);padding:9px 7px;font-size:.88rem}
+ .caption{width:100%;padding:5px 0 12px;font-size:.75rem}.caption figcaption{gap:9px}
+ #inside a{display:block;padding-block:16px;font-size:1rem;line-height:1.2}#inside span{display:block;margin-bottom:7px}
+ .spread,.sky,.measure,.refs{grid-template-columns:1fr;gap:30px}
+ .detail div{aspect-ratio:5/4}
+ .pagehead{font-size:.65rem;gap:10px}
+ .copy p,.measure p,.sky p{font-size:1.17rem}
+}
+@media(max-width:365px){header{gap:8px}.mast{padding-left:8px}.edition{font-size:.56rem}h1{font-size:3.4rem}.headline{padding-top:145px}.headline p{font-size:1.03rem}.overline{letter-spacing:.1em}.choices label{min-width:77px}.contents{font-size:.8rem}#inside a{font-size:.91rem}}
+@media(max-height:520px) and (orientation:landscape){.cover{min-height:530px}.headline{padding-top:44px}.field img{height:100%}.field:after{background:linear-gradient(50deg,#030811 18%,#03081180 60%,transparent)}}
+@media(forced-colors:active){.choices label{border:1px solid}#ir:checked~.selector [for=ir],#vis:checked~.selector [for=vis]{outline:3px solid Highlight}}
+
+
+@media(max-width:800px){
+ .field:after{background:linear-gradient(0deg,#030811 25%,#030811ec 37%,#03081195 51%,transparent 67%,#0106103b 89%,#030811ad)}
+ .selector{flex-wrap:wrap}.choices label{overflow-wrap:anywhere}
+ #inside{gap:8px}#inside a{overflow-wrap:anywhere}
+ .headline h1{font-size:min(16.5vw,6.2rem);text-shadow:0 2px 14px #0005}
+}
+@media(max-width:800px) and (max-height:720px){
+ .cover{min-height:calc(100svh - var(--mast))}
+ .locator{padding-top:8px}.headline{padding-top:clamp(110px,24svh,167px)}
+ .headline p{font-size:1rem}.headline h1{margin-block:.2em .12em}
+ .start{height:44px;margin-top:9px}.selector{padding-top:12px}
+ .caption{padding-bottom:6px;font-size:.71rem}
+ .field:after{background:linear-gradient(0deg,#030811 26%,#030811f0 45%,#03081192 63%,transparent 78%,#03081155)}
+}
+@media (min-width:801px) and (max-width:1000px){.headline h1{font-size:7.4vw}.headline p{max-width:24ch}}
+@media (max-width:420px){.cover .edition{font-size:.62rem}.counter small{line-height:1.5}}
+@media (max-width:340px){.contents{margin-left:auto}.choices label{font-size:.79rem}.caption figcaption{gap:4px}}
+
+@media(max-width:800px){
+ .spread,.sky,.measure,.refs{grid-template-columns:minmax(0,1fr)}
+ .copy,.sky,.refs,.end,.line-link,.counter,.detail,h2,.measure,.caption,.headline{min-width:0;overflow-wrap:anywhere}
+ .choices{max-width:100%}
+ .end{flex-wrap:wrap}
+ .cover .locator{font-size:clamp(.68rem,2.7vw,.8rem);gap:8px}
+ .locator i{width:16px}
+ .locator .cross{font-size:28px}
+ .count output{font-size:clamp(46px,16vw,72px)}
+ .count #duration{font-size:min(1.2rem,6vw);padding-top:8px;margin-top:10px}
+ .count #unit{font-size:min(.86rem,4vw)}
+}
+@media(max-width:365px){.cover .locator{font-size:min(.7rem,4.8vw);gap:6px}.locator i{width:12px}.caption{column-gap:8px}}
+/* Layout and type for the standalone Journal sidebar. */
+.fj-north{margin:0;min-width:0;background:#09131e;color:#fff4dd}
+.fj-north .fj-north-art{display:block;width:100%;height:auto}
+.fj-north .fj-north-notice{fill:#a2dbe8;font:600 15px/1 system-ui,sans-serif;letter-spacing:.15em}
+.fj-north .fj-north-names{fill:#fff4dd;stroke:#09131e;stroke-width:3;paint-order:stroke;font:600 22px/1 Georgia,serif}
+.fj-north .fj-north-caption{padding:0 clamp(1rem,5%,1.7rem) 1.3rem;font:inherit}
+.fj-north .fj-north-epoch{display:block;margin:0 0 .55rem;color:#a2dbe8;font:600 .72rem/1.4 system-ui,sans-serif;letter-spacing:.11em}
+.fj-north .fj-north-title{display:block;color:#fff4dd;font:400 clamp(1.65rem,4vw,2.25rem)/1.06 Georgia,serif;letter-spacing:-.035em}
+.fj-north .fj-north-caption p{max-width:32ch;margin:.75rem 0 0;color:#d9e5e7;font:400 1rem/1.48 Georgia,serif}
+.fj-north .fj-north-link{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-top:.25rem;color:#f4d495;font:600 .88rem/1.3 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.22em}
+.fj-north .fj-north-link:focus-visible{outline:2px solid #a2dbe8;outline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">Skip to the story</a>
+<header id="top"><a class="brand" href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="94" height="25" alt="VOID"></a><span class="mast">Journal</span><span class="edition">Issue 01</span><a class="contents" href="#inside">Inside <span aria-hidden="true">↓</span></a></header>
+<main>
+<section class="cover" aria-labelledby="headline">
+ <input class="switch" id="ir" type="radio" checked name="field" aria-label="Webb infrared" aria-describedby="ir-caption">
+ <input class="switch" id="vis" type="radio" name="field" aria-label="Hubble visible light" aria-describedby="vis-caption">
+ <div class="field" aria-hidden="true">
+  <img class="infra" src="plates/weic2326e.jpg" decoding="sync" fetchpriority="high" width="1280" height="1115" alt="">
+  <img class="visible" src="plates/weic2326d.jpg" fetchpriority="low" width="1280" height="1115" alt="">
+ </div>
+ <div class="locator"><span class="cross" aria-hidden="true">✧</span> Messier 1 <i></i> Taurus</div>
+ <div class="headline">
+  <div class="kicker">The Crab Nebula</div>
+  <h1 id="headline">A pulse in<br>the <em>dark</em></h1>
+  <p>A star exploded. Its core still turns about thirty times a second.</p>
+  <a href="#story" class="start">Read the story <span aria-hidden="true">↓</span></a>
+ </div>
+ <div class="selector">
+  <div class="overline">Change the light</div>
+  <div class="choices">
+   <label for="ir">Webb<small>Infrared</small></label>
+   <label for="vis">Hubble<small>Visible light</small></label>
+  </div>
+ </div>
+ <figure class="caption">
+  <figcaption><span id="ir-caption">Webb · Pale wisps curve through the centre.</span><span id="vis-caption">Hubble · Fine threads of gas outline the shell.</span> <a href="#credits">Image credits</a></figcaption>
+ </figure>
+</section>
+<nav id="inside" aria-label="In this issue">
+ <a href="#story"><span>01</span> The remnant</a><a href="#seconds"><span>02</span> One second</a><a href="#north"><span>03</span> True north</a>
+</nav>
+<article id="story">
+ <div class="pagehead"><span>01 &nbsp; / &nbsp; Cover story</span><i></i><span>VOID Journal</span></div>
+ <div class="spread">
+  <div class="copy">
+   <h2>What survived<br>the blast?</h2>
+   <p class="lead">In 1054, observers on Earth saw a new light in the sky. They were watching a star explode. Today, the debris fills a patch of sky in Taurus we call the Crab Nebula.</p>
+   <p>Look at the waist of the nebula in Webb’s infrared view. Pale ribbons bend inwards from both sides. Follow them towards the centre and you’re looking into the wind from a pulsar.</p>
+   <p>This is what became of the star’s core. It collapsed into a neutron star, a spinning object with an intense magnetic field. Charged particles race outwards. As they spiral around magnetic field lines, they give off the soft glow you see between the sharper filaments. Astronomers call it synchrotron radiation.</p>
+   <a class="line-link" href="crab.html#webb">Explore both telescope views ↗</a>
+  </div>
+  <figure class="detail"><div><img src="plates/weic2326e.jpg" loading="lazy" width="1280" height="1115" alt="Magnified detail of pale ripples and crossing threads near the centre of the Crab Nebula."></div><figcaption><strong>Inside the wind</strong> Webb’s infrared view, cropped. The colours represent filters. Switching telescopes compares wavelengths. The images aren’t a time lapse. <a href="#credits">Credit ↓</a></figcaption></figure>
+ </div>
+</article>
+<section id="seconds" aria-labelledby="second-title">
+ <div class="pagehead"><span>02 &nbsp; / &nbsp; Measure</span><i></i><span>Crab pulsar</span></div>
+ <div class="measure">
+  <div><h2 id="second-title">One second,<br>thirty turns</h2>
+   <p>For the Crab pulsar, long enough for about 30 rotations. Each gold mark on the dial stands for one turn.</p>
+  </div>
+  <div class="counter">
+   <div class="instrument">
+    <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="147" stroke="#bdb8af" opacity=".35" fill="none"/>
+    <circle cx="150" cy="150" r="108" stroke="#92a8bd" opacity=".42" fill="none"/>
+    <g transform="translate(150 150)" class="divisions"><path transform="rotate(6)" d="M0 -136v21"/><path transform="rotate(18)" d="M0 -136v14"/><path transform="rotate(30)" d="M0 -136v14"/><path transform="rotate(42)" d="M0 -136v14"/><path transform="rotate(54)" d="M0 -136v14"/><path transform="rotate(66)" d="M0 -136v21"/><path transform="rotate(78)" d="M0 -136v14"/><path transform="rotate(90)" d="M0 -136v14"/><path transform="rotate(102)" d="M0 -136v14"/><path transform="rotate(114)" d="M0 -136v14"/><path transform="rotate(126)" d="M0 -136v21"/><path transform="rotate(138)" d="M0 -136v14"/><path transform="rotate(150)" d="M0 -136v14"/><path transform="rotate(162)" d="M0 -136v14"/><path transform="rotate(174)" d="M0 -136v14"/><path transform="rotate(186)" d="M0 -136v21"/><path transform="rotate(198)" d="M0 -136v14"/><path transform="rotate(210)" d="M0 -136v14"/><path transform="rotate(222)" d="M0 -136v14"/><path transform="rotate(234)" d="M0 -136v14"/><path transform="rotate(246)" d="M0 -136v21"/><path transform="rotate(258)" d="M0 -136v14"/><path transform="rotate(270)" d="M0 -136v14"/><path transform="rotate(282)" d="M0 -136v14"/><path transform="rotate(294)" d="M0 -136v14"/><path transform="rotate(306)" d="M0 -136v21"/><path transform="rotate(318)" d="M0 -136v14"/><path transform="rotate(330)" d="M0 -136v14"/><path transform="rotate(342)" d="M0 -136v14"/><path transform="rotate(354)" d="M0 -136v14"/></g>
+    <g id="hand" transform="rotate(0 150 150)"><path d="M144 48h12l-6 -11Z" fill="#fff1c5"/></g>
+    </svg>
+    <div class="count"><output for="clock" id="turns">30</output><span id="unit">turns</span><span id="duration">1.00 s</span></div>
+   </div>
+   <div id="scrub" hidden><label for="clock">Move through one second</label><input type="range" id="clock" min="0" max="30" step="1" value="30"></div>
+   <small>Illustration at 30 turns per second. No measured pulse data.</small>
+  </div>
+ </div>
+ <a class="line-link" href="lab.html#pulsar">Try timing a simulated pulsar in Space Lab ↗</a>
+</section>
+<section id="north" aria-labelledby="north-title">
+ <div class="pagehead"><span>03 &nbsp; / &nbsp; Outside</span><i></i><span>Observing guide</span></div>
+ <div class="sky"><div><h2 id="north-title">The sky turns.<br>One star barely moves.</h2>
+ <p>From the northern hemisphere, look for the Plough, also known as the Big Dipper. The two stars on the far side of its bowl point you towards a star near the sky’s axis.</p>
+ <p>Turn the chart through four different hours. Watch how far the handle swings while Polaris stays close to the same spot.</p>
+ </div><figure class="fj-north">
+  <svg class="fj-north-art" viewBox="0 0 600 400" role="img" aria-label="Chart crop at 50 degrees north and 20 hours local sidereal time. The Plough is above and to the right of Polaris. A gold dotted line extends through Merak and Dubhe towards Polaris.">
+    <rect width="600" height="400" fill="#09131e"/>
+    <g fill="none" stroke="#c5dbe4">
+      <circle cx="148" cy="267" r="64" stroke-opacity=".17"/>
+      <circle cx="148" cy="267" r="124" stroke-opacity=".22"/>
+      <circle cx="148" cy="267" r="185" stroke-opacity=".15"/>
+      <circle cx="148" cy="267" r="246" stroke-opacity=".13"/>
+      <path d="M148 17V383M22 267H575" stroke-opacity=".18"/>
+      <path d="M274.00,267.00L285.00,267.00M269.71,299.61L275.50,301.16M257.12,330.00L262.32,333.00M237.10,356.10L244.87,363.87M211.00,376.12L214.00,381.32M180.61,388.71L182.16,394.50M148.00,393.00L148.00,404.00M115.39,388.71L113.84,394.50M85.00,376.12L82.00,381.32M58.90,356.10L51.13,363.87M38.88,330.00L33.68,333.00M26.29,299.61L20.50,301.16M22.00,267.00L11.00,267.00M26.29,234.39L20.50,232.84M38.88,204.00L33.68,201.00M58.90,177.90L51.13,170.13M85.00,157.88L82.00,152.68M115.39,145.29L113.84,139.50M148.00,141.00L148.00,130.00M180.61,145.29L182.16,139.50M211.00,157.88L214.00,152.68M237.10,177.90L244.87,170.13M257.12,204.00L262.32,201.00M269.71,234.39L275.50,232.84" stroke-opacity=".42"/>
+    </g>
+    <text x="26" y="38" class="fj-north-notice">NORTHERN SKY</text>
+    <text x="574" y="38" text-anchor="end" class="fj-north-notice">THE PLOUGH</text>
+    <g stroke="#a2dbe8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="324.43,96.22 358.10,60.25 420.66,99.64 407.20,139.77 434.41,182.21 452.55,218.66 509.26,247.34" stroke-width="2.6"/>
+      <line x1="407.20" y1="139.77" x2="324.43" y2="96.22" stroke-width="2.6"/>
+    </g>
+    <polyline points="308.55,113.16 300.66,121.55 292.82,129.91 285.00,138.23 277.22,146.51 269.47,154.75 261.74,162.96 254.04,171.14 246.37,179.29 238.71,187.41 231.08,195.51 223.45,203.58 215.85,211.64 208.26,219.68 200.68,227.70 193.11,235.70 185.55,243.70 177.99,251.69 170.44,259.67" fill="none" stroke="#e9c17c" stroke-width="2.2" stroke-dasharray="1 8" stroke-linecap="round"/>
+    <circle cx="141.80" cy="266.13" r="12" fill="#09131e" stroke="#e9c17c" stroke-width="1.25"/>
+    <circle cx="324.43" cy="96.22" r="4.5" fill="#fff4dd"/><circle cx="358.10" cy="60.25" r="4.5" fill="#fff4dd"/><circle cx="420.66" cy="99.64" r="3.5" fill="#fff4dd"/><circle cx="407.20" cy="139.77" r="3.5" fill="#fff4dd"/><circle cx="434.41" cy="182.21" r="3.5" fill="#fff4dd"/><circle cx="452.55" cy="218.66" r="3.5" fill="#fff4dd"/><circle cx="509.26" cy="247.34" r="3.5" fill="#fff4dd"/><circle cx="141.80" cy="266.13" r="5" fill="#fff4dd"/>
+    <g class="fj-north-names">
+      <text x="377" y="64">Merak</text>
+      <text x="325" y="86" text-anchor="end">Dubhe</text>
+      <text x="125" y="253" text-anchor="end">Polaris</text>
+    </g>
+  </svg>
+  <figcaption class="fj-north-caption">
+    <span class="fj-north-epoch">50° N · 20 h local sidereal time</span>
+    <strong class="fj-north-title">Find the North Star</strong>
+    <p>Start at Merak, on the outer edge of the Plough’s bowl. Look through Dubhe and carry that line towards Polaris.</p>
+    <a class="fj-north-link" href="read-field-planisphere-window.html?pattern=plough&amp;lst=20#night-window">Turn the star chart <span aria-hidden="true">↗</span></a>
+  </figcaption>
+</figure>
+</div>
+</section>
+</main>
+<footer id="credits"><div class="pagehead"><span>Notes &amp; credits</span><i></i><a href="#top">Cover ↑</a></div>
+ <div class="refs"><div><h3>Photographs</h3>
+ <p><a href="https://esawebb.org/images/weic2326e/">Webb · NIRCam and MIRI</a><br>NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
+ <p><a href="https://esawebb.org/images/weic2326d/">Hubble · WFPC2</a><br>NASA, ESA, A. Loll/J. Hester (Arizona State University)</p>
+ <p>Both images under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The cover crops and shades each composite. The detail enlarges part of Webb’s image.</p></div>
+ <div><h3>Further reading</h3>
+ <p><a href="https://esawebb.org/news/weic2326/">ESA/Webb · Inside the Crab Nebula</a></p>
+ <p><a href="https://science.nasa.gov/asset/hubble/crab-nebula-2/">NASA · The rotating neutron star</a></p>
+ <p><a href="https://science.nasa.gov/solar-system/skywatching/what-is-the-north-star-and-how-do-you-find-it/">NASA · Finding Polaris</a></p>
+ <p>VOID star chart using <a href="https://www.pas.rochester.edu/~emamajek/WGSN/WGSN_bulletin1.pdf">IAU J2000 positions</a>. The time is illustrative.</p></div></div>
+ <div class="end"><a href="./">VOID home</a><span>01</span><a href="library.html">Space Library ↗</a></div>
+</footer>
+<script>
+const control=document.querySelector('#clock');
+function showTime(){
+ const n=Number(control.value),unit=n===1?'turn':'turns',s=(n/30).toFixed(2);
+ document.querySelector('#turns').textContent=n;
+ document.querySelector('#unit').textContent=unit;
+ document.querySelector('#duration').textContent=s+' s';
+ document.querySelectorAll('.divisions path').forEach((tick,i)=>tick.classList.toggle('remaining',i>=n));
+ document.querySelector('#hand').setAttribute('transform','rotate('+n*12+' 150 150)');
+ control.setAttribute('aria-valuetext',n+' '+unit+' in '+s+(n===30?' second':' seconds'));
+}
+control.addEventListener('input',showTime);
+window.addEventListener('pageshow',showTime);
+showTime();
+document.querySelector('#scrub').hidden=false;
+</script>
+</body></html>
