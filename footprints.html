@@ -9,7 +9,7 @@
 <title>COSMOS · Observation footprints · VOID</title>
 <meta name="description" content="Compare Roman and Webb coverage of the COSMOS field. Switch between their footprints to see why a visit centred inside one map can extend beyond it.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="footprints.css?v=ring1">
+<link rel="stylesheet" href="footprints.css?v=filters1">
 <script defer src="footprints.js"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=ring1"></script>
@@ -161,14 +161,34 @@
 <section id="galaxy" aria-labelledby="galaxy-title">
 <div class="story">
 <div><div class="label">A different galaxy in COSMOS</div><h2 id="galaxy-title">AzTECC71</h2>
-<p>How can a galaxy disappear when you change filters?</p>
-<p>Dust obscures much of this galaxy’s starlight. McKinney and colleagues found its infrared counterpart in two of Webb’s longer-wavelength bands. In the two shorter bands the team could only set limits.</p>
+<p class="question">Which filters reveal a hidden galaxy?</p>
 </div>
 <div class="evidence">
-<h3>What Webb detected</h3>
-<dl class="detections"><div><dt>F115W</dt><dd>Undetected</dd></div><div><dt>F150W</dt><dd>Undetected</dd></div><div><dt>F277W</dt><dd>Detected</dd></div><div><dt>F444W</dt><dd>Detected</dd></div></dl>
-<p class="note">These results come from the paper. The three-filter CDS layer omits F444W. The map alone cannot establish a Roman detection.</p>
-</div></div>
+ <h3>Webb study · Filter results</h3>
+ <fieldset class="picker">
+  <legend class="sr">Compare all four study filters with the three used in the CDS colour image</legend>
+  <label><input type="radio" name="az-set" id="study-set" value="all" aria-controls="az-results az-note" checked><span>All four</span></label>
+  <label><input type="radio" name="az-set" id="subset" value="cds" aria-controls="az-results az-note"><span>CDS filters</span></label>
+ </fieldset>
+ <dl class="detections" id="az-results" aria-label="AzTECC71 detections reported by McKinney and colleagues">
+  <div><dt>F115W</dt><dd>Undetected</dd></div>
+  <div><dt>F150W</dt><dd>Undetected</dd></div>
+  <div><dt>F277W</dt><dd>Detected</dd></div>
+  <div><dt>F444W</dt><dd><span class="included">Detected</span><span class="excluded">Omitted<span class="sr"> from the CDS image. Detected in the study.</span></span></dd></div>
+ </dl>
+ <p class="note" id="az-note" role="status" aria-atomic="true"><span class="fullset">Two detections in four filters. Hollow circles mark upper limits on the galaxy’s brightness.</span><span class="subset">Webb detected the galaxy in F444W. The CDS colour image leaves that filter out.</span></p>
+ <details id="limits"><summary>What does “undetected” mean?</summary>
+  <p>In F115W and F150W, the team could only set an upper limit on the galaxy’s brightness. A faint signal could still be there. The symbols show the result in each filter, not the strength of the light.</p>
+ </details>
+</div>
+<div class="az-copy">
+ <p>Dust hides much of this galaxy’s starlight. McKinney’s team found the galaxy in the two filters that pick up longer infrared wavelengths.</p>
+ <p>The CDS colour layer combines F115W, F150W and F277W into one image. Only F277W revealed this galaxy in that set.</p>
+ <p class="note">The map shows where the surveys looked. It cannot tell us whether Roman detected this galaxy.</p>
+ <a class="jump az-credits" href="#sources">Check the map sources ↓</a>
+</div>
+</div>
+<h3 class="az-trail">From the paper to the telescope</h3>
 <ol class="chain">
 <li><span>01</span><a href="https://www.ipac.caltech.edu/publication/2023ApJ...956...72M" rel="noreferrer">AzTECC71 study · IPAC <span aria-hidden="true">↗</span></a><p>McKinney et al. (2023), ApJ 956, 72. DOI 10.3847/1538-4357/acf614.</p></li>
 <li><span>02</span><a href="https://cosmos.astro.caltech.edu/page/cosmosweb" rel="noreferrer">COSMOS-Web survey <span aria-hidden="true">↗</span></a><p>The COSMOS-Web team identifies the NIRCam survey as programme 1727.</p></li>
