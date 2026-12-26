@@ -54,27 +54,70 @@
 #lp3:checked~svg .lp-3,#lp3:checked~.lp-3{display:block}
 
 </style>
-</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener daystar"><div class="art"><img class="star-picture" src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"><script>
-(()=>{
- const img=document.currentScript.previousElementSibling;
- const frame=img.parentElement;
- const show=()=>frame.classList.remove('solar-wait');
- const ready=()=>{
-  if(!img.naturalWidth)return;
-  if(!img.decode)return show();
-  img.decode().then(show,()=>{if(img.naturalWidth)show()});
- };
- frame.classList.add('solar-wait');
- if(img.complete)ready();
- else img.addEventListener('load',ready,{once:true});
-})();
-</script>
-<em>Concept illustration · VOID</em></div>
-<div class="intro"><small>The Sun’s dimmer edge</small><h1>What makes the edge of the solar disc look cooler?</h1><p>Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas.</p><div class="actions"><a class="pill" href="#limbpath">Trace the light ↓</a><a href="lab.html">Space Lab ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">Kitt Peak solar spectrophotometry</small>
-<p>The photosphere has no hard surface. Light trying to escape to space is repeatedly absorbed or scattered, so the visible layer is the one above which it can usually make that last journey. Along an angled path, that point is reached high in the atmosphere, before the line of sight penetrates the warmer layers underneath.</p><section id="limbpath" aria-labelledby="lp-title">
-<small>Sunlight · Model and measurements</small>
-<h2 id="lp-title">Look across the Sun</h2>
+<style>
+body>header{position:relative}
+.orrery{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);grid-template-rows:auto 1fr;gap:0 7%;padding:2.25rem var(--g) 3rem;overflow:clip;overflow-wrap:anywhere;background:radial-gradient(ellipse at 15% 15%,var(--mist),transparent 52%),radial-gradient(ellipse at 75% 40%,#2c366040,transparent 55%),linear-gradient(#070b14,#0d101b 70%,transparent)}
+.orrery .intro{position:relative;isolation:isolate;align-self:start;width:100%}
+.orrery .intro small{color:#ffd494;letter-spacing:.14em;font-size:.74rem;line-height:1.4}
+.orrery .intro h1{font-size:clamp(2.35rem,4.5vw,5.1rem);line-height:1.04;letter-spacing:-.04em;text-wrap:balance;margin:.25em 0 .38em}
+.orb-scene{position:relative;display:block;isolation:isolate;width:100%;height:clamp(162px,16vw,245px);margin:0 0 1.3rem;pointer-events:none}
+.orb-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.orb-scene svg{position:absolute;height:100%;width:100%;overflow:visible;inset:0}
+.orb-scene:before{content:"";position:absolute;inset:50% 0 auto 50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--orb),transparent 67%);opacity:.42}
+.orb-words{font:1.08rem/1.52 system-ui;max-width:42ch;color:#e8edf9}
+.orrery .console{grid-area:1/2/3/3;align-self:center;justify-self:center;width:100%;max-width:520px}
+.orrery #limbpath{margin:0;padding:0;border:0;background:none;width:100%;max-width:none;text-align:left;scroll-margin-top:100px;overflow-wrap:anywhere}
+.orrery #limbpath:focus{outline:none}
+.orrery #limbpath:focus h2{text-decoration:underline;text-underline-offset:.35em}
+.orrery #limbpath h2{font:620 .79rem/1.4 system-ui;letter-spacing:.108em;text-transform:uppercase;color:var(--orb);margin:0 0 .55rem}
+.orrery #limbpath>p:first-of-type{margin:0 0 .86rem;max-width:none;font:1rem/1.42 system-ui;color:#e1e8f8}
+.orrery #limbpath label{min-height:46px;border-radius:30px}
+.orrery #limbpath fieldset p{text-align:left;line-height:1.38}
+.orrery #limbpath fieldset p strong{color:var(--orb)}
+.orrery #limbpath .lp-view{background:none;border:0;padding:0;gap:8px 5px}
+.orrery #limbpath .lp-plot{max-height:310px}
+.orrery #limbpath label[for^="lp"]{padding-inline:.18rem}
+.orrery #limbpath .scale-note,.orrery #limbpath .note,.orrery #limbpath .key,.orrery #limbpath .scale{font-size:.9rem;line-height:1.42}
+@media(max-width:900px){
+ .orrery{display:block;padding:12px 5vw 1.65rem}
+ .orrery .intro,.orrery .console,.orrery .orb-words{width:100%;max-width:500px;margin-inline:auto}
+ .orrery .intro{min-height:clamp(88px,26vw,152px);padding:2px 29% 0 0}
+ .orrery .intro h1{font-size:clamp(1.55rem,7.25vw,2.9rem);margin:.2em 0 .56em;text-wrap:pretty}
+ .orrery .orb-scene{position:absolute;top:0;right:-3%;width:30%;height:clamp(81px,26vw,142px);margin:0;z-index:-1}
+ .orb-scene:before{width:92%}
+ .orrery .orb-words{margin-top:1.15rem}
+ .orrery #limbpath{scroll-margin-top:clamp(12px,100svh - 452px,clamp(210px,54vw,315px))}
+ .orrery #limbpath h2{font-size:.75rem;letter-spacing:.095em}
+ .orrery #limbpath>p:first-of-type{font-size:.96rem}
+ .orrery #limbpath label{line-height:1.15}
+}
+@media(max-height:510px) and (min-width:540px){
+ .orrery{padding-top:0}
+ .orrery .intro{padding:0;max-width:86%;min-height:auto;margin-inline:0}
+ .orrery .intro h1{font-size:1.68rem;margin:.16em 0 .45em}
+ .orrery .orb-scene{width:12%;height:75px;right:-15%}
+ .orrery .console{max-width:none}
+ .orrery #limbpath{scroll-margin-top:8px}
+}
+@media(max-height:510px) and (min-width:540px){
+ @container limb (min-width:31rem){
+  .orrery #limbpath .lp-view{grid-template-columns:minmax(0,41%) .88fr 1.11fr 1fr;max-width:820px;gap:6px}
+  .orrery #limbpath .lp-view .lp-plot{grid-area:1/1/5/2;align-self:start}
+  .orrery #limbpath .lp-view input,.orrery #limbpath .lp-view label{grid-row:1;grid-column:calc(1 + var(--slot))}
+  .orrery #limbpath .lp-view p{grid-area:2/2/3/5}
+  .orrery #limbpath .lp-head{grid-area:3/2/4/5}
+  .orrery #limbpath .lp-results{grid-area:4/2/5/5}
+ }
+}
+@media(max-width:900px){
+ .orrery .orb-scene svg{clip-path:inset(-36% -90% -36% -20%)}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="orrery" style="--mist:#76361a6b;--orb:#ffdb9e"><div class="intro"><div class="orb-scene" style="color:#ffdb9e"><svg viewBox="0 0 190 190" aria-hidden="true" focusable="false"><g transform="rotate(-22 95 95)" fill="none" stroke="currentColor">
+<ellipse cx="95" cy="95" rx="183" ry="47" stroke-width=".9" opacity=".55"/>
+<ellipse cx="95" cy="95" rx="221" ry="76" stroke-width="1" stroke-dasharray="1 7" opacity=".52"/>
+<circle cx="239" cy="66" r="2.5" fill="currentColor"/></g>
+<path d="M-70 42h.01M24 23h.01M217 45h.01M170 175h.01M260 89h.01M-32 153h.01M-9 148h.01M-90 20h.01M170 2h.01" stroke-linecap="round" stroke="#e7efff" stroke-width="2"/></svg><img src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"></div><small>The Sun · Illustration</small><h1>Why is the Sun dimmer at the edge?</h1></div><div class="console"><section tabindex="-1" id="limbpath" aria-labelledby="lp-title">
+<h2 id="lp-title">Light paths · Solar model</h2><p>Choose a spot. Trace the light back to its source.</p>
 <div class="lp-view" role="radiogroup" aria-label="Where to sample the solar disc">
 <input type="radio" id="lp1" name="lp-position" style="--slot:1" aria-describedby="lp-note1 lp-values1" autocomplete="off" checked><label style="--slot:1" for="lp1">Centre</label>
 <input type="radio" id="lp2" name="lp-position" style="--slot:2" aria-describedby="lp-note2 lp-values2" autocomplete="off" ><label style="--slot:2" for="lp2">Off-centre</label>
@@ -153,7 +196,8 @@
 <p>Each colour starts at 100% at the centre. Near the limb, blue light loses a larger fraction of its intensity than red light does. The bars compare relative changes, so they don’t tell you which colour is brighter in absolute terms.</p>
 <p>The disc and layers are diagrams. The arrow assumes uniform opacity per unit distance to illustrate the geometry. Real sunlight comes from a range of depths. The dot marks a representative depth within that range.</p>
 </details>
-</section>
+</section></div><div class="orb-words"><p>Near the centre of an image of the Sun, we look down into hotter layers. At the edge, our slanting view catches the light from shallower, cooler gas.</p><div class="actions"><a class="pill" href="#explained">Read the science ↓</a><a href="lab.html">Space Lab ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1"><small class="mission">Kitt Peak solar spectrophotometry</small>
+<p>The photosphere has no hard surface. Light trying to escape to space is repeatedly absorbed or scattered, so the visible layer is the one above which it can usually make that last journey. Along an angled path, that point is reached high in the atmosphere, before the line of sight penetrates the warmer layers underneath.</p>
 <h2>What the evidence shows</h2><p>Measured profiles from the centre to the limb show that the fall in brightness depends on wavelength. Comparing those profiles gives a concrete constraint on the temperature gradient and opacity of the layers that contribute to sunlight.</p>
 <aside><small>A closer look</small><p>The brightness is averaged over many moving structures and comes from a range of depths. It supplies a useful profile rather than a sharply defined physical boundary.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://solar-center.stanford.edu/art/explainlyle.html">Stanford Solar Center · Why the limb darkens <b aria-hidden="true">↗</b></a><a href="https://articles.adsabs.harvard.edu/pdf/1994SoPh..153...91N">Neckel and Labs solar limb measurements via NASA ADS <b aria-hidden="true">↗</b></a></section>

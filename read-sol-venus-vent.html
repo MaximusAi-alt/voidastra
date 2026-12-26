@@ -27,13 +27,72 @@
  #maat fieldset p{grid-column:2/-1;min-height:0}
  #maat label{font-size:.85rem}
 }
+</style><style>
+body>header{position:relative}
+.orrery{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);grid-template-rows:auto 1fr;gap:0 7%;padding:2.25rem var(--g) 3rem;overflow:clip;overflow-wrap:anywhere;background:radial-gradient(ellipse at 15% 15%,var(--mist),transparent 52%),radial-gradient(ellipse at 75% 40%,#2c366040,transparent 55%),linear-gradient(#070b14,#0d101b 70%,transparent)}
+.orrery .intro{position:relative;isolation:isolate;align-self:start;width:100%}
+.orrery .intro small{color:#ffd494;letter-spacing:.14em;font-size:.74rem;line-height:1.4}
+.orrery .intro h1{font-size:clamp(2.35rem,4.5vw,5.1rem);line-height:1.04;letter-spacing:-.04em;text-wrap:balance;margin:.25em 0 .38em}
+.orb-scene{position:relative;display:block;isolation:isolate;width:100%;height:clamp(162px,16vw,245px);margin:0 0 1.3rem;pointer-events:none}
+.orb-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.orb-scene svg{position:absolute;height:100%;width:100%;overflow:visible;inset:0}
+.orb-scene:before{content:"";position:absolute;inset:50% 0 auto 50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,var(--orb),transparent 67%);opacity:.42}
+.orb-words{font:1.08rem/1.52 system-ui;max-width:42ch;color:#e8edf9}
+.orrery .console{grid-area:1/2/3/3;align-self:center;justify-self:center;width:100%;max-width:520px}
+.orrery #maat{margin:0;padding:0;border:0;background:none;width:100%;max-width:none;text-align:left;scroll-margin-top:100px;overflow-wrap:anywhere}
+.orrery #maat:focus{outline:none}
+.orrery #maat:focus h2{text-decoration:underline;text-underline-offset:.35em}
+.orrery #maat h2{font:620 .79rem/1.4 system-ui;letter-spacing:.108em;text-transform:uppercase;color:var(--orb);margin:0 0 .55rem}
+.orrery #maat>p:first-of-type{margin:0 0 .86rem;max-width:none;font:1rem/1.42 system-ui;color:#e1e8f8}
+.orrery #maat label{min-height:46px;border-radius:30px}
+.orrery #maat fieldset p{text-align:left;line-height:1.38}
+.orrery #maat fieldset p strong{color:var(--orb)}
+.orrery #maat .lp-view{background:none;border:0;padding:0;gap:8px 5px}
+.orrery #maat .lp-plot{max-height:310px}
+.orrery #maat label[for^="lp"]{padding-inline:.18rem}
+.orrery #maat .scale-note,.orrery #maat .note,.orrery #maat .key,.orrery #maat .scale{font-size:.9rem;line-height:1.42}
+@media(max-width:900px){
+ .orrery{display:block;padding:12px 5vw 1.65rem}
+ .orrery .intro,.orrery .console,.orrery .orb-words{width:100%;max-width:500px;margin-inline:auto}
+ .orrery .intro{min-height:clamp(88px,26vw,152px);padding:2px 29% 0 0}
+ .orrery .intro h1{font-size:clamp(1.55rem,7.25vw,2.9rem);margin:.2em 0 .56em;text-wrap:pretty}
+ .orrery .orb-scene{position:absolute;top:0;right:-3%;width:30%;height:clamp(81px,26vw,142px);margin:0;z-index:-1}
+ .orb-scene:before{width:92%}
+ .orrery .orb-words{margin-top:1.15rem}
+ .orrery #maat{scroll-margin-top:clamp(12px,100svh - 452px,clamp(210px,54vw,315px))}
+ .orrery #maat h2{font-size:.75rem;letter-spacing:.095em}
+ .orrery #maat>p:first-of-type{font-size:.96rem}
+ .orrery #maat label{line-height:1.15}
+}
+@media(max-height:510px) and (min-width:540px){
+ .orrery{padding-top:0}
+ .orrery .intro{padding:0;max-width:86%;min-height:auto;margin-inline:0}
+ .orrery .intro h1{font-size:1.68rem;margin:.16em 0 .45em}
+ .orrery .orb-scene{width:12%;height:75px;right:-15%}
+ .orrery .console{max-width:none}
+ .orrery #maat{scroll-margin-top:8px}
+}
+@media(max-height:510px) and (min-width:540px){
+ @container limb (min-width:31rem){
+  .orrery #maat .lp-view{grid-template-columns:minmax(0,41%) .88fr 1.11fr 1fr;max-width:820px;gap:6px}
+  .orrery #maat .lp-view .lp-plot{grid-area:1/1/5/2;align-self:start}
+  .orrery #maat .lp-view input,.orrery #maat .lp-view label{grid-row:1;grid-column:calc(1 + var(--slot))}
+  .orrery #maat .lp-view p{grid-area:2/2/3/5}
+  .orrery #maat .lp-head{grid-area:3/2/4/5}
+  .orrery #maat .lp-results{grid-area:4/2/5/5}
+ }
+}
+@media(max-width:900px){
+ .orrery .orb-scene svg{clip-path:inset(-36% -90% -36% -20%)}
+}
 </style></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener venus"><div class="art"><img class="atlas-globe" src="meridian/venus.webp" alt="Illustration of Venus with simulated sunlight" fetchpriority="high"><em>Venus · Illustration</em></div>
-<div class="intro"><small>Volcanic Venus</small><h1>What changed in a Venusian vent between two radar passes?</h1><p>A vent on Maat Mons nearly doubled in apparent area and changed shape in Magellan data, strong evidence for a volcanic event during the mission.</p><div class="actions"><a class="pill" href="#maat">Compare the passes ↓</a><a href="planets.html#venus">Fly to Venus ↗</a></div></div></div>
-<section id="maat" aria-labelledby="maat-title">
-<small>Venus · Magellan radar · 1991</small>
-<h2 id="maat-title">Eight months at Maat Mons</h2>
-<p>Magellan looked at one volcanic vent from opposite directions. Compare the areas researchers measured.</p>
+<body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="orrery" style="--mist:#782e1c70;--orb:#ffc59b"><div class="intro"><div class="orb-scene" style="color:#ffc59b"><svg viewBox="0 0 190 190" aria-hidden="true" focusable="false"><g transform="rotate(-22 95 95)" fill="none" stroke="currentColor">
+<ellipse cx="95" cy="95" rx="183" ry="47" stroke-width=".9" opacity=".55"/>
+<ellipse cx="95" cy="95" rx="221" ry="76" stroke-width="1" stroke-dasharray="1 7" opacity=".52"/>
+<circle cx="239" cy="66" r="2.5" fill="currentColor"/></g>
+<path d="M-70 42h.01M24 23h.01M217 45h.01M170 175h.01M260 89h.01M-32 153h.01M-9 148h.01M-90 20h.01M170 2h.01" stroke-linecap="round" stroke="#e7efff" stroke-width="2"/></svg><img src="meridian/venus.webp" alt="Illustration of Venus with simulated sunlight" fetchpriority="high"></div><small>Venus · Illustration</small><h1>Did this volcanic vent grow?</h1></div><div class="console"><section tabindex="-1" id="maat" aria-labelledby="maat-title">
+<h2 id="maat-title">Maat Mons · Magellan radar · 1991</h2>
+<p>Compare the areas measured eight months apart. Magellan looked from opposite directions.</p>
 <fieldset><legend>Choose a radar pass or compare both areas</legend>
 <input type="radio" name="pass" id="feb" aria-describedby="feb-text"><label for="feb">February</label>
 <input type="radio" name="pass" id="oct" aria-describedby="oct-text"><label for="oct">October</label>
@@ -65,7 +124,7 @@
 </fieldset>
 <p class="key">Area diagram. Each circle covers the reported area. The vent’s actual outline and the location of the change are omitted.</p>
 <a class="paper" href="https://www.science.org/doi/10.1126/science.abm7735">See the radar images in Figure 2 ↗</a>
-</section>
-<div class="copy" id="explained"><small class="mission">Magellan synthetic aperture radar</small>
+</section></div><div class="orb-words"><p>A vent on Maat Mons nearly doubled in apparent area and changed shape in Magellan data, strong evidence for a volcanic event during the mission.</p><div class="actions"><a class="pill" href="#explained">Read the science ↓</a><a href="planets.html#venus">Fly to Venus ↗</a></div></div></div>
+<div class="copy" id="explained" tabindex="-1"><small class="mission">Magellan synthetic aperture radar</small>
 <p>Magellan used radar because visible light cannot give a clear view of Venus’s surface through the clouds. Radar images depend on both terrain and the angle from which it is illuminated. A test for change therefore needs to ask whether the same vent would merely look different from a second viewing direction.</p><h2>What the evidence shows</h2><p>Researchers compared observations from February and October 1991. A relatively round opening in the first image appeared larger and less regular in the second. Models that simulated different radar views helped the team test whether a fixed vent could reproduce both appearances. The observed change favoured real modification, consistent with volcanic activity.</p><aside><small>A closer look</small><p>Two passes bracket the change over months. They cannot show how long the event lasted or whether new lava flowed beyond the vent.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/36921020/">Magellan vent study indexed by the US National Library of Medicine <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/mission/magellan/">NASA Magellan mission and volcanic findings <b aria-hidden="true">↗</b></a></section><p class="context"><a href="read-world-venus-superrotation.html#cloud-race">Back above the clouds ↗</a> · <a href="lab.html">Space Lab ↗</a></p><p class="context"><a href="library.html#c7">← Rocky worlds</a></p></div><p class="context"><a href="worlds.html#venus">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Volcanic Venus</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-sol-mars-dust.html"><small>Martian dust storms</small><span>How did a dust storm darken the sky across Mars?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-sol-jezero-flood.html"><small>Mars river deltas</small><span>What are large boulders doing on top of the Jezero delta?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-venus.html"><small>Venus</small><span>What holds a cloud wave in place on Venus?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
