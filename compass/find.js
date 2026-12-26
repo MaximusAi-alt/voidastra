@@ -16,7 +16,7 @@ const interactive=rows.filter(row=>row.el.querySelector('.model-note')).map(row=
 }).sort((a,b)=>a.pick-b.pick);
 const gravity=interactive.filter(item=>item.gravity);
 const experimentsByArticle=interactive.filter(item=>item.experiment);
-const guideFor=s=>/^tonight(?: s|s)? sky(?: path| trail| journey)?$/.test(s)?'stargaze':/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
+const guideFor=s=>/^(?:small worlds|small world)(?: path| trail| journey)?$/.test(s)?"smallworlds":/^tonight(?: s|s)? sky(?: path| trail| journey)?$/.test(s)?'stargaze':/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
 const onShelf=s=>interactiveQuery(s)||!!guideFor(s)||experimentsByArticle.some(item=>item.terms.includes(s));
 const interactiveQuery=s=>/^(?:interactive (?:article|read|model)s?|hands on (?:article|read)s?)$/.test(s);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
@@ -499,7 +499,7 @@ function reveal(){
 const prefixes=new Set();
 for(const name of [...experimentsByArticle.flatMap(item=>item.terms),
  'interactive articles','interactive reads','interactive models','hands on articles',
- 'hands on reads','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
+ 'hands on reads','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
 }
 let lookupTimer=0;

@@ -125,3 +125,29 @@ dialog h2{font-size:30px}
 @media(max-width:334px),(max-width:590px) and (orientation:landscape){
  header:has(.orbit-link) #exit span{display:none}
 }
+
+/* The image can fill the viewport without hiding the way back to the helm. */
+#cockpit > #clear-view {
+ position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 62px);
+ right:max(10px,env(safe-area-inset-right));border:1px solid #abbbd670;
+ border-radius:24px;padding-inline:12px;background:#050d1bdb;
+ color:var(--ink);font-size:12px;font-weight:500;
+}
+#cockpit > #clear-view svg{color:var(--ice);flex:none}
+body[data-clear-view] header,
+body[data-clear-view] #flight-controls,
+body[data-clear-view] #beacons,
+body[data-clear-view] #locate,
+body[data-clear-view] #hint{display:none}
+body[data-clear-view] #cockpit > #clear-view {
+ top:auto;bottom:calc(env(safe-area-inset-bottom) + 38px);
+}
+body[data-clear-view] #space{min-width:0}
+@media(orientation:landscape) and (max-height:599px){
+ body:not([data-clear-view]) #cockpit > #clear-view{right:264px}
+}
+#view-disclosure {
+ position:absolute;z-index:2;bottom:calc(env(safe-area-inset-bottom) + 13px);
+ right:max(10px,env(safe-area-inset-right));margin:0;
+ font-size:11px;color:#e8eef8;text-shadow:0 1px 4px #000,0 0 8px #000;
+}

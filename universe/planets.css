@@ -179,3 +179,40 @@ button:disabled{opacity:.42}
 #crescent svg{flex:none;transform:rotate(22deg)}
 #crescent span:last-child{margin-left:auto}
 #phase-note{margin-top:.6rem;color:#c5d1e0;font-size:14px}
+
+#clear-view {
+ border:1px solid #abbbd670;border-radius:24px;padding-inline:12px;
+ background:#050d1bed;color:var(--ink);font-size:12px;font-weight:600;
+ white-space:nowrap;
+}
+#clear-view svg{color:var(--ice);flex:none}
+#clear-view:hover{border-color:var(--ice)}
+#clear-view-note{display:none}
+body[data-solar-clear] header {
+ width:100%;min-height:0;padding:0;background:none;inset:0 0 0;
+}
+body[data-solar-clear] header>*:not(#clear-view),
+body[data-solar-clear] :is(#pilot,#solar-controls,#hint){display:none}
+body[data-solar-clear] #space::before{display:none}
+body[data-solar-clear] #clear-view {
+ position:absolute;right:max(12px,env(safe-area-inset-right));
+ bottom:calc(env(safe-area-inset-bottom) + 34px);
+}
+body[data-solar-clear] .heading {
+ inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+}
+body[data-solar-clear] #clear-view-note {
+ display:block;position:absolute;z-index:2;bottom:calc(env(safe-area-inset-bottom) + 10px);
+ right:max(12px,env(safe-area-inset-right));font-size:10px;color:#e8eef8;
+ text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none;
+}
+@media(max-width:440px){
+ body:not([data-solar-clear]) header:has(#clear-view:not([hidden])){gap:4px;padding-inline:10px}
+ body:not([data-solar-clear]) #exit{white-space:nowrap}
+}
+@media(max-width:455px),(orientation:landscape) and (max-height:599px) and (max-width:760px){
+ body:not([data-solar-clear]) #clear-view{padding:0}
+ body:not([data-solar-clear]) #clear-view span{
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
+ }
+}

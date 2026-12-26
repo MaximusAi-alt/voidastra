@@ -2,6 +2,7 @@
 // The path is an accelerated illustration. It has no live time or location feed.
 (()=>{
 'use strict';
+if(typeof IntersectionObserver!=='function')return;
 const id=s=>document.getElementById(s),top=id('top'),canvas=id('ap-earth'),area=id('ap-drag'),motion=id('ap-motion'),turn=id('ap-turn'),guide=id('ap-guide'),step=id('ap-step');
 const night=id('ap-night');let shade=0,target=0;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');

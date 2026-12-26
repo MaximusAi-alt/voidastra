@@ -177,9 +177,9 @@
    w=space.clientWidth;h=space.clientHeight;
    if(!w||!h)return;
    // Keep the 1× moon clear of the pilot controls. Measure on resize only.
-   const pilotTop=space.querySelector('.pilot').offsetTop;
+   const pilotTop=$('pilot').offsetTop;
    const preferred=h*(w<h?(h<510?.135:.143):.09);
-   moonDrop=clamp(pilotTop-8-h*.5-discRadius(8),0,preferred);
+   moonDrop=pilotTop?clamp(pilotTop-8-h*.5-discRadius(8),0,preferred):0;
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(w,h));
    for(const c of [dust,sky]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    fov=w<h?1.02:.96;focal=h/(2*Math.tan(fov/2));lastSky=[];
@@ -582,6 +582,14 @@
    reset(i<0?5:i,crescent);
  }
  addEventListener('hashchange',restore);
+ const viewButton=$('clear-view');
+ function setClearView(active){
+   document.body.toggleAttribute('data-solar-clear',active);
+   viewButton.setAttribute('aria-expanded',String(!active));
+   viewButton.lastElementChild.textContent=active?'Show controls':'Clear view';
+   if(!window.ResizeObserver)size();
+ }
+ viewButton.onclick=()=>setClearView(!document.body.hasAttribute('data-solar-clear'));
  addEventListener('keydown',e=>{
    if(e.ctrlKey||e.altKey||e.metaKey||document.querySelector('dialog[open]'))return;
    if(e.key.startsWith('Arrow')){
@@ -591,7 +599,12 @@
    }else if(e.key==='Home'){e.preventDefault();reset()}
    else if(e.key==='+'||e.key==='=')zoom(1.2);
    else if(e.key==='-')zoom(1/1.2);
-   else if(e.key==='Escape')brake();
+   else if(e.key==='Escape'){
+     if(document.body.hasAttribute('data-solar-clear')){
+       setClearView(false);
+       viewButton.focus({preventScroll:true});
+     }else brake();
+   }
    else if(e.key===' '&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();if(['hold','fly','pause'].includes(mode))fly();else cruise()}
  });
  addEventListener('keyup',e=>held.delete(e.key));
@@ -599,6 +612,7 @@
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(request);request=0;last=0;brake()}else wake()});
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
  $('cockpit').hidden=false;$('fallback').hidden=true;$('how').hidden=false;
+ viewButton.hidden=false;
  size();restore();
  if(window.ResizeObserver)new ResizeObserver(size).observe(space);else addEventListener('resize',size);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{

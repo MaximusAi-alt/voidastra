@@ -72,7 +72,7 @@ a.beacon-story:hover strong{text-decoration:underline;text-decoration-thickness:
 #picks a.beacon-story,.labtop a.beacon-story{border-radius:12px;margin:16px 0}
 main>a.beacon-story{padding-inline:var(--space,5vw)}
 @media(max-width:640px){a.beacon-story{padding:22px 16px;gap:6px}a.beacon-story img{width:82%;right:-16%;object-position:40% 40%}a.beacon-story:before{background:linear-gradient(90deg,#080e1c 32%,#080e1ca8 66%,#080e1c15)}a.beacon-story small{font-size:.65rem;letter-spacing:.12em}a.beacon-story strong{max-width:12ch;font-size:1.87rem}a.beacon-story em{display:block;font-size:.91rem;max-width:21ch}}
-</style><link rel="stylesheet" href="aperture/orbit.css?v=type1"><script defer src="aperture/orbit.js"></script><link rel="stylesheet" href="descent/vistas.css"><script defer src="descent/vistas.js"></script><link rel="stylesheet" href="waypoints/chapters.css?v=key1"><script defer src="waypoints/chapters.js?v=key1"></script><link rel="stylesheet" href="lighttable/viewer.css?v=save1"><script defer src="lighttable/lens.js"></script><script defer src="lighttable/viewer.js?v=save2"></script><style>#library-journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:clamp(24px,3vw,52px) var(--space);background:linear-gradient(108deg,#151226,#0a0e19 48%,#09192c)}
+</style><link rel="stylesheet" href="aperture/orbit.css?v=type1"><script defer src="aperture/orbit.js?v=static1"></script><link rel="stylesheet" href="descent/vistas.css"><script defer src="descent/vistas.js?v=entry2"></script><link rel="stylesheet" href="waypoints/chapters.css?v=key1"><script defer src="waypoints/chapters.js?v=key1"></script><link rel="stylesheet" href="lighttable/viewer.css?v=save1"><script defer src="lighttable/lens.js"></script><script defer src="lighttable/viewer.js?v=save2"></script><style>#library-journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:clamp(24px,3vw,52px) var(--space);background:linear-gradient(108deg,#151226,#0a0e19 48%,#09192c)}
 .g-intro{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3em 1em;padding-bottom:12px;color:#c5c8dd;font-size:.8rem;border-bottom:1px solid #c5dbff30}
 .g-intro span{font-weight:600;color:#ffdcaa;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
 .g-trail{--tone:#d9c9ff;display:grid;grid-template-rows:auto 1fr;align-content:start;min-width:0;padding:18px 2vw 0;outline-offset:3px}
@@ -300,7 +300,21 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
  </div>
 </section></dialog>
 <div id="vistas" role="region" aria-label="A journey through space"><section class="ds-scene" id="vista-beyond" aria-labelledby="ds-title-0" tabindex="-1">
- <div class="ds-frame"><img loading="lazy" decoding="async" fetchpriority="low" src="planetx/giant.jpg" alt="A blue, banded planet imagined beyond Neptune."></div>
+ <div class="ds-frame"><picture data-load-on-entry><source media="not all" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><script>
+(()=>{
+ if(location.protocol==='file:'||location.hash==='#vista-beyond'||typeof IntersectionObserver!=='function')return;
+ const picture=document.currentScript.parentElement;
+ const source=picture.querySelector('source');
+ const minimumVisible=.04;
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.intersectionRatio>=minimumVisible))return;
+  observer.disconnect();
+  source.remove();
+ },{threshold:minimumVisible});
+ observer.observe(picture.closest('.ds-scene'));
+ source.media='all';
+})();
+</script><img loading="lazy" decoding="async" fetchpriority="low" src="planetx/giant.jpg" alt="A blue, banded planet imagined beyond Neptune."></picture></div>
  <div class="ds-line"><a class="ds-home" href="#top" aria-label="Return to Earth"><svg class="ds-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
  <a class="ds-count" href="#vista-chapter-links" aria-label="Choose chapter, view 1 of 5"><span class="wp-count-label" aria-hidden="true">Chapters<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></span><span class="wp-progress" aria-hidden="true">01<span aria-hidden="true"><i class="ds-active"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span>05</span></a>
  <a class="ds-guide" href="#guide">Field guide <svg class="ds-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>

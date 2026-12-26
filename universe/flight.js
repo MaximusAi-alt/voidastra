@@ -43,6 +43,7 @@
    camera.pitch=a[1]+(b[1]-a[1])*t;
  }
  function announce(text){$('announcement').textContent=text}
+ let viewBounds=null;
  function draw(travel=0) {
    const {p,yaw,pitch}=camera;
    const forward=direction(),right=[cos(yaw),0,-sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)];
@@ -90,7 +91,9 @@
    for(const o of order.reverse()){
      const {i,x,y,depth}=o,b=pins[i];
      const flip=x>W*.57,px=flip?x-109:x-14;
-     const show=i!==selected&&depth>3&&x>15&&x<W-15&&y>(H<400?63:85)&&y<H-66&&
+     const hitsView=viewBounds && Math.abs(y-viewBounds.y)<viewBounds.height/2+23 &&
+       (flip?x-118:x-15)<viewBounds.right && (flip?x+15:x+118)>viewBounds.left;
+     const show=!hitsView&&i!==selected&&depth>3&&x>15&&x<W-15&&y>(H<400?63:85)&&y<H-66&&
        !visible.some(v=>Math.abs(v[0]-px)<116&&Math.abs(v[1]-y)<44)&&
        !(center.depth>0&&Math.abs(x-center.x)<center.r*1.35+40&&Math.abs(y-center.y)<center.r*1.35+16);
      b.hidden=!show;
@@ -107,6 +110,11 @@
  function resize(){
    W=space.clientWidth;H=space.clientHeight;
    if(!(W&&H))return;
+   const scene=space.getBoundingClientRect(),control=viewButton.getBoundingClientRect();
+   viewBounds=document.body.hasAttribute('data-clear-view')?null:{
+     left:control.left-scene.left,right:control.right-scene.left,
+     y:control.top-scene.top+control.height/2,height:control.height
+   };
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(W,H));
    for(const c of [canvas,sky]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
    fov=W<H?1.10:.94;focal=H/(2*Math.tan(fov/2));skyLast=[];draw();
@@ -189,6 +197,20 @@
    if(mode==='cruise')mode='idle';
    ui();wake();
  }
+ const viewButton=$('clear-view');
+ const flightInstructions=space.getAttribute('aria-label');
+ function setClearView(active) {
+   if(active)brake();
+   document.body.toggleAttribute('data-clear-view',active);
+   viewButton.setAttribute('aria-expanded',String(!active));
+   viewButton.lastElementChild.textContent=active?'Show controls':'Clear view';
+   $('view-disclosure').hidden=!active;
+   space.setAttribute('aria-label',active
+     ?'Illustrated space. Drag or use the arrow keys to look around.'
+     :flightInstructions);
+   resize();
+ }
+ viewButton.onclick=()=>setClearView(viewButton.getAttribute('aria-expanded')==='true');
  function rotate(dx,dy){
    if(mode!=='cruise'&&(mode!=='idle'||arrived)){stop();ui()}
    turn=null;
@@ -292,6 +314,11 @@
  space.onpointercancel=space.onlostpointercapture=space.onpointerup=()=>{drag=null};
  window.addEventListener('keydown',e=>{
    if(document.querySelector('dialog[open]')||e.metaKey||e.altKey||e.ctrlKey||e.target.closest('button,a')&&e.key===' ')return;
+   const clearView=document.body.hasAttribute('data-clear-view');
+   if(clearView&&e.key==='Escape'){
+     e.preventDefault();setClearView(false);viewButton.focus();return;
+   }
+   if(clearView&&e.key===' '){e.preventDefault();return}
    if(e.key.startsWith('Arrow')){
      e.preventDefault();
      if(!e.repeat)rotate((e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.065,(e.key==='ArrowUp'?1:e.key==='ArrowDown'?-1:0)*.065);

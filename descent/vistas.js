@@ -1,7 +1,7 @@
 (()=>{
  const root=document.getElementById('vistas');
  if(!root)return;
- const photos=[...root.querySelectorAll('picture')];
+ const photos=[...root.querySelectorAll('picture:not([data-load-on-entry])')];
  function load(pic){pic.querySelector('source')?.remove()}
  if(!('IntersectionObserver' in window)){photos.forEach(load);return}
  const loading=new IntersectionObserver(entries=>{
