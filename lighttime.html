@@ -10,9 +10,9 @@
 <meta name="description" content="Three light journeys, from the Crab Nebula to the background galaxy in the COSMOS-Web Ring.">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="guide/guide.css">
-<link rel="stylesheet" href="lighttime.css">
-<script defer src="lighttime.js"></script>
-<script defer src="bookmark.js"></script><link rel="canonical" href="https://www.voidastra.com/lighttime.html">
+<link rel="stylesheet" href="lighttime.css?v=stretch1">
+<script defer src="lighttime.js?v=stretch1"></script>
+<script defer src="bookmark.js?v=stretch1"></script><link rel="canonical" href="https://www.voidastra.com/lighttime.html">
 </head>
 <body>
 <header class="bar">
@@ -82,15 +82,25 @@
 </div>
 </article>
 </div>
+<a class="stretch" href="#redshift">
+ <svg width="112" height="58" viewBox="0 0 112 58" fill="none" stroke-width="1.5" aria-hidden="true">
+ <path stroke="#a5ddff" d="M0 14q4 -20 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0"/>
+ <path stroke="#ffc985" d="M0 43q24.4172 -20 48.8344 0t48.8344 0t48.8344 0"/>
+ </svg>
+ <span><small>COSMOS · Redshift</small>Stretch the light <b aria-hidden="true">↓</b></span>
+</a>
 <section class="explain" id="expansion" aria-labelledby="why">
 <div><p class="eyebrow">Time and distance</p><h2 id="why">Why the difference?</h2>
 <p>A light-year is the distance light travels in a year. For nearby objects, a distance in light-years gives a close estimate of the travel time in years.</p>
 <p>The light from the ring travelled for about 12.7 billion years. While it was on its way, space expanded. If we could measure the gap between us and that galaxy today, we’d find about 26.1 billion light-years in our model.</p>
+<figure class="source-field"><div><img loading="lazy" src="guide/potm2509d.jpg" width="1280" height="1280" alt="The background galaxy forms the ring around the foreground lens."></div><figcaption><a href="https://esawebb.org/images/potm2509d/">ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Webb crop</figcaption>
+</figure>
 </div>
 <div class="science">
 <h3>Light stretches too</h3>
 <p>The background galaxy in the ring has a measured redshift of <strong>z = 5.1043</strong>. By the time the light reached us, the spacing between its wave crests had grown to about <strong>6.1 times</strong> the original spacing.</p>
-<figure class="waves">
+<figure class="waves" id="redshift" tabindex="-1" aria-label="Redshift illustration">
+<div class="dial"><small>Wavelength ratio</small><output for="shift" aria-live="off">6.1043×</output></div>
 <svg viewBox="0 0 300 104" role="img" aria-labelledby="wave-title wave-desc">
 <title id="wave-title">The same light at emission and reception</title>
 <desc id="wave-desc">The first wave repeats every 20 units. The second repeats every 122.086 units on the same scale. Colour is illustrative.</desc>
@@ -98,6 +108,12 @@
 <path class="short" d="M0 24q5 -27 10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0t10 0"/>
 <path class="long" d="M0 80q30.5215 -27 61.043 0t61.043 0t61.043 0t61.043 0t61.043 0"/>
 </svg>
+<div class="experiment" hidden>
+ <label class="explain-z" for="shift">Model redshift <b>z = 5.1043</b></label>
+ <input type="range" min="0" max="100" step="1" value="100" id="shift" aria-describedby="why-shift">
+ <div class="presets"><button type="button">Unshifted</button><button type="button">Ring value</button></div>
+ <span class="explain-z" id="why-shift"></span>
+</div>
 <figcaption>Top · emitted &nbsp; / &nbsp; Bottom · received<br>Relative wavelength only. Colours are illustrative.</figcaption>
 </figure>
 <details id="method">

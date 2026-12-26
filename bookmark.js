@@ -28,6 +28,7 @@
   ['time-ring',['Time · COSMOS','lighttime.html#ring']],
   ['read',['Read all · Time','lighttime.html#read']],
   ['expansion',['Expansion','lighttime.html#expansion']],
+  ['redshift',['Redshift · COSMOS','lighttime.html#redshift']],
   ['method',['Time estimates','lighttime.html#method']]
  ]);
  // Persist one short, known reading-place key. Never persist an arbitrary route.
@@ -105,7 +106,7 @@
      case 'lens':return h==='paths'?'lens-paths':h==='original'?'lens-full':'euclid';
      case 'atmosphere':return ['co2','transit'].includes(h)?h:page;
      case 'wavelengths':return h==='radio'?'wave-radio':['visible','infrared'].includes(h)?h:page;
-     case 'lighttime':return h==='andromeda'?'time-m31':h==='ring'?'time-ring':['read','expansion','method'].includes(h)?h:page;
+     case 'lighttime':return h==='andromeda'?'time-m31':h==='ring'?'time-ring':['read','expansion','redshift','method'].includes(h)?h:page;
      case 'footprints':return h==='ring-story'?'lens':page;
      case 'crab':return q('#observation').dataset.band||(['webb','hubble'].includes(h)?h:page);
      case 'looking-back':{
