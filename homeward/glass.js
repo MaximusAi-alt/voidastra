@@ -3,6 +3,7 @@
  const panel=document.getElementById('voyager'),pin=document.getElementById('locator');
  const image=document.getElementById('photograph'),buttons=Array.from(panel.querySelectorAll('[data-mag]'));
  const caption=document.getElementById('dot-description'),original=caption.textContent;
+ const inspect=image.querySelector('.inspect');
  const description={
   1:original,
   4:'Four times larger. The pale stripe is sunlight scattered inside Voyager’s camera. The bright point within it is Earth.',
@@ -28,6 +29,7 @@
   image.classList.toggle('located',pin.open);image.classList.toggle('enlarged',n>1);
   for(const el of buttons)el.setAttribute('aria-pressed',String(+el.dataset.mag===n));
   caption.textContent=description[n];
+  inspect.firstElementChild.textContent=n===4?'Zoom to 12×':n===12?'Full frame':'Zoom to 4×';
   const key=pin.open?'voyager-'+n:'voyager';
   if(save&&location.hash!=='#'+key)try{history.replaceState(history.state,'','#'+key)}catch{}
  }
@@ -42,6 +44,12 @@
  });
  buttons.forEach(el=>el.onclick=()=>zoom(Number(el.dataset.mag)));
  document.getElementById('enlargement').hidden=false;
+ inspect.addEventListener('click',()=>{
+  const n=Number(document.body.dataset.magnification);
+  pin.open=true;
+  zoom(n===4?12:n===12?1:4);
+ });
+ inspect.hidden=false;
  window.addEventListener('hashchange',readHash);
  readHash();
 })();
