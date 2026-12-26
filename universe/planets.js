@@ -92,6 +92,7 @@
  let voyageStop=-1;
  const voyagePanel=$('moonvoyage'), voyageLaunch=$('moonvoyage-start');
  const voyageNext=$('moonvoyage-next'), voyageSkip=$('moonvoyage-skip');
+ const voyageResume=$('moonvoyage-resume');
  const voyageTabs=voyage.map((index,stop)=>{
    const tab=document.createElement('button');
    tab.type='button';
@@ -125,6 +126,7 @@
  function hideVoyage(){
    voyageStop=-1;
    voyagePanel.hidden=true;
+   voyageResume.hidden=true;
    $('cockpit').classList.remove('moonvoyage-active');
  }
  function endVoyage(focus=false){
@@ -137,6 +139,7 @@
  voyageLaunch.onclick=()=>{flyVoyage(0);voyageNext.focus({preventScroll:true})};
  voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):endVoyage(true);
  voyageSkip.onclick=()=>{reset();voyageNext.focus({preventScroll:true})};
+ voyageResume.onclick=()=>{if(voyageStop>=0&&mode==='pause')fly()};
  $('moonvoyage-exit').onclick=()=>endVoyage(true);
  // Preserve a keyboard reader's place without opening a new history entry.
  $('voyage-radar').addEventListener('click',e=>{
@@ -299,9 +302,13 @@
    if(mode!=='orbit')fill=false;
    menu();displayOrbit();
    if(voyageStop>=0){
-     const arriving=mode==='fly'||mode==='pause';
-     if(!arriving&&document.activeElement===voyageSkip)voyageNext.focus({preventScroll:true});
+     const isPaused=mode==='pause',arriving=mode==='fly'||isPaused;
+     const focused=document.activeElement;
+     if((!arriving&&focused===voyageSkip)||(!isPaused&&focused===voyageResume)){
+       voyageNext.focus({preventScroll:true});
+     }
      voyageSkip.disabled=!arriving;
+     voyageResume.hidden=!isPaused;
    }
    const v=worlds[active],home=worlds[homeOf(active)],moving=mode==='fly'||mode==='hold',moon=active>=8;
    $('target').textContent=v.name;

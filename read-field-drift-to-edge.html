@@ -4,12 +4,130 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-field-drift-to-edge.html"><meta property="og:type" content="article"><meta property="og:title" content="Eyepiece true field · What can a drifting star tell you about an eyepiece?"><meta property="og:description" content="A star’s crossing time can measure how much sky an eyepiece shows, because Earth’s rotation moves the star through the view at a calculable rate."><meta property="og:url" content="https://www.voidastra.com/read-field-drift-to-edge.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What can a drifting star tell you about an eyepiece?","description":"A star’s crossing time can measure how much sky an eyepiece shows, because Earth’s rotation moves the star through the view at a calculable rate.","url":"https://www.voidastra.com/read-field-drift-to-edge.html","mainEntityOfPage":"https://www.voidastra.com/read-field-drift-to-edge.html","inLanguage":"en-GB","articleSection":"Starlight through a telescope","citation":["https://www.physics.unlv.edu/~jeffery/course/c_astlab/sups/003_telescopes_sup.html","https://aa.usno.navy.mil/data/siderealtime"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Eyepiece true field","item":"https://www.voidastra.com/read-field-drift-to-edge.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener telescope"><div class="art ink"><img src="library/telescope.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Eyepiece true field</small><h1>What can a drifting star tell you about an eyepiece?</h1><p>A star’s crossing time can measure how much sky an eyepiece shows, because Earth’s rotation moves the star through the view at a calculable rate.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html">Explore Space Lab ↗</a></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What can a drifting star tell you about an eyepiece?","description":"A star’s crossing time can measure how much sky an eyepiece shows, because Earth’s rotation moves the star through the view at a calculable rate.","url":"https://www.voidastra.com/read-field-drift-to-edge.html","mainEntityOfPage":"https://www.voidastra.com/read-field-drift-to-edge.html","inLanguage":"en-GB","articleSection":"Starlight through a telescope","citation":["https://www.physics.unlv.edu/~jeffery/course/c_astlab/sups/003_telescopes_sup.html","https://aa.usno.navy.mil/data/siderealtime"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Eyepiece true field","item":"https://www.voidastra.com/read-field-drift-to-edge.html"}]}</script><style>
+body>header{position:relative}
+#drift{background:radial-gradient(ellipse at 70% 33%,#132544,transparent 65%);padding:30px var(--g);display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:5vw;scroll-margin-top:8px}
+#drift h1{font-size:clamp(2.2rem,4.8vw,5.5rem);line-height:1.02;overflow-wrap:anywhere;margin:8px 0 14px}
+#drift .intro{width:100%;min-width:0}
+#drift .intro p,#drift .answer{font:1rem/1.4 system-ui;color:#d6e0f3}
+#drift fieldset{min-width:0;border:0;margin:0 auto;padding:0;width:min(100%,450px);position:relative}
+#drift input,#drift legend{position:absolute;width:1px;height:1px;opacity:0;bottom:116px;left:50%;margin:0}
+#drift svg{width:min(100%,380px);display:block;margin:auto;height:auto}
+#drift .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+#drift label,#drift button{display:grid;place-items:center;min-height:46px;cursor:pointer;border:1px solid #7284a0;border-radius:8px;color:white;background:#101c30;font:600 .95rem/1.25 system-ui;overflow-wrap:anywhere;text-align:center;padding:6px 2px}
+#drift button{width:100%;background:#ffdfac;color:#0a1527;min-height:48px}
+#drift button[hidden]{display:none}
+#drift button:focus-visible,#drift input:focus+label{outline:3px solid #fff;outline-offset:3px}
+#drift .answer{min-height:3em;padding-top:10px}
+#drift .step,#drift .run{display:none}
+#drift .meter{font:500 1.55rem/1.3 system-ui;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:#ffda99;font-variant-numeric:tabular-nums}
+#drift .meter span{font-size:.88rem;color:#cfe1fc}
+#drift .fine{font:.86rem/1.4 system-ui;color:#becde2;margin-top:.7em}
+#drift .active .run{display:block}
+#drift .active .step{display:none!important}
+#drift .active .steps label{color:#fff!important;background:#101c30!important}
+@media(max-width:850px){
+ #drift{grid-template-columns:minmax(0,1fr);gap:0;padding:10px var(--g) 20px}
+ #drift .intro{max-width:460px;margin:auto}
+ #drift h1{font-size:clamp(1.95rem,7.8vw,2.85rem);margin-bottom:8px}
+ #drift svg{width:min(100%,325px)}
+}
+@media(forced-colors:active){#drift svg{forced-color-adjust:none;background:#06080e}}
+#drift #enter:checked~* .enter{display:block}
+#drift #enter:checked~.steps [for=enter]{background:#c5e6ff;color:#071429}
+#drift #enter:focus~.steps [for=enter]{outline:3px solid white;outline-offset:2px}
+#drift #middle:checked~* .middle{display:block}
+#drift #middle:checked~.steps [for=middle]{background:#c5e6ff;color:#071429}
+#drift #middle:focus~.steps [for=middle]{outline:3px solid white;outline-offset:2px}
+#drift #exit:checked~* .exit{display:block}
+#drift #exit:checked~.steps [for=exit]{background:#c5e6ff;color:#071429}
+#drift #exit:focus~.steps [for=exit]{outline:3px solid white;outline-offset:2px}
+</style><style>
+@media(min-width:530px) and (max-height:490px) and (orientation:landscape){
+ #drift{display:block;padding:12px var(--g)}
+ #drift .intro{max-width:48rem;margin:0 auto 12px}
+ #drift h1{font-size:clamp(1.8rem,4vw,2.4rem)}
+ #drift fieldset{width:min(100%,820px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(16px,4vw,36px);align-items:start}
+ #drift svg{grid-area:1/1/5/2;width:min(100%,94svh);align-self:start;margin:0 auto}
+ #drift .meter,#drift .steps,#drift button,#drift .answer{grid-column:2;min-width:0}
+ #drift .meter{grid-row:1;gap:2px}
+ #drift .steps{grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #drift button{grid-row:3}
+ #drift .answer{grid-row:4}
+ #drift .fine{grid-area:5/1/6/3}
+ #drift .steps label{overflow-wrap:anywhere}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div id="drift"><div class="intro"><small>Eyepiece · Simulation</small><h1>What can a drifting star tell you about an eyepiece?</h1><p>Follow one star across the centre. Time it from one edge to the other.</p></div>
+ <fieldset><legend>Star position in the eyepiece</legend><input type="radio" name="position" id="enter" ><input type="radio" name="position" id="middle" checked><input type="radio" name="position" id="exit" >
+ <svg viewBox="0 0 300 270" role="img" aria-label="Circular eyepiece. A straight track joins the left edge to the right edge through the centre.">
+ <defs><radialGradient id="drift-sky"><stop stop-color="#183860"/><stop offset=".78" stop-color="#0b1f41"/><stop offset="1" stop-color="#030918"/></radialGradient>
+ <radialGradient id="glare"><stop stop-color="white"/><stop offset=".12" stop-color="#fff0bf"/><stop offset=".3" stop-color="#ffad4b" stop-opacity=".5"/><stop offset="1" stop-color="#ffa755" stop-opacity="0"/></radialGradient>
+ <g id="beam"><circle r="29" fill="url(#glare)"/><path stroke="#fff1ca" stroke-width=".75" d="M-16 0H16M0 17V-17"/><circle r="4.8" fill="#fff"/></g></defs>
+ <g fill="none" stroke="#7ea9d8"><circle cx="150" cy="135" r="130" stroke-opacity=".35"/><circle cx="150" cy="135" r="125" stroke-dasharray="1 5.545" stroke-width="4"/>
+ <circle cx="150" cy="135" r="120" fill="url(#drift-sky)"/>
+ <path stroke="#c2e3ff" stroke-dasharray="3 5" d="M30 135H270"/><path d="M150 108V162M134 135H166M30 122V148M270 122V148M233 128L241 135L233 142" stroke="#fdd59a"/></g>
+ <g text-anchor="middle" font-size="13" fill="#d4e9ff" font-family="system-ui" letter-spacing="1.5"><text x="150" y="62">TRACKING OFF</text><text x="150" y="215">EQUATOR</text></g>
+ <use class="step enter" href="#beam" x="30" y="135"/><use class="step middle" href="#beam" x="150" y="135"/><use class="step exit" href="#beam" x="270" y="135"/><use class="run moving" href="#beam" transform="translate(30,135)"/></svg>
+ <div class="meter"><span>Simulated time · min:sec</span><b class="step enter">0:00</b><b class="step middle">2:00</b><b class="step exit">4:00</b><b aria-hidden="true" class="run ticks">0:00</b></div>
+ <div class="steps"><label for="enter">Entry</label><label for="middle">Centre</label><label for="exit">Exit</label></div><button type="button" hidden>Start drift · 40×</button>
+ <div class="answer" role="status" aria-atomic="true"><p class="step enter">Start timing at the left edge. The telescope stays still as Earth turns.</p><p class="step middle">Two minutes to the centre gives the radius, about 0.5°. Keep going to the far edge.</p><p class="step exit">Four minutes × 0.25° per minute gives a field about 1° wide.</p><p class="run message"></p></div>
+ <p class="fine">Worked example · At the celestial equator a star drifts roughly 0.25° per minute. Measure from edge to edge.</p>
+ </fieldset></div><p style="text-align:center;margin:0"><a href="#explained" style="display:inline-flex;align-items:center;min-height:44px">How to measure your own field ↓</a></p>
 <div class="copy" id="explained"><small class="mission">Star-drift field measurement</small>
 <p>Turn off tracking and let a star pass through the centre of the circular field from one side to the other. A star near the celestial equator travels about a quarter of a degree per minute, while stars nearer the poles trace smaller circles and cross more slowly. For an equatorial star, four minutes across the full diameter corresponds to roughly one degree.</p><h2>What the evidence shows</h2><p>The University of Nevada, Las Vegas observing lab uses a drift exercise to connect the width of the view with the time a star takes to cross it. Repeat the exercise with two different eyepieces and one star to compare their actual coverage under the same conditions.</p>
 <aside><small>A closer look</small><p>A path that misses the centre is shorter than the diameter, and a star well away from the equator needs a correction for declination.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://www.physics.unlv.edu/~jeffery/course/c_astlab/sups/003_telescopes_sup.html">UNLV observing lab field-of-view experiment <b aria-hidden="true">↗</b></a><a href="https://aa.usno.navy.mil/data/siderealtime">USNO stellar motion reference <b aria-hidden="true">↗</b></a></section>
-<p class="context"><a href="library.html#c79">← Starlight through a telescope</a> &nbsp; </p></div>
+<p class="context"><a href="lab.html">Explore Space Lab ↗</a> · <a href="library.html#c79">← Starlight through a telescope</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Eyepiece true field</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-field-spinning-frame.html"><small>Field rotation</small><span>Why can the stars turn while a telescope keeps its target centred?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-sharp-night.html"><small>Atmospheric seeing</small><span>Why can a clear night still give a blurred telescope view?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Eyepiece true field</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-field-spinning-frame.html"><small>Field rotation</small><span>Why can the stars turn while a telescope keeps its target centred?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-field-sharp-night.html"><small>Atmospheric seeing</small><span>Why can a clear night still give a blurred telescope view?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
+(()=>{
+ const box=document.querySelector('#drift fieldset'),play=box.querySelector('button'),mark=box.querySelector('.moving'),clock=box.querySelector('.ticks'),note=box.querySelector('.message'),radio=[...box.querySelectorAll('input')],pref=matchMedia('(prefers-reduced-motion: reduce)');
+ let start=null,frame=0;
+ function cancel(){
+  cancelAnimationFrame(frame);start=null;
+  play.textContent='Start drift · 40×';
+ }
+ function select(){
+  cancel();box.classList.remove('active');
+  if(!radio.some(i=>i.checked))radio[1].checked=true;
+ }
+ function paint(t){
+  mark.setAttribute('transform','translate('+(30+t)+',135)');
+  const s=Math.floor(t);
+  clock.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ }
+ function stop(auto){
+  const t=Math.min(240,Math.max(0,(performance.now()-start)/25));
+  const time=auto?240:t;
+  cancel();paint(time);play.textContent='Try again · 40×';
+  note.textContent=auto?'The star reached the edge at 4:00. Four minutes × 0.25° per minute gives about 1°.':time>=234?'Right at the edge. A full crossing takes four minutes, giving about 1°.':'You stopped before the edge. The star covered about '+(time/240).toFixed(2)+'° of the 1° field.';
+ }
+ function tick(){
+  if(start===null)return;
+  const t=(performance.now()-start)/25;
+  if(t>=240){stop(true);return}
+  paint(t);frame=requestAnimationFrame(tick);
+ }
+ play.addEventListener('click',()=>{
+  if(pref.matches)return;
+  if(start!==null){stop(false);return}
+  radio.forEach(i=>i.checked=false);box.classList.add('active');
+  note.textContent='Six seconds here represent four minutes in the sky.';
+  play.textContent='Stop at the right edge';
+  const field=box.querySelector('svg').getBoundingClientRect();
+  const top=Math.min(field.top,box.querySelector('.meter').getBoundingClientRect().top);
+  const end=Math.max(field.bottom,play.getBoundingClientRect().bottom);
+  if((top<0||end>innerHeight)&&end-top+20<=innerHeight)window.scrollBy({top:top-10,behavior:'instant'});
+  start=performance.now();tick();
+ });
+ radio.forEach(i=>i.addEventListener('change',select));
+ function sync(){
+  const restore=pref.matches&&document.activeElement===play;
+  select();play.hidden=pref.matches;
+  if(restore)radio.find(i=>i.checked).focus({preventScroll:true});
+ }
+ pref.addEventListener('change',sync);window.addEventListener('pageshow',sync);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&start!==null)select()});
+ sync();
+})();
+</script></body></html>
