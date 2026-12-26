@@ -107,7 +107,14 @@
     tap = lastTap = mapId = null;
     animated?.cancel();
     dialog.close();
-    source.closest('.scene').querySelector('.inspect').focus({preventScroll:true});
+    const scene = source.closest('.scene');
+    const trigger = scene.querySelector('.inspect');
+    trigger.focus({preventScroll:true});
+    // Some browsers reset focus to the body after a same-fragment history traversal.
+    requestAnimationFrame(() => {
+      if (!dialog.open && !scene.hidden && document.activeElement === document.body)
+        trigger.focus({preventScroll:true});
+    });
   }
   function exit() {
     if (history.state?.voidLens) history.back();

@@ -7,9 +7,18 @@
   <meta name="description" content="Travel from Apollo’s Earthrise to a galaxy whose light travelled for about 12.7 billion years. Four observations, each with its original source.">
   <meta name="theme-color" content="#090e16">
   <link rel="icon" href="atlas/assets/mark.svg">
-  <link rel="stylesheet" href="universe/style.css?v=voyage1">
-  <script defer src="universe/journey.js?v=lens1"></script>
-  <script defer src="universe/lens.js?v=lens1"></script>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const reveal = () => root.classList.remove("await-journey");
+      root.classList.add("await-journey");
+      document.addEventListener("DOMContentLoaded", reveal, {once:true});
+      setTimeout(reveal, 3000);
+    })();
+  </script>
+  <link rel="stylesheet" href="universe/style.css?v=windows1">
+  <script defer src="universe/journey.js?v=windows1"></script>
+  <script defer src="universe/lens.js?v=windows1"></script>
 <link rel="canonical" href="https://www.voidastra.com/universe.html">
 <meta property="og:site_name" content="VOID Astra">
 <meta property="og:title" content="Into the Universe · VOID Astra">
@@ -108,10 +117,10 @@
           </div>
         </div>
         <nav class="stops" aria-label="Observations">
-          <a data-stop href="#earthrise"><span class="node"></span><span class="stop-text">Earthrise</span></a>
-          <a data-stop href="#carina"><span class="node"></span><span class="stop-text">Cosmic Cliffs</span></a>
-          <a data-stop href="#andromeda"><span class="node"></span><span class="stop-text">Andromeda</span></a>
-          <a data-stop href="#cosmos"><span class="node"></span><span class="stop-text">COSMOS</span></a>
+          <a data-stop href="#earthrise"><span class="node" aria-hidden="true"></span><span class="stop-text">Earthrise</span></a>
+          <a data-stop href="#carina"><span class="node" aria-hidden="true"></span><span class="stop-text">Cosmic Cliffs</span></a>
+          <a data-stop href="#andromeda"><span class="node" aria-hidden="true"></span><span class="stop-text">Andromeda</span></a>
+          <a data-stop href="#cosmos" aria-label="Gravity’s ring in COSMOS"><span class="node" aria-hidden="true"></span><span class="stop-text">Gravity’s ring</span></a>
         </nav>
         <p class="scale">Four separate observations with an illustrated flight between them. The route has no distance scale.</p>
         <p class="announcement" role="status"></p>
@@ -121,6 +130,7 @@
       <a class="mobile-guide" href="./#guide">Field guide <span aria-hidden="true">↗</span></a>
       <details>
         <summary id="sources-title">Image sources and distance estimates</summary>
+        <p>The four previews are cropped details of the observations below. Each shows a different field of view.</p>
         <ul>
           <li><strong>Earthrise</strong> · NASA, photographed by Bill Anders on Apollo 8. Responsive crop of the <a href="https://science.nasa.gov/resource/the-rising-earth-as-seen-by-apollo-8/">NASA Science scan of AS08-14-2383</a>. <a href="https://www.nasa.gov/image-article/apollo-8-earthrise/">NASA record</a> · <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media guidelines</a></li>
           <li><strong>Cosmic Cliffs</strong> · NASA, ESA, CSA, and STScI. Webb NIRCam assigned-colour composite, resized and responsively cropped. <a href="https://esawebb.org/images/weic2205a/">Image weic2205a</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>

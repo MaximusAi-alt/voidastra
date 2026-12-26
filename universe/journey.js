@@ -175,6 +175,7 @@ windowFrame.dataset.interactive = "";
 const initial = readStop();
 // A shared link opens on its own caption immediately, even on a slow connection.
 show(initial);
+document.documentElement.classList.remove("await-journey");
 const firstPlate = sceneList[initial].querySelector(".plate");
 function missingFirstPlate() {
   failedPlates.add(firstPlate);
@@ -201,6 +202,15 @@ window.addEventListener("keydown", event => {
   if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || document.querySelector("dialog:modal")) return;
   if (event.target !== document.body && !viewer.contains(event.target)) return;
   const delta = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  const onStop = event.target.closest?.("[data-stop]");
+  if (onStop && (delta || event.key === "Home" || event.key === "End")) {
+    event.preventDefault();
+    const i = event.key === "Home" ? 0 : event.key === "End" ? stops.length - 1
+      : Math.min(stops.length - 1, Math.max(0, stops.indexOf(onStop) + delta));
+    stops[i].focus();
+    go(i);
+    return;
+  }
   if (!delta) return;
   const focused = viewer.querySelector(":focus");
   if (focused?.closest(".scene")) (delta === 1 ? next : previous).focus();
