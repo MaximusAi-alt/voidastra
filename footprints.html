@@ -9,11 +9,11 @@
 <title>COSMOS · Observation footprints · VOID</title>
 <meta name="description" content="Compare Roman and Webb coverage of the COSMOS field. Switch between their footprints to see why a visit centred inside one map can extend beyond it.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="footprints.css?v=filters1">
+<link rel="stylesheet" href="footprints.css?v=field2">
 <script defer src="footprints.js"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=ring1"></script>
-<script defer src="bookmark.js"></script><link rel="canonical" href="https://www.voidastra.com/footprints.html">
+<script defer src="bookmark.js?v=field2"></script><link rel="canonical" href="https://www.voidastra.com/footprints.html">
 </head>
 <body>
 <header><a aria-label="VOID home" href="./"><img alt="VOID" width="86" height="23" src="atlas/assets/void.svg"></a><a href="discover.html"><span aria-hidden="true">←</span> Discover</a><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a></header>
@@ -102,7 +102,22 @@
 <div><strong id="roman-percent">66%</strong>of Roman’s footprint falls within Webb’s</div>
 </div>
 <p class="note">Approximate shares of the mapped area. A shared position does not guarantee usable pixels or a detection.</p>
-<p><a class="jump" id="lens-entry" href="#ring-story">See the COSMOS-Web Ring ↓</a></p><a class="jump" href="#galaxy">Follow a galaxy to its mission record <span aria-hidden="true">↓</span></a>
+<nav id="field-stories" class="doors" aria-label="Two stories in COSMOS">
+ <a class="jump" id="lens-entry" href="#ring-story">
+  <span aria-hidden="true" class="preview"><img width="72" height="72" loading="lazy" alt="" src="guide/potm2509d.jpg"></span>
+  <span><small>COSMOS-Web Ring</small><strong>Magnify the ring</strong></span>
+ </a>
+ <a class="jump" href="#galaxy">
+  <span aria-hidden="true" class="preview">
+   <svg viewBox="0 0 72 66" focusable="false">
+    <defs><radialGradient id="filter-halo"><stop stop-color="#f6ffff"/><stop offset=".25" stop-color="#90ece9"/><stop offset=".48" stop-color="#529bbc" stop-opacity=".42"/><stop offset="1" stop-color="#73c0ff" stop-opacity="0"/></radialGradient></defs>
+    <g stroke="#a3bdd9" stroke-dasharray="2 2" fill="none"><circle cx="23" cy="20" r="7"/><circle cx="49" cy="20" r="7"/></g>
+    <g fill="url(#filter-halo)"><circle cx="23" cy="46" r="19"/><circle cx="49" cy="46" r="19"/></g>
+   </svg>
+  </span>
+  <span><small>AzTECC71</small><strong>Compare four filters</strong></span>
+ </a>
+</nav>
 </div>
 </article>
 <p class="credit">Sky positions · ESA/Gaia/DPAC &nbsp; · &nbsp; Webb coverage · CDS Strasbourg, CNRS/Unistra &nbsp; · &nbsp; Roman footprints · NASA/STScI, MAST</p>
@@ -122,7 +137,7 @@
    <label><input type="radio" name="ring-zoom" id="ring-2" value="2" aria-label="2× centre crop, about 10.2 arcseconds wide"><span>2×</span></label>
    <label><input type="radio" name="ring-zoom" id="ring-4" value="4" aria-label="4× centre crop, about 5.1 arcseconds wide"><span>4×</span></label>
   </fieldset>
-  <figcaption><a rel="noreferrer" href="https://esawebb.org/images/potm2509d/">ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco</a> · <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+  <figcaption>Image and crops · <a rel="noreferrer" href="https://esawebb.org/images/potm2509d/">ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco</a> · <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
  </figure>
  <div>
   <p class="label">Webb · NIRCam</p>

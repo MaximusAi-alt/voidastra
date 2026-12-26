@@ -12,6 +12,8 @@
   ['crab',['Crab Nebula','crab.html']],
   ['webb',['Crab · Webb','crab.html#webb']],
   ['hubble',['Crab · Hubble','crab.html#hubble']],
+  ['aztecc71',['AzTECC71 · Filters','footprints.html#galaxy']],
+  ['field-stories',['COSMOS stories','footprints.html#field-stories']],
   ['footprints',['COSMOS map','footprints.html']],
   ['lens',['COSMOS ring','footprints.html#ring-story']],
   ['andromeda',['Andromeda','andromeda.html']],
@@ -100,6 +102,7 @@
    return;
  }
  const page=location.pathname.split('/').pop().split('.')[0];
+ let fieldPlace;
  function selected(){
    const h=location.hash.slice(1);
    switch(page){
@@ -107,7 +110,11 @@
      case 'atmosphere':return ['co2','transit'].includes(h)?h:page;
      case 'wavelengths':return h==='radio'?'wave-radio':['visible','infrared'].includes(h)?h:page;
      case 'lighttime':return h==='andromeda'?'time-m31':h==='ring'?'time-ring':['read','expansion','redshift','method'].includes(h)?h:page;
-     case 'footprints':return h==='ring-story'?'lens':page;
+     case 'footprints':
+       if(fieldPlace)return fieldPlace;
+       if(h==='galaxy')return 'aztecc71';
+       if(h==='field-stories')return 'field-stories';
+       return h==='ring-story'?'lens':page;
      case 'crab':return q('#observation').dataset.band||(['webb','hubble'].includes(h)?h:page);
      case 'looking-back':{
        const mag=+document.body.dataset.magnification;
@@ -137,7 +144,19 @@
  }
  save();
  addEventListener('pageshow',save);
- addEventListener('hashchange',save);
+ if(page==='footprints'){
+   // The map keeps its coordinates in the URL while each story receives focus.
+   // Save only a recognised reading place, never a coordinate or supplied address.
+   function rememberField(e){
+     const part=e.target.closest('#ring-story,#galaxy,#map,#layers,#dates,#edge-guide');
+     if(!part)return;
+     fieldPlace=part.id==='galaxy'?'aztecc71':part.id==='ring-story'?'lens':'footprints';
+     save();
+   }
+   document.addEventListener('focusin',rememberField);
+   document.addEventListener('change',rememberField);
+   addEventListener('hashchange',()=>{fieldPlace=undefined;save()});
+ }else addEventListener('hashchange',save);
  document.addEventListener('visibilitychange',save);
  for(const [el,attribute] of [['#observation','data-band'],['#frame','data-mode'],['#frame','data-target'],['#voyage','data-stop'],['#voyage','data-depth'],['body','data-selection'],['body','data-act'],['body','data-magnification']]){
    const node=q(el);
