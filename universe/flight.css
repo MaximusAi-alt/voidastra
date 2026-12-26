@@ -151,3 +151,51 @@ body[data-clear-view] #space{min-width:0}
  right:max(10px,env(safe-area-inset-right));margin:0;
  font-size:11px;color:#e8eef8;text-shadow:0 1px 4px #000,0 0 8px #000;
 }
+
+/* Flight illustrations, pre-rendered once from the same eight objects. */
+#chart,.fallback{overflow-wrap:anywhere;container-type:inline-size}
+#chart{scroll-padding-block:88px 16px}
+#chart .bar{padding:11px 16px;gap:10px}
+#chart h2{font-size:clamp(1.54rem,7.7cqi,2rem);line-height:1.12}
+#chart #log{margin:0 16px 12px;font-size:.88rem;line-height:1.42}
+#choices{padding:0 14px 6px}
+#choices button,.fallback nav a{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:center;min-height:64px;padding:5px 3px;text-align:left;border-block-start:1px solid #717c9445}
+.stop-art{width:56px;aspect-ratio:7/6;background-size:800% 100%;background-position:calc(var(--stop) * 100% / 7) 0;background-repeat:no-repeat;mask-image:radial-gradient(ellipse closest-side,#000 78%,transparent 100%)}
+#chart[open] .stop-art,html:not(.await-flight) .fallback:not([hidden]) .stop-art{background-image:url(route.webp)}
+#choices small,.fallback nav small{font:500 .73rem/1.2 ui-monospace,monospace;color:#a6b3ca;letter-spacing:0;font-variant-numeric:tabular-nums}
+.stop-name{font:560 1.03rem/1.2 system-ui;letter-spacing:-.012em}
+.stop-name span{display:block;margin-top:.22em;font-size:.81rem;font-weight:420;line-height:1.25;letter-spacing:.01em;color:#b6c5da}
+#choices em,.fallback nav em{font:550 .77rem/1.2 system-ui;color:#bbdbf1}
+#choices [aria-current]{background:linear-gradient(90deg,#ffd19820,transparent);box-shadow:inset 2px 0 var(--gold)}
+#choices [aria-current] :is(em,small){color:#ffdaa0}
+#choices [data-reached] small{color:#a2e5d3}
+#choices [data-reached] small::after{content:"";display:block;margin:3px auto 0;width:7px;height:4px;border:solid currentColor;border-width:0 0 1.5px 1.5px;transform:rotate(-45deg)}
+.map-credit{margin:5px 18px 14px;color:#bbcadf;font-size:.8rem;line-height:1.5}
+.map-credit a{text-decoration:underline;text-underline-offset:3px}
+.fallback .map-credit{margin-inline:0}
+@container(max-width:23rem){
+ #chart .bar{padding:8px 12px}
+ #chart #log{margin:0 12px 8px}
+ #choices{padding-inline:9px}
+ #choices button,.fallback nav a{gap:6px;min-height:54px;padding:4px 5px}
+ .stop-art{width:44px}
+ .stop-name{font-size:.92rem}
+ .stop-name span{font-size:.77rem}
+ #choices em{font-size:.72rem}
+}
+@container(max-width:18rem){
+ #choices button,.fallback nav a{grid-template-columns:auto minmax(0,1fr)}
+ #choices small,.fallback nav small{display:none}
+ .stop-art{grid-row:1/3}
+ #choices em,.fallback nav em{margin:0;grid-column:2}
+}
+#remaining{margin:0 14px 10px;min-height:44px;border:1px solid #7199b7;border-radius:24px;padding-inline:16px;color:var(--ice);font-size:.91rem;max-width:calc(100% - 28px)}
+#remaining::before{content:'○';font-size:1.1em}
+#remaining[aria-pressed=true]{background:#bcdffc;color:#061124}
+#remaining[aria-pressed=true]::before{content:'✓'}
+#chart .close{flex-shrink:0}
+#chart button,#chart a{scroll-margin-block:5px}
+#chart #choices em{max-width:6em;text-align:right}
+#chart h2{min-width:0}
+@container(max-width:18rem){#chart .bar{position:static}#chart h2{font-size:1.12rem}#chart #choices em{text-align:left}}
+@media(max-height:385px){#chart .bar{position:static}#chart{scroll-padding-top:6px}}

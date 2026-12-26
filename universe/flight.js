@@ -22,7 +22,13 @@
    b.innerHTML='<i aria-hidden="true"></i><small>'+labels[i]+'</small>';
    b.tabIndex=-1;b.onclick=()=>select(i);$('beacons').appendChild(b);
    const pick=document.createElement('button');
-   pick.innerHTML='<small>0'+(i+1)+'</small>'+record.name+'<em></em>';
+   const sample=$('fallback').querySelector('[data-flight="'+record.id+'"]');
+   if(sample){
+     for(const part of sample.children)pick.appendChild(part.cloneNode(true));
+     pick.lastElementChild.removeAttribute('aria-hidden');
+   }else{
+     pick.append(record.name,document.createElement('em'));
+   }
    pick.onclick=()=>closeDialog(()=>select(i));
    $('choices').appendChild(pick);
    return b;
@@ -288,12 +294,37 @@
    $('photo').alt=r.alt;$('photo').src=r.image;
    openDialog('record');
  }
+ const remaining=$('remaining');
+ function filterRoute(only){
+   remaining.setAttribute('aria-pressed',String(only));
+   for(const button of $('choices').children)button.hidden=only&&button.hasAttribute('data-reached');
+ }
+ remaining.onclick=()=>filterRoute(remaining.getAttribute('aria-pressed')!=='true');
+ $('choices').addEventListener('keydown',e=>{
+   if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+   const options=[...$('choices').children].filter(t=>!t.hidden);
+   const at=options.indexOf(e.target);
+   if(at<0)return;
+   const dest={ArrowDown:at+1,ArrowUp:at-1,Home:0,End:options.length-1}[e.key];
+   if(typeof dest!=='number')return;
+   e.preventDefault();options[clamp(dest,0,options.length-1)].focus();
+ });
  $('route').onclick=()=>{
    [...$('choices').children].forEach((b,i)=>{
      if(i===selected)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
-     b.lastElementChild.textContent=i===selected?'Selected':visited.has(i)?'Visited':'↗';
+     const last=b.lastElementChild;
+     b.toggleAttribute('data-reached',visited.has(i));
+     last.textContent=i===selected?'Selected':visited.has(i)?'Visited':'↗';
+     if(i===selected&&visited.has(i)){
+       const status=document.createElement('span');status.className='sr';status.textContent=', visited';last.append(status);
+     }
+     if(visited.has(i)||i===selected)last.removeAttribute('aria-hidden');
+     else last.setAttribute('aria-hidden','true');
    });
-   $('log').textContent=visited.size+' of 8 reached · Select a stop to face it.';
+   $('log').textContent=visited.size+' of 8 reached · Tap an illustration to turn.';
+   if(visited.size===records.length)$('log').textContent='All eight reached · Revisit any illustration.';
+   remaining.hidden=!visited.size||visited.size===records.length;
+   filterRoute(false);
    openDialog('chart');
  };
  $('fly').onclick=fly;$('observe').onclick=observe;$('how').onclick=()=>openDialog('manual');
