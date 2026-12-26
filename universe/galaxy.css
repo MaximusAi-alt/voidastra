@@ -75,3 +75,11 @@ details p{margin:.7em 0}
 
 .header-nav{display:flex;align-items:center;gap:clamp(12px,3vw,30px)}
 .header-nav .voyage-link{min-height:44px}
+.pair figure{position:relative}
+.pair figcaption:has(.project:not([hidden])){align-items:center;flex-wrap:wrap;gap:.35rem .7rem}
+.project:not([hidden]){min-height:44px;display:inline-flex;align-items:center;gap:.55rem;justify-content:center;margin-left:.2rem;padding:0 .9rem;border:1px solid #ffddaf66;border-radius:3rem;background:#211e20;color:#ffdfb6;font-size:.88rem;font-weight:600}
+.pair .project span{font:inherit}
+.project:after{content:"";position:absolute;inset:0;border-radius:1rem}
+.project:focus-visible:after{outline:1px solid #ace9ff;outline-offset:2px}
+.project:hover{background:#3b3027;border-color:#ffddaf}
+@media print{.project:not([hidden]){display:none}}

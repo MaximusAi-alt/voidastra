@@ -27,7 +27,7 @@
    points[j+4]=(bulge?.195:arm?.92:.7)*(1-r**5)*(.18+rand()**5*1.85);
  }
  const stars=Array.from({length:440},()=>[rand(),rand(),rand()**4]);
- const colours=['#ffbb70','#fff6d6','#84b9ff','#f69bba'];
+ const colours=['#ffc384','#ffead6','#82b8ff','#ff7bba'];
  const limit=(n,min,max)=>Math.max(min,Math.min(n,max));
  const sprite=colours.map(colour=>{
    const c=document.createElement('canvas');c.width=c.height=72;
@@ -35,19 +35,35 @@
    g.addColorStop(0,colour);g.addColorStop(.23,colour+'78');g.addColorStop(.55,colour+'22');g.addColorStop(1,colour+'00');
    a.fillStyle=g;a.fillRect(0,0,72,72);return c
  });
- let pitch=54,yaw=.65,zoom=1,request=0,moving=false,settle;
+ const startTilt=38,startYaw=.40;
+ let pitch=startTilt,yaw=startYaw,zoom=1,request=0,moving=false,settle;
  function paint(){
    const w=canvas.width,h=canvas.height;
    const unit=Math.min(w,h)*.49*zoom,cx=w*.5,cy=h*.49,rad=pitch*tau/360;
    const cp=Math.cos(rad),sp=Math.sin(rad),ca=Math.cos(yaw),sa=Math.sin(yaw),bank=-.24*sp,co=Math.cos(bank),si=Math.sin(bank);
    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#03060d';ctx.fillRect(0,0,w,h);
+   const haloSize=unit*1.16;
+   ctx.globalAlpha=.21;
+   ctx.drawImage(sprite[2],cx-haloSize,cy-haloSize,haloSize*2,haloSize*2);
    ctx.fillStyle='#e3eaff';
-   for(const [x,y,a] of stars){ctx.globalAlpha=a*.8;ctx.fillRect(x*w,y*h,1.5,1.5)}
+   for(const [x,y,a] of stars){
+     ctx.globalAlpha=a*.86;
+     ctx.fillRect(x*w,y*h,1.5,1.5);
+     if(a>.91){
+       const r=Math.min(21,w*.020)*a*(.5+5*(a-.9));
+       ctx.globalAlpha=.5*a;
+       ctx.drawImage(sprite[2],x*w-r,y*h-r,2*r,2*r);
+       ctx.globalAlpha=.94;
+       ctx.fillRect(x*w,y*h,2,2);
+     }
+   }
    ctx.globalCompositeOperation='lighter';
    // Render a deterministic subset in motion. Every stop restores the entire model.
    const step=moving?7:1,px=limit(Math.min(w,h)/540,1,2.35),gain=limit(Math.min(w,h)/1110,.29,.92);
+   // In this illustration many points project onto one another close to 90 degrees.
+   const exposure=gain*(1-.58*sp**10);
    const dotScale=px*zoom**.4;
-   // Keep every halo at its real model position, size and brightness during the turn.
+   // Use the same model points for halos in motion and at rest.
    // Merge the two sorted sets so shared points need only one projection.
    for(let i=0,star=0,halo=0;i<N;i=Math.min(star,halo)){
     const glow=i===halo,dotPoint=i===star;
@@ -57,10 +73,10 @@
     const y=b*cp-Z*sp,depth=3.3-b*sp-Z*cp,scale=3.3/depth;
     const sx=cx+unit*scale*(x*co-y*si),sy=cy+unit*scale*(y*co+x*si);
     if(sx<-80||sy<-80||sx>w+80||sy>h+80)continue;
-    const col=points[j+3],light=points[j+4]*gain,sz=scale*dotScale;
+    const col=points[j+3],light=points[j+4]*exposure,sz=scale*dotScale;
     if(glow){
-      const r=sz*(col===0?34:18);
-      ctx.globalAlpha=Math.min(1,light*.16);
+      const r=sz*(col===0?32:25);
+      ctx.globalAlpha=Math.min(1,light*(col===0 ? .13 : .25));
       ctx.drawImage(sprite[col],sx-r,sy-r,r*2,r*2);
     }
     if(!dotPoint)continue;
@@ -170,14 +186,14 @@
  reduceMotion.addEventListener('change',()=>{
    if(reduceMotion.matches&&guideState==='playing')pauseGuide();
  });
- q('main').addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&guideState==='playing'){event.preventDefault();pauseGuide()}
+ document.addEventListener('keydown',event=>{
+   if(!event.defaultPrevented&&event.key==='Escape'&&guideState==='playing'){event.preventDefault();pauseGuide()}
  });
  function resize(){
    const d=Math.min(Math.max(devicePixelRatio,1.45),3,3840/Math.max(canvas.clientWidth,canvas.clientHeight));
    canvas.width=Math.round(d*canvas.clientWidth);canvas.height=Math.round(d*canvas.clientHeight);refresh()
  }
- function reset(){manualControl();pitch=54;yaw=.65;zoom=1;refresh()}
+ function reset(){manualControl();pitch=startTilt;yaw=startYaw;zoom=1;refresh()}
  function setZoom(n,fast=false){manualControl();zoom=limit(n,.55,3.5);refresh(fast)}
  tilt.oninput=()=>{manualControl();pitch=Number(tilt.value);refresh(true)};
  q('#edge').onclick=()=>{manualControl();pitch=90;refresh()};
@@ -215,6 +231,33 @@
    pitch=limit(pitch+(e.clientY-last.clientY)*125/canvas.clientHeight,0,90);refresh(true);
  };
  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{active.delete(e.pointerId);refresh()};
+ // Plain links land on the static figures. The enhanced view opens the same angle.
+ const projections=new Map([['#face-on',0],['#edge-on',90]]);
+ function project(hash,focus){
+   if(!projections.has(hash))return;
+   manualControl();
+   pitch=projections.get(hash);yaw=.65;zoom=1;
+   refresh();
+   if(focus)canvas.focus({preventScroll:true});
+ }
+ for(const link of document.querySelectorAll('.project')){
+   const figure=link.closest('figure');
+   const anchor=document.createElement('span');
+   anchor.id=figure.id;
+   anchor.style.display='block';
+   figure.removeAttribute('id');
+   document.body.prepend(anchor);
+   link.hidden=false;
+   link.addEventListener('click',event=>{
+     if(event.altKey||event.ctrlKey||event.shiftKey||event.metaKey)return;
+     if(location.hash===link.hash)project(link.hash,true);
+   });
+ }
+ window.addEventListener('hashchange',()=>{
+   if(!location.hash)reset();
+   else project(location.hash,true);
+ });
+ project(location.hash,false);
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);
  else addEventListener('resize',resize);
  resize();

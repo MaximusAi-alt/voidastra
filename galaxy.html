@@ -7,8 +7,8 @@
 <meta name="description" content="Turn a three-dimensional illustration of a spiral galaxy. See where the arms go as its disc tilts towards you.">
 <meta name="theme-color" content="#03060d">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="universe/galaxy.css?v=voyage1">
-<script defer src="universe/galaxy.js?v=lens1"></script>
+<link rel="stylesheet" href="universe/galaxy.css?v=spiral1">
+<script defer src="universe/galaxy.js?v=spiral1"></script>
 <link rel="canonical" href="https://www.voidastra.com/galaxy.html">
 <meta property="og:site_name" content="VOID Astra">
 <meta property="og:title" content="Turn a galaxy · VOID Astra">
@@ -88,7 +88,7 @@ header{padding-inline:12px}
 <div class="tools" hidden>
  <div class="zoom"><button aria-label="Zoom out" id="out">−</button><button id="reset" aria-label="Reset the view">Reset</button><button aria-label="Zoom in" id="in">+</button></div>
  <p class="hint">Drag to turn <span>·</span> Pinch or scroll to zoom</p>
- <div class="tilt"><button id="face">Face-on</button><input id="angle" aria-label="Tilt from face-on" aria-valuetext="54 degrees from face-on" type="range" min="0" max="90" value="54"><button id="edge">Edge-on</button><output for="angle" aria-live="off">54°</output></div>
+ <div class="tilt"><button id="face">Face-on</button><input id="angle" aria-label="Tilt from face-on" aria-valuetext="38 degrees from face-on" type="range" min="0" max="90" value="38"><button id="edge">Edge-on</button><output for="angle" aria-live="off">38°</output></div>
 </div>
 </main>
 <section id="profiles" tabindex="-1" aria-labelledby="pair-title">
@@ -111,13 +111,13 @@ header{padding-inline:12px}
  pair.classList.add('waiting-profiles');
 })();
 </script>
-<figure><span class="projection" role="img" aria-label="Two blue spiral arms curl around a golden centre."><img src="universe/spiral-face.webp" loading="lazy" decoding="async" alt="Two blue spiral arms curl around a golden centre." width="1200" height="1200"></span><figcaption><span>0°</span> Face-on</figcaption></figure>
-<figure><span class="projection" role="img" aria-label="The same model seen from the side, with a bright core rising above a narrow strip of light."><img src="universe/spiral-edge.webp" loading="lazy" decoding="async" alt="The same model seen from the side, with a bright core rising above a narrow strip of light." width="1200" height="1200"></span><figcaption><span>90°</span> Edge-on</figcaption></figure>
+<figure id="face-on"><span class="projection" role="img" aria-label="Two blue spiral arms curl around a golden centre."><img src="universe/spiral-face.webp" loading="lazy" decoding="async" alt="Two blue spiral arms curl around a golden centre." width="1200" height="1200"></span><figcaption><span>0°</span> Face-on <a class="project" hidden href="#face-on" aria-label="Open in 3D at 0 degrees, face-on">Open in 3D <span aria-hidden="true">↑</span></a></figcaption></figure>
+<figure id="edge-on"><span class="projection" role="img" aria-label="The same model seen from the side, with a bright core rising above a narrow strip of light."><img src="universe/spiral-edge.webp" loading="lazy" decoding="async" alt="The same model seen from the side, with a bright core rising above a narrow strip of light." width="1200" height="1200"></span><figcaption><span>90°</span> Edge-on <a class="project" hidden href="#edge-on" aria-label="Open in 3D at 90 degrees, edge-on">Open in 3D <span aria-hidden="true">↑</span></a></figcaption></figure>
 </div>
 <div class="profile-next"><p>Follow the blue arms towards the centre. Viewed from the side, they overlap along your line of sight. The bulge still stands out.</p>
 <a href="read-deep-ngc891-dust.html"><span><small>NGC 891 &nbsp; / &nbsp; Field notes</small>Where does the dust hide?</span><span aria-hidden="true">↗</span></a></div>
 </section>
 
 <footer><a href="universe.html#andromeda">See Andromeda in infrared &nbsp; ↗</a>
-<details><summary>About this model</summary><p>Every point stays fixed in a three-dimensional model as you move around it. The VOID Astra model and fallback illustration use illustrative shapes and colours. The points have no measured star positions.</p><p>At 0° you look down on the disc. At 90° you see it from the side, with the arms lined up along your view. Compare the <a href="https://science.nasa.gov/missions/hubble/hubble-sees-a-spiral-galaxy-edge-on/">Hubble view of NGC 4423</a>.</p></details></footer>
+<details><summary>About this model</summary><p>Every point stays fixed in a three-dimensional model as you move around it. The shapes, colours and glow are illustrative. The display dims as the disc turns edge-on so you can still pick out the bulge. The points have no measured star positions.</p><p>At 0° you look down on the disc. At 90° you see it from the side, with the arms lined up along your view. Compare the <a href="https://science.nasa.gov/missions/hubble/hubble-sees-a-spiral-galaxy-edge-on/">Hubble view of NGC 4423</a>.</p></details></footer>
 </body></html>
