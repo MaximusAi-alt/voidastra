@@ -168,3 +168,41 @@ textarea{font:inherit;width:100%;padding:8px;border:1px solid #708090;background
 }
 
 .chain li a{ text-decoration:underline; text-underline-offset:.22em }
+
+/* Fixed centre crops of the same Webb photograph. The map stays at full scale. */
+#ring-story .loupe,#ring-story #ring-zoom,#ring-story figure figcaption{max-width:450px;margin-inline:auto}
+#ring-story .crop-photo{overflow:hidden;aspect-ratio:1;background:#030508}
+#ring-story .field-size{padding:9px 0;display:flex;align-items:center;gap:9px;text-align:center;color:#ffdbab;background:#121c2b;font:500 .84rem/1.35 system-ui;font-variant-numeric:tabular-nums}
+#ring-story .field-size:before,#ring-story .field-size:after{content:"";flex:1 0 9px;height:9px;background:linear-gradient(#ffce8e99,#ffce8e99) center/100% 1px no-repeat;border-inline-start:1px solid #ffce8ecc}
+#ring-story .field-size:after{transform:rotate(180deg)}
+@media(max-width:355px){#ring-story #ring-title{font-size:1.88rem;letter-spacing:-.04em}}
+#ring-story .field-size span:not(:first-child),#ring-zoom{display:none}
+#ring-story .ring-light{margin:18px 0 12px;padding:15px;display:flex;align-items:center;gap:14px;border:1px solid #90b0ed42;border-radius:12px;color:#fff;text-decoration:none;background:linear-gradient(115deg,#112333,#151725 70%,#211e2b);font:500 1.36rem/1.17 Spectral,Georgia,serif;letter-spacing:-.035em}
+#ring-story .ring-light svg{width:clamp(48px,14vw,78px);flex:none}
+#ring-story .ring-light small{display:block;font:600 .66rem/1.4 system-ui,sans-serif;letter-spacing:.065em;color:#bde4f8;text-transform:uppercase;margin-bottom:5px}
+#ring-story .ring-light:hover{border-color:var(--sea)}
+#ring-story .ring-light:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@supports selector(:has(*)) {
+ #ring-zoom{display:flex;gap:8px;margin-top:12px}
+ #ring-zoom label{flex:1 1 44px}
+ #ring-zoom label span{min-height:46px;border:1px solid #84a7ce60;border-radius:30px;font-weight:550}
+ #ring-zoom input:checked+span{color:#0b0d18;background:#ffdcaf}
+ #ring-zoom input:focus+span{outline:2px solid #b0e7ff;outline-offset:2px}
+ #ring-story figure:has(#ring-2:checked) .crop-photo img{transform:scale(2)}
+ #ring-story figure:has(#ring-4:checked) .crop-photo img{transform:scale(4)}
+ #ring-story figure:has(#ring-2:checked,#ring-4:checked) .field-size span:first-child{display:none}
+ #ring-story figure:has(#ring-2:checked) .field-size span:nth-child(2),
+ #ring-story figure:has(#ring-4:checked) .field-size span:last-child{display:inline}
+}
+/* Whole CSS pixels keep the image centre fixed when WebKit scales a fractional grid column. */
+@supports (width:round(down,100%,1px)){
+ #ring-story .loupe{width:round(down,100%,1px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #ring-story .crop-photo img{transition:transform .48s cubic-bezier(.2,.65,.24,1)}
+}
+@media(forced-colors:active){
+ #ring-zoom input:checked+span{border:4px double Highlight}
+ #ring-story .ring-light{border:1px solid LinkText}
+}
+@media(max-width:300px){#ring-story .ring-light svg{display:none}}

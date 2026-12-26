@@ -97,6 +97,12 @@
   close.setAttribute('role','button');
   close.addEventListener('click',e=>{e.preventDefault();dismiss();});
   close.addEventListener('keydown',e=>{if (e.key===' ') {e.preventDefault();dismiss();}});
+  // Returning to a COSMOS fragment can clear focus after popstate has restored it.
+  if (panel.dataset.field==='cosmos') panel.addEventListener('close',()=>{
+    if (!panel.open && document.activeElement===document.body && owner.isConnected) {
+      owner.focus({preventScroll:true});
+    }
+  });
   panel.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
   panel.addEventListener('keydown',e=>{
     if (e.key==='Escape') {e.preventDefault();e.stopPropagation();dismiss();}

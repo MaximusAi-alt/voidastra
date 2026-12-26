@@ -9,10 +9,10 @@
 <title>COSMOS · Observation footprints · VOID</title>
 <meta name="description" content="Compare Roman and Webb coverage of the COSMOS field. Switch between their footprints to see why a visit centred inside one map can extend beyond it.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="footprints.css">
+<link rel="stylesheet" href="footprints.css?v=ring1">
 <script defer src="footprints.js"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
-<link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
+<link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=ring1"></script>
 <script defer src="bookmark.js"></script><link rel="canonical" href="https://www.voidastra.com/footprints.html">
 </head>
 <body>
@@ -108,20 +108,40 @@
 <p class="credit">Sky positions · ESA/Gaia/DPAC &nbsp; · &nbsp; Webb coverage · CDS Strasbourg, CNRS/Unistra &nbsp; · &nbsp; Roman footprints · NASA/STScI, MAST</p>
 <section id="ring-story" aria-labelledby="ring-title">
  <figure>
-  <img loading="lazy" width="1280" height="1280" src="guide/potm2509d.jpg" alt="An orange and blue ring encircles a small golden galaxy in a field of faint galaxies.">
+  <div class="loupe">
+   <div class="crop-photo"><img loading="lazy" width="1280" height="1280" src="guide/potm2509d.jpg" alt="An orange and blue ring encircles a small golden galaxy in a field of faint galaxies."></div>
+   <div class="field-size" aria-hidden="true">
+    <span>Full frame · ≈ 20.4″ across</span>
+    <span>Centre crop · ≈ 10.2″ across</span>
+    <span>Centre crop · ≈ 5.1″ across</span>
+   </div>
+  </div>
+  <fieldset id="ring-zoom">
+   <legend class="sr">Magnify the COSMOS-Web Ring</legend>
+   <label><input type="radio" name="ring-zoom" id="ring-1" value="1" aria-label="1× full frame, about 20.4 arcseconds wide" checked><span>1×</span></label>
+   <label><input type="radio" name="ring-zoom" id="ring-2" value="2" aria-label="2× centre crop, about 10.2 arcseconds wide"><span>2×</span></label>
+   <label><input type="radio" name="ring-zoom" id="ring-4" value="4" aria-label="4× centre crop, about 5.1 arcseconds wide"><span>4×</span></label>
+  </fieldset>
   <figcaption><a rel="noreferrer" href="https://esawebb.org/images/potm2509d/">ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco</a> · <a rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
  </figure>
  <div>
   <p class="label">Webb · NIRCam</p>
   <h2 id="ring-title">COSMOS-Web Ring</h2>
-  <p>The bright centre and the ring are two galaxies. Gravity from the nearer one bends the light of the galaxy behind it into a circle.</p>
-  <p class="note">The image spans 0.34 arcminutes. North is 19.9° right of vertical here and straight up on the map. <span id="lens-instruction" hidden>The marker shows the nearest sample to the picture centre.</span></p>
+  <p>The bright centre is the nearer galaxy. Its gravity bends light from a more distant galaxy into the ring you see.</p>
+  <p class="note">The full photograph spans 0.34 arcminutes. North is 19.9° right of vertical here and straight up on the map. <span id="lens-instruction" hidden>The map marker shows the nearest sample to the centre of the full photograph.</span></p>
+  <a class="ring-light" href="lighttime.html#redshift">
+   <svg width="66" height="40" viewBox="0 0 98 50" fill="none" stroke-width="2" aria-hidden="true">
+    <path stroke="#ade5ff" d="M0 12q4 -18 8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0t8 0"/>
+    <path stroke="#ffbc79" d="M0 37q24.4172 -18 48.8344 0t48.8344 0"/>
+   </svg>
+   <span><small>Background galaxy · Redshift</small>Stretch the light ↗</span>
+  </a>
   <p class="ring-record" hidden id="lens-link"><a id="show-lens" href="footprints.html#layer=both&amp;date=all&amp;x=412&amp;y=545">Find the ring on the map ↑</a></p>
   <a href="#obs-drawer" class="obs-open obs-ring" data-pick="cosmos-ring">Ring observation details →</a><details id="ring-scale">
-   <summary>How small is this picture?</summary>
-   <p>The map spans 1.5° of sky, about <strong>265 times</strong> the width of the photograph.</p>
+   <summary>How small is the full frame?</summary>
+   <p>The map spans 1.5° of sky, about <strong>265 times</strong> the width of the full photograph. One degree contains 3,600 arcseconds (″). Enlarging a crop adds no new detail.</p>
    <svg viewBox="0 0 350 278" role="img" aria-labelledby="scale-title scale-desc">
-    <title id="scale-title">The photograph on the survey map’s sampling grid</title>
+    <title id="scale-title">The full photograph on the survey map’s sampling grid</title>
     <desc id="scale-desc">North is up. The tilted gold square shows the approximate bounds of the photograph. The central map sample sits slightly north of the image centre.</desc>
     <defs><pattern id="step-grid" width="36" height="36" patternUnits="userSpaceOnUse"><rect width="36" height="36" fill="#0d1926" stroke="#273a4d"/><circle cx="18" cy="18" r="2" fill="#9acaca"/></pattern></defs>
     <g transform="translate(49 12)">
