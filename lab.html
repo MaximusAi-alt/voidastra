@@ -229,7 +229,26 @@ body:not(.measuring) #doppler .d-task{display:none}
  #doppler .desk .readout{margin:6px 0 0;padding:6px 0}
 }
 </style>
-</head>
+<style>#night-practice,.radiant-invite{background:radial-gradient(ellipse at 15% 50%,#233c5a 0%,#101d34 48%,#0a1020);border-block:1px solid #95c6ec59;margin:18px 0 24px;text-align:left;overflow-wrap:anywhere}
+#night-practice summary,.radiant-invite a{display:grid;grid-template-columns:minmax(54px,15%) minmax(0,1fr) auto;gap:clamp(12px,3vw,34px);align-items:center;list-style:none;padding:18px clamp(12px,3vw,32px);cursor:pointer;color:#fff6de}
+#night-practice summary::-webkit-details-marker{display:none}
+#night-practice summary:after{content:"+";font-size:1.7rem;color:#ffd39e}
+#night-practice[open] summary:after{content:"−"}
+#night-practice svg,.radiant-invite svg{width:100%;max-width:126px;height:auto;justify-self:center}
+#night-practice strong,.radiant-invite strong{display:block;font:400 clamp(1.4rem,3vw,2.25rem)/1.1 var(--type);letter-spacing:-.04em;text-wrap:balance}
+#night-practice small,.radiant-invite small{font:600 .67rem/1.5 system-ui;letter-spacing:.13em;margin:0 0 4px;color:#ffd39e}
+#night-practice .night-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));padding:0 clamp(12px,3vw,32px) 8px;column-gap:22px;background:#080e1b80}
+#night-practice .night-list a{display:block;padding:14px 0;border-top:1px solid #8ab8ec55;font:400 1.35rem/1.16 var(--type);color:#f1f5ff}
+#night-practice a:hover,#night-practice summary:hover strong,.radiant-invite a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+#night-practice summary:focus-visible,.radiant-invite a:focus-visible{outline:3px solid #9ddeff;outline-offset:-3px}
+#night-practice a:focus-visible{outline:3px solid #9ddeff;outline-offset:1px}
+.radiant-invite{margin-block:28px}
+@media(max-width:380px){
+ #night-practice summary,.radiant-invite a{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ #night-practice svg,.radiant-invite svg{width:72px;justify-self:start}
+ #night-practice summary span,.radiant-invite span{grid-area:2/1/3/3}
+}
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
 <div class="lc-opening"><a class="stellar" href="#parallax"><small>Starlight · 3 experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax&nbsp;↓</b>
@@ -266,6 +285,18 @@ body:not(.measuring) #doppler .d-task{display:none}
     </a></li>
   </ul>
 </section>
+<details id="night-practice"><summary><svg viewBox="0 0 138 76" fill="#fff" aria-hidden="true">
+ <defs><linearGradient id="nm-trail"><stop stop-color="#fffbdc"/><stop offset=".42" stop-color="#9edbff"/><stop offset="1" stop-color="#7999ff" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 65L12 52L20 57L33 46L64 70L94 58L102 61L119 44L138 60V76H0Z" fill="#0c1a32"/>
+ <path d="M0 66L13 61L27 67L40 62L65 72L79 65L94 70L111 59L122 63L138 53V76H0Z" fill="#050c1b"/>
+ <g transform="translate(40 38) rotate(-22)"><path d="M0 -2L96 0L0 2Z" fill="url(#nm-trail)"/><circle r="3.3"/><circle r="8" fill="#b9eeff" opacity=".16"/></g>
+ <g transform="translate(86 45) rotate(-32)"><path d="M0 -1L52 0L0 1Z" fill="url(#nm-trail)"/><circle r="2"/></g>
+ <path d="M11 29h2m40-23h2m72 20h2M70 48h2M19 8h1M29 22h1M4 46h1M90 25h1M109 42h1M73 12h1M57 38h1" stroke="#c0e4ff" stroke-width="1.7"/></svg><span><small>Three field exercises</small><strong>Explore the night sky</strong></span></summary>
+ <div class="night-list">
+ <a href="journal-pair.html"><small>01 · Mizar and Alcor</small>Find a double star ↗</a>
+ <a href="read-field-binocular-label.html#two-pointers"><small>02 · Binoculars</small>Fit two stars in view ↗</a>
+ <a href="read-fly-perseid-radiant.html#trace-sky"><small>03 · Meteor simulation</small>Trace the trails ↗</a>
+ </div></details>
 <nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="#read-light">Read the light</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="lab.html?run=binary,3,27#binary">Twin stars challenge</a><a href="lab.html?run=echo,1#echo">Light echo challenge</a><a href="lab.html?run=pulsar,1#pulsar">Pulsar timing challenge</a><a href="#comet">Comet tails</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment" aria-labelledby="transit-title">
@@ -1061,4 +1092,24 @@ body:not(.measuring) #doppler .d-task{display:none}
   }
 })();
 </script>
-</body></html>
+<script>(()=>{
+ const panel=document.getElementById('night-practice');
+ panel.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a||e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  try{history.replaceState({...history.state,nightRead:[a.getAttribute('href'),!e.detail]},'')}catch{}
+ });
+ addEventListener('pageshow',e=>{
+  const saved=history.state?.nightRead;
+  if(!Array.isArray(saved))return;
+  try{const rest={...history.state};delete rest.nightRead;history.replaceState(rest,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const a=[...panel.querySelectorAll('a')].find(link=>link.getAttribute('href')===saved[0]);
+  if(!a)return;
+  panel.open=true;
+  requestAnimationFrame(()=>{
+   if(saved[1]&&document.activeElement===document.body)a.focus({preventScroll:true});
+   if(document.activeElement===document.body||document.activeElement===a)a.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></body></html>

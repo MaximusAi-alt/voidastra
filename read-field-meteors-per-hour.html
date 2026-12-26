@@ -90,6 +90,25 @@
 #meteor-watch:has(#trace-paths:checked) .mw-guides{display:block}
 #related a[href="read-world-phaethon-geminid-dust.html"]{scroll-margin:12px}
 #related a[href="read-world-phaethon-geminid-dust.html"]:focus{outline:3px solid #bfe9ff;outline-offset:-3px}
+</style><style>#night-practice,.radiant-invite{background:radial-gradient(ellipse at 15% 50%,#233c5a 0%,#101d34 48%,#0a1020);border-block:1px solid #95c6ec59;margin:18px 0 24px;text-align:left;overflow-wrap:anywhere}
+#night-practice summary,.radiant-invite a{display:grid;grid-template-columns:minmax(54px,15%) minmax(0,1fr) auto;gap:clamp(12px,3vw,34px);align-items:center;list-style:none;padding:18px clamp(12px,3vw,32px);cursor:pointer;color:#fff6de}
+#night-practice summary::-webkit-details-marker{display:none}
+#night-practice summary:after{content:"+";font-size:1.7rem;color:#ffd39e}
+#night-practice[open] summary:after{content:"−"}
+#night-practice svg,.radiant-invite svg{width:100%;max-width:126px;height:auto;justify-self:center}
+#night-practice strong,.radiant-invite strong{display:block;font:400 clamp(1.4rem,3vw,2.25rem)/1.1 var(--type);letter-spacing:-.04em;text-wrap:balance}
+#night-practice small,.radiant-invite small{font:600 .67rem/1.5 system-ui;letter-spacing:.13em;margin:0 0 4px;color:#ffd39e}
+#night-practice .night-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));padding:0 clamp(12px,3vw,32px) 8px;column-gap:22px;background:#080e1b80}
+#night-practice .night-list a{display:block;padding:14px 0;border-top:1px solid #8ab8ec55;font:400 1.35rem/1.16 var(--type);color:#f1f5ff}
+#night-practice a:hover,#night-practice summary:hover strong,.radiant-invite a:hover strong{text-decoration:underline;text-underline-offset:.2em}
+#night-practice summary:focus-visible,.radiant-invite a:focus-visible{outline:3px solid #9ddeff;outline-offset:-3px}
+#night-practice a:focus-visible{outline:3px solid #9ddeff;outline-offset:1px}
+.radiant-invite{margin-block:28px}
+@media(max-width:380px){
+ #night-practice summary,.radiant-invite a{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ #night-practice svg,.radiant-invite svg{width:72px;justify-self:start}
+ #night-practice summary span,.radiant-invite span{grid-area:2/1/3/3}
+}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><section id="meteor-watch" aria-labelledby="mw-title">
  <div class="intro"><small>Meteor showers · Field guide</small><h1 id="mw-title">A hundred an hour?</h1><p>Raise the radiant, the point meteors seem to come from.</p></div>
  <figure><svg aria-hidden="true" class="mw-scene" viewBox="0 0 640 346">
@@ -140,10 +159,10 @@
  }
  steps.addEventListener('change',keepSky);
  steps.addEventListener('focusin',keepSky);
- // Keyboard Back should resume at the link that opened the brightness experiment.
+ // Keyboard Back should resume at the link that opened the next activity.
  document.addEventListener('click',e=>{
   if(e.detail!==0||e.defaultPrevented||e.button||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-  const a=e.target.closest('.actions a[href="lab.html#brightness"],#related a[href="read-world-phaethon-geminid-dust.html"]');
+  const a=e.target.closest('.radiant-invite a,.actions a[href="lab.html#brightness"],#related a[href="read-world-phaethon-geminid-dust.html"]');
   if(!a||a.target||a.hasAttribute('download')||a.protocol!==location.protocol||
      a.origin!==location.origin||a.pathname===location.pathname)return;
   const showerExit={index:[...document.links].indexOf(a),path:a.pathname};
@@ -158,7 +177,7 @@
   if(!a||a.pathname!==exit.path)return;
   requestAnimationFrame(()=>{
    if(!a.getClientRects().length)return;
-   if(document.activeElement===document.body)a.focus({preventScroll:true});
+   if(document.activeElement===document.body||document.activeElement.id==='explained')a.focus({preventScroll:true});
    if(document.activeElement===a)a.scrollIntoView({block:'nearest',behavior:'instant'});
   });
  });
@@ -167,6 +186,13 @@
 <div class="copy" id="explained"><small class="mission">International Meteor Organization visual count method</small>
 <p>A low radiant means fewer of a shower’s meteors are visible over your horizon. Brightness from the Moon or cities hides faint streaks, and clouds can block part of your view. Meteor observers record the time they actually watched and the faintest stars they could distinguish, allowing a raw count to be interpreted with the circumstances attached.</p><h2>What the evidence shows</h2><p>The International Meteor Organization’s observing handbook illustrates how a shower rated at 100 per hour would yield different observed counts at different radiant elevations, even on a clear dark night. Its forms distinguish effective watching time from the full elapsed time of a session.</p>
 <aside><small>A closer look</small><p>The standard rate helps compare reports across sites. It is an estimate of activity under reference conditions rather than a forecast of one observer’s view.</p></aside>
+<div class="radiant-invite"><a href="read-fly-perseid-radiant.html#trace-sky"><svg viewBox="0 0 138 76" fill="#fff" aria-hidden="true">
+ <defs><linearGradient id="nm-trail"><stop stop-color="#fffbdc"/><stop offset=".42" stop-color="#9edbff"/><stop offset="1" stop-color="#7999ff" stop-opacity="0"/></linearGradient></defs>
+ <path d="M0 65L12 52L20 57L33 46L64 70L94 58L102 61L119 44L138 60V76H0Z" fill="#0c1a32"/>
+ <path d="M0 66L13 61L27 67L40 62L65 72L79 65L94 70L111 59L122 63L138 53V76H0Z" fill="#050c1b"/>
+ <g transform="translate(40 38) rotate(-22)"><path d="M0 -2L96 0L0 2Z" fill="url(#nm-trail)"/><circle r="3.3"/><circle r="8" fill="#b9eeff" opacity=".16"/></g>
+ <g transform="translate(86 45) rotate(-32)"><path d="M0 -1L52 0L0 1Z" fill="url(#nm-trail)"/><circle r="2"/></g>
+ <path d="M11 29h2m40-23h2m72 20h2M70 48h2M19 8h1M29 22h1M4 46h1M90 25h1M109 42h1M73 12h1M57 38h1" stroke="#c0e4ff" stroke-width="1.7"/></svg><span><small>Try the simulation</small><strong>Which trail doesn’t belong?</strong></span><b aria-hidden="true">↗</b></a></div>
 <section class="references"><h2>Go to the evidence</h2><a href="https://www.imo.net/observations/methods/visual-observation/major/">International Meteor Organization major shower observing guide · Table 1 <b aria-hidden="true">↗</b></a><a href="https://www.imo.net/observations/methods/visual-observation/">International Meteor Organization visual methods <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c78">← Finding your way in the sky</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>

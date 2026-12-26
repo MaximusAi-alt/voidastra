@@ -117,6 +117,17 @@
 <script data-article="lens">
 (()=>{
  const star=document.currentScript.dataset.article;
+ if(location.search==='?from=ring-quiz'){
+  const link=document.querySelector('header nav a[href^="discover.html"]');
+  if(link){
+   link.id='quiz-return';
+   link.href='journal.html#ring-lens';
+   link.textContent='‹ Picture quiz';
+   link.setAttribute('aria-label','Picture quiz · Return to the Einstein ring explanation');
+   link.style.color='#ffd09c';
+  }
+  return;
+ }
  if(star!=='lens')return;
  // Match the Library's input limit without leaving half a surrogate pair.
  function context(args){

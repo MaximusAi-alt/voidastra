@@ -111,6 +111,8 @@
    $('moonvoyage-feature').textContent=world.feature;
    $('moonvoyage-caption').textContent=world.caption;
    $('moonvoyage-source').href=world.source;
+   $('voyage-name').hidden=world.id==='titan';
+   $('voyage-radar').hidden=world.id!=='titan';
    voyageNext.textContent=stop+1<voyage.length?'Next: '+worlds[voyage[stop+1]].name+' →':'Finish voyage';
    voyagePanel.hidden=false;
    $('cockpit').classList.add('moonvoyage-active');
@@ -136,6 +138,19 @@
  voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):endVoyage(true);
  voyageSkip.onclick=()=>{reset();voyageNext.focus({preventScroll:true})};
  $('moonvoyage-exit').onclick=()=>endVoyage(true);
+ // Preserve a keyboard reader's place without opening a new history entry.
+ $('voyage-radar').addEventListener('click',e=>{
+   if(e.detail||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   try{history.replaceState({...history.state,radarReturn:true},'')}catch{}
+ });
+ addEventListener('pageshow',e=>{
+   if(!history.state?.radarReturn)return;
+   const state={...history.state};delete state.radarReturn;
+   try{history.replaceState(state,'')}catch{}
+   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+   const link=$('voyage-radar');
+   if(!link.hidden&&!voyagePanel.hidden&&!document.querySelector('dialog[open]'))link.focus();
+ });
  const hashIndex=()=>worlds.findIndex(v=>'#'+v.id===location.hash);
  const tiles=worlds.map((v,i)=>{
    const a=document.createElement('button');a.dataset.id=v.id;
@@ -326,10 +341,19 @@
    const state={...previous};
    if(voyageWorld===undefined)delete state.voyageWorld;
    else state.voyageWorld=voyageWorld;
-   if(url.href!==location.href||voyageWorld!==previous?.voyageWorld){
+   delete state.fileOrbit;
+   if(url.href!==location.href||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit){
      try{history.replaceState(Object.keys(state).length?state:null,'',url)}catch{
-       // Some file viewers allow fragment changes only.
-       if(location.hash!==url.hash)try{history.replaceState(history.state,'',url.hash)}catch{}
+       // Some file viewers accept a fragment and entry state but reject query changes.
+       // Ending a voyage or rotating out of crescent light may leave the hash unchanged.
+       if(location.protocol==='file:'&&url.search!==location.search){
+         state.fileOrbit={voyage:url.searchParams.get('voyage')==='moons',crescent:inCrescent};
+       }
+       const next=Object.keys(state).length?state:null;
+       try{
+         if(location.hash===url.hash)history.replaceState(next,'');
+         else history.replaceState(next,'',url.hash);
+       }catch{}
      }
    }
  }
@@ -556,6 +580,7 @@
      const moon=active>=8,host=worlds[homeOf(active)];
      $('title').textContent=v.name;$('class').textContent=moon?'Moon of '+host.name:v.kind+' · 0'+(active+1)+' / 08';
      for(const k of ['feature','caption'])$(k).textContent=v[k];
+     $('record-radar').hidden=v.id!=='titan';
      $('reading').href='read-'+v.id+'.html';
      $('reading').textContent='Read about '+v.name+' ↗';
      const days=moon?parseFloat(v.period):0;
@@ -637,7 +662,8 @@
  });
  function restore(){
    const params=new URLSearchParams(location.search);
-   const linkedVoyage=params.get('voyage')==='moons';
+   const saved=location.protocol==='file:'?history.state?.fileOrbit:null;
+   const linkedVoyage=saved?.voyage??(params.get('voyage')==='moons');
    const hash=hashIndex();
    const i=linkedVoyage&&!voyage.includes(hash)?voyage[0]:hash;
    const stop=voyage.indexOf(i);
@@ -645,7 +671,7 @@
    if(stop>=0&&(linkedVoyage||history.state?.voyageWorld===worlds[i].id))showVoyage(stop);
    else hideVoyage();
    local=i>=8;
-   const crescent=i>=0&&params.get('view')==='crescent';
+   const crescent=i>=0&&(saved?.crescent??(params.get('view')==='crescent'));
    reset(i<0?5:i,crescent);
  }
  addEventListener('hashchange',restore);

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080d14">
 <title>The pulsar inside the Crab Nebula · VOID Journal 01</title>
-<meta name="description" content="Explore the Crab Nebula in Webb and Hubble images, count the turns of a pulsar and find the North Star with an interactive chart.">
+<meta name="description" content="Compare Webb’s and Hubble’s views of the Crab Nebula, meet its pulsar and try the Dust or gravity? picture quiz.">
 <link rel="canonical" href="https://www.voidastra.com/journal.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="preload" href="atlas/assets/Spectral-Medium.woff" as="font" type="font/woff" crossorigin>
@@ -158,6 +158,102 @@ footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-co
 .fj-north .fj-north-caption p{max-width:32ch;margin:.75rem 0 0;color:#d9e5e7;font:400 1rem/1.48 Georgia,serif}
 .fj-north .fj-north-link{display:inline-flex;align-items:center;gap:.45em;min-height:44px;margin-top:.25rem;color:#f4d495;font:600 .88rem/1.3 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.22em}
 .fj-north .fj-north-link:focus-visible{outline:2px solid #a2dbe8;outline-offset:3px}
+.ring-column{padding:0 var(--edge);background:#161d28}
+.ring-column a{display:flex;align-items:center;gap:clamp(12px,4vw,48px);text-decoration:none;width:100%;padding:28px 0;color:#f9ecda;font:500 clamp(1.45rem,3.2vw,3.5rem)/1.1 var(--serif);letter-spacing:-.04em;overflow-wrap:anywhere}
+.ring-column svg{width:clamp(54px,15vw,150px);flex:none;color:var(--warm)}
+.ring-column small{display:block;margin-bottom:9px;color:var(--warm);font:600 .7rem system-ui;letter-spacing:.15em;text-transform:uppercase}
+.ring-column a>span:last-child{margin-left:auto;color:var(--warm)}
+.ring-column a:hover{text-decoration:underline}
+#inside{display:block;container-type:inline-size}
+#inside .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#inside .observing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));column-gap:clamp(20px,5vw,80px)}
+#inside .observing a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2vw,32px);justify-self:stretch;border-top:1px solid var(--rule);padding:clamp(16px,2vw,32px) 0;font-size:clamp(1.45rem,2.25vw,2.6rem);line-height:1.08;letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere}
+#inside .observing b{display:block;font-weight:500}
+#inside .observing small{display:block;margin-bottom:6px;color:var(--tint);font:600 .66rem/1.35 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.15em}
+#inside .observing i{font:1.2rem system-ui;color:var(--tint)}
+#inside .observing a:first-child{--tint:#a6d8ed}
+#inside .observing a:last-child{--tint:#ffd09a}
+#inside svg{width:clamp(54px,8vw,112px);height:auto;color:var(--tint)}
+#inside a:hover{text-decoration:underline}
+#inside a:focus-visible{outline-offset:-2px}
+@container (max-width:16.5rem){
+ #inside .chapters{grid-template-columns:1fr;gap:0;padding:10px 0}
+ #inside .chapters a{justify-self:stretch;display:flex;gap:12px;padding-block:6px;min-height:44px}
+ #inside .chapters span{margin:0}
+ #inside .observing a{grid-template-columns:minmax(0,1fr) auto;font-size:1.07rem;gap:6px}
+ #inside .observing svg{display:none}
+}
+@media(max-width:800px){
+ .start{height:auto;min-height:46px;padding-block:.36em;max-inline-size:100%}
+ .caption figcaption{grid-template-columns:minmax(0,1fr) fit-content(46%)}
+ .caption a{min-width:0;overflow-wrap:anywhere}
+ #story h2{font-size:min(2.8rem,21vw)}
+}
+@media(max-width:800px) and (max-height:720px){.start{min-height:44px}}
+
+#inside .arc-index{display:flex;justify-self:stretch;align-items:center;justify-content:space-between;gap:1rem;min-height:62px;border-top:1px solid var(--rule)}
+#inside .arc-index span{margin:0;display:inline-block}
+#inside .arc-index b{font-weight:500;margin-right:auto}
+#inside .arc-index i{color:var(--warm);font:1.1rem system-ui,sans-serif}
+#two-rings{background:linear-gradient(135deg,#180f0c,#100e11 50%,#0a121f);overflow-wrap:anywhere;padding-block:clamp(12px,3.5vw,66px) clamp(30px,5vw,80px);border-block:1px solid var(--rule)}
+.arc-hat{display:flex;gap:.76rem;align-items:center;color:var(--warm);letter-spacing:.1em;font-size:.75rem;text-transform:uppercase;font-weight:600;flex-wrap:wrap}
+.arc-hat i{flex:1;height:1px;background:var(--rule)}
+.arc-hat a,.arc-explain a{min-height:44px;display:inline-flex;align-items:center}
+.arc-hat a{color:var(--ivory);letter-spacing:normal;text-transform:none;font-size:.9rem}
+.arc-title{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:1.2rem;margin:1.1rem 0 1.4rem}
+#arc-heading{font:500 clamp(2.55rem,6.1vw,6.5rem)/1.02 var(--serif);letter-spacing:-.065em}
+#arc-heading em{font:italic 1.03em/1 Georgia,serif;color:var(--warm)}
+.arc-title p{font:clamp(1.2rem,2vw,1.8rem)/1.35 Georgia,serif;max-width:34ch}
+.arc-form{max-width:1020px;margin:auto}
+.arc-form fieldset{margin:0;padding:0;min-width:0;border:0;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(10px,2vw,32px)}
+.arc-form legend{font-size:.95rem;padding:0 0 .9rem;color:var(--ivory)}
+.arc-form legend span{color:#c9c2be;font-size:.9rem}
+.arc-form label{display:grid;grid-template-rows:auto 1fr;min-width:0;cursor:pointer;align-items:stretch}
+@media(hover:hover) and (pointer:fine){.arc-form label:hover span{background:#47352b}}
+.arc-form label img{display:block;width:100%;height:auto;aspect-ratio:1}
+.arc-form label span{display:flex;align-items:center;gap:.55em;padding:.45em .62em;min-height:48px;border:1px solid var(--rule);line-height:1.18;font-size:1rem;font-weight:580}
+.arc-form label b{font:500 1.4em/1 var(--serif);color:var(--warm)}
+.arc-form label span:after{content:"";width:.84em;aspect-ratio:1;flex-shrink:0;margin-left:auto;border-radius:50%;border:1px solid #edcfb5}
+.arc-form input{position:absolute;width:1px;height:1px;clip-path:inset(50%);top:0;left:0}
+.arc-form input:checked+label span{color:#180e08;background:#ffd6ab;border-color:#ffd6ab}
+.arc-form input:checked+label b{color:inherit}
+.arc-form input:checked+label span:after{content:"✓";border:0;width:auto;aspect-ratio:auto}
+.arc-form input:focus+label{outline:3px solid #8de1ff;outline-offset:3px}
+.arc-response,.arc-reset{grid-column:1/-1}
+.arc-response p{margin:1.2rem 0 .15rem;font-size:clamp(1.04rem,1.6vw,1.28rem);max-width:68ch}
+.arc-response strong{color:var(--warm)}
+#arc-a:not(:checked)~.arc-response #arc-note-a,#arc-b:not(:checked)~.arc-response #arc-note-b,#arc-a:not(:checked)~#arc-b:not(:checked)~.arc-reset:not(:focus-visible){display:none}
+.arc-reset{justify-self:start;color:#d0e5fc;font:inherit;min-height:44px;padding:0;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:.24em}
+.arc-proof,.arc-credits{max-width:1020px;margin:1rem auto 0}
+.arc-proof{border-block:1px solid var(--rule)}
+.arc-proof summary{font:500 1.35rem/1.3 var(--serif);cursor:pointer;min-height:48px;padding:.75em 0;color:var(--warm)}
+.arc-proof summary:focus-visible,.arc-reset:focus-visible{outline:3px solid #8de1ff;outline-offset:2px}
+.arc-explain,.arc-credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem clamp(10px,2vw,32px)}
+.arc-explain{padding:.6rem 0 1.2rem}
+.arc-explain a.arc-again{display:none}
+.arc-explain div:has(h3:target)>.arc-again{display:flex;min-height:4.5rem;width:fit-content}
+.arc-explain h3:target{color:var(--warm)}
+.arc-explain h3:focus-visible{outline:2px solid #8de1ff;outline-offset:3px}
+.arc-explain h3{scroll-margin-top:4.5rem;font:500 1.45rem/1.25 var(--serif)}
+.arc-explain p{margin:.65rem 0;max-width:45ch}
+.arc-explain a{color:var(--warm);margin-right:1em}
+.arc-credits{font-size:.85rem;line-height:1.65;color:#c8c1c1}
+.arc-credits b{color:var(--warm);margin-right:.5em}
+@media(max-width:800px){
+ .arc-title,.arc-explain,.arc-credits{grid-template-columns:1fr;gap:.72rem}
+ .arc-title{margin:.75rem 0 1.1rem}
+ .arc-form label span{flex-wrap:wrap;gap:.38em;font-size:.95rem;padding:.45em}
+ .arc-form legend{line-height:1.4}
+}
+@media(forced-colors:active){.arc-form input:checked+label{outline:2px solid Highlight;outline-offset:-2px}}
+</style>
+<meta property="og:site_name" content="VOID">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Compare Webb’s and Hubble’s views of the Crab Nebula, meet its pulsar and try the Dust or gravity? picture quiz.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/journal.html","mainEntityOfPage":"https://www.voidastra.com/journal.html","headline":"A pulse in the dark","description":"Compare Webb’s and Hubble’s views of the Crab Nebula, meet its pulsar and try the Dust or gravity? picture quiz.","inLanguage":"en-GB","isPartOf":{"@type":"PublicationIssue","name":"VOID Journal · Issue 01","issueNumber":"01","url":"https://www.voidastra.com/journal.html","isPartOf":{"@type":"Periodical","name":"VOID Journal"}},"image":"https://www.voidastra.com/plates/weic2326e.jpg","citation":["https://esawebb.org/news/weic2326/","https://science.nasa.gov/asset/hubble/crab-nebula-2/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"VOID Journal","item":"https://www.voidastra.com/journal.html"}]}</script>
+<style>
+#inside .observing em{display:block;margin-top:.6rem;font:500 .875rem/1.4 system-ui,sans-serif;letter-spacing:0;color:var(--tint);text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -190,7 +286,12 @@ footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-co
  </figure>
 </section>
 <nav id="inside" aria-label="In this issue">
+<div class="chapters">
  <a href="#story"><span>01</span> The remnant</a><a href="#seconds"><span>02</span> One second</a><a href="#north"><span>03</span> True north</a>
+</div>
+<div class="observing"><a href="journal-pair.html"><svg viewBox="0 0 160 128" aria-hidden="true"><circle cx="80" cy="64" r="59" fill="none" stroke="currentColor"/><path d="M21 64H10M139 64H150M80 5V0M80 123V128M68 60L88 67" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="57" r="4" fill="currentColor"/><circle cx="100" cy="71" r="8" fill="currentColor"/></svg><b><small>Mizar &amp; Alcor</small>Two lights at the bend<em>Two printable star charts</em></b><i aria-hidden="true">↗</i></a>
+<a href="journal-rings.html"><svg viewBox="-80 -55 160 110" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-20)"><ellipse rx="78" ry="20"/><circle r="34" fill="#171d28" stroke-width="1.8"/><path d="M-78 0a78 20 0 0 0 156 0M-70 0a70 16 0 0 0 140 0" stroke-width="3"/></g></svg><b><small>Saturn</small>Why do the rings disappear?<em>Printable observing sheet</em></b><i aria-hidden="true">↗</i></a></div>
+<a href="#two-rings" class="arc-index"><span>04</span><b>Picture quiz · Dust or gravity?</b><i aria-hidden="true">↓</i></a>
 </nav>
 <article id="story">
  <div class="pagehead"><span>01 &nbsp; / &nbsp; Cover story</span><i></i><span>VOID Journal</span></div>
@@ -261,12 +362,51 @@ footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-co
     <span class="fj-north-epoch">50° N · 20 h local sidereal time</span>
     <strong class="fj-north-title">Find the North Star</strong>
     <p>Start at Merak, on the outer edge of the Plough’s bowl. Look through Dubhe and carry that line towards Polaris.</p>
-    <a class="fj-north-link" href="read-field-planisphere-window.html?pattern=plough&amp;lst=20#night-window">Turn the star chart <span aria-hidden="true">↗</span></a>
+    <noscript><p>On the chart, open “Find a star pattern”, then choose The Plough and 20 h.</p></noscript><a class="fj-north-link" href="read-field-planisphere-window.html?pattern=plough&amp;lst=20#night-window">Turn the star chart <span aria-hidden="true">↗</span></a>
   </figcaption>
 </figure>
 </div>
 </section>
+<section id="two-rings" aria-labelledby="arc-heading">
+ <div class="arc-hat"><span>04</span> Picture quiz <i></i> <a href="#inside">In this issue ↑</a></div>
+ <div class="arc-title"><h2 id="arc-heading">Dust or <em>gravity?</em></h2>
+ <p>Which ring shows light from a galaxy farther away than the object at its centre?</p></div>
+ <form class="arc-form">
+ <fieldset>
+ <legend>Choose a picture <span>· Different fields and scales</span></legend>
+ <input type="radio" name="ring" id="arc-a" aria-describedby="arc-note-a">
+ <label for="arc-a">
+ <img loading="lazy" width="1280" height="1280" src="plates-alma/eso1436a.jpg" alt="Several tilted amber rings, with narrow dark gaps between them.">
+ <span><b>A</b> ALMA</span></label>
+ <input type="radio" name="ring" id="arc-b" aria-describedby="arc-note-b">
+ <label for="arc-b">
+ <img loading="lazy" width="800" height="800" src="euclid/ring.jpg" alt="Four bright arcs along a faint circle around a white centre.">
+ <span><b>B</b> Euclid</span></label>
+ <div class="arc-response" role="status" aria-atomic="true">
+ <p id="arc-note-a"><strong>A shows dust.</strong> ALMA picked up millimetre waves from the disc around the young star HL Tauri. Look at B. Its bright arcs are images of one distant galaxy.</p>
+ <p id="arc-note-b"><strong>Yes, it’s B.</strong> The gravity of the foreground galaxy NGC 6505 bends light from a more distant galaxy. Their alignment turns that light into an Einstein ring.</p>
+ </div>
+ <button class="arc-reset" type="reset">Clear choice</button>
+ </fieldset>
+ </form>
+ <details class="arc-proof"><summary>How can we tell?</summary>
+ <div class="arc-explain">
+ <div><a class="arc-again" href="#two-rings">↑ Choose a picture</a><h3 tabindex="-1" id="ring-disc">A &nbsp;·&nbsp; A disc of dust</h3>
+ <p>Each bright band traces emission from dust in the disc. The gaps are real features in the image. What carved them is a harder question. A gap alone doesn’t show us a planet.</p>
+ <a href="tauri.html?from=ring-quiz">Inspect HL Tauri’s disc ↗</a></div>
+ <div><a class="arc-again" href="#two-rings">↑ Choose a picture</a><h3 tabindex="-1" id="ring-lens">B &nbsp;·&nbsp; A galaxy behind a galaxy</h3>
+ <p>As the Universe expands, patterns of lines in light shift towards longer wavelengths. Astronomers call this redshift. The galaxy at the centre has a redshift of 0.042. The Keck telescope measured 0.406 for the source of the ring. That much larger shift puts the source far behind the centre.</p>
+ <a href="lens.html?from=ring-quiz">See how the light bends ↗</a>
+ <a href="https://arxiv.org/abs/2502.06505">Read the Euclid study ↗</a></div>
+ </div></details>
+ <div class="arc-credits">
+ <p><b>A</b> <a href="https://www.eso.org/public/images/eso1436a/">ALMA (ESO/NAOJ/NRAO)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+ <p><b>B</b> <a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505">ESA/Euclid/Euclid Consortium/NASA</a>, image processing by J.-C. Cuillandre, G. Anselmi, T. Li. <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></p>
+ </div>
+</section>
 </main>
+<aside class="ring-column"><a href="journal-pair.html"><svg viewBox="0 0 160 128" aria-hidden="true"><circle cx="80" cy="64" r="59" fill="none" stroke="currentColor"/><circle cx="60" cy="57" r="4" fill="currentColor"/><circle cx="100" cy="71" r="8" fill="currentColor"/></svg><span><small>Field notes · Mizar and Alcor</small>Two lights at the bend</span><span aria-hidden="true">↗</span></a></aside>
+<aside class="ring-column"><a href="journal-rings.html"><svg viewBox="-80 -55 160 110" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-20)"><ellipse rx="78" ry="20"/><circle r="34" fill="#171d28" stroke-width="1.8"/><path d="M-78 0a78 20 0 0 0 156 0M-70 0a70 16 0 0 0 140 0" stroke-width="3"/></g></svg><span><small>Observing Saturn</small>Why do Saturn’s rings disappear?</span><span aria-hidden="true">↗</span></a></aside>
 <footer id="credits"><div class="pagehead"><span>Notes &amp; credits</span><i></i><a href="#top">Cover ↑</a></div>
  <div class="refs"><div><h3>Photographs</h3>
  <p><a href="https://esawebb.org/images/weic2326e/">Webb · NIRCam and MIRI</a><br>NASA, ESA, CSA, STScI, T. Temim (Princeton University)</p>
@@ -294,5 +434,57 @@ control.addEventListener('input',showTime);
 window.addEventListener('pageshow',showTime);
 showTime();
 document.querySelector('#scrub').hidden=false;
+// Remember only the link used in this history entry, including keyboard intent.
+// Return from the two local stories to the explanation. The browser owns the radio choice.
+const proof=document.querySelector('.arc-proof');
+// Dedicated links from the two observations open only the matching explanation.
+function openEvidence(){
+ if(location.hash!=='#ring-disc'&&location.hash!=='#ring-lens')return;
+ proof.open=true;
+ const heading=document.getElementById(location.hash.slice(1));
+ heading.focus({preventScroll:true});
+ heading.scrollIntoView({block:'start',behavior:'instant'});
+}
+if(!history.state?.ringProof)openEvidence();
+window.addEventListener('hashchange',openEvidence);
+const readings=[...proof.querySelectorAll('a[href="tauri.html?from=ring-quiz"],a[href="lens.html?from=ring-quiz"]')];
+for(const link of readings)link.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ try{history.replaceState({...history.state,ringProof:[link.getAttribute('href'),e.detail===0]},'')}catch{}
+});
+window.addEventListener('pageshow',e=>{
+ const mark=history.state?.ringProof;
+ if(!Array.isArray(mark))return;
+ try{const entry={...history.state};delete entry.ringProof;history.replaceState(entry,'')}catch{}
+ const target=readings.find(a=>a.getAttribute('href')===mark[0]);
+ if(!target||(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'))return;
+ proof.open=true;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!proof.open||![target,document.body].includes(document.activeElement))return;
+  if(mark[1])target.focus({preventScroll:true});
+  const box=target.getBoundingClientRect();
+  if(box.top<24||box.bottom>innerHeight-24)target.scrollIntoView({block:'center',behavior:'instant'});
+ }));
+});
+
+const columns=[...document.querySelectorAll('#inside .observing a')];
+columns.forEach((a,i)=>a.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ try{history.replaceState({...history.state,issueColumn:[i,e.detail===0]},'')}catch{}
+}));
+window.addEventListener('pageshow',e=>{
+ const state=history.state?.issueColumn;
+ if(!Array.isArray(state)||![0,1].includes(state[0]))return;
+ try{const entry={...history.state};delete entry.issueColumn;history.replaceState(entry,'')}catch{}
+ if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+ requestAnimationFrame(()=>{
+  const a=columns[state[0]];
+  if(document.activeElement!==document.body&&document.activeElement!==a)return;
+  if(state[1])a.focus({preventScroll:true});
+  const box=a.getBoundingClientRect();
+  if(box.top<0||box.bottom>innerHeight)a.scrollIntoView({block:'nearest',behavior:'instant'});
+ });
+});
+
 </script>
 </body></html>

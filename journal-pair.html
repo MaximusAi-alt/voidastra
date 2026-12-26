@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mizar and Alcor · A double take in the Plough · VOID Journal</title>
+<meta name="description" content="Follow the Plough’s handle to Mizar, then use the close-up chart to spot its fainter neighbour, Alcor.">
+<link rel="canonical" href="https://www.voidastra.com/journal-pair.html"><link rel="icon" href="atlas/assets/mark.svg">
+<style>
+@font-face{font-family:Spectral;src:url(atlas/assets/Spectral-Medium.woff) format('woff');font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#060d19;color:#fffbf2;font:1rem/1.5 system-ui,sans-serif;--accent:#f6c888;--line:#bdd6f333;--serif:Spectral,Georgia,serif}
+a{color:inherit;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em}
+nav{padding:8px 6vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+nav a{text-decoration:none}nav a:first-child{letter-spacing:.35em}nav a:last-child{font:1.38rem var(--serif)}
+section{padding:clamp(22px,5vw,80px) 5vw 38px;background:radial-gradient(ellipse at 50% 52%,#203a58,transparent 65%)}
+.layout{display:grid;max-width:1260px;margin:auto;gap:12px;text-align:center;align-items:center}
+h1,h2,p{margin:0}h1,h2{font:clamp(2.4rem,5.4vw,5.7rem)/1.01 var(--serif);letter-spacing:-.055em;text-wrap:balance}
+small{display:block;font-size:.7rem;font-weight:650;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+figure{margin:0 auto;width:min(100%,60vh,590px)}
+svg{display:block;width:100%;overflow:visible}
+label{display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:48px;flex:1;border-bottom:2px solid var(--line);padding:4px;color:#c7d4e5}
+.switch{display:flex;gap:8px;flex-wrap:wrap;font-size:1rem;font-weight:600}
+#pair:checked~.switch [for=pair],#plough:checked~.switch [for=plough]{border-color:var(--accent);color:var(--accent)}
+#pair:focus-visible~.switch [for=pair],#plough:focus-visible~.switch [for=plough],a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#pair:checked~svg .wide,#plough:checked~svg .fine,#pair:checked~figcaption .wide,#plough:checked~figcaption .fine{display:none}
+figcaption,.intro{font:1.21rem/1.37 var(--serif);margin:16px auto 0;max-width:34ch;text-wrap:pretty}
+.intro{display:none}article{background:#f7f2e7;color:#172030;padding:clamp(32px,6vw,104px) 6vw}
+article>div,footer{max-width:720px;margin:auto}h2{font-size:clamp(2rem,4vw,3.6rem)}
+article p{font:1.19rem/1.55 Georgia,serif;margin:18px 0}
+footer{padding:30px 6vw 52px;box-sizing:content-box;color:#c5d6ec}
+footer a{display:flex;width:fit-content}footer p{font-size:.92rem;margin-bottom:12px}
+@media(min-width:850px){.layout{grid-template-columns:1fr 1.1fr;gap:5vw}figure{width:100%}.intro{display:block}section{background:radial-gradient(ellipse at 74% 48%,#203a58,transparent 62%)}}
+
+@media (orientation:landscape) and (min-width:520px) and (max-height:500px){
+ nav{padding:0 4vw}
+ section{padding:5px 4vw 16px;background:radial-gradient(ellipse at 28% 44%,#203a58,transparent 62%)}
+ .layout{grid-template-columns:1fr;gap:4px;max-width:870px}
+ .layout small,.intro{display:none}
+ h1{font-size:clamp(1.65rem,4.6vw,2.25rem)}
+ figure{width:100%;display:grid;grid-template-columns:min(43vw,calc(100vh - 87px)) minmax(0,1fr);column-gap:4vw;align-items:center}
+ svg{grid-area:1/1/3/2}
+ .switch{grid-area:1/2;align-self:end}
+ figcaption{grid-area:2/2;align-self:start;font-size:1.12rem;margin:12px auto}
+ label{overflow-wrap:anywhere}
+}
+.paper-only,.lamp,.glare-note{display:none}
+@supports selector(body:has(#warm:checked)){
+ @media screen and (forced-colors:none){
+ .lamp{display:flex;position:relative;flex:0 1 auto;min-height:44px;border:0;font-size:.9rem;gap:.45em;padding:0 2px;color:var(--accent);font-weight:550}
+ .lamp::before{content:"";width:.83em;height:.83em;flex:none;border:1.5px solid;border-radius:50%;background:linear-gradient(90deg,currentColor 50%,transparent 50%);transform:rotate(36deg)}
+ .lamp input{left:0;top:0;width:100%;height:100%;margin:0;cursor:pointer}
+ .lamp:has(:focus-visible){outline:3px solid currentColor;outline-offset:1px}
+ .lamp .off,.lamp:has(:checked) .on{display:none}
+ .lamp:has(:checked) .off{display:inline}
+ .lamp:has(:checked)::before{background:currentColor}
+ html:has(#warm:checked),body:has(#warm:checked){background:#090200;color:#e0805b;--accent:#ff9969;--line:#7d3927}
+ body:has(#warm:checked) :is(section,article,footer){background:#090200;color:inherit}
+ body:has(#warm:checked) article{border-block:1px solid var(--line)}
+ body:has(#warm:checked) .glare-note{display:block;font:1rem/1.45 system-ui,sans-serif}
+ body:has(#warm:checked) .switch label{color:#db805c}
+ body:has(#warm:checked) figure #pair:checked~.switch [for=pair],body:has(#warm:checked) figure #plough:checked~.switch [for=plough]{color:var(--accent)}
+ body:has(#warm:checked) svg text{fill:#e98960}
+ body:has(#warm:checked) svg [stroke]{stroke:#d7744a}
+ body:has(#warm:checked) #night stop{stop-color:#100301}
+ body:has(#warm:checked) #glow stop{stop-color:#ff5622}
+ body:has(#warm:checked) svg circle[fill="#f5fdff"]{fill:#ffa06e}
+ }
+}
+@media (forced-colors:active){
+ .switch label{border:1px solid ButtonText}
+ #pair:checked~.switch [for=pair],#plough:checked~.switch [for=plough]{border:3px double Highlight;text-decoration:underline}
+ svg{forced-color-adjust:none}svg [stroke]{stroke:CanvasText}svg text,svg circle[fill="#f5fdff"]{fill:CanvasText}
+ svg circle[fill="url(#night)"]{fill:Canvas}svg circle[fill="url(#glow)"]{display:none}
+}
+
+.log{display:none}
+@media print{
+ .screen-tip{display:none}
+ .log{display:block;break-inside:avoid;border-top:.4pt solid #888;margin-top:4mm;padding-top:3mm}
+ .log small{letter-spacing:.12em;font-size:8pt;color:#333;margin:0 0 1mm}
+ .log div{display:flex;gap:7mm}
+ .log span{flex:1;font-size:9pt;display:flex;align-items:baseline;gap:3mm;padding-top:5mm}
+ .log span:after{content:'';flex:1;border-bottom:.5pt solid #777}
+}
+
+@media print {
+  @page { size: portrait; margin: 12mm 14mm; }
+
+  body {
+    margin: 0;
+    color: #111;
+    background: white;
+    font: 10pt/1.38 system-ui, sans-serif;
+  }
+
+  nav, figure > input, .switch, article a, article noscript,
+  footer a[href="journal.html"] { display: none !important; }
+
+  main > section, article, footer {
+    max-width: none;
+    padding: 0;
+    background: none;
+    color: #111;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+    text-align: left;
+  }
+
+  .layout small, footer small {
+    display: block;
+    margin: 0 0 2mm;
+    color: #333;
+    font-size: 8pt;
+    letter-spacing: .12em;
+  }
+
+  h1, h2 {
+    color: #111;
+    font-family: var(--serif);
+    letter-spacing: -.025em;
+    text-wrap: initial;
+  }
+
+  h1 { font-size: 29pt; line-height: 1.05; }
+  h2 { font-size: 16pt; line-height: 1.1; }
+
+  .layout .intro {
+    display: block;
+    max-width: none;
+    margin: 2.5mm 0 4mm;
+    font: inherit;
+  }
+
+  figure {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    column-gap: 7mm;
+    row-gap: 1.5mm;
+    align-items: start;
+    width: 100%;
+    margin: 0;
+    break-inside: avoid;
+  }
+
+  figure > svg { grid-area: 1 / 1; }
+  figure > .paper-only { display: block !important; grid-area: 1 / 2; }
+  figure svg {
+    grid-area: auto;
+    width: min(100%, 74mm);
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+  }
+
+  /* Ignore the screen radio choice. Print both charts at matching sizes. */
+  figure > svg .wide, figure > .paper-only svg .fine { display: inline !important; }
+  figure > svg .fine, figure > .paper-only svg .wide { display: none !important; }
+
+  figure svg > circle {
+    fill: none;
+    stroke: #333;
+    stroke-opacity: 1;
+  }
+  figure svg [stroke] { stroke: #333; }
+  figure svg text { fill: #111; }
+  figure svg g circle[fill^="url("] { display: none; }
+  figure svg g circle[fill="#f5fdff"] { fill: #111; }
+
+  figure figcaption {
+    grid-area: 2 / 1 / 3 / 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 7mm;
+    align-self: start;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    font: 9pt/1.34 system-ui, sans-serif;
+    text-wrap: initial;
+  }
+
+  figure figcaption .wide, figure figcaption .fine {
+    display: block !important;
+    grid-row: 1;
+  }
+
+  #wide-tip { grid-column: 1; }
+  #fine-tip { grid-column: 2; }
+
+  #wide-tip::before, #fine-tip::before {
+    display: block;
+    margin-bottom: 1mm;
+    font: 700 8pt/1.2 system-ui, sans-serif;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+
+  #wide-tip::before { content: "1  /  The Plough"; }
+  #fine-tip::before { content: "2  /  Mizar and Alcor"; }
+
+  article {
+    margin-top: 5mm;
+    padding-top: 3mm;
+    border-top: .4pt solid #888;
+    break-inside: avoid;
+  }
+
+  article > div { max-width: none; }
+
+  article p {
+    margin: 1.6mm 0 0;
+    font: inherit;
+  }
+
+  footer {
+    margin: 4mm 0 0;
+    padding-top: 3mm;
+    border-top: .4pt solid #888;
+    break-inside: avoid;
+  }
+
+  footer p { margin: 0 0 2mm; font-size: 8pt; }
+  footer a {
+    display: block;
+    width: auto;
+    min-height: 0;
+    font-size: 8pt;
+    line-height: 1.4;
+    color: #111;
+  }
+}
+.next-read{padding:0 6vw;--paper:#091323;--ink:#a7d9ff;--shine:#18304d;background:linear-gradient(100deg,var(--shine),var(--paper) 56%);border-block:1px solid var(--line);container-type:inline-size}
+.next-read.saturn{--paper:#13131c;--ink:#ffd49d;--shine:#403133}
+.next-read a{display:grid;grid-template-columns:minmax(80px,23%) minmax(0,1fr) auto;gap:clamp(12px,3vw,48px);max-width:980px;margin:auto;padding:clamp(24px,4vw,56px) 0;text-decoration:none;align-items:center}
+.next-read a:focus-visible{outline-color:currentColor;outline-offset:-2px}
+.next-read a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.next-read svg{width:100%;max-width:168px;height:auto;margin:auto;color:var(--ink)}
+.next-read em{display:block;color:var(--ink);font:600 .68rem/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;margin:0 0 9px}
+.next-read strong{display:block;font:500 clamp(1.55rem,3.8vw,3.35rem)/1.08 Spectral,Georgia,serif;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.next-read span{overflow-wrap:anywhere}
+.next-read i{font:1.55rem system-ui;color:var(--ink)}
+@container (max-width:19rem){
+ .next-read a{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .next-read svg{width:84px;margin:0}
+ .next-read span{grid-area:2/1/3/3}
+}
+@media screen and (forced-colors:none){
+ body:has(#warm:checked) .next-read{--ink:var(--accent);background:none}
+}
+@media print{.next-read,footer a[href="journal.html#inside"]{display:none!important}}
+
+</style><meta property="og:title" content="Mizar and Alcor · Two lights at the bend · VOID Journal">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.voidastra.com/journal-pair.html">
+<meta property="og:site_name" content="VOID">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Follow the Plough’s handle to Mizar, then use the close-up chart to spot its fainter neighbour, Alcor.">
+<meta property="og:image" content="https://www.voidastra.com/journal-pair.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enlarged star chart of Mizar and Alcor, 11.8 arcminutes apart. Fainter Alcor is above and to the left of Mizar.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/journal-pair.html","mainEntityOfPage":"https://www.voidastra.com/journal-pair.html","headline":"Two lights at the bend","description":"Follow the Plough’s handle to Mizar, then use the close-up chart to spot its fainter neighbour, Alcor.","inLanguage":"en-GB","isPartOf":{"@type":"PublicationIssue","name":"VOID Journal · Issue 01","issueNumber":"01","url":"https://www.voidastra.com/journal.html","isPartOf":{"@type":"Periodical","name":"VOID Journal"}},"citation":["https://www.pas.rochester.edu/~emamajek/WGSN/WGSN_bulletin1.pdf","https://arxiv.org/abs/0911.5028","https://science.nasa.gov/resource/whats-up-april-2022/"],"image":"https://www.voidastra.com/journal-pair.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"VOID Journal","item":"https://www.voidastra.com/journal.html"},{"@type":"ListItem","position":3,"name":"Two lights at the bend","item":"https://www.voidastra.com/journal-pair.html"}]}</script>
+<style>
+.field-print{display:none}
+@media screen{
+ .field-print{display:flex;gap:clamp(16px,3vw,28px);align-items:center;border-top:1px solid currentColor;padding-top:22px;margin-top:26px;overflow-wrap:anywhere}
+ .field-print svg{width:clamp(54px,12vw,84px);flex:none;transform:rotate(-5deg);height:auto}
+ .field-print p{font:1rem/1.5 system-ui,sans-serif;text-wrap:pretty;max-width:55ch;margin:0}
+ .field-print strong{display:block;font:600 .74rem/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.115em;margin-bottom:4px}
+ @media(max-width:300px){.field-print svg{display:none}}
+}
+</style>
+</head>
+<body><nav><a href="./">VOID</a><label class="lamp"><input type="checkbox" id="warm" aria-label="Low glare" aria-describedby="lamp-tip"><span class="on">Low glare</span><span class="off">Low glare ✓</span></label><span hidden id="lamp-tip">Warm colours for this page only. Switch off for full colour.</span><a href="journal.html">Journal&nbsp;↗</a></nav>
+<main><section><div class="layout"><div><small>Field notes &nbsp; / &nbsp; Ursa Major</small>
+<h1>Two lights at the bend</h1>
+<p class="intro">Trace the handle of the Plough. Halfway along it, one bright point has a much fainter neighbour.</p></div>
+<figure role="group" aria-label="Choose a star chart">
+<input id="plough" name="field" type="radio" aria-describedby="wide-tip">
+<input id="pair" name="field" type="radio" checked aria-describedby="fine-tip">
+<svg viewBox="0 0 360 360" role="img" aria-label="Two star charts with north up and east left. Mizar lies at the bend of the Plough’s handle. In the detail, fainter Alcor lies just above and to the left of Mizar.">
+<defs>
+<radialGradient id="night" cx=".35" cy=".25" r=".76"><stop stop-color="#142f4f"/><stop offset=".7" stop-color="#071528"/><stop offset="1" stop-color="#030914"/></radialGradient>
+<radialGradient id="glow"><stop stop-color="#fff"/><stop offset=".1" stop-color="#c5edff" stop-opacity=".84"/><stop offset=".27" stop-color="#83c5ff" stop-opacity=".33"/><stop offset="1" stop-color="#3471e5" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="180" cy="180" r="142" fill="url(#night)" stroke="#9bbdde" stroke-opacity=".55"/>
+<g fill="#c6dcef" font-size="14" text-anchor="middle" letter-spacing="1">
+<text x="180" y="17">N</text><text x="9" y="185">E</text><text x="350" y="185">W</text><text x="180" y="354">S</text>
+</g>
+<g stroke="#b4d1ea" opacity=".65"><path d="M180 33v-10" transform="rotate(0 180 180)"/><path d="M180 33v-4" transform="rotate(5 180 180)"/><path d="M180 33v-4" transform="rotate(10 180 180)"/><path d="M180 33v-4" transform="rotate(15 180 180)"/><path d="M180 33v-4" transform="rotate(20 180 180)"/><path d="M180 33v-4" transform="rotate(25 180 180)"/><path d="M180 33v-10" transform="rotate(30 180 180)"/><path d="M180 33v-4" transform="rotate(35 180 180)"/><path d="M180 33v-4" transform="rotate(40 180 180)"/><path d="M180 33v-4" transform="rotate(45 180 180)"/><path d="M180 33v-4" transform="rotate(50 180 180)"/><path d="M180 33v-4" transform="rotate(55 180 180)"/><path d="M180 33v-10" transform="rotate(60 180 180)"/><path d="M180 33v-4" transform="rotate(65 180 180)"/><path d="M180 33v-4" transform="rotate(70 180 180)"/><path d="M180 33v-4" transform="rotate(75 180 180)"/><path d="M180 33v-4" transform="rotate(80 180 180)"/><path d="M180 33v-4" transform="rotate(85 180 180)"/><path d="M180 33v-10" transform="rotate(90 180 180)"/><path d="M180 33v-4" transform="rotate(95 180 180)"/><path d="M180 33v-4" transform="rotate(100 180 180)"/><path d="M180 33v-4" transform="rotate(105 180 180)"/><path d="M180 33v-4" transform="rotate(110 180 180)"/><path d="M180 33v-4" transform="rotate(115 180 180)"/><path d="M180 33v-10" transform="rotate(120 180 180)"/><path d="M180 33v-4" transform="rotate(125 180 180)"/><path d="M180 33v-4" transform="rotate(130 180 180)"/><path d="M180 33v-4" transform="rotate(135 180 180)"/><path d="M180 33v-4" transform="rotate(140 180 180)"/><path d="M180 33v-4" transform="rotate(145 180 180)"/><path d="M180 33v-10" transform="rotate(150 180 180)"/><path d="M180 33v-4" transform="rotate(155 180 180)"/><path d="M180 33v-4" transform="rotate(160 180 180)"/><path d="M180 33v-4" transform="rotate(165 180 180)"/><path d="M180 33v-4" transform="rotate(170 180 180)"/><path d="M180 33v-4" transform="rotate(175 180 180)"/><path d="M180 33v-10" transform="rotate(180 180 180)"/><path d="M180 33v-4" transform="rotate(185 180 180)"/><path d="M180 33v-4" transform="rotate(190 180 180)"/><path d="M180 33v-4" transform="rotate(195 180 180)"/><path d="M180 33v-4" transform="rotate(200 180 180)"/><path d="M180 33v-4" transform="rotate(205 180 180)"/><path d="M180 33v-10" transform="rotate(210 180 180)"/><path d="M180 33v-4" transform="rotate(215 180 180)"/><path d="M180 33v-4" transform="rotate(220 180 180)"/><path d="M180 33v-4" transform="rotate(225 180 180)"/><path d="M180 33v-4" transform="rotate(230 180 180)"/><path d="M180 33v-4" transform="rotate(235 180 180)"/><path d="M180 33v-10" transform="rotate(240 180 180)"/><path d="M180 33v-4" transform="rotate(245 180 180)"/><path d="M180 33v-4" transform="rotate(250 180 180)"/><path d="M180 33v-4" transform="rotate(255 180 180)"/><path d="M180 33v-4" transform="rotate(260 180 180)"/><path d="M180 33v-4" transform="rotate(265 180 180)"/><path d="M180 33v-10" transform="rotate(270 180 180)"/><path d="M180 33v-4" transform="rotate(275 180 180)"/><path d="M180 33v-4" transform="rotate(280 180 180)"/><path d="M180 33v-4" transform="rotate(285 180 180)"/><path d="M180 33v-4" transform="rotate(290 180 180)"/><path d="M180 33v-4" transform="rotate(295 180 180)"/><path d="M180 33v-10" transform="rotate(300 180 180)"/><path d="M180 33v-4" transform="rotate(305 180 180)"/><path d="M180 33v-4" transform="rotate(310 180 180)"/><path d="M180 33v-4" transform="rotate(315 180 180)"/><path d="M180 33v-4" transform="rotate(320 180 180)"/><path d="M180 33v-4" transform="rotate(325 180 180)"/><path d="M180 33v-10" transform="rotate(330 180 180)"/><path d="M180 33v-4" transform="rotate(335 180 180)"/><path d="M180 33v-4" transform="rotate(340 180 180)"/><path d="M180 33v-4" transform="rotate(345 180 180)"/><path d="M180 33v-4" transform="rotate(350 180 180)"/><path d="M180 33v-4" transform="rotate(355 180 180)"/></g><g font-family="system-ui" text-anchor="middle" font-size="17" fill="#fcf4df"><g class="wide"><polyline points="65.2,228.33 108.18,189.58 144.94,186.77 189.73,179.58 217.31,205.62 274.67,170.87 259.14,127.89 189.73,179.58" fill="none" stroke="#b1d6f9" stroke-width="1.2"/><g transform="translate(65.2 228.33)"><circle r="23.339999999999996" fill="url(#glow)"/><circle r="3.8899999999999997" fill="#f5fdff"/></g><g transform="translate(108.18 189.58)"><circle r="21.972" fill="url(#glow)"/><circle r="3.662" fill="#f5fdff"/></g><g transform="translate(144.94 186.77)"><circle r="23.664" fill="url(#glow)"/><circle r="3.944" fill="#f5fdff"/></g><g transform="translate(189.73 179.58)"><circle r="18.048000000000002" fill="url(#glow)"/><circle r="3.008" fill="#f5fdff"/></g><g transform="translate(217.31 205.62)"><circle r="21.324" fill="url(#glow)"/><circle r="3.5540000000000003" fill="#f5fdff"/></g><g transform="translate(274.67 170.87)"><circle r="21.576" fill="url(#glow)"/><circle r="3.596" fill="#f5fdff"/></g><g transform="translate(259.14 127.89)"><circle r="23.483999999999998" fill="url(#glow)"/><circle r="3.9139999999999997" fill="#f5fdff"/></g><circle cx="108.18" cy="189.58" r="12" fill="none" stroke="#f7c581"/><path d="M108.18 177.58V149" stroke="#f7c581"/><text x="107" y="141">Mizar</text><text x="239" y="246" font-size="14" fill="#aac8db">Bowl</text></g><g class="fine"><path d="M155 172L203 188" stroke="#ffd59f" stroke-dasharray="2 4"/><g transform="translate(219.8 193.43)"><circle r="42" fill="url(#glow)"/><circle r="7" fill="#f5fdff"/></g><g transform="translate(140.31 166.77)"><circle r="22.200000000000003" fill="url(#glow)"/><circle r="3.7" fill="#f5fdff"/></g><text x="135" y="134">Alcor</text><text x="220" y="236">Mizar</text><text x="180" y="84" font-size="15" fill="#f6c888" letter-spacing="2">11.8′ APART</text></g></g>
+</svg>
+<div class="paper-only" aria-hidden="true"><svg viewBox="0 0 360 360" role="img" aria-label="Two star charts with north up and east left. Mizar lies at the bend of the Plough’s handle. In the detail, fainter Alcor lies just above and to the left of Mizar.">
+<defs>
+<radialGradient id="paper-night" cx=".35" cy=".25" r=".76"><stop stop-color="#142f4f"/><stop offset=".7" stop-color="#071528"/><stop offset="1" stop-color="#030914"/></radialGradient>
+<radialGradient id="paper-glow"><stop stop-color="#fff"/><stop offset=".1" stop-color="#c5edff" stop-opacity=".84"/><stop offset=".27" stop-color="#83c5ff" stop-opacity=".33"/><stop offset="1" stop-color="#3471e5" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="180" cy="180" r="142" fill="url(#paper-night)" stroke="#9bbdde" stroke-opacity=".55"/>
+<g fill="#c6dcef" font-size="14" text-anchor="middle" letter-spacing="1">
+<text x="180" y="17">N</text><text x="9" y="185">E</text><text x="350" y="185">W</text><text x="180" y="354">S</text>
+</g>
+<g stroke="#b4d1ea" opacity=".65"><path d="M180 33v-10" transform="rotate(0 180 180)"/><path d="M180 33v-4" transform="rotate(5 180 180)"/><path d="M180 33v-4" transform="rotate(10 180 180)"/><path d="M180 33v-4" transform="rotate(15 180 180)"/><path d="M180 33v-4" transform="rotate(20 180 180)"/><path d="M180 33v-4" transform="rotate(25 180 180)"/><path d="M180 33v-10" transform="rotate(30 180 180)"/><path d="M180 33v-4" transform="rotate(35 180 180)"/><path d="M180 33v-4" transform="rotate(40 180 180)"/><path d="M180 33v-4" transform="rotate(45 180 180)"/><path d="M180 33v-4" transform="rotate(50 180 180)"/><path d="M180 33v-4" transform="rotate(55 180 180)"/><path d="M180 33v-10" transform="rotate(60 180 180)"/><path d="M180 33v-4" transform="rotate(65 180 180)"/><path d="M180 33v-4" transform="rotate(70 180 180)"/><path d="M180 33v-4" transform="rotate(75 180 180)"/><path d="M180 33v-4" transform="rotate(80 180 180)"/><path d="M180 33v-4" transform="rotate(85 180 180)"/><path d="M180 33v-10" transform="rotate(90 180 180)"/><path d="M180 33v-4" transform="rotate(95 180 180)"/><path d="M180 33v-4" transform="rotate(100 180 180)"/><path d="M180 33v-4" transform="rotate(105 180 180)"/><path d="M180 33v-4" transform="rotate(110 180 180)"/><path d="M180 33v-4" transform="rotate(115 180 180)"/><path d="M180 33v-10" transform="rotate(120 180 180)"/><path d="M180 33v-4" transform="rotate(125 180 180)"/><path d="M180 33v-4" transform="rotate(130 180 180)"/><path d="M180 33v-4" transform="rotate(135 180 180)"/><path d="M180 33v-4" transform="rotate(140 180 180)"/><path d="M180 33v-4" transform="rotate(145 180 180)"/><path d="M180 33v-10" transform="rotate(150 180 180)"/><path d="M180 33v-4" transform="rotate(155 180 180)"/><path d="M180 33v-4" transform="rotate(160 180 180)"/><path d="M180 33v-4" transform="rotate(165 180 180)"/><path d="M180 33v-4" transform="rotate(170 180 180)"/><path d="M180 33v-4" transform="rotate(175 180 180)"/><path d="M180 33v-10" transform="rotate(180 180 180)"/><path d="M180 33v-4" transform="rotate(185 180 180)"/><path d="M180 33v-4" transform="rotate(190 180 180)"/><path d="M180 33v-4" transform="rotate(195 180 180)"/><path d="M180 33v-4" transform="rotate(200 180 180)"/><path d="M180 33v-4" transform="rotate(205 180 180)"/><path d="M180 33v-10" transform="rotate(210 180 180)"/><path d="M180 33v-4" transform="rotate(215 180 180)"/><path d="M180 33v-4" transform="rotate(220 180 180)"/><path d="M180 33v-4" transform="rotate(225 180 180)"/><path d="M180 33v-4" transform="rotate(230 180 180)"/><path d="M180 33v-4" transform="rotate(235 180 180)"/><path d="M180 33v-10" transform="rotate(240 180 180)"/><path d="M180 33v-4" transform="rotate(245 180 180)"/><path d="M180 33v-4" transform="rotate(250 180 180)"/><path d="M180 33v-4" transform="rotate(255 180 180)"/><path d="M180 33v-4" transform="rotate(260 180 180)"/><path d="M180 33v-4" transform="rotate(265 180 180)"/><path d="M180 33v-10" transform="rotate(270 180 180)"/><path d="M180 33v-4" transform="rotate(275 180 180)"/><path d="M180 33v-4" transform="rotate(280 180 180)"/><path d="M180 33v-4" transform="rotate(285 180 180)"/><path d="M180 33v-4" transform="rotate(290 180 180)"/><path d="M180 33v-4" transform="rotate(295 180 180)"/><path d="M180 33v-10" transform="rotate(300 180 180)"/><path d="M180 33v-4" transform="rotate(305 180 180)"/><path d="M180 33v-4" transform="rotate(310 180 180)"/><path d="M180 33v-4" transform="rotate(315 180 180)"/><path d="M180 33v-4" transform="rotate(320 180 180)"/><path d="M180 33v-4" transform="rotate(325 180 180)"/><path d="M180 33v-10" transform="rotate(330 180 180)"/><path d="M180 33v-4" transform="rotate(335 180 180)"/><path d="M180 33v-4" transform="rotate(340 180 180)"/><path d="M180 33v-4" transform="rotate(345 180 180)"/><path d="M180 33v-4" transform="rotate(350 180 180)"/><path d="M180 33v-4" transform="rotate(355 180 180)"/></g><g font-family="system-ui" text-anchor="middle" font-size="17" fill="#fcf4df"><g class="wide"><polyline points="65.2,228.33 108.18,189.58 144.94,186.77 189.73,179.58 217.31,205.62 274.67,170.87 259.14,127.89 189.73,179.58" fill="none" stroke="#b1d6f9" stroke-width="1.2"/><g transform="translate(65.2 228.33)"><circle r="23.339999999999996" fill="url(#paper-glow)"/><circle r="3.8899999999999997" fill="#f5fdff"/></g><g transform="translate(108.18 189.58)"><circle r="21.972" fill="url(#paper-glow)"/><circle r="3.662" fill="#f5fdff"/></g><g transform="translate(144.94 186.77)"><circle r="23.664" fill="url(#paper-glow)"/><circle r="3.944" fill="#f5fdff"/></g><g transform="translate(189.73 179.58)"><circle r="18.048000000000002" fill="url(#paper-glow)"/><circle r="3.008" fill="#f5fdff"/></g><g transform="translate(217.31 205.62)"><circle r="21.324" fill="url(#paper-glow)"/><circle r="3.5540000000000003" fill="#f5fdff"/></g><g transform="translate(274.67 170.87)"><circle r="21.576" fill="url(#paper-glow)"/><circle r="3.596" fill="#f5fdff"/></g><g transform="translate(259.14 127.89)"><circle r="23.483999999999998" fill="url(#paper-glow)"/><circle r="3.9139999999999997" fill="#f5fdff"/></g><circle cx="108.18" cy="189.58" r="12" fill="none" stroke="#f7c581"/><path d="M108.18 177.58V149" stroke="#f7c581"/><text x="107" y="141">Mizar</text><text x="239" y="246" font-size="14" fill="#aac8db">Bowl</text></g><g class="fine"><path d="M155 172L203 188" stroke="#ffd59f" stroke-dasharray="2 4"/><g transform="translate(219.8 193.43)"><circle r="42" fill="url(#paper-glow)"/><circle r="7" fill="#f5fdff"/></g><g transform="translate(140.31 166.77)"><circle r="22.200000000000003" fill="url(#paper-glow)"/><circle r="3.7" fill="#f5fdff"/></g><text x="135" y="134">Alcor</text><text x="220" y="236">Mizar</text><text x="180" y="84" font-size="15" fill="#f6c888" letter-spacing="2">11.8′ APART</text></g></g>
+</svg></div>
+<div class="switch"><label for="plough">The Plough</label><label for="pair">The pair</label></div>
+<figcaption><p id="fine-tip" class="fine">Alcor is the fainter light, just under a fifth of a degree from Mizar. <span class="screen-tip">Switch to the Plough to find the bend.</span></p>
+<p id="wide-tip" class="wide">Start at the tip of the handle on the left. The next bright point is Mizar. <span class="screen-tip">Choose the pair to see its neighbour.</span></p></figcaption>
+</figure></div></section>
+<article><div><h2>Try it outside</h2>
+<p>Find the seven bright stars of the Plough, also called the Big Dipper. Turn the chart to match the handle in your sky. Start at the tip and follow the handle one star towards the bowl.</p>
+<p>Look closely at that bend. Can you pick out a second point beside the bright one? If they blend together, try binoculars. The fainter point is Alcor.</p>
+<p>The gap on the sky measures about <strong>11.8 arcminutes</strong>. There are 60 arcminutes in a degree. That small angle tells you how far to shift your gaze. It can’t tell you how much space lies between the stars.</p>
+<p class="glare-note">Low glare applies to this page only. Other pages may be bright.</p>
+<a href="read-field-planisphere-window.html?pattern=plough&amp;lst=20#night-window">Find the Plough on the rotating chart&nbsp;→</a>
+<noscript><p>On the next page, open “Find a star pattern”, then choose The Plough and 20 h.</p></noscript><div class="field-print"><svg viewBox="0 0 66 88" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 2H64V86H2ZM8 9H58"/><path stroke-width="3" d="M8 16H39"/><circle cx="19" cy="35" r="12"/><circle cx="47" cy="35" r="12"/><path stroke-dasharray="1 2" d="M9 31L14 34L19 34L23 38L21 43L14 40L14 34M43 33L51 37"/><g fill="currentColor"><circle cx="43" cy="33" r=".7"/><circle cx="51" cy="37" r="1.6"/></g><path d="M8 55H58M8 60H42M8 70H58M8 78H58"/></svg><p><strong>Star charts</strong>Use your browser’s <b>Print</b> option for both charts and space to record what you saw.</p></div></div></article><aside class="log"><small>VOID Journal &nbsp; / &nbsp; My observing notes</small><div><span>Date &amp; local time</span><span>Place</span></div><div><span>By eye</span><span>With binoculars</span></div><div><span>Sky conditions</span></div></aside></main>
+<aside class="next-read saturn" aria-label="More in this issue"><a href="journal-rings.html"><svg viewBox="-80 -55 160 110" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-20)"><ellipse rx="78" ry="20"/><circle r="34" fill="var(--paper)" stroke-width="1.8"/><path d="M-78 0a78 20 0 0 0 156 0M-70 0a70 16 0 0 0 140 0" stroke-width="3"/></g></svg><span><em>Read next · Saturn</em><strong>Why do Saturn’s rings disappear?</strong></span><i aria-hidden="true">→</i></a></aside>
+<footer><small>How to read the charts</small><p>Selected stars only. The two maps use different scales. Both have north up and east to the left. The close circle spans 40 arcminutes. <span class="screen-tip">The glows are drawn for clarity.</span> These are fixed charts, independent of your location and time.</p>
+<a href="https://www.pas.rochester.edu/~emamajek/WGSN/WGSN_bulletin1.pdf">IAU · Star positions, pages 4–6 (PDF)&nbsp;↗</a>
+<a href="https://arxiv.org/abs/0911.5028">Mamajek and colleagues · Angular separation&nbsp;↗</a>
+<a href="https://science.nasa.gov/resource/whats-up-april-2022/">NASA · Finding Mizar and Alcor&nbsp;↗</a>
+<a href="journal.html#inside">← Issue contents</a></footer><script>
+// Recover a keyboard reader's place without changing the URL or saving preferences.
+(()=>{
+ const links=[...document.querySelectorAll('.next-read a, footer a[href="journal.html#inside"]')];
+ links.forEach((link,i)=>link.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.detail!==0||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  try{history.replaceState({...history.state,returnToColumnLink:i},'')}catch{}
+ }));
+ addEventListener('pageshow',e=>{
+  const i=history.state?.returnToColumnLink;
+  if(!Number.isInteger(i)||!links[i])return;
+  try{const state={...history.state};delete state.returnToColumnLink;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   if(document.activeElement!==document.body&&document.activeElement!==links[i])return;
+   links[i].focus({preventScroll:true});
+   links[i].scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+</body></html>

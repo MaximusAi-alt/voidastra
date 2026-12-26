@@ -122,6 +122,15 @@ a:focus{scroll-margin-block:12px}
  .north-note{display:none}
  #night-window:has(.pattern-guide[open] [value=plough]:checked) :is(.altair-sight,.tag,.alt-note,.intro h1+p){display:none}
  #night-window:has(.pattern-guide[open] [value=plough]:checked) .north-note{display:block}
+</style><style>
+#night-window .bp-link{display:none}
+#night-window .pattern-guide:has([value=plough]:checked) .bp-link:not(.turn-link),
+#night-window .pattern-guide:has([value=triangle]:checked) .turn-link{display:flex;gap:12px;padding:10px 0;margin:0 14px 4px;border-top:1px solid #8099b55c;align-items:center;min-height:48px;font-size:.93rem;line-height:1.28;color:#aee6fc}
+#night-window .pattern-guide:has([value=triangle]:checked) .turn-link{color:#ffdb97;overflow-wrap:anywhere}
+#night-window .bp-link:focus{outline:2px solid #94e1ff;outline-offset:2px}
+#night-window .bp-link svg{flex:0 0 40px;height:40px;width:40px}
+#night-window .bp-link b{margin-left:auto;color:inherit}
+#night-window .bp-link:hover{text-decoration:underline}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><section id="night-window" aria-labelledby="night-title">
  <div class="intro"><small>Planisphere · 50° North</small><h1 id="night-title">Turn the night sky</h1><p>Choose a time to follow Altair from east to west. Try 12 h first.</p><p class="north-note">Follow the two stars at the edge of the Plough to find north.</p></div>
  <input type="radio" name="sidereal" id="hour0" aria-label="12 hours local sidereal time" aria-describedby="alt0"><input type="radio" name="sidereal" id="hour1" aria-label="16 hours local sidereal time" aria-describedby="alt1" checked><input type="radio" name="sidereal" id="hour2" aria-label="20 hours local sidereal time" aria-describedby="alt2"><input type="radio" name="sidereal" id="hour3" aria-label="00 hours local sidereal time" aria-describedby="alt3">
@@ -151,6 +160,8 @@ a:focus{scroll-margin-block:12px}
    <p><b>1</b> Merak <b>2</b> Dubhe</p>
    <p>Look from Merak through Dubhe to the gold ring around <em>Polaris, the North Star.</em> Change the hour to watch the Plough turn.</p>
   </div>
+  <a class="bp-link turn-link" href="read-field-triangle-neighbours.html?trail=stargaze#find-altair"><svg viewBox="0 0 320 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8"><circle cx="160" cy="160" r="150" opacity=".6"/><path d="M61 145L266 99L229 227Z"/><g fill="#fff"><circle cx="61" cy="145" r="12"/><circle cx="266" cy="99" r="12"/><circle cx="229" cy="227" r="12"/></g></svg><span>Find Altair on a turned chart</span><b aria-hidden="true">↗</b></a>
+  <a class="bp-link" href="read-field-binocular-label.html#two-pointers"><svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle r="17"/><path d="M-4 0H4M0 -4V4"/><g fill="#ffe0aa" stroke="none"><circle cy="-12" r="2.3"/><circle cy="12" r="2"/></g></svg><span>Fit both pointers in binoculars</span><b aria-hidden="true">↗</b></a>
  </details></div>
  <div class="dial-ui"><div class="measure">Local sidereal time · example</div>
  <div class="steps"><label for="hour0">12 h</label><label for="hour1">16 h</label><label for="hour2">20 h</label><label for="hour3">00 h</label></div><div aria-live="polite" aria-atomic="true"><p class="reading phase0" id="alt0"><span class="alt-note"><strong>Altair · 10° below the horizon</strong>Deneb and Vega are already up. The third corner of the triangle is still below the eastern horizon.</span><span class="north-note"><strong>Below Polaris</strong>Start at Merak, then look up past Dubhe to the gold ring.</span></p><p class="reading phase1" id="alt1"><span class="alt-note"><strong>Altair · 27° above the horizon</strong>The triangle is complete. Follow the ring around Altair, its lowest corner.</span><span class="north-note"><strong>Right of Polaris</strong>Follow the rim of the bowl from Merak to Dubhe, then look left for the gold ring.</span></p><p class="reading phase2" id="alt2"><span class="alt-note"><strong>Altair · 49° above the horizon</strong>Altair is almost due south. Look for the blue Plough on the other side of the pole.</span><span class="north-note"><strong>Above and to the right</strong>Follow the two pointers down and left to Polaris.</span></p><p class="reading phase3" id="alt3"><span class="alt-note"><strong>Altair · 24° above the horizon</strong>Altair has swung west. Notice how the Plough has turned without dropping below the rim.</span><span class="north-note"><strong>Above and to the left</strong>Look down past Dubhe. Polaris sits close to the point the chart turns around.</span></p></div>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why do Saturn’s rings disappear? · VOID Journal</title>
+<meta name="description" content="Change your viewing angle to see why Saturn’s rings almost disappear when Earth crosses their plane. Then see what changes at equinox.">
+<link rel="canonical" href="https://www.voidastra.com/journal-rings.html"><link rel="icon" href="atlas/assets/mark.svg">
+<style>
+@font-face{font-family:Spectral;src:url(atlas/assets/Spectral-Medium.woff) format('woff');font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+body{--gold:#ffd4a2;--line:#d5e2fb38;--pad:clamp(18px,6vw,96px);margin:0;color:#fff9ef;background:#080e17;font:1rem/1.48 system-ui,sans-serif}
+header,footer,.label,.controls,.presets{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:9px var(--pad);border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:.24em;display:inline-flex;align-items:center;min-height:44px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #9fd7ff;outline-offset:3px}
+header a,footer a{font-size:.88rem;text-decoration:none}
+header a:last-child{font:500 1.4rem Spectral,Georgia,serif;letter-spacing:-.03em}
+h1,h2,p,figure{margin:0}
+.lead{padding:clamp(26px,4.6vw,76px) var(--pad) 32px;background:radial-gradient(ellipse at 55% 37%,#213347 0%,#0d1726 41%,#060b12 75%)}
+h1,h2{font:500 clamp(2.32rem,7vw,6.5rem)/1.02 Spectral,Georgia,serif;letter-spacing:-.062em;text-wrap:balance}
+h1{max-width:19ch;margin:12px auto 0;text-align:center}
+.kicker,.label,footer{font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);font-weight:600;text-align:center}
+.sky{width:min(100%,810px);margin:auto;position:relative}
+svg{display:block;width:100%;height:auto}
+.label{font-size:.65rem;letter-spacing:.13em;border-top:1px solid var(--line);padding-top:12px}
+.panel{width:min(100%,640px);margin:auto}
+.controls{padding:8px 0;line-height:1.2}
+.controls label{font-weight:550;font-size:.93rem}
+output{font:500 2rem/1.1 Spectral,Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+button{min-width:44px}input{width:100%;margin:0;height:44px;accent-color:#ffd4a2;cursor:pointer}
+.presets{gap:4px}
+button{font:600 .9rem system-ui;min-height:44px;padding:0 10px;background:none;color:#e6f2ff;border:none;border-bottom:2px solid var(--line);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+[hidden]{display:none!important}
+#hint{margin:18px 0 6px;color:#e8edf7;font:1.15rem/1.42 Georgia,serif}
+figcaption,.note{font-size:.83rem;color:#bac8d9;margin-top:10px}
+article{background:#f5f0e6;color:#152130;padding:clamp(38px,6vw,95px) var(--pad)}
+article>div{max-width:1050px;margin:auto}
+h2{font-size:clamp(2.2rem,4.2vw,4.4rem)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,6vw,90px);margin:26px 0}
+.cols p{font:1.2rem/1.55 Georgia,serif}
+.cols a,article>div>a{font-weight:600;font-size:.93rem;margin-top:10px}
+article>div>a{border-top:1px solid #808890;padding-top:14px;display:flex;width:fit-content}
+@media(max-width:680px){.cols{grid-template-columns:1fr}.sky{width:calc(100% + 26px);margin-left:-13px}h1{font-size:clamp(2.23rem,9.5vw,4rem)}.label{letter-spacing:.07em}.lead{padding-top:28px}}
+@media(min-width:1050px){.lead{display:grid;grid-template-columns:1.32fr 1fr;gap:0 3vw;align-items:center;padding-block:6vw}.intro{grid-column:2;grid-row:1}.intro *{text-align:left}h1{font-size:clamp(3.2rem,5vw,6rem);margin-inline:0}.sky{grid-column:1;grid-row:1/3}.panel{grid-column:2;margin-top:3vw}}
+.next-read{padding:0 6vw;--paper:#091323;--ink:#a7d9ff;--shine:#18304d;background:linear-gradient(100deg,var(--shine),var(--paper) 56%);border-block:1px solid var(--line);container-type:inline-size}
+.next-read.saturn{--paper:#13131c;--ink:#ffd49d;--shine:#403133}
+.next-read a{display:grid;grid-template-columns:minmax(80px,23%) minmax(0,1fr) auto;gap:clamp(12px,3vw,48px);max-width:980px;margin:auto;padding:clamp(24px,4vw,56px) 0;text-decoration:none;align-items:center}
+.next-read a:focus-visible{outline-color:currentColor;outline-offset:-2px}
+.next-read a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.next-read svg{width:100%;max-width:168px;height:auto;margin:auto;color:var(--ink)}
+.next-read em{display:block;color:var(--ink);font:600 .68rem/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em;margin:0 0 9px}
+.next-read strong{display:block;font:500 clamp(1.55rem,3.8vw,3.35rem)/1.08 Spectral,Georgia,serif;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.next-read span{overflow-wrap:anywhere}
+.next-read i{font:1.55rem system-ui;color:var(--ink)}
+@container (max-width:19rem){
+ .next-read a{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .next-read svg{width:84px;margin:0}
+ .next-read span{grid-area:2/1/3/3}
+}
+@media screen and (forced-colors:none){
+ body:has(#warm:checked) .next-read{--ink:var(--accent);background:none}
+}
+@media print{.next-read,footer a[href="journal.html#inside"]{display:none!important}}
+
+</style><meta property="og:title" content="Why do Saturn’s rings disappear? · VOID Journal">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.voidastra.com/journal-rings.html">
+<meta property="og:site_name" content="VOID">
+<meta property="og:locale" content="en_GB">
+<meta property="og:description" content="Change your viewing angle to see why Saturn’s rings almost disappear when Earth crosses their plane. Then see what changes at equinox.">
+<meta property="og:image" content="https://www.voidastra.com/journal-rings.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration of Saturn viewed 25 degrees above the ring plane. The near arc of the rings crosses in front of the planet.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/journal-rings.html","mainEntityOfPage":"https://www.voidastra.com/journal-rings.html","headline":"Why do Saturn’s rings disappear?","description":"Change your viewing angle to see why Saturn’s rings almost disappear when Earth crosses their plane. Then see what changes at equinox.","inLanguage":"en-GB","isPartOf":{"@type":"PublicationIssue","name":"VOID Journal · Issue 01","issueNumber":"01","url":"https://www.voidastra.com/journal.html","isPartOf":{"@type":"Periodical","name":"VOID Journal"}},"citation":["https://science.nasa.gov/resource/saturns-rings-edge-on/","https://science.nasa.gov/resource/the-tallest-peaks-2/"],"image":"https://www.voidastra.com/journal-rings.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"VOID Journal","item":"https://www.voidastra.com/journal.html"},{"@type":"ListItem","position":3,"name":"Why do Saturn’s rings disappear?","item":"https://www.voidastra.com/journal-rings.html"}]}</script>
+<style>
+.logbook{display:none}
+@media print{
+ @page{size:portrait;margin:12mm}
+ html,body{background:white;color:#101010;color-scheme:light}
+ body>:not(.logbook){display:none!important}
+ .logbook{display:block;font:11pt/1.35 Arial,sans-serif}
+ .logbook b{display:flex;justify-content:space-between;font-size:9pt;letter-spacing:.13em;border-bottom:1.6pt solid;padding-bottom:2mm}
+ .logbook h2{font:normal 25pt/1.2 Georgia,serif;letter-spacing:-.035em;margin:3mm 0 1.5mm}
+ .triptych,.record{display:grid;gap:6mm;grid-template-columns:repeat(3,1fr);margin:4mm 0;break-inside:avoid}
+ .logbook figcaption{font:bold 10pt Arial,sans-serif;text-align:center;color:inherit;margin-top:1mm}
+ .logbook p{margin:2mm 0}
+ .record{grid-template-columns:66mm 1fr;align-items:center}
+ .record i{display:block;border:.8pt solid;border-radius:50%;height:65mm;width:65mm}
+ .logbook em{display:block;font:10pt/1.4 Arial,sans-serif;height:11mm;border-bottom:.65pt solid #555}
+ .logbook hr{border:0;border-top:.65pt solid #555;margin:9mm 0 3mm}
+ .logbook a{display:block;min-height:0;text-decoration:none;font-size:9.5pt;line-height:1.5}
+}
+</style>
+<style>
+.field-print{display:none}
+@media screen{
+ .field-print{display:flex;gap:clamp(16px,3vw,28px);align-items:center;border-top:1px solid currentColor;padding-top:22px;margin-top:26px;overflow-wrap:anywhere}
+ .field-print svg{width:clamp(54px,12vw,84px);flex:none;transform:rotate(-5deg);height:auto}
+ .field-print p{font:1rem/1.5 system-ui,sans-serif;text-wrap:pretty;max-width:55ch;margin:0}
+ .field-print strong{display:block;font:600 .74rem/1.45 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.115em;margin-bottom:4px}
+ @media(max-width:300px){.field-print svg{display:none}}
+}
+</style>
+</head>
+<body><header><a href="./" aria-label="VOID home"><img width="85" height="23" src="atlas/assets/void.svg" alt="VOID"></a><a href="journal.html">Journal ↗</a></header>
+<main>
+<section class="lead" aria-labelledby="title">
+<div class="intro"><p class="kicker">Observing Saturn &nbsp; / &nbsp; 01</p><h1 id="title">Why do Saturn’s rings disappear?</h1></div>
+<figure class="sky"><svg viewBox="-340 -182 680 364" role="img" aria-labelledby="st sd">
+<title id="st">Saturn and its rings</title><desc id="sd">Simplified view from above the ring plane. The far arc passes behind Saturn. The near arc crosses in front.</desc>
+<defs>
+ <clipPath id="sphere"><circle r="125"/></clipPath>
+ <radialGradient id="shade" cx="30%" cy="29%" r="71%"><stop stop-color="#fff4d1" stop-opacity=".28"/><stop offset=".5" stop-color="#2d1c17" stop-opacity=".03"/><stop offset=".81" stop-color="#080b17" stop-opacity=".65"/><stop offset="1" stop-color="#060a13" stop-opacity=".97"/></radialGradient>
+ <linearGradient id="band" x1="0" y1="0" x2=".9" y2=".5"><stop stop-color="#fff5cd"/><stop offset=".52" stop-color="#e3d3b5"/><stop offset="1" stop-color="#b39371"/></linearGradient>
+ <clipPath id="near"><path d="M-335 -1H335V334H-335Z"/></clipPath>
+ <clipPath id="far"><path d="M-335 0H335V-334H-335Z"/></clipPath>
+ <g id="annuli" fill="none"><circle r="163.0" stroke="url(#band)" opacity="0.24" stroke-width="42"/><circle r="142" stroke="#cfa77a" opacity="0.39" stroke-width="1.1"/><circle r="143" stroke="#ffedcc" opacity="0.36" stroke-width="0.9"/><circle r="144" stroke="#28212a" opacity="0.07" stroke-width="1.0"/><circle r="145" stroke="#ffefd8" opacity="0.30" stroke-width="1.1"/><circle r="146" stroke="#cfa77a" opacity="0.13" stroke-width="0.9"/><circle r="147" stroke="#28212a" opacity="0.11" stroke-width="1.2"/><circle r="148" stroke="#ffefd8" opacity="0.36" stroke-width="0.6"/><circle r="149" stroke="#28212a" opacity="0.10" stroke-width="1.1"/><circle r="150" stroke="#ffefd8" opacity="0.33" stroke-width="0.7"/><circle r="151" stroke="#ffefd8" opacity="0.17" stroke-width="0.6"/><circle r="152" stroke="#ffedcc" opacity="0.07" stroke-width="1.4"/><circle r="153" stroke="#cfa77a" opacity="0.20" stroke-width="0.9"/><circle r="154" stroke="#cfa77a" opacity="0.09" stroke-width="1.0"/><circle r="155" stroke="#28212a" opacity="0.09" stroke-width="1.0"/><circle r="156" stroke="#28212a" opacity="0.07" stroke-width="0.8"/><circle r="157" stroke="#ffefd8" opacity="0.23" stroke-width="1.4"/><circle r="158" stroke="#cfa77a" opacity="0.30" stroke-width="1.1"/><circle r="159" stroke="#ffefd8" opacity="0.35" stroke-width="0.7"/><circle r="160" stroke="#ffedcc" opacity="0.40" stroke-width="1.2"/><circle r="161" stroke="#ffefd8" opacity="0.34" stroke-width="1.0"/><circle r="162" stroke="#28212a" opacity="0.29" stroke-width="0.8"/><circle r="163" stroke="#ffefd8" opacity="0.40" stroke-width="0.6"/><circle r="164" stroke="#ffefd8" opacity="0.38" stroke-width="0.6"/><circle r="165" stroke="#cfa77a" opacity="0.34" stroke-width="0.8"/><circle r="166" stroke="#28212a" opacity="0.27" stroke-width="0.8"/><circle r="167" stroke="#cfa77a" opacity="0.11" stroke-width="1.4"/><circle r="168" stroke="#28212a" opacity="0.18" stroke-width="1.3"/><circle r="169" stroke="#ffedcc" opacity="0.21" stroke-width="1.0"/><circle r="170" stroke="#ffedcc" opacity="0.07" stroke-width="1.2"/><circle r="171" stroke="#ffefd8" opacity="0.25" stroke-width="1.0"/><circle r="172" stroke="#ffefd8" opacity="0.31" stroke-width="0.5"/><circle r="173" stroke="#28212a" opacity="0.06" stroke-width="1.4"/><circle r="174" stroke="#ffefd8" opacity="0.12" stroke-width="1.0"/><circle r="175" stroke="#ffefd8" opacity="0.30" stroke-width="1.4"/><circle r="176" stroke="#ffedcc" opacity="0.39" stroke-width="1.1"/><circle r="177" stroke="#ffedcc" opacity="0.14" stroke-width="1.4"/><circle r="178" stroke="#ffefd8" opacity="0.37" stroke-width="1.4"/><circle r="179" stroke="#ffefd8" opacity="0.38" stroke-width="1.3"/><circle r="180" stroke="#cfa77a" opacity="0.31" stroke-width="1.1"/><circle r="181" stroke="#ffefd8" opacity="0.17" stroke-width="0.8"/><circle r="182" stroke="#ffefd8" opacity="0.39" stroke-width="0.9"/><circle r="183" stroke="#ffedcc" opacity="0.09" stroke-width="1.2"/><circle r="213.0" stroke="url(#band)" opacity="0.93" stroke-width="56"/><circle r="185" stroke="#ffedcc" opacity="0.33" stroke-width="1.1"/><circle r="186" stroke="#28212a" opacity="0.31" stroke-width="0.8"/><circle r="187" stroke="#ffefd8" opacity="0.30" stroke-width="0.8"/><circle r="188" stroke="#ffedcc" opacity="0.34" stroke-width="1.2"/><circle r="189" stroke="#ffedcc" opacity="0.29" stroke-width="0.9"/><circle r="190" stroke="#28212a" opacity="0.17" stroke-width="0.6"/><circle r="191" stroke="#ffedcc" opacity="0.25" stroke-width="0.8"/><circle r="192" stroke="#28212a" opacity="0.12" stroke-width="0.7"/><circle r="193" stroke="#ffefd8" opacity="0.26" stroke-width="1.4"/><circle r="194" stroke="#cfa77a" opacity="0.14" stroke-width="1.0"/><circle r="195" stroke="#cfa77a" opacity="0.13" stroke-width="1.3"/><circle r="196" stroke="#ffedcc" opacity="0.16" stroke-width="0.7"/><circle r="197" stroke="#28212a" opacity="0.28" stroke-width="0.7"/><circle r="198" stroke="#ffedcc" opacity="0.06" stroke-width="0.5"/><circle r="199" stroke="#cfa77a" opacity="0.36" stroke-width="0.4"/><circle r="200" stroke="#cfa77a" opacity="0.29" stroke-width="1.4"/><circle r="201" stroke="#ffedcc" opacity="0.34" stroke-width="0.6"/><circle r="202" stroke="#28212a" opacity="0.05" stroke-width="1.3"/><circle r="203" stroke="#ffefd8" opacity="0.24" stroke-width="1.1"/><circle r="204" stroke="#ffedcc" opacity="0.27" stroke-width="0.8"/><circle r="205" stroke="#ffefd8" opacity="0.11" stroke-width="1.0"/><circle r="206" stroke="#ffedcc" opacity="0.31" stroke-width="1.4"/><circle r="207" stroke="#28212a" opacity="0.26" stroke-width="1.1"/><circle r="208" stroke="#28212a" opacity="0.24" stroke-width="0.9"/><circle r="209" stroke="#cfa77a" opacity="0.24" stroke-width="0.9"/><circle r="210" stroke="#ffedcc" opacity="0.37" stroke-width="0.4"/><circle r="211" stroke="#cfa77a" opacity="0.13" stroke-width="0.5"/><circle r="212" stroke="#ffefd8" opacity="0.19" stroke-width="0.9"/><circle r="213" stroke="#ffefd8" opacity="0.32" stroke-width="0.5"/><circle r="214" stroke="#ffefd8" opacity="0.33" stroke-width="0.7"/><circle r="215" stroke="#ffedcc" opacity="0.19" stroke-width="0.8"/><circle r="216" stroke="#ffefd8" opacity="0.34" stroke-width="1.5"/><circle r="217" stroke="#cfa77a" opacity="0.24" stroke-width="0.9"/><circle r="218" stroke="#ffefd8" opacity="0.22" stroke-width="0.6"/><circle r="219" stroke="#ffefd8" opacity="0.16" stroke-width="0.9"/><circle r="220" stroke="#cfa77a" opacity="0.32" stroke-width="0.7"/><circle r="221" stroke="#28212a" opacity="0.37" stroke-width="0.9"/><circle r="222" stroke="#ffedcc" opacity="0.24" stroke-width="1.3"/><circle r="223" stroke="#28212a" opacity="0.36" stroke-width="0.6"/><circle r="224" stroke="#cfa77a" opacity="0.34" stroke-width="1.4"/><circle r="225" stroke="#ffedcc" opacity="0.12" stroke-width="0.9"/><circle r="226" stroke="#cfa77a" opacity="0.18" stroke-width="0.9"/><circle r="227" stroke="#28212a" opacity="0.20" stroke-width="0.5"/><circle r="228" stroke="#cfa77a" opacity="0.20" stroke-width="1.4"/><circle r="229" stroke="#ffedcc" opacity="0.15" stroke-width="1.3"/><circle r="230" stroke="#28212a" opacity="0.37" stroke-width="1.4"/><circle r="231" stroke="#ffefd8" opacity="0.33" stroke-width="1.2"/><circle r="232" stroke="#28212a" opacity="0.33" stroke-width="0.4"/><circle r="233" stroke="#cfa77a" opacity="0.28" stroke-width="0.6"/><circle r="234" stroke="#ffedcc" opacity="0.40" stroke-width="0.5"/><circle r="235" stroke="#28212a" opacity="0.24" stroke-width="0.9"/><circle r="236" stroke="#cfa77a" opacity="0.24" stroke-width="1.2"/><circle r="237" stroke="#28212a" opacity="0.19" stroke-width="1.5"/><circle r="238" stroke="#28212a" opacity="0.13" stroke-width="1.0"/><circle r="239" stroke="#ffedcc" opacity="0.20" stroke-width="0.4"/><circle r="240" stroke="#cfa77a" opacity="0.24" stroke-width="1.0"/><circle r="243.0" stroke="url(#band)" opacity="0.35" stroke-width="2"/><circle r="242" stroke="#cfa77a" opacity="0.20" stroke-width="0.5"/><circle r="243" stroke="#cfa77a" opacity="0.35" stroke-width="1.0"/><circle r="266.5" stroke="url(#band)" opacity="0.81" stroke-width="27"/><circle r="253" stroke="#ffefd8" opacity="0.22" stroke-width="1.0"/><circle r="254" stroke="#ffedcc" opacity="0.33" stroke-width="0.8"/><circle r="255" stroke="#28212a" opacity="0.10" stroke-width="1.2"/><circle r="256" stroke="#ffedcc" opacity="0.18" stroke-width="1.1"/><circle r="257" stroke="#cfa77a" opacity="0.12" stroke-width="0.7"/><circle r="258" stroke="#28212a" opacity="0.36" stroke-width="1.5"/><circle r="259" stroke="#ffedcc" opacity="0.12" stroke-width="0.9"/><circle r="260" stroke="#cfa77a" opacity="0.21" stroke-width="0.8"/><circle r="261" stroke="#28212a" opacity="0.24" stroke-width="1.1"/><circle r="262" stroke="#ffefd8" opacity="0.15" stroke-width="0.5"/><circle r="263" stroke="#cfa77a" opacity="0.06" stroke-width="0.6"/><circle r="264" stroke="#28212a" opacity="0.30" stroke-width="0.9"/><circle r="265" stroke="#28212a" opacity="0.07" stroke-width="0.5"/><circle r="266" stroke="#ffedcc" opacity="0.33" stroke-width="0.7"/><circle r="267" stroke="#28212a" opacity="0.34" stroke-width="1.1"/><circle r="268" stroke="#ffedcc" opacity="0.17" stroke-width="0.9"/><circle r="269" stroke="#ffefd8" opacity="0.19" stroke-width="1.2"/><circle r="270" stroke="#ffedcc" opacity="0.08" stroke-width="0.7"/><circle r="271" stroke="#ffedcc" opacity="0.19" stroke-width="1.1"/><circle r="272" stroke="#cfa77a" opacity="0.17" stroke-width="0.5"/><circle r="273" stroke="#28212a" opacity="0.07" stroke-width="1.4"/><circle r="274" stroke="#28212a" opacity="0.09" stroke-width="0.9"/><circle r="275" stroke="#ffefd8" opacity="0.13" stroke-width="1.3"/><circle r="276" stroke="#28212a" opacity="0.36" stroke-width="0.7"/><circle r="277" stroke="#ffedcc" opacity="0.09" stroke-width="1.2"/><circle r="278" stroke="#28212a" opacity="0.21" stroke-width="0.7"/><circle r="279" stroke="#ffefd8" opacity="0.11" stroke-width="0.8"/><circle r="286.0" stroke="url(#band)" opacity="0.67" stroke-width="8"/><circle r="282" stroke="#ffedcc" opacity="0.40" stroke-width="0.8"/><circle r="283" stroke="#28212a" opacity="0.12" stroke-width="0.5"/><circle r="284" stroke="#ffefd8" opacity="0.11" stroke-width="1.1"/><circle r="285" stroke="#28212a" opacity="0.20" stroke-width="1.2"/><circle r="286" stroke="#cfa77a" opacity="0.37" stroke-width="1.0"/><circle r="287" stroke="#ffefd8" opacity="0.29" stroke-width="0.8"/><circle r="288" stroke="#ffefd8" opacity="0.17" stroke-width="0.7"/><circle r="289" stroke="#cfa77a" opacity="0.35" stroke-width="0.4"/><circle r="292.5" stroke="url(#band)" opacity="0.33" stroke-width="1"/><circle r="292" stroke="#cfa77a" opacity="0.35" stroke-width="1.1"/></g>
+</defs>
+<circle cx="-106" cy="-66" r="0.7" fill="#d4e9ff" opacity="0.8"/><circle cx="-236" cy="8" r="1" fill="#d4e9ff" opacity="0.7"/><circle cx="-161" cy="-164" r="0.5" fill="#d4e9ff" opacity="0.5"/><circle cx="166" cy="-137" r="1.25" fill="#d4e9ff" opacity="0.5"/><circle cx="-256" cy="-139" r="0.7" fill="#d4e9ff" opacity="0.6"/><circle cx="269" cy="-77" r="1.25" fill="#d4e9ff" opacity="0.6"/><circle cx="212" cy="101" r="1" fill="#d4e9ff" opacity="0.7"/><circle cx="318" cy="78" r="0.5" fill="#d4e9ff" opacity="0.4"/><circle cx="-250" cy="167" r="0.7" fill="#d4e9ff" opacity="0.7"/><circle cx="324" cy="8" r="0.7" fill="#d4e9ff" opacity="0.2"/><circle cx="35" cy="-30" r="1" fill="#d4e9ff" opacity="0.4"/><circle cx="-67" cy="20" r="1.25" fill="#d4e9ff" opacity="0.5"/><circle cx="215" cy="-40" r="1" fill="#d4e9ff" opacity="0.5"/><circle cx="-196" cy="-126" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="-275" cy="67" r="1.25" fill="#d4e9ff" opacity="0.4"/><circle cx="316" cy="-112" r="1" fill="#d4e9ff" opacity="0.3"/><circle cx="-251" cy="-132" r="0.7" fill="#d4e9ff" opacity="0.2"/><circle cx="-192" cy="138" r="0.5" fill="#d4e9ff" opacity="0.7"/><circle cx="-239" cy="110" r="0.7" fill="#d4e9ff" opacity="0.8"/><circle cx="305" cy="-50" r="1.25" fill="#d4e9ff" opacity="0.2"/><circle cx="-170" cy="-158" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="-174" cy="162" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="166" cy="160" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="-36" cy="-133" r="1.25" fill="#d4e9ff" opacity="0.4"/><circle cx="-250" cy="138" r="1" fill="#d4e9ff" opacity="0.6"/><circle cx="-199" cy="-107" r="0.5" fill="#d4e9ff" opacity="0.7"/><circle cx="-22" cy="75" r="0.5" fill="#d4e9ff" opacity="0.5"/><circle cx="10" cy="90" r="1" fill="#d4e9ff" opacity="0.2"/><circle cx="58" cy="66" r="0.7" fill="#d4e9ff" opacity="0.5"/><circle cx="-255" cy="71" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="249" cy="-70" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="-116" cy="-157" r="1" fill="#d4e9ff" opacity="0.7"/><circle cx="-303" cy="80" r="0.7" fill="#d4e9ff" opacity="0.6"/><circle cx="323" cy="44" r="0.5" fill="#d4e9ff" opacity="0.6"/><circle cx="-111" cy="105" r="0.7" fill="#d4e9ff" opacity="0.2"/><circle cx="-248" cy="114" r="1.25" fill="#d4e9ff" opacity="0.3"/><circle cx="116" cy="26" r="1.25" fill="#d4e9ff" opacity="0.4"/><circle cx="-237" cy="121" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="9" cy="111" r="0.7" fill="#d4e9ff" opacity="0.4"/><circle cx="-276" cy="94" r="0.7" fill="#d4e9ff" opacity="0.3"/><circle cx="17" cy="106" r="0.5" fill="#d4e9ff" opacity="0.2"/><circle cx="82" cy="83" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="68" cy="141" r="0.7" fill="#d4e9ff" opacity="0.2"/><circle cx="214" cy="-59" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="-7" cy="29" r="0.7" fill="#d4e9ff" opacity="0.3"/><circle cx="-102" cy="-124" r="0.5" fill="#d4e9ff" opacity="0.6"/><circle cx="-298" cy="-22" r="1" fill="#d4e9ff" opacity="0.2"/><circle cx="-255" cy="-53" r="1.25" fill="#d4e9ff" opacity="0.7"/><circle cx="27" cy="57" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="123" cy="44" r="0.7" fill="#d4e9ff" opacity="0.3"/><circle cx="20" cy="-126" r="0.5" fill="#d4e9ff" opacity="0.6"/><circle cx="-158" cy="-166" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="-279" cy="-168" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="139" cy="142" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="-158" cy="-65" r="0.7" fill="#d4e9ff" opacity="0.2"/><circle cx="223" cy="17" r="0.5" fill="#d4e9ff" opacity="0.6"/><circle cx="-137" cy="117" r="0.7" fill="#d4e9ff" opacity="0.8"/><circle cx="-17" cy="-2" r="0.5" fill="#d4e9ff" opacity="0.5"/><circle cx="-257" cy="20" r="1.25" fill="#d4e9ff" opacity="0.7"/><circle cx="115" cy="152" r="0.7" fill="#d4e9ff" opacity="0.4"/><circle cx="16" cy="166" r="1.25" fill="#d4e9ff" opacity="0.4"/><circle cx="-190" cy="-135" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="-217" cy="32" r="1.25" fill="#d4e9ff" opacity="0.5"/><circle cx="-100" cy="-99" r="0.7" fill="#d4e9ff" opacity="0.2"/><circle cx="-318" cy="25" r="0.7" fill="#d4e9ff" opacity="0.6"/><circle cx="-24" cy="-118" r="1.25" fill="#d4e9ff" opacity="0.5"/><circle cx="-280" cy="9" r="1.25" fill="#d4e9ff" opacity="0.3"/><circle cx="152" cy="163" r="1.25" fill="#d4e9ff" opacity="0.7"/><circle cx="-187" cy="112" r="1.25" fill="#d4e9ff" opacity="0.4"/><circle cx="210" cy="157" r="0.7" fill="#d4e9ff" opacity="0.4"/><circle cx="48" cy="92" r="0.7" fill="#d4e9ff" opacity="0.6"/><circle cx="-248" cy="-154" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="-323" cy="-129" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="36" cy="-35" r="0.5" fill="#d4e9ff" opacity="0.3"/><circle cx="329" cy="-157" r="1" fill="#d4e9ff" opacity="0.3"/><circle cx="-320" cy="88" r="0.7" fill="#d4e9ff" opacity="0.6"/><circle cx="163" cy="76" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="-226" cy="-92" r="1.25" fill="#d4e9ff" opacity="0.3"/><circle cx="-330" cy="145" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="206" cy="49" r="1" fill="#d4e9ff" opacity="0.6"/><circle cx="-241" cy="59" r="0.7" fill="#d4e9ff" opacity="0.3"/><circle cx="271" cy="-78" r="0.7" fill="#d4e9ff" opacity="0.5"/><circle cx="-195" cy="77" r="1" fill="#d4e9ff" opacity="0.3"/><circle cx="97" cy="147" r="0.5" fill="#d4e9ff" opacity="0.5"/><circle cx="-190" cy="-139" r="1" fill="#d4e9ff" opacity="0.8"/><circle cx="58" cy="-23" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="87" cy="140" r="0.5" fill="#d4e9ff" opacity="0.6"/><circle cx="15" cy="-14" r="0.5" fill="#d4e9ff" opacity="0.7"/><circle cx="45" cy="31" r="0.5" fill="#d4e9ff" opacity="0.5"/><circle cx="-122" cy="-23" r="0.5" fill="#d4e9ff" opacity="0.5"/><circle cx="336" cy="-41" r="0.7" fill="#d4e9ff" opacity="0.8"/><circle cx="-83" cy="77" r="0.5" fill="#d4e9ff" opacity="0.8"/><circle cx="-168" cy="-13" r="0.5" fill="#d4e9ff" opacity="0.6"/><circle cx="217" cy="-148" r="1" fill="#d4e9ff" opacity="0.7"/><circle cx="16" cy="11" r="0.7" fill="#d4e9ff" opacity="0.8"/>
+<g transform="rotate(-10)">
+ <g id="back" transform="scale(1 .422618)" clip-path="url(#far)"><use href="#annuli"/></g>
+ <g clip-path="url(#sphere)"><circle r="125" fill="#e9ce95"/><g id="clouds"><path data-lat="-1.4835299" d="M-10.894 112.857a10.894 4.604 0 0 0 21.789 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.48"/><path data-lat="-1.4311700" d="M-17.397 112.186a17.397 7.352 0 0 0 34.793 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.47"/><path data-lat="-1.3788101" d="M-23.851 111.207a23.851 10.080 0 0 0 47.702 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.29"/><path data-lat="-1.3264502" d="M-30.240 109.923a30.240 12.780 0 0 0 60.480 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.39"/><path data-lat="-1.2740904" d="M-36.546 108.338a36.546 15.445 0 0 0 73.093 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.31"/><path data-lat="-1.2217305" d="M-42.753 106.456a42.753 18.068 0 0 0 85.505 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.57"/><path data-lat="-1.1693706" d="M-48.841 104.283a48.841 20.641 0 0 0 97.683 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.33"/><path data-lat="-1.1170107" d="M-54.796 101.823a54.796 23.158 0 0 0 109.593 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.47"/><path data-lat="-1.0646508" d="M-60.601 99.084a60.601 25.611 0 0 0 121.202 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.59"/><path data-lat="-1.0122910" d="M-66.240 96.074a66.240 27.994 0 0 0 132.480 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.18"/><path data-lat="-0.9599311" d="M-71.697 92.800a71.697 30.300 0 0 0 143.394 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.30"/><path data-lat="-0.9075712" d="M-76.958 89.273a76.958 32.524 0 0 0 153.915 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.40"/><path data-lat="-0.8552113" d="M-82.007 85.500a82.007 34.658 0 0 0 164.015 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.31"/><path data-lat="-0.8028515" d="M-86.832 81.493a86.832 36.697 0 0 0 173.665 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.60"/><path data-lat="-0.7504916" d="M-91.419 77.263a91.419 38.635 0 0 0 182.838 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.53"/><path data-lat="-0.6981317" d="M-95.756 72.820a95.756 40.468 0 0 0 191.511 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.45"/><path data-lat="-0.6457718" d="M-99.829 68.179a99.829 42.190 0 0 0 199.659 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.39"/><path data-lat="-0.5934119" d="M-103.630 63.350a103.630 43.796 0 0 0 207.259 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.36"/><path data-lat="-0.5410521" d="M-107.146 58.348a107.146 45.282 0 0 0 214.292 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.36"/><path data-lat="-0.4886922" d="M-110.368 53.186a110.368 46.644 0 0 0 220.737 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.15"/><path data-lat="-0.4363323" d="M-113.288 47.878a113.288 47.878 0 0 0 226.577 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.15"/><path data-lat="-0.3839724" d="M-115.898 42.439a115.898 48.981 0 0 0 231.796 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.31"/><path data-lat="-0.3316126" d="M-118.190 36.883a118.190 49.949 0 0 0 236.380 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.18"/><path data-lat="-0.2792527" d="M-120.158 31.227a120.158 50.781 0 0 0 240.315 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.61"/><path data-lat="-0.2268928" d="M-121.796 25.484a121.796 51.473 0 0 0 243.593 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.46"/><path data-lat="-0.1745329" d="M-123.101 19.672a123.101 52.025 0 0 0 246.202 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.39"/><path data-lat="-0.1221730" d="M-124.068 13.806a124.068 52.434 0 0 0 248.137 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.58"/><path data-lat="-0.0698132" d="M-124.696 7.903a124.696 52.699 0 0 0 249.391 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.17"/><path data-lat="-0.0174533" d="M-124.981 1.977a124.981 52.819 0 0 0 249.962 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.48"/><path data-lat="0.0349066" d="M-124.924 -3.954a124.924 52.795 0 0 0 249.848 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.58"/><path data-lat="0.0872665" d="M-124.524 -9.874a124.524 52.626 0 0 0 249.049 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.64"/><path data-lat="0.1396263" d="M-123.784 -15.767a123.784 52.313 0 0 0 247.567 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.55"/><path data-lat="0.1919862" d="M-122.703 -21.616a122.703 51.857 0 0 0 245.407 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.47"/><path data-lat="0.2443461" d="M-121.287 -27.407a121.287 51.258 0 0 0 242.574 0" fill="none" stroke="#fff1c9" stroke-width="7" opacity="0.45"/><path data-lat="0.2967060" d="M-119.538 -33.122a119.538 50.519 0 0 0 239.076 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.16"/><path data-lat="0.3490659" d="M-117.462 -38.747a117.462 49.641 0 0 0 234.923 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.20"/><path data-lat="0.4014257" d="M-115.063 -44.265a115.063 48.628 0 0 0 230.126 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.58"/><path data-lat="0.4537856" d="M-112.349 -49.662a112.349 47.481 0 0 0 224.699 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.39"/><path data-lat="0.5061455" d="M-109.327 -54.923a109.327 46.204 0 0 0 218.655 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.15"/><path data-lat="0.5585054" d="M-106.006 -60.034a106.006 44.800 0 0 0 212.012 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.45"/><path data-lat="0.6108652" d="M-102.394 -64.980a102.394 43.274 0 0 0 204.788 0" fill="none" stroke="#b07f58" stroke-width="7" opacity="0.51"/><path data-lat="0.6632251" d="M-98.501 -69.747a98.501 41.628 0 0 0 197.003 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.61"/><path data-lat="0.7155850" d="M-94.339 -74.324a94.339 39.869 0 0 0 188.677 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.30"/><path data-lat="0.7679449" d="M-89.917 -78.697a89.917 38.001 0 0 0 179.835 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.22"/><path data-lat="0.8203047" d="M-85.250 -82.854a85.250 36.028 0 0 0 170.500 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.22"/><path data-lat="0.8726646" d="M-80.348 -86.784a80.348 33.957 0 0 0 160.697 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.16"/><path data-lat="0.9250245" d="M-75.227 -90.476a75.227 31.792 0 0 0 150.454 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.43"/><path data-lat="0.9773844" d="M-69.899 -93.920a69.899 29.541 0 0 0 139.798 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.58"/><path data-lat="1.0297443" d="M-64.380 -97.107a64.380 27.208 0 0 0 128.760 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.22"/><path data-lat="1.0821041" d="M-58.684 -100.028a58.684 24.801 0 0 0 117.368 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.21"/><path data-lat="1.1344640" d="M-52.827 -102.674a52.827 22.326 0 0 0 105.655 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.23"/><path data-lat="1.1868239" d="M-46.826 -105.039a46.826 19.789 0 0 0 93.652 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.58"/><path data-lat="1.2391838" d="M-40.696 -107.116a40.696 17.199 0 0 0 81.392 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.39"/><path data-lat="1.2915436" d="M-34.455 -108.900a34.455 14.561 0 0 0 68.909 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.50"/><path data-lat="1.3439035" d="M-28.119 -110.385a28.119 11.884 0 0 0 56.238 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.31"/><path data-lat="1.3962634" d="M-21.706 -111.567a21.706 9.173 0 0 0 43.412 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.62"/><path data-lat="1.4486233" d="M-15.234 -112.444a15.234 6.438 0 0 0 30.467 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.47"/><path data-lat="1.5009832" d="M-8.720 -113.013a8.720 3.685 0 0 0 17.439 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.54"/><path data-lat="1.5533430" d="M-2.182 -113.271a2.182 0.922 0 0 0 4.363 0" fill="none" stroke="#997554" stroke-width="7" opacity="0.38"/></g><circle r="125" fill="url(#shade)"/></g>
+ <g id="front" transform="scale(1 .422618)" clip-path="url(#near)"><use href="#annuli"/></g>
+ <path id="edge" opacity="0" d="M-291 0H291" stroke="#fff1c9" stroke-width="1.5"/>
+</g>
+</svg></figure>
+<div class="panel">
+ <div class="label">Illustration <span id="ratio">42% as tall as wide</span></div>
+ <div id="interactive" hidden>
+ <div class="controls"><label for="tilt">View above the ring plane</label><output id="angle" for="tilt">25°</output></div>
+ <input id="tilt" type="range" min="0" max="27" step="1" value="25">
+ <div class="presets" aria-label="Viewing angles"><button data-angle="0" aria-pressed="false">Edge-on</button><button data-angle="5" aria-pressed="false">5°</button><button data-angle="25" aria-pressed="true">Open · 25°</button></div>
+ </div>
+ <noscript><style>#hint{display:none}</style><p>This static view stays at 25° above the plane, even if a link specifies another angle. At 5° the ring ellipse is only 9% as tall as wide. At 0° its two arcs meet in a line.</p></noscript>
+ <p id="hint">Follow the near arc across Saturn. As you lower the viewing angle, the two sides of the ring draw together.</p>
+ <p class="note">A flat circular ring seen from far away. The percentage describes its projected outline. Colours, spacing and lighting are illustrative.</p>
+ <p class="note" id="bookmark" hidden>Bookmark this page to keep your viewing angle.</p>
+</div></section>
+<article><div>
+<h2>One plane, two crossings</h2>
+<div class="cols"><div><p><strong>Move the observer.</strong> When Earth crosses the plane of the rings, we see their thin edges. The main rings are typically only about ten metres thick. Even through a telescope they can all but vanish.</p><a href="https://science.nasa.gov/resource/saturns-rings-edge-on/">Hubble’s edge-on view ↗</a></div>
+<div><p><strong>Move the light.</strong> At Saturn’s equinox, sunlight skims the rings. Just before the 2009 equinox, Cassini photographed long shadows cast by structures rising up to 2.5 kilometres above the B ring.</p><a href="https://science.nasa.gov/resource/the-tallest-peaks-2/">Cassini’s view of the shadows ↗</a></div></div>
+<a href="read-world-b-ring-shadow-peaks.html#ring-height">Measure a shadow on Saturn’s rings →</a>
+<div class="field-print"><svg viewBox="0 0 66 88" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 2H64V86H2ZM8 9H58"/><path stroke-width="3" d="M8 16H39"/><g stroke-width=".9"><circle cx="15" cy="29" r="4"/><ellipse cx="15" cy="29" rx="8" ry="3"/><circle cx="33" cy="29" r="4"/><ellipse cx="33" cy="29" rx="8" ry="1"/><circle cx="51" cy="29" r="4"/><path d="M43 29H59"/></g><path d="M8 41H58M8 46H44M34 57H58M34 65H58M34 73H58"/><circle cx="19" cy="65" r="11"/></svg><p><strong>Saturn field sheet</strong>Use your browser’s <b>Print</b> option for three views of the rings and space to sketch your own.</p></div></div></article>
+</main><aside class="next-read double" aria-label="More in this issue"><a href="journal-pair.html"><svg viewBox="0 0 160 128" aria-hidden="true"><circle cx="80" cy="64" r="59" fill="none" stroke="currentColor"/><path d="M21 64H10M139 64H150M80 5V0M80 123V128M68 60L88 67" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="57" r="4" fill="currentColor"/><circle cx="100" cy="71" r="8" fill="currentColor"/></svg><span><em>Read next · Mizar and Alcor</em><strong>Two lights at the bend</strong></span><i aria-hidden="true">→</i></a></aside>
+<footer><a href="journal.html#inside">← Issue contents</a><a href="ringfall/">Ringfall cinema ↗</a></footer>
+<script>
+const byId=id=>document.getElementById(id),slider=byId('tilt');
+function render(){
+ const angle=Number(slider.value),rad=angle*Math.PI/180,ratio=Math.sin(rad);
+ for(const id of ['back','front'])byId(id).setAttribute('transform','scale(1 '+ratio+')');
+ byId('edge').setAttribute('opacity',angle?0:1);
+ byId('angle').textContent=angle+'°';
+ slider.setAttribute('aria-valuetext',angle+' degrees above the ring plane');
+ byId('ratio').textContent=angle?Math.round(ratio*100)+'% as tall as wide':'Edge-on · a line';
+ byId('hint').textContent=angle===0?'The rings are still there. We’ve drawn a fine line so you can see where the edges meet.':angle<=8?'Look beside Saturn. The gap between the near and far arcs is narrowing.':'Follow the near arc across Saturn. As you lower the viewing angle, the two sides of the ring draw together.';
+ byId('sd').textContent=angle?'Illustration at '+angle+' degrees above the ring plane. The near arc crosses in front of Saturn.':'Illustration of a thin line across Saturn at zero degrees.';
+ for(const btn of document.querySelectorAll('[data-angle]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.angle)===angle));
+ document.querySelectorAll('#clouds path').forEach(p=>{
+  const lat=Number(p.dataset.lat),r=125*Math.cos(lat),y=-125*Math.sin(lat)*Math.cos(rad),h=r*ratio;
+  p.setAttribute('d','M'+(-r)+' '+y+(angle?'a'+r+' '+h+' 0 0 0 '+2*r+' 0':'h'+2*r));
+ });
+}
+// Keep the lens setting in one history entry so Back still leaves the article.
+function recall(){
+ const m=/^#angle=([0-9]|1[0-9]|2[0-7])$/.exec(location.hash);
+ slider.value=m?m[1]:slider.defaultValue;
+ render();
+}
+function commit(){
+ render();
+ const target='#angle='+slider.value;
+ if(location.hash===target)return;
+ try{history.replaceState(history.state,'',target)}
+ catch{try{location.replace(target)}catch{}}
+}
+for(const btn of document.querySelectorAll('[data-angle]'))btn.onclick=()=>{slider.value=btn.dataset.angle;commit()};
+slider.oninput=render;
+slider.onchange=commit;
+window.addEventListener('hashchange',recall);
+window.addEventListener('pageshow',()=>{recall();requestAnimationFrame(recall)});
+recall();
+byId('interactive').hidden=false;
+if(location.protocol==='https:'||location.protocol==='http:')byId('bookmark').hidden=false;
+</script><script>
+// Recover a keyboard reader's place without changing the URL or saving preferences.
+(()=>{
+ const links=[...document.querySelectorAll('.next-read a, footer a[href="journal.html#inside"]')];
+ links.forEach((link,i)=>link.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.detail!==0||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  try{history.replaceState({...history.state,returnToColumnLink:i},'')}catch{}
+ }));
+ addEventListener('pageshow',e=>{
+  const i=history.state?.returnToColumnLink;
+  if(!Number.isInteger(i)||!links[i])return;
+  try{const state={...history.state};delete state.returnToColumnLink;history.replaceState(state,'')}catch{}
+  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   if(document.activeElement!==document.body&&document.activeElement!==links[i])return;
+   links[i].focus({preventScroll:true});
+   links[i].scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();
+</script>
+<section class="logbook" aria-label="Saturn observing sheet">
+<b>VOID &nbsp; / &nbsp; JOURNAL 01 <span>FIELD NOTES &nbsp; · &nbsp; SATURN</span></b>
+<h2>Where did the rings go?</h2>
+<p>Follow the near arc as it crosses Saturn. The closer we get to the ring plane, the narrower the ellipse becomes. Seen edge-on, even a wide ring can all but vanish.</p>
+<div class="triptych"><figure><svg viewBox="-113 -61 226 122" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.6"><path d="M-100 0A100 42.262 0 0 1 100 0"/><circle r="53" fill="white" stroke-width="1"/><path d="M-100 0A100 42.262 0 0 0 100 0"/></svg><figcaption>25° &nbsp; / &nbsp; 42% as tall as wide</figcaption></figure><figure><svg viewBox="-113 -61 226 122" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.6"><path d="M-100 0A100 8.716 0 0 1 100 0"/><circle r="53" fill="white" stroke-width="1"/><path d="M-100 0A100 8.716 0 0 0 100 0"/></svg><figcaption>5° &nbsp; / &nbsp; 9% as tall as wide</figcaption></figure><figure><svg viewBox="-113 -61 226 122" aria-hidden="true" fill="none" stroke="#111" stroke-width="1.6"><circle r="53" fill="white" stroke-width="1"/><path d="M-100 0H100"/></svg><figcaption>0° &nbsp; / &nbsp; Edge-on</figcaption></figure></div>
+<p>These sketches show one circular ring from three angles above its plane. The percentages describe the projected outline. They don’t predict tonight’s view.</p>
+<p><strong>Two different alignments.</strong> When Earth crosses the ring plane, we see the edge. At Saturn’s equinox, the Sun lies in that plane and sunlight skims the rings.</p>
+<h2>Through my eyepiece</h2>
+<p>Sketch what you see, even if the rings are hard to trace. Where do you lose sight of them?</p>
+<div class="record"><i aria-hidden="true"></i><div><em>Date</em><em>Local time and time zone</em><em>Location</em><em>Telescope and magnification</em><em>Sky conditions</em><em>Details I could make out</em></div></div>
+<hr><b>NASA &nbsp; / &nbsp; IMAGE REFERENCES <span>VOIDASTRA.COM</span></b>
+<a href="https://science.nasa.gov/resource/saturns-rings-edge-on/">Hubble · Edge-on rings &nbsp; science.nasa.gov/resource/saturns-rings-edge-on/</a>
+<a href="https://science.nasa.gov/resource/the-tallest-peaks-2/">Cassini · Shadows near equinox &nbsp; science.nasa.gov/resource/the-tallest-peaks-2/</a>
+</section>
+</body></html>

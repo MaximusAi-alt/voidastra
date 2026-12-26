@@ -2,9 +2,95 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How did Cassini map land in Titan’s darkness and haze? · VOID</title><meta name="description" content="Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
-<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-fly-titan-radar.html"><meta property="og:title" content="How did Cassini map land in Titan’s darkness and haze?"><meta property="og:description" content="Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface."><meta property="og:url" content="https://www.voidastra.com/read-fly-titan-radar.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-fly-titan-radar.html","name":"How did Cassini map land in Titan’s darkness and haze?","description":"Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface.","inLanguage":"en-GB","headline":"How did Cassini map land in Titan’s darkness and haze?","articleSection":"Missions in practice","mainEntityOfPage":"https://www.voidastra.com/read-fly-titan-radar.html","citation":["https://science.nasa.gov/mission/cassini/spacecraft/cassini-orbiter/radio-detection-and-ranging/radar-technical-write-up/","https://science.nasa.gov/photojournal/titan-viewed-by-cassinis-radar-2/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Cassini radar","item":"https://www.voidastra.com/read-fly-titan-radar.html"}]}</script></head>
+<link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=expanse1"></script><link rel="canonical" href="https://www.voidastra.com/read-fly-titan-radar.html"><meta property="og:title" content="How did Cassini map land in Titan’s darkness and haze?"><meta property="og:description" content="Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface."><meta property="og:url" content="https://www.voidastra.com/read-fly-titan-radar.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-fly-titan-radar.html","name":"How did Cassini map land in Titan’s darkness and haze?","description":"Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface.","inLanguage":"en-GB","headline":"How did Cassini map land in Titan’s darkness and haze?","articleSection":"Missions in practice","mainEntityOfPage":"https://www.voidastra.com/read-fly-titan-radar.html","citation":["https://science.nasa.gov/mission/cassini/spacecraft/cassini-orbiter/radio-detection-and-ranging/radar-technical-write-up/","https://science.nasa.gov/photojournal/titan-viewed-by-cassinis-radar-2/","https://science.nasa.gov/resource/cassinis-final-titan-radar-swath/"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Cassini radar","item":"https://www.voidastra.com/read-fly-titan-radar.html"}]}</script><style>#echo-path{--pad:clamp(16px,4vw,30px);max-width:1060px;margin:clamp(2rem,5vw,4rem) auto 0;padding-top:1.6rem;scroll-margin-top:10px;background:#080e19;border-block:1px solid #ffc38344}
+.echo-title,.echo-note{padding-inline:var(--pad)}
+.echo-title span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#ffc783}
+#echo-heading{font-size:clamp(2rem,5vw,3.7rem);margin:.4rem 0 1rem}
+#echo-path fieldset{margin:0;min-width:0;padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;position:relative}
+#echo-path legend{font-size:1rem;color:#eddcc5;padding:0 var(--pad) .7rem}
+#echo-path input{position:absolute;width:1px;height:1px;clip-path:inset(50%);padding:0;top:0;margin:0}
+#echo-path label{display:grid;align-items:center;text-align:center;cursor:pointer;min-height:48px;padding:8px 4px;color:#ebecfe;border:1px solid #647087;font-weight:600;line-height:1.25}
+#echo-path label:first-of-type{margin-left:var(--pad);border-radius:8px 0 0 8px}
+#echo-path label:last-of-type{margin-right:var(--pad);border-radius:0 8px 8px 0}
+#echo-path input:checked+label{background:#ffce94;color:#241409;border-color:#ffce94}
+#echo-path input:focus+label{outline:3px solid #a0f6fc;outline-offset:4px;z-index:1}
+.echo-sky,.echo-result{grid-column:1/-1}
+.echo-sky{width:100%;height:auto;display:block;align-self:center}
+#level-patch:checked~* .slope,#tilt-patch:checked~* .flat{display:none}
+.echo-result{padding:0 var(--pad);font-size:1.08rem;line-height:1.55}
+.echo-result b{display:block;font:1.6rem/1.25 var(--type);color:#a0f6fc;margin-bottom:.4rem}
+.echo-note{color:#c2c9d3;font-size:.94rem;padding-block:1.15rem 1.6rem}
+@media(min-width:760px){
+ #echo-path fieldset{grid-template-columns:26% 26% 1fr}
+ .echo-sky{grid-column:1/3;grid-row:2}
+ .echo-result{grid-column:3;grid-row:2;align-self:center;font-size:1.25rem}
+ .echo-result b{font-size:2rem}
+}
+@media(forced-colors:active){
+ #echo-path input:checked+label{border:4px double Highlight}
+ .echo-sky{forced-color-adjust:none}
+}
+</style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener titan"><div class="art"><img class="atlas-globe" src="meridian/titan.webp" alt="Illustration of Titan with simulated sunlight" fetchpriority="high"><em>Titan · Illustration</em></div>
-<div class="intro"><small>Cassini radar</small><h1>How did Cassini map land in Titan’s darkness and haze?</h1><p>Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface.</p><div class="actions"><a class="pill" href="planets.html#titan">Fly to Titan ↗</a><a href="lab.html">Open Space Lab ↗</a></div></div></div>
+<div class="intro"><small>Cassini radar</small><h1>How did Cassini map land in Titan’s darkness and haze?</h1><p>Cassini sent radio pulses through Titan’s atmosphere and used differences in the echoes to make detailed maps of strips across the surface.</p><div class="actions"><a class="pill" href="#echo-path">Trace a pulse ↓</a><a href="planets.html#titan">Fly to Titan ↗</a><a href="lab.html">Open Space Lab ↗</a></div></div></div>
+<section id="echo-path" aria-labelledby="echo-heading">
+<div class="echo-title"><span>Titan &nbsp; / &nbsp; Radar illustration</span><h2 id="echo-heading">Where does the echo go?</h2></div>
+<fieldset>
+<legend>Change the slope beneath Cassini</legend>
+<input type="radio" name="surface" id="level-patch" aria-describedby="level-result" checked><label for="level-patch">Flat ground</label>
+<input type="radio" name="surface" id="tilt-patch" aria-describedby="tilt-result"><label for="tilt-patch">Facing slope</label>
+<svg viewBox="0 0 420 311" aria-hidden="true" class="echo-sky">
+<defs>
+<radialGradient id="dusk" cx=".5" cy="1" r=".9"><stop stop-color="#ffa353"/><stop offset=".34" stop-color="#a54c26"/><stop offset=".51" stop-color="#452838"/><stop offset=".74" stop-color="#131b30"/><stop offset="1" stop-color="#080e19"/></radialGradient>
+<linearGradient id="rock" x2=".1" y2="1"><stop stop-color="#d49561"/><stop offset=".17" stop-color="#783c2a"/><stop offset=".52" stop-color="#2a1c24"/><stop offset="1" stop-color="#090e19"/></linearGradient>
+<linearGradient id="dish"><stop stop-color="#926c49"/><stop offset=".4" stop-color="#ffe9ac"/><stop offset="1" stop-color="#bc9270"/></linearGradient>
+<radialGradient id="glint"><stop stop-color="#fff"/><stop offset=".17" stop-color="#fff5cb"/><stop offset="1" stop-color="#ffd287" stop-opacity="0"/></radialGradient>
+<pattern id="stars" width="137" height="89" patternUnits="userSpaceOnUse">
+<path stroke="#cce8ff" stroke-linecap="round" opacity=".6" d="M16 12h.4M28 71h.4M46 44h.6M125 53h.5M88 19h.3M58 70h.2M107 76h.2"/>
+<circle cx="71" cy="31" r="1" fill="#ffebca"/></pattern>
+</defs>
+<path fill="url(#dusk)" d="M0 0H420V311H0Z"/>
+<path fill="url(#stars)" d="M0 0H420V114Q200 87 0 114Z"/>
+<g stroke="#ffba74" fill="none" opacity=".4">
+<circle cx="210" cy="718" r="590" stroke-width=".45"/><circle cx="210" cy="718" r="585" stroke-width="1.2"/><circle cx="210" cy="718" r="574" stroke-width="4" opacity=".35"/>
+<circle cx="210" cy="718" r="566"/><circle cx="210" cy="718" r="548" stroke-width="7" opacity=".4"/>
+</g>
+<g transform="translate(96 72) rotate(-36.8699)" stroke="#fff4cf" stroke-width=".8">
+<path d="M-6 -28L-22 -34V-39M6 -20L40 -32H51M-4 -16L-35 -5M-4 -16L-29 -19M0 -29V-45" fill="none"/>
+<path fill="#ad7237" d="M-8 -11V-29L-4 -34H6L9 -27V-10Z"/><path fill="#211b29" d="M-4 -14V-31H2V-14Z"/>
+<path d="M-18 -24h9v7h-9zM10 -26h6v12h-6z" fill="#d3aa79"/>
+<path fill="url(#dish)" d="M-24 -4Q0 -26 24 -4Q0 5 -24 -4Z"/>
+<ellipse cy="-4" rx="24" ry="4" fill="#3b3743"/><path fill="none" d="M-13 -3L0 4L13 -3"/>
+</g>
+<g font-size="15" fill="#f7eee2" font-family="system-ui,sans-serif"><text x="116" y="44">Cassini</text><text x="20" y="196">Haze</text></g>
+<path fill="url(#rock)" class="flat" d="M0 263Q100 224 175 224H245Q312 224 420 263V311H0Z"/>
+<path class="flat" d="M0 263Q100 224 175 224H245Q312 224 420 263" fill="none" stroke="#ffdeb0" stroke-width="1.4"/>
+<path class="slope" fill="url(#rock)" d="M0 263Q80 245 165 258L170 254L250 194L265 200L315 235L420 263V311H0Z"/>
+<path class="slope" fill="none" stroke="#ffdeb0" stroke-width="1.4" d="M0 263Q80 245 165 258L170 254L250 194L265 200L315 235L420 263"/>
+<path d="M0 283L68 272L85 276L149 267L182 274L244 244L270 257L287 251L385 277L420 276V311H0Z" fill="#14111e" opacity=".4"/>
+<path d="M0 294Q110 264 214 281T420 290V311H0Z" fill="#080e19" opacity=".7"/>
+<path d="M96 72L210 224" stroke="#fff5d8" stroke-width="2"/>
+<path fill="#fff5d8" d="M0 8L-5 -6L0 -4L5 -6Z" transform="translate(141 132) rotate(-36.8699)"/>
+<g class="flat">
+<path d="M210 224L324 72" stroke="#a0f6fc" stroke-width="2.6" stroke-dasharray="6 5"/>
+<path fill="#a0f6fc" d="M0 10L-6 -7L0 -4L6 -7Z" transform="translate(324 72) rotate(-143.13)"/>
+<text x="322" y="45" text-anchor="middle" font-size="15" font-family="system-ui,sans-serif" fill="#a0f6fc">Away</text></g>
+<g class="slope">
+<path d="M210 224L96 72" stroke="#a0f6fc" stroke-width="3" stroke-dasharray="6 7"/>
+<path fill="#a0f6fc" d="M0 9L-6 -7L0 -4L6 -7Z" transform="translate(171 172) rotate(143.13)"/>
+<circle cx="96" cy="72" r="19" fill="url(#glint)"/>
+<text x="189" y="112" font-size="15" font-family="system-ui,sans-serif" fill="#a0f6fc">Back to Cassini</text>
+<path d="M183 108H156L141 124" stroke="#a0f6fc" fill="none"/></g>
+<circle cx="210" cy="224" r="18" fill="url(#glint)"/>
+<g font-size="14" font-family="system-ui,sans-serif" fill="#f9f3e7"><path d="M52 284H85" stroke="#fff5d8" stroke-width="2"/><text x="94" y="289">Sent pulse</text><path d="M216 284H249" stroke="#a0f6fc" stroke-width="3" stroke-dasharray="5 4"/><text x="257" y="289">Reflection</text></g>
+</svg>
+<div class="echo-result" aria-live="polite">
+<p class="flat" id="level-result"><b>Faint echo</b> The beam hits smooth ground at a slant. Most of the energy bounces away, so the patch can look dark on a radar map.</p>
+<p class="slope" id="tilt-result"><b>Strong echo</b> The same smooth patch now faces the antenna. More energy returns along the incoming path, so the patch can look bright.</p>
+</div>
+</fieldset>
+<p class="echo-note">Idealised reflection, drawn out of scale. Rough ground can also scatter energy back to Cassini. Brightness alone can’t tell you the slope.</p>
+</section>
 <div class="copy" id="explained"><small class="mission">Cassini Ku-band Synthetic Aperture Radar</small>
-<p>An active radar brings its own illumination. As Cassini moved, echoes from successive positions could be combined to emulate a much larger antenna and distinguish finer detail. The intensity of the received signal depends on properties of the material, the roughness of the terrain and the angle of the beam. A bright radar patch therefore needs a different reading from a bright optical photograph.</p><h2>What the evidence shows</h2><p>Cassini used its radar on the first close Titan flyby on 26 October 2004. A later NASA montage places this and other narrow scans on globes of Titan, showing cuts across the haze-covered world. As Cassini completed more passes, the patchwork accumulated views of channels, impact craters and other terrain.</p><aside><small>A closer look</small><p>Different passes see the surface from different directions. Distinguishing changes on Titan from changes in viewing geometry requires a careful comparison of the observations.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/mission/cassini/spacecraft/cassini-orbiter/radio-detection-and-ranging/radar-technical-write-up/">NASA Cassini RADAR technical description <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/photojournal/titan-viewed-by-cassinis-radar-2/">NASA Titan radar swath montage <b aria-hidden="true">↗</b></a></section><p class="context"><a href="library.html#c19">← Missions in practice</a></p></div><p class="context"><a href="worlds.html#titan">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Cassini radar</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-near-titan-detached-haze.html"><small>Titan’s floating high haze</small><span>Why did a high ring of Titan’s haze sink out of sight?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-fly-arrokoth-silhouette.html"><small>Arrokoth</small><span>How did a vanished star help prepare a spacecraft flyby?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-fly-kepler-sun-balance.html"><small>Kepler K2</small><span>How did sunlight help a broken telescope point steadily?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-titan.html"><small>Titan</small><span>What happens when it rains on Titan?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<p>An active radar brings its own illumination. As Cassini moved, echoes from successive positions could be combined to emulate a much larger antenna and distinguish finer detail. The intensity of the received signal depends on properties of the material, the roughness of the terrain and the angle of the beam. A bright radar patch therefore needs a different reading from a bright optical photograph.</p><h2>What the evidence shows</h2><p>Cassini used its radar on the first close Titan flyby on 26 October 2004. That first strip stretched for about 4,500 km. A later NASA montage places this and other narrow scans on globes of Titan, showing cuts across the haze-covered world. As Cassini completed more passes, the patchwork accumulated views of channels, impact craters and other terrain.</p><aside><small>A closer look</small><p>Different passes see the surface from different directions. Distinguishing changes on Titan from changes in viewing geometry requires a careful comparison of the observations.</p></aside>
+<section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/mission/cassini/spacecraft/cassini-orbiter/radio-detection-and-ranging/radar-technical-write-up/">NASA Cassini RADAR technical description <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/photojournal/titan-viewed-by-cassinis-radar-2/">NASA Titan radar swath montage <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/resource/cassinis-final-titan-radar-swath/">NASA Cassini’s final Titan radar swath <b aria-hidden="true">↗</b></a></section><p class="context"><a href="library.html#c19">← Missions in practice</a></p></div><p class="context"><a href="worlds.html#titan">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Cassini radar</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-near-titan-detached-haze.html"><small>Titan’s floating high haze</small><span>Why did a high ring of Titan’s haze sink out of sight?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-fly-arrokoth-silhouette.html"><small>Arrokoth</small><span>How did a vanished star help prepare a spacecraft flyby?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-fly-kepler-sun-balance.html"><small>Kepler K2</small><span>How did sunlight help a broken telescope point steadily?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-titan.html"><small>Titan</small><span>What happens when it rains on Titan?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

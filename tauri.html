@@ -159,6 +159,17 @@
 <script data-article="tauri">
 (()=>{
  const star=document.currentScript.dataset.article;
+ if(location.search==='?from=ring-quiz'){
+  const link=document.querySelector('header nav a[href^="discover.html"]');
+  if(link){
+   link.id='quiz-return';
+   link.href='journal.html#ring-disc';
+   link.textContent='‹ Picture quiz';
+   link.setAttribute('aria-label','Picture quiz · Return to the HL Tauri disc explanation');
+   link.style.color='#ffd09c';
+  }
+  return;
+ }
  if(star!=='tauri'&&star!=='cliffs')return;
  // Match the Library's input limit without leaving half a surrogate pair.
  function context(args){

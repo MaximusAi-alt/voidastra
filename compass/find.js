@@ -18,7 +18,7 @@ const gravity=interactive.filter(item=>item.gravity);
 const experimentsByArticle=interactive.filter(item=>item.experiment);
 const guideFor=s=>/^(?:small worlds|small world)(?: path| trail| journey)?$/.test(s)?"smallworlds":/^tonight(?: s|s)? sky(?: path| trail| journey)?$/.test(s)?'stargaze':/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
 const onShelf=s=>interactiveQuery(s)||!!guideFor(s)||experimentsByArticle.some(item=>item.terms.includes(s));
-const interactiveQuery=s=>/^(?:interactive (?:article|read|model)s?|hands on (?:article|read)s?)$/.test(s);
+const interactiveQuery=s=>/^(?:interactive (?:article|read|reading|model)s?|hands on (?:article|read|reading)s?)$/.test(s);
 const moonVoyageQueries=new Set([
  'moon voyage','moon tour','guided moon voyage','guided moon tour',
  'tour the moons','tour moons','voyage to the moons'
@@ -30,16 +30,63 @@ const starPatternSubjects=[
 const starPatternQueries=new Map(starPatternSubjects.flatMap(([subject,pattern])=>
  ['find ','find the ','locate ','locate the '].map(action=>[action+subject,pattern])
 ));
-const titleOnly=query=>onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query);
+const journalQueries=new Set([
+ 'journal','void journal','journal 01','void journal 01','journal issue 01','void journal issue 01',
+ 'journal issue 1','void journal issue 1','a pulse in the dark','pulse in the dark'
+]);
+const pictureQuizQueries=new Set([
+ 'dust or gravity','picture quiz dust or gravity','void journal dust or gravity','dust or gravity quiz'
+]);
+const ringJournalQueries=new Set([
+ 'why do Saturn’s rings disappear','why do Saturn rings disappear','why do Saturns rings disappear',
+ 'Saturn’s rings edge-on','Saturn rings edge-on','Saturn’s rings seen edge-on',
+ 'edge-on Saturn’s rings','edge-on Saturn rings','edge-on view of Saturn’s rings',
+ 'Saturn ring edge-on model','Saturn rings edge-on model'
+].map(norm));
+const pairJournalQueries=new Set([
+ 'two lights at the bend','mizar','alcor','mizar and alcor','alcor and mizar',
+ 'mizar & alcor','alcor & mizar'
+].map(norm));
+const binocularFieldQueries=new Set([
+ 'will both stars fit','binocular field of view','merak and dubhe','dubhe and merak',
+ 'merak & dubhe','dubhe & merak','fit two stars','binocular true field'
+].map(norm));
+const meteorTraceQueries=new Set([
+ 'which trail doesn’t belong','which trail doesnt belong','which trail does not belong',
+ 'trace the trails','trace meteor trails','meteor radiant puzzle','perseid simulation','perseids simulation'
+].map(norm));
+// Match the two printable Journal resources by name. Keep general sky searches broad.
+const printGuides=new Map();
+for(const name of ['mizar','alcor','mizar and alcor','alcor and mizar','mizar & alcor','alcor & mizar','plough','big dipper']){
+ for(const item of ['chart','charts','star chart','star charts']){
+  for(const words of ['print '+name+' '+item,'printable '+name+' '+item,name+' printable '+item,name+' '+item+' printable'])
+   printGuides.set(norm(words),'pair');
+ }
+}
+printGuides.set('two printable star charts','pair');
+for(const item of ['field sheet','observing sheet','observation sheet','observing log','worksheet','ring diagram','rings diagram']){
+ for(const words of ['saturn '+item,'print saturn '+item,'printable saturn '+item,'saturn printable '+item,'saturn '+item+' printable'])
+  printGuides.set(words,'rings');
+}
+const titleOnly=query=>printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
+// The interactive catalogue and its search results open the same exercise.
+const exerciseRoutes=new Map(all('#model-reads a[href]').map(a=>{
+ const href=a.getAttribute('href');
+ return [href.split(/[?#]/)[0],href];
+}));
 function resultHref(row){
  const query=resultQuery;
  const context='?q='+encodeURIComponent(queryLimit(q.value));
+ if(interactiveQuery(query)){
+  const route=exerciseRoutes.get(row.el.getAttribute('href'));
+  if(route)return route.replace(/^[^?#]+/,base=>base+context).replace(/\?trail=/,'&trail=');
+ }
  const visit=experimentsByArticle.find(item=>item.row===row&&(
   interactiveQuery(query)||item.terms.includes(query)||item.guide===guideFor(query)
  ));
- if(visit)return row.el.getAttribute('href')+context+'&trail='+visit.guide+'#'+visit.experiment;
+ if(visit)return row.el.getAttribute('href')+context+(visit.guide?'&trail='+visit.guide:'')+'#'+visit.experiment;
  const guided=pathQuery(query)&&gravity.some(item=>item.row===row);
  const pitch=row.id==='waves'&&gravity.some(item=>item.row===row&&item.terms.includes(query));
  return row.el.getAttribute('href')+context+(guided?'&trail=gravity':'')+(pitch?'#pitch':'');
@@ -253,6 +300,16 @@ const experiments=[
  ['orbit','Build a longer year',/\b(orbital period|orbit|kepler s third law)\b/]
 ];
 const worlds='Mercury Venus Earth Mars Jupiter Saturn Uranus Neptune Moon Phobos Deimos Io Europa Ganymede Callisto Titan Enceladus Mimas Miranda Ariel Triton'.split(' ');
+// Only exact names and orbit shorthand. General questions and lab tasks keep their routes.
+const moonOrbits=new Map();
+for(const moon of worlds.slice(worlds.indexOf('Moon'))){
+ const names=moon==='Moon'?['Moon','the Moon']:[moon];
+ for(const name of names){
+  for(const term of [name+' orbit',name+'’s orbit','orbit '+name,'orbit of '+name]){
+   moonOrbits.set(norm(term),moon);
+  }
+ }
+}
 const screenings=[["eventide", "VOID Cinema", "Watch Eventide", "eventide.html", "cinema/frames/earth-480.jpg"], ["dark star", "VOID Cinema", "Watch Dark Star", "dark-star.html", "cinema/frames/arc-480.jpg"], ["first light", "VOID Cinema", "Watch First Light", "first-light.html", "cinema/thumbs/dawn.jpg"], ["the long light", "VOID Cinema", "Watch The Long Light", "solar.html", "cinema/solar-small.jpg"], ["ringfall", "VOID Cinema", "Watch Ringfall", "ringfall/", "ringfall/scene-rings.jpg"], ["cinema", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["films", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["movies", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["space films", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["space movies", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"]];
 function filmFor(query){
  const key=query.replace(/^(?:show me |play |watch )?(?:the film )?(?:void (?:astra )?)?(?:cinema )?/,'').replace(/ (?:movie|video|film|in 4k|4k)$/,'');
@@ -353,7 +410,15 @@ function jump(query,observation,namedPlanet){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
- if(match&&slot.firstChild?.getAttribute('href')===match[2])return;
+ if(match&&slot.firstChild?.getAttribute('href')===match[2]){
+  // A new query can keep the destination while changing the invitation.
+  if((match[2].startsWith('planets.html#')||match[2]==='journal-pair.html'||match[2]==='journal-rings.html')&&slot.firstChild.firstChild.textContent!==match[0]){
+   slot.firstChild.firstChild.textContent=match[0];
+   slot.firstChild.lastChild.textContent=match[1];
+   slot.firstChild.classList.toggle('webb-view',!!observation);
+  }
+  return;
+ }
  slot.hidden=!match;if(!match){slot.replaceChildren();return}
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
  if(webb||observation)link.className=match[3]==='sun'?'webb-view solar-link':'webb-view';
@@ -428,6 +493,22 @@ function modeComparison(query){
  return ['WASP-39 b · Webb','Compare four observing modes','read-'+id+'.html?q='+encodeURIComponent(queryLimit(q.value))+'#coverage',id];
 }
 function contextualActivity(words,libraryQuery=''){
+ const moon=moonOrbits.get(words);
+ if(moon)return ['Moon flight · Select Explore for orbit facts','Fly around '+(moon==='Moon'?'the ':'')+moon,'planets.html#'+moon.toLowerCase()];
+ if(pictureQuizQueries.has(words))return ['VOID Journal · Picture quiz','Dust or gravity?','journal.html#two-rings'];
+ if(meteorTraceQueries.has(words))
+  return ['Perseids · Simulated trails','Which trail doesn’t belong?','read-fly-perseid-radiant.html#trace-sky'];
+ if(binocularFieldQueries.has(words))
+  return ['Binocular field · Interactive model','Will both stars fit?','read-field-binocular-label.html#two-pointers'];
+ const resource=printGuides.get(words);
+ if(resource==='pair')return ['VOID Journal · Printable charts','Mizar and Alcor in the Plough','journal-pair.html'];
+ if(resource==='rings')return ['VOID Journal · Printable sheet','Sketch Saturn’s rings','journal-rings.html'];
+ if(pairJournalQueries.has(words))
+  return ['VOID Journal · Mizar and Alcor','Two lights at the bend','journal-pair.html'];
+ if(ringJournalQueries.has(words))
+  return ['VOID Journal · Interactive model','Why do Saturn’s rings disappear?','journal-rings.html'];
+ if(journalQueries.has(words))
+  return ['VOID Journal · Issue 01','A pulse in the dark','journal.html'];
  const pattern=starPatternQueries.get(words);
  if(pattern){
   const label=pattern==='plough'?'Find the Plough and Polaris':'Find the Summer Triangle';
@@ -516,14 +597,17 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),
+for(const name of [...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'interactive articles','interactive reads','interactive models','hands on articles',
- 'hands on reads','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
+ 'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
 }
 let lookupTimer=0;
 function update(event){
- try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{}
+ try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{
+  // Some file viewers allow per-entry state but forbid query rewrites.
+  if(location.protocol==='file:')try{history.replaceState({libraryQuery:queryLimit(q.value)},'')}catch{}
+ }
  limit=24;
  clearTimeout(lookupTimer);lookupTimer=0;
  if(q.value.trim()&&status!=='failed'){
@@ -573,7 +657,8 @@ if(shelf){
 }
 function restore(){
  clearTimeout(lookupTimer);lookupTimer=0;
- q.value=queryLimit(new URLSearchParams(location.search).get('q')||'');
+ const saved=location.protocol==='file:'?history.state?.libraryQuery:null;
+ q.value=queryLimit(typeof saved==='string'?saved:new URLSearchParams(location.search).get('q')||'');
  if(q.value.trim())getText();search();reveal();
 }
 $('form').hidden=false;

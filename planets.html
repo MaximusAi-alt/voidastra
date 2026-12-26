@@ -12,10 +12,19 @@
 <link rel="stylesheet" href="universe/planets.css?v=clear-view1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=shade1"></script>
-<script defer src="universe/planets.js?v=moonroute1"></script>
+<script defer src="universe/planets.js?v=moonroute3"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
-</head>
+<style>
+#voyage-radar:not([hidden]),#record-radar:not([hidden]),.voyage-static .radar-reading{
+ display:inline-flex;align-items:center;min-height:44px;color:#ffdaae;text-decoration:underline;text-underline-offset:.22em;
+}
+#voyage-radar{font-size:.85rem;font-weight:600;line-height:1.3}
+#record-radar{margin-left:16px}
+#fallback nav a[id]{scroll-margin-top:90px}
+header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom:10px}
+.voyage-static .radar-reading{display:flex;width:fit-content}
+</style></head>
 <body>
 <header>
 <a class="brand" href="./"><img src="atlas/assets/void.svg" width="79" height="23" alt="VOID home"></a>
@@ -52,7 +61,7 @@
    </div>
    <section id="moonvoyage" aria-label="Moon voyage" hidden>
     <div class="voyage-top">
-     <span>Moon voyage</span>
+     <span id="voyage-name">Moon voyage</span><a id="voyage-radar" href="read-fly-titan-radar.html#echo-path" hidden aria-label="Radar echo from Titan · Trace Cassini’s pulse">Radar echo&nbsp;↗</a>
      <button type="button" id="moonvoyage-exit">End voyage <span aria-hidden="true">×</span></button>
     </div>
     <nav id="moonvoyage-stops" aria-label="Voyage stops"></nav>
@@ -75,14 +84,14 @@
 <section class="fallback" id="fallback">
  <p class="eyebrow">Solar System</p>
  <h1>Eight planets and thirteen moons</h1><p>Choose a world for its NASA guide.</p><nav><a id="mercury" href="https://science.nasa.gov/mercury/facts/">Mercury ↗</a><a id="venus" href="https://science.nasa.gov/venus/venus-facts/">Venus ↗</a><a id="earth" href="https://science.nasa.gov/earth/facts/">Earth ↗</a><a id="mars" href="https://science.nasa.gov/mars/facts/">Mars ↗</a><a id="jupiter" href="https://science.nasa.gov/jupiter/jupiter-facts/">Jupiter ↗</a><a id="saturn" href="https://science.nasa.gov/saturn/facts/">Saturn ↗</a><a id="uranus" href="https://science.nasa.gov/uranus/facts/">Uranus ↗</a><a id="neptune" href="https://science.nasa.gov/neptune/neptune-facts/">Neptune ↗</a><a id="moon" href="https://science.nasa.gov/moon/facts/">The Moon ↗</a><a id="phobos" href="https://science.nasa.gov/mars/moons/phobos/">Phobos ↗</a><a id="deimos" href="https://science.nasa.gov/mars/moons/deimos/">Deimos ↗</a><a id="io" href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts/">Io ↗</a><a id="europa" href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">Europa ↗</a><a id="ganymede" href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/">Ganymede ↗</a><a id="callisto" href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/">Callisto ↗</a><a id="titan" href="https://science.nasa.gov/saturn/moons/titan/">Titan ↗</a><a id="enceladus" href="https://science.nasa.gov/saturn/moons/enceladus/">Enceladus ↗</a><a id="mimas" href="https://science.nasa.gov/saturn/moons/mimas/">Mimas ↗</a><a id="miranda" href="https://science.nasa.gov/uranus/moons/miranda/">Miranda ↗</a><a id="ariel" href="https://science.nasa.gov/uranus/moons/ariel/">Ariel ↗</a><a id="triton" href="https://science.nasa.gov/neptune/moons/triton/">Triton ↗</a></nav>
- <details class="voyage-static"><summary>Read the four-stop moon voyage</summary><ol><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts/">Io ↗</a> — Jupiter and neighbouring moons tug on Io, helping drive extraordinary volcanic activity.</li><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">Europa ↗</a> — Evidence suggests a global saltwater ocean lies beneath Europa’s icy shell.</li><li><a href="https://science.nasa.gov/saturn/moons/enceladus/">Enceladus ↗</a> — Jets of water vapour and ice particles escape Enceladus, offering clues to its hidden ocean.</li><li><a href="https://science.nasa.gov/saturn/moons/titan/">Titan ↗</a> — Titan has lakes and seas of liquid methane and ethane beneath a thick atmosphere.</li></ol></details>
+ <details class="voyage-static"><summary>Read the four-stop moon voyage</summary><ol><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/io/facts/">Io ↗</a> — Jupiter and neighbouring moons tug on Io, helping drive extraordinary volcanic activity.</li><li><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">Europa ↗</a> — Evidence suggests a global saltwater ocean lies beneath Europa’s icy shell.</li><li><a href="https://science.nasa.gov/saturn/moons/enceladus/">Enceladus ↗</a> — Jets of water vapour and ice particles escape Enceladus, offering clues to its hidden ocean.</li><li><a href="https://science.nasa.gov/saturn/moons/titan/">Titan ↗</a> — Titan has lakes and seas of liquid methane and ethane beneath a thick atmosphere. <a class="radar-reading" href="read-fly-titan-radar.html#echo-path">Trace Cassini’s radar pulse ↗</a></li></ol></details>
  <a href="worlds.html">View the 4K portraits ↗</a><a href="solar.html">Watch the Solar System flight ↗</a>
 </section>
 <dialog id="record" aria-labelledby="title">
  <div class="bar"><p class="eyebrow" id="class"></p><button class="close" aria-label="Close guide">×</button></div>
  <div class="guide">
   <h2 id="title"></h2><h3 id="feature"></h3><p id="caption"></p><a id="reading" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px" href="library.html">Space Library ↗</a>
-  <a id="lab-link" hidden></a>
+  <a id="lab-link" hidden></a><a id="record-radar" href="read-fly-titan-radar.html#echo-path" hidden>Trace Cassini’s radar pulse ↗</a>
   <a id="atlas" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold);margin-left:16px" href="worlds.html">4K portrait &amp; credits ↗</a><dl><div><dt>Mean radius, approx.</dt><dd id="radius"></dd></div><div><dt id="reference">Mean distance from Sun</dt><dd id="au"></dd></div><div><dt id="duration">One orbit</dt><dd id="year"></dd></div></dl>
   <p class="credit" id="details">1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.</p>
   <div class="sources"><a id="source">NASA facts ↗</a><a id="radii">JPL sizes ↗</a><a hidden id="periodLink" href="https://ssd.jpl.nasa.gov/sats/elem/sep.html">JPL orbits ↗</a></div>
