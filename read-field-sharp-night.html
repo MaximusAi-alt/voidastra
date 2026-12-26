@@ -44,6 +44,26 @@
 @media(max-width:365px){.pair-caption{font-size:.64rem}.pair-stage label{font-size:.84rem}.pair-head small{letter-spacing:.08em}}
 @media(forced-colors:active){.pair-stage input:checked+label b{color:inherit}
 .pair-stage input:checked+label{outline:double 4px Highlight;outline-offset:-6px}}
+</style><style>#colour-clue{margin:2rem 0;scroll-margin-block:1rem;background:#0c1325;border:1px solid #334365;overflow:hidden;border-radius:14px}
+.clue-scene svg{width:100%;display:block}
+.clue-text{padding:clamp(1rem,3vw,2.25rem);background:linear-gradient(#080d1d,#111c32)}
+.clue-text small{font-size:.73rem;color:#c3dcff;letter-spacing:.14em;text-transform:uppercase}
+.copy .clue-text h2{margin:.5rem 0 .75rem;font-size:clamp(1.85rem,6vw,3rem)}
+.clue-text p,.clue-text legend{font-size:1.06rem;color:#e4ebfb;line-height:1.5}
+.clue-text fieldset{border:0;margin:1rem 0;padding:0;min-width:0}
+.clue-text legend{padding:0;font-weight:600;color:#ffdfa8}
+.clue-text input{position:absolute;clip-path:inset(50%);height:1px;width:1px}
+.clue-text label{display:flex;align-items:center;gap:.75rem;color:#f0f4ff;padding:.63rem .75rem;min-height:46px;cursor:pointer;border:1px solid #536789;border-radius:9px;margin-top:.55rem;font-size:1rem;line-height:1.35}
+.clue-text label:before{content:"";height:12px;width:12px;border:1px solid currentColor;border-radius:50%;flex:none}
+.clue-text input:checked+label{background:#183951;border-color:#a7e7ff;color:#e1faff}
+.clue-text input:checked+label:before{box-shadow:inset 0 0 0 3px #183951;background:currentColor}
+.clue-text input:focus+label{outline:3px solid #ffc777;outline-offset:3px}
+.clue-text fieldset p{display:none;margin-top:1rem}
+#clue-bend:checked~#clue-bend-note,#clue-pair:checked~#clue-pair-note,#clue-blur:checked~#clue-blur-note{display:block}
+.clue-text nav{display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 1.4rem;border-top:1px solid #ffffff30;padding-top:.6rem}
+.clue-text nav a,.clue-link{display:flex;min-height:44px;align-items:center;gap:.4rem;font-weight:550;color:#ffdcab}
+.clue-link{margin-block:2rem;border-block:1px solid #92a1b458;padding:.86rem 0;justify-content:space-between}
+@media(forced-colors:active){.clue-text input:checked+label:before{outline:3px solid Highlight}}
 </style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><section id="star-pair" aria-labelledby="pair-title">
 <div class="pair-head"><small>Field guide · Atmospheric seeing</small><h1 id="pair-title">One star or two?</h1>
 <p>Two equally bright stars sit 1.2 arcseconds apart. Change the air above the telescope and watch the gap disappear.</p></div>
@@ -86,6 +106,51 @@
 <div class="copy" id="explained"><small class="mission">Paranal atmospheric monitoring</small>
 <p>Transparency describes how much light survives its passage through the atmosphere. Seeing describes image blur caused by shifting pockets of air with different densities. A night can be excellent for seeing faint objects and still make very small details hard to distinguish. At the eyepiece the image may alternate between smeared and relatively sharp views.</p><h2>What the evidence shows</h2><p>At Paranal, ESO uses a Differential Image Motion Monitor to estimate the blur produced by turbulence. A separate all-sky camera monitors transparency. The observatory tracks both because a programme counting faint stars and one resolving a close pair do not necessarily want the same conditions.</p>
 <aside><small>A closer look</small><p>A weather report of clear skies says relatively little about how sharp the stars will look. Turbulence can also vary during one exposure or across the view.</p></aside>
+<section id="colour-clue" aria-labelledby="clue-title">
+<div class="clue-scene">
+<svg viewBox="0 0 600 260" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="clue-sky" x2=".1" y2="1"><stop stop-color="#060a20"/><stop offset=".45" stop-color="#182d58"/><stop offset=".74" stop-color="#715976"/><stop offset=".88" stop-color="#e19d77"/><stop offset="1" stop-color="#321c3b"/></linearGradient>
+<radialGradient id="clue-blue"><stop stop-color="white"/><stop offset=".17" stop-color="#b8edff"/><stop offset=".32" stop-color="#398dff"/><stop offset="1" stop-color="#2844ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="clue-red"><stop stop-color="#fff8e1"/><stop offset=".23" stop-color="#ffc097"/><stop offset=".45" stop-color="#ff614e"/><stop offset="1" stop-color="#ea3564" stop-opacity="0"/></radialGradient>
+<clipPath id="clue-field"><circle cx="444" cy="119" r="89"/></clipPath>
+</defs>
+<rect width="600" height="260" fill="url(#clue-sky)"/>
+<path d="M459 9h.1M465 20h.1M173 101h.1M90 104h.1M508 60h.1M476 34h.1M226 107h.1M39 119h.1M124 61h.1M516 65h.1M243 66h.1M46 102h.1M87 135h.1M355 52h.1M243 105h.1M88 112h.1M441 49h.1M178 101h.1M310 37h.1M264 25h.1M459 100h.1M56 82h.1M277 64h.1M552 90h.1M240 54h.1M539 127h.1M2 80h.1M409 42h.1M202 96h.1M444 49h.1M154 113h.1M69 19h.1M562 39h.1M522 116h.1M525 122h.1M126 15h.1M353 121h.1M498 10h.1M262 37h.1M219 88h.1M548 45h.1M45 65h.1M444 116h.1M84 3h.1M371 87h.1M597 118h.1M541 46h.1M96 126h.1M555 102h.1M299 76h.1M134 44h.1M236 9h.1M164 17h.1M259 128h.1M138 23h.1M313 17h.1M75 113h.1M317 117h.1M168 1h.1M570 101h.1M157 119h.1M358 12h.1M169 55h.1M514 103h.1M356 80h.1M560 61h.1M232 50h.1M237 70h.1M454 53h.1M91 17h.1M387 93h.1M269 128h.1M594 7h.1M457 34h.1M366 97h.1M227 1h.1M516 4h.1M303 80h.1M576 60h.1M181 18h.1M491 50h.1M578 131h.1M237 19h.1M437 30h.1M217 40h.1M407 103h.1M227 126h.1M98 91h.1M381 137h.1M576 31h.1M34 32h.1M45 57h.1M281 40h.1M247 41h.1M589 59h.1M360 86h.1M263 23h.1M440 35h.1M307 22h.1M36 93h.1M166 69h.1M316 29h.1M435 94h.1M211 28h.1M555 29h.1M556 48h.1M352 8h.1M530 98h.1M18 54h.1M333 55h.1M380 12h.1M236 13h.1M587 11h.1M400 91h.1M460 49h.1M222 114h.1M393 117h.1M131 23h.1M105 32h.1M354 28h.1" stroke="#fff6df" stroke-width="1" stroke-linecap="round" opacity=".6"/><path d="M506 84h.1M239 35h.1M583 115h.1M348 126h.1M253 64h.1M220 106h.1M470 115h.1M83 118h.1M489 1h.1M23 92h.1M585 8h.1M139 71h.1M586 106h.1M231 83h.1M302 11h.1M430 22h.1M395 80h.1M216 27h.1M66 17h.1M8 91h.1M325 50h.1M428 117h.1M110 101h.1M229 78h.1M238 70h.1M426 64h.1M541 107h.1M20 42h.1M104 133h.1M428 81h.1M550 109h.1M509 47h.1M25 74h.1M501 32h.1M321 123h.1M582 71h.1M15 105h.1M291 58h.1M584 2h.1M575 103h.1M69 22h.1M223 57h.1M269 71h.1M237 39h.1M277 21h.1M599 33h.1M255 45h.1M351 137h.1M593 12h.1M208 134h.1M439 37h.1M183 70h.1M586 106h.1M338 38h.1M462 56h.1M271 97h.1M90 83h.1M266 45h.1M583 101h.1M249 99h.1" stroke="#fff6df" stroke-width="2" stroke-linecap="round" opacity=".7"/><path d="M562 105h.1M90 101h.1M513 129h.1M73 4h.1M134 121h.1M127 136h.1M493 45h.1M336 43h.1M501 26h.1M20 32h.1M316 68h.1M558 35h.1M370 65h.1M187 110h.1M494 117h.1M512 125h.1M439 39h.1M537 92h.1M586 86h.1M157 95h.1M123 121h.1M491 95h.1M256 55h.1M450 136h.1" stroke="#fff6df" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+<path d="M0 208L54 185L86 194L126 178L188 195L246 179L286 190L320 174L340 177L363 161L444 182L497 168L533 188L568 171L600 183V260H0Z" fill="#3e3551"/>
+<path d="M0 188L56 213L73 207L107 219L165 202L249 220L312 207L338 196L359 211L387 195L439 209L503 200L545 181L574 199L600 189V260H0Z" fill="#161c35"/>
+<path d="M0 220L45 209L102 211L158 206L194 210L236 208L257 211L283 220L340 221L417 244L600 218V260H0Z" fill="#080d1d"/>
+<g fill="#080d1d">
+ <path d="M91 216V158A54 54 0 0 1 199 158V216Z"/>
+ <path d="M168 117L241 87L248 103L180 138Z"/>
+ <path d="M77 160H210V172H77Z"/>
+</g>
+<path d="M165 109Q194 118 199 157M205 171H92M204 169V159H181M194 180V208" stroke="#f4bc99" stroke-width="2" fill="none" opacity=".72"/>
+<path d="M168 117L241 87L248 103" stroke="#c3d7f5" stroke-width="2" fill="none"/>
+<path d="M114 185H128M136 185H144" stroke="#fbc59e" stroke-width="4"/>
+<circle cx="316" cy="69" r="12" fill="url(#clue-blue)"/><circle cx="316" cy="74" r="9" fill="url(#clue-red)"/>
+<path d="M319 70L370 70" stroke="#e4f3ff" opacity=".7" stroke-dasharray="3 5"/>
+<circle cx="444" cy="119" r="94" fill="#060d24" stroke="#a0bddf" stroke-width="1.8"/>
+<g clip-path="url(#clue-field)">
+ <path d="M355 119H394M494 119H533M444 31V51M444 187V207" stroke="#6992c9" stroke-width="1.5"/>
+ <circle cx="444" cy="93" r="51" fill="url(#clue-blue)"/><circle cx="444" cy="144" r="47" fill="url(#clue-red)"/>
+</g>
+</svg>
+</div>
+<div class="clue-text">
+<small>Field test · Illustration</small>
+<h2 id="clue-title">The coloured edge</h2>
+<p>Low in the sky, a bright point has a blue edge above a red one. As it rises, the colours draw together. The inset exaggerates the gap.</p>
+<fieldset><legend>What would you test first?</legend>
+<input type="radio" name="clue" id="clue-blur" aria-describedby="clue-blur-note"><label for="clue-blur">Blur from turbulent air</label>
+<input type="radio" name="clue" id="clue-bend" aria-describedby="clue-bend-note"><label for="clue-bend">Air bending colours differently</label>
+<input type="radio" name="clue" id="clue-pair" aria-describedby="clue-pair-note"><label for="clue-pair">Two neighbouring stars</label>
+<p id="clue-blur-note">Turbulence can smear the point. What else puts blue consistently above red?</p>
+<p id="clue-bend-note"><strong>That fits.</strong> Air bends blue light more than red. This difference is easier to see near the horizon. Try the prism below.</p>
+<p id="clue-pair-note">Two stars can have different colours. Their separation alone would not explain why the gap shrinks as they rise.</p>
+</fieldset>
+<nav aria-label="Test the clues"><a href="read-field-rainbow-correction.html#air-lens">Try the prism <span aria-hidden="true">↗</span></a><a href="read-deep-albireo-pair.html#double-view">Test a star pair <span aria-hidden="true">↗</span></a></nav>
+</div></section>
 <section class="references"><h2>Go to the evidence</h2><a href="https://www.eso.org/sci/observing/phase2/ObsConditions.SPHERE.html">ESO · Seeing and image quality <b aria-hidden="true">↗</b></a><a href="https://www.eso.org/sci/facilities/paranal/astroclimate/asm-instruments.html">ESO Paranal seeing and transparency instruments <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c79">← Starlight through a telescope</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>

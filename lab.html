@@ -79,7 +79,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
   #phases .desk{container:moon-controls / inline-size}
 }
 @container moon-controls (max-width:15rem){
-  #phases .desk > small{display:none}
+  #phases .desk > small.lab-line > span{display:none}
   #phases .desk > h2{margin-block:.1rem}
   #phases #phase-pair{margin-block:.3rem}
   #phase-pair [data-cycle]{padding-block:.2rem}
@@ -248,6 +248,127 @@ body:not(.measuring) #doppler .d-task{display:none}
  #night-practice svg,.radiant-invite svg{width:72px;justify-self:start}
  #night-practice summary span,.radiant-invite span{grid-area:2/1/3/3}
 }
+</style><style>#detector-lab{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,76px);padding:clamp(2rem,6vw,6rem) 0;border-top:1px solid #505870;margin-bottom:1.6rem;scroll-margin-top:8px}
+.sensor-frame svg{display:block;width:100%;height:auto}
+.sensor-text h2{font-size:clamp(2.65rem,5vw,5.5rem);line-height:1.03;letter-spacing:-.046em;margin:.65rem 0 1rem}
+.sensor-text p{font-size:clamp(1rem,1.36vw,1.2rem);line-height:1.5;color:#d4ddf0;max-width:43ch;text-wrap:pretty}
+.sensor-links{margin-top:1.3rem}
+.sensor-links a{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem;min-height:54px;border-top:1px solid #a9caed42;padding:.7rem 0;font:400 clamp(1.34rem,2.2vw,1.74rem)/1.1 var(--type);letter-spacing:-.02em}
+.sensor-links a span,.sensor-links a b{color:#b1cdfb;font:600 .82rem/1 system-ui,sans-serif;letter-spacing:.06em}
+.sensor-links a b{font-size:1.1rem;color:var(--gold)}
+.sensor-links a:hover,.sensor-links a:focus-visible{color:var(--gold)}
+@media(max-width:54rem){#detector-lab{grid-template-columns:1fr;gap:1.35rem;max-width:36rem;margin:0 auto;padding:0 0 2rem}.sensor-links{margin-top:1.05rem}.sensor-text h2{margin:.52rem 0 .64rem}}
+@media(max-width:34rem){.sensor-frame{margin-inline:calc(-1 * var(--g))}}
+@media(max-width:760px){
+ .workbench .labtop nav[aria-label="Experiments"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px;margin-block:1rem}
+ .workbench .labtop nav[aria-label="Experiments"] a{min-height:48px;line-height:1.27;grid-column:auto;justify-self:stretch;border-top:1px solid #aec7ff30;overflow-wrap:anywhere;padding-block:.35rem}
+ .labtop{container-type:inline-size}
+ @container(max-width:19rem){.workbench .labtop nav[aria-label="Experiments"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ @container(max-width:13rem){.workbench .labtop nav[aria-label="Experiments"]{grid-template-columns:1fr}}
+}
+
+#detector-lab:focus{outline:0}
+#detector-lab:focus-visible .sensor-text h2{box-shadow:inset 3px 0 #9ddeff;padding-left:.34em}
+#detector-lab .sensor-links a:focus-visible{outline:3px solid #9ddeff;outline-offset:2px}
+#detector-lab .sensor-links a:visited{color:#f1edff}
+</style><style>.workbench #lab-menu{scroll-margin-top:1rem}
+.workbench #lab-menu:focus-visible{outline:2px solid #9ddeff;outline-offset:5px}
+.workbench small.lab-line{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;column-gap:.8rem;row-gap:.18rem;min-height:44px;max-width:100%;text-align:left;letter-spacing:.12em}
+.workbench .lab-line>a.lab-menu-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.37em;position:relative;color:#e0edff;font:650 .76rem/1.2 system-ui,sans-serif;letter-spacing:.085em;padding-inline:.48rem;isolation:isolate}
+.workbench .lab-line>a.lab-menu-link:before{content:'';position:absolute;inset:6px 0;background:#192942;border:1px solid #577399;border-radius:.5rem;z-index:-1}
+.workbench .lab-line>a.lab-menu-link span{color:#92dcff;font:500 1.13rem/1 system-ui,sans-serif}
+.workbench .lab-line>a.lab-menu-link:hover:before{border-color:#d3f5ff}
+.workbench .lab-line>a.lab-menu-link:focus-visible{outline:3px solid #a6e3ff;outline-offset:-1px}
+.workbench .lab-line>span{flex:1 1 8rem;min-width:0;text-wrap:balance;overflow-wrap:break-word}
+@media(forced-colors:active){.workbench .lab-line>a.lab-menu-link{text-decoration:underline}}
+</style><style>
+#binary .diagram{background:radial-gradient(ellipse at 39% 42%,#132a4b,#070d1b 62%,#070a13);overflow:hidden}
+#binary .diagram svg{overflow:visible}
+#binary .binary-ruler{position:relative}
+#binary .binary-key,#binary .binary-result{font:inherit}
+#binary .binary-key{color:#c1cfdf;text-align:center}
+#binary .binary-question{display:flex;align-items:center;margin:1.3rem 0 .8rem;padding:1em 0;gap:1rem;text-decoration:none;font:400 clamp(1.38rem,2.5vw,1.72rem)/1.15 Georgia,serif;letter-spacing:-.025em;color:#fffbf6;border-block:1px solid #cedfff38}
+#binary .binary-question small{display:block;color:#ffda9b;font:600 .7rem/1.45 system-ui;letter-spacing:.105em;margin-bottom:.55em;text-transform:uppercase}
+#binary .binary-question b{color:var(--binary-ice);font:1rem system-ui}
+#binary .binary-question:hover{color:#ffda9b}
+#binary .binary-question:before{content:"";display:block;flex:0 0 clamp(62px,19vw,100px);aspect-ratio:1;border-radius:50%;border:1px dotted #8eabd886;background:radial-gradient(circle at 36% 42%,white 0 3%,#ffd57e 4%,#ff840775 8%,transparent 38%),radial-gradient(circle at 66% 57%,white 0 2%,#a6dbff 3%,#1984ff75 7%,transparent 35%),#0a1122}
+@media(max-width:760px){
+ #binary .diagram svg{width:100%;height:clamp(208px,37svh,355px)}
+ #binary .binary-intro h2{margin-top:6px}
+ #binary .binary-intro p{margin-top:.25em;line-height:1.4}
+ #binary .binary-key{margin-bottom:.32rem}
+ #binary .binary-track{margin:.38rem 0}
+ #binary .binary-ruler{padding:0 .75rem .68rem}
+}
+@media(min-width:761px){
+ .workbench #binary{row-gap:1.45rem}
+ #binary .diagram,#binary .desk{align-self:start}
+}
+@media(min-width:630px) and (max-height:500px) and (orientation:landscape){
+ .workbench #binary{display:grid;grid-template-columns:38% minmax(0,1fr);gap:8px 4vw;padding-block:10px}
+ #binary .binary-intro h2{margin:.15em 0;font-size:clamp(1.6rem,3.6vw,2rem)}
+ #binary .binary-intro p{margin:0}
+ #binary .diagram svg{width:100%;height:clamp(178px,54svh,245px)}
+}
+@media(forced-colors:active){#binary .binary-question:before{display:none}#binary .diagram svg{forced-color-adjust:none;background:#070d1b}}
+</style><style>
+#parallax .ps-compare{margin:0}
+#parallax .ps-compare summary{padding-block:.8em;min-height:44px;cursor:pointer}
+#parallax #pWin:not([hidden])~.ps-compare summary{color:#ffe1ad}
+#parallax .ps-view{background:radial-gradient(ellipse at 70% 46%,#122852,#070f20 65%);padding:clamp(12px,3.2vw,22px);border-radius:14px;border:1px solid #a5c7fd40;max-width:550px;margin:8px 0 .75rem}
+#parallax .ps-view h3{font-size:clamp(1.6rem,4vw,2.1rem);margin:.25em 0}
+#parallax .ps-view p{margin:.7em 0;color:#d2e2fb;font:1rem/1.43 system-ui}
+#parallax .ps-view em{font-size:.8rem;color:#bdcde4}
+#parallax .ps-line{padding-top:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border-top:1px solid #d8e7ff42}
+#parallax .ps-data{display:grid;gap:.18em;font:1rem/1.25 system-ui}
+#parallax .ps-data span{color:#ffdb92;font-size:.91rem}
+#parallax .ps-line svg{grid-column:1/-1;width:100%;height:auto;margin-bottom:8px}
+#parallax .ps-open{grid-area:1/2;display:none;align-items:center;gap:6px;color:#caedff;font-size:.94rem;min-height:44px;padding:5px 12px;border:1px solid #94cdfc66;border-radius:2rem}
+body.measuring #parallax .ps-open{display:flex}
+#parallax .ps-open:focus-visible,#parallax summary:focus-visible{outline:3px solid #ace5ff;outline-offset:3px}
+#parallax .ps-view{container-type:inline-size}
+@container(max-width:13.75rem){
+ #parallax .ps-line{grid-template-columns:minmax(0,1fr)}
+ #parallax .ps-open{grid-area:auto;justify-content:center;margin-bottom:10px}
+}
+@media(forced-colors:active){#parallax .ps-line svg{forced-color-adjust:none;background:#070f20}}
+</style><style>
+/* Keep the angular and velocity adjustments with their own scales. */
+#parallax .p-fine,#doppler .speed-adjust{
+ --step-size:clamp(44px,2.5rem,66px);
+ grid-template-columns:var(--step-size) minmax(0,1fr) var(--step-size);
+}
+#parallax .p-fine button,#doppler .speed-adjust button{
+ display:grid;place-items:center;height:var(--step-size);width:var(--step-size);padding:0;
+ font-size:min(1.45rem,48px);line-height:1;
+}
+.workbench .measure .vary{container-type:inline-size}
+#parallax .presets button,#doppler .presets button{font-size:1rem;line-height:1.25;min-height:44px}
+#parallax .presets button{padding-inline:6px}
+.workbench .measure .desk summary,.workbench .measure .sky-challenge button{font-size:1rem;line-height:1.4}
+@container(max-width:17.75rem){
+ #doppler .presets,#parallax .presets,#brightness .presets{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+ #brightness .presets button,#parallax .presets button,#doppler .presets button{padding:7px 8px}
+}
+</style><style>
+#flux-walk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:8px;max-width:530px;padding:14px;margin:10px auto 16px;border-radius:16px;background:radial-gradient(ellipse at 12% 44%,#2d201b,transparent 46%),#080e1e;border:1px solid #49566f;isolation:isolate;overflow:hidden}
+#flux-walk .fx-intro{grid-area:1/1/2/-1}
+#flux-walk h3{font:400 clamp(1.65rem,3vw,2.1rem)/1.13 var(--type);letter-spacing:-.035em}
+#flux-walk p{font:1rem/1.4 system-ui;color:#ebefff;margin:.45em 0 0}
+#flux-walk svg{grid-area:2/1/3/-1;width:100%;height:auto;overflow:visible}
+#flux-walk label{position:relative;z-index:1;display:grid;place-items:center;font:600 1.04rem/1.22 system-ui;color:#d9e9ff;background:#101a31;border:1px solid #667994;min-height:46px;padding:5px;border-radius:28px;cursor:pointer}
+#flux-walk input{width:1px;height:1px;opacity:0;place-self:center;margin:0}
+#flux-walk :is(#fx-1,[for=fx-1]){grid-area:3/1}
+#flux-walk :is(#fx-2,[for=fx-2]){grid-area:3/2}
+#flux-walk :is(#fx-4,[for=fx-4]){grid-area:3/3}
+#flux-walk input:checked+label{background:#ffda91;color:#16111b;border-color:#ffda91;box-shadow:inset 0 -3px #dda34f}
+#flux-walk input:focus+label{outline:3px solid #a9e3ff;outline-offset:2px}
+#flux-walk .fx-caption{grid-column:1/-1;display:grid}
+#flux-walk .fx-caption p{grid-area:1/1}
+#flux-walk em{grid-column:1/-1;margin:.35em auto;color:#c1cadb;font-size:.8rem}
+#flux-walk :is(.flux-1,.flux-2,.flux-4){visibility:hidden}
+#fx-1:checked~* .flux-1,#fx-2:checked~* .flux-2,#fx-4:checked~* .flux-4{visibility:visible}
+@media(forced-colors:active){#flux-walk svg{forced-color-adjust:none;background:#080e1e}#flux-walk input:checked+label{border:4px double Highlight}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop"><small>VOID &nbsp; / &nbsp; Interactive astronomy</small><h1>Space Lab</h1>
@@ -297,10 +418,10 @@ body:not(.measuring) #doppler .d-task{display:none}
  <a href="read-field-binocular-label.html#two-pointers"><small>02 · Binoculars</small>Fit two stars in view ↗</a>
  <a href="read-fly-perseid-radiant.html#trace-sky"><small>03 · Meteor simulation</small>Trace the trails ↗</a>
  </div></details>
-<nav aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="#read-light">Read the light</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="lab.html?run=binary,3,27#binary">Twin stars challenge</a><a href="lab.html?run=echo,1#echo">Light echo challenge</a><a href="lab.html?run=pulsar,1#pulsar">Pulsar timing challenge</a><a href="#comet">Comet tails</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<nav id="lab-menu" tabindex="-1" aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="#read-light">Read the light</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="lab.html?run=binary,3,27#binary">Twin stars challenge</a><a href="lab.html?run=echo,1#echo">Light echo challenge</a><a href="lab.html?run=pulsar,1#pulsar">Pulsar timing challenge</a><a href="#comet">Comet tails</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="#detector-lab">Detector lab</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment" aria-labelledby="transit-title">
-<div class="transit-intro"><small>Space Lab · Exoplanets</small>
+<div class="transit-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Exoplanets</span></small>
 <h2 id="transit-title">Catch a hidden planet</h2>
 <p id="transit-task">Keep the planet centred. Double its radius to 20%. How much light disappears?</p>
 <p class="transit-model">Model · Uniform stellar brightness</p></div>
@@ -337,7 +458,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <details><summary>Why the dip changes</summary><p>A planet with a tenth of the star’s radius hides 1% of its disc at the centre. Double the radius and the shadow covers four times the area. That gives a 4% dip in this model. At the edge, only the overlapping part counts. The graph uses a fixed vertical scale from 100% to 84% of the usual light.</p><p>This model assumes a uniformly bright star and a straight central crossing at constant speed. The surface texture is decorative. Real stars usually look dimmer towards the edge.</p><a href="https://science.nasa.gov/resource/transit-method-different-planet-sizes/">NASA · Planet sizes and transits ↗</a></details>
 <a href="#read-light">Test yourself · Read the light ↓</a><br><a href="read-wasp.html">How a transit reveals an atmosphere ↗</a><br><a href="read-quest-radial-velocity.html#wobble">Another clue · A star’s wobble ↗</a></div></section>
 <section tabindex="-1" id="read-light" aria-label="Read the light" class="lc-lab">
-<div class="lc-kicker"><small>Space Lab · Read the light</small><span id="lc-progress" hidden>1 / 3</span></div>
+<div class="lc-kicker"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Read the light</span></small><span id="lc-progress" hidden>1 / 3</span></div>
 <div class="lc-case" data-right="0" data-hint="In our single-lens model, gravity directs more light towards us. Look at which side of 100% the curve falls on.">
 <h2 tabindex="-1" id="lc-question-1">What happened to the light?</h2>
 <div class="lc-figure"><div class="lc-chart"><svg viewBox="0 0 360 191" role="img" aria-labelledby="lc-title-1 lc-desc-1">
@@ -448,7 +569,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <a href="https://science.nasa.gov/resource/transit-method-different-planet-sizes/">NASA · Planet sizes and transits ↗</a>
 <a href="https://arxiv.org/pdf/astro-ph/0402323">Albrow · Microlensing equations (PDF) ↗</a></details>
 <nav aria-label="Try the two models"><a href="#transit">Change the planet’s size ↑</a><a href="read-quest-microlensing.html#lens">Move the lens ↗</a></nav></section><section id="orbit" class="experiment" aria-labelledby="orbit-title">
-<div class="orbit-intro"><small>Space Lab · Orbital motion</small>
+<div class="orbit-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Orbital motion</span></small>
 <h2 id="orbit-title">The eight-year orbit</h2>
 <p id="orbit-task">Blue completes four laps in four years. Move gold farther out until it makes just half a lap in that time.</p></div>
 <div class="diagram orbit-plate">
@@ -483,7 +604,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <details><summary>Kepler’s third law</summary><p>For a tiny planet orbiting a star with the Sun’s mass, the square of its period in Earth years equals the cube of its orbital radius in AU. One astronomical unit is about the average Earth–Sun distance.</p><p>This model uses circular orbits and ignores interactions between the two worlds. They start at the same angle, to the right of the star. The bright arc shows the current lap. The numbers also count completed laps.</p><a href="https://science.nasa.gov/solar-system/orbits-and-keplers-laws/">NASA · Orbits and Kepler’s laws ↗</a></details>
 <a href="compare.html">Compare the sizes of real worlds ↗</a></div></section>
 <section id="spectrum" class="experiment" aria-labelledby="prism-title">
-<div class="prism-intro"><small>Space Lab · Redshift</small>
+<div class="prism-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Redshift</span></small>
 <h2 id="prism-title">Follow the missing light</h2>
 <p id="prism-task">Shift the simulated 500 nm line to <strong>1,500 nm</strong> in the infrared.</p></div>
 <div class="diagram prism-plate">
@@ -528,7 +649,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <circle id="moonE" cx="200" cy="148" r="91.18" fill="url(#lunarE)"/>
 <path id="edgePointer" d="M29 148H90 M77 137L90 148 77 159" stroke="#ffe7ac" stroke-width="3" stroke-linecap="round" fill="none" opacity="0"/>
 </svg></div>
-<div class="desk"><small>04 &nbsp; / &nbsp; Shadow geometry</small><h2>At the Sun’s edge</h2>
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Shadow geometry</span></small><h2>At the Sun’s edge</h2>
 <div class="vary">
 <label for="ratioE">Moon’s apparent diameter <output id="rE" for="ratioE">94%</output></label><input id="ratioE" type="range" min="90" max="110" step="1" value="94">
 <label for="offsetE">Centre separation <output id="dE" for="offsetE">0 solar radii</output></label><div class="edge-step"><button type="button" data-nudge-e="-1" aria-label="Decrease separation by 0.01 solar radii">−</button>
@@ -561,7 +682,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <text x="49" y="192">Earth</text><text x="351" y="192">Mars</text><text x="200" y="45" fill="#a3e4ff">Command →</text><text x="200" y="238" fill="#ffcf96">← Reply</text>
 <circle id="pulseL" cx="200" cy="71" r="18" fill="url(#beam)"/><circle id="coreL" cx="200" cy="71" r="4" fill="white"/>
 <text id="clockL" x="200" y="139">+ 4 min 10 s</text></svg></div>
-<div class="desk"><small>05 &nbsp; / &nbsp; Deep space radio</small><h2>Send a signal to Mars</h2>
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Deep space radio</span></small><h2>Send a signal to Mars</h2>
 <p>You send a rover a command. How long before its reply can reach Earth? Change the gap between the two worlds and follow the signal there and back.</p>
 <details class="mars-challenge" id="mars-challenge">
   <summary><span>Try it</span> Find a 20-minute reply</summary>
@@ -580,17 +701,19 @@ body:not(.measuring) #doppler .d-task{display:none}
 <details><summary>Why can’t we drive a rover live?</summary><p>Radio travels at the speed of light in vacuum, about 299,792 km each second. Even an immediate reply has to cover the distance twice. Rover teams send instructions ahead and the rover can make some driving decisions locally.</p><p>The clock shows the ideal travel time at a fixed separation. The moving dot is accelerated. Curves separate the two directions for clarity. Processing, waiting for relays and planetary motion are omitted.</p><a href="https://science.nasa.gov/mars/mars-relay-network/">NASA · Mars Relay Network ↗</a> <a href="https://ssd.jpl.nasa.gov/astro_par.html">JPL · Speed of light ↗</a></details>
 <a href="read-quest-mars-relay.html">How orbiters relay data from Mars ↗</a></div></section>
 <section id="binary" class="experiment extra" aria-labelledby="binary-title">
-<div class="binary-intro"><small>Space Lab · Binary stars</small>
+<div class="binary-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Binary stars</span></small>
 <h2 id="binary-title">Balance two suns</h2>
-<p id="binary-task">Set blue’s orbital radius to one fifth of the distance between the two stars.</p></div>
+<p id="binary-task">Make blue’s orbital radius one fifth of the gap between the stars.</p></div>
 <div class="diagram"><svg viewBox="0 -22 400 384" role="img" aria-label="Two stars on opposite sides of a shared centre of mass. The more massive star follows the smaller circle.">
 <defs>
-<radialGradient id="iceB"><stop stop-color="white"/><stop offset=".25" stop-color="#d0f5ff"/><stop offset=".31" stop-color="#61c8ff"/><stop offset=".35" stop-color="#339dff" stop-opacity=".6"/><stop offset="1" stop-color="#0051ef" stop-opacity="0"/></radialGradient>
-<radialGradient id="sunB"><stop stop-color="white"/><stop offset=".24" stop-color="#fff2a6"/><stop offset=".31" stop-color="#ffc362"/><stop offset=".38" stop-color="#ff7f37" stop-opacity=".55"/><stop offset="1" stop-color="#fa4e0d" stop-opacity="0"/></radialGradient>
+<radialGradient id="iceB"><stop stop-color="white"/><stop offset=".12" stop-color="white"/><stop offset=".19" stop-color="#d2f3ff"/><stop offset=".21" stop-color="#3bafff" stop-opacity=".97"/><stop offset=".29" stop-color="#3bafff" stop-opacity=".74"/><stop offset=".56" stop-color="#3bafff" stop-opacity=".21"/><stop offset="1" stop-color="#3bafff" stop-opacity="0"/></radialGradient>
+<radialGradient id="sunB"><stop stop-color="white"/><stop offset=".12" stop-color="white"/><stop offset=".19" stop-color="#ffe4a0"/><stop offset=".21" stop-color="#ff983e" stop-opacity=".97"/><stop offset=".29" stop-color="#ff983e" stop-opacity=".74"/><stop offset=".56" stop-color="#ff983e" stop-opacity=".21"/><stop offset="1" stop-color="#ff983e" stop-opacity="0"/></radialGradient>
 </defs>
-<g stroke-width="1.3" fill="none"><circle id="trackA" cx="200" cy="170" r="42" stroke="#88dfff"/><circle id="trackB" cx="200" cy="170" r="126" stroke="#ffd591" stroke-dasharray="3 4"/></g>
+<g aria-hidden="true" fill="none"><path d="M405 313h.1M274 151h.1M89 168h.1M449 261h.1M401 29h.1M-11 315h.1M332 33h.1M340 304h.1M24 159h.1M353 23h.1M237 130h.1M56 291h.1M392 8h.1M398 120h.1M-48 260h.1M60 179h.1M-10 24h.1M65 45h.1M383 87h.1M466 76h.1M183 113h.1M12 303h.1M-75 275h.1M121 252h.1M190 49h.1M340 130h.1M-13 34h.1M64 333h.1M169 221h.1M154 202h.1M397 178h.1M60 291h.1M55 175h.1M-34 11h.1M441 158h.1M327 127h.1M-24 164h.1M449 88h.1M351 252h.1M344 192h.1M2 350h.1M376 280h.1M-12 312h.1M168 5h.1M92 352h.1M447 260h.1M-27 254h.1M60 51h.1M-64 275h.1M249 124h.1M261 60h.1M308 194h.1M398 193h.1M460 169h.1M425 70h.1M86 160h.1M175 146h.1M276 202h.1M-18 150h.1M396 17h.1M86 219h.1M149 3h.1M58 72h.1M114 200h.1M430 311h.1M29 -3h.1M425 261h.1M125 17h.1M-57 -12h.1M215 349h.1M474 112h.1M353 17h.1M213 259h.1M221 -5h.1M-21 247h.1M257 8h.1M107 55h.1M407 197h.1M201 311h.1M-42 292h.1M81 339h.1M-34 57h.1M435 187h.1M-76 236h.1M102 38h.1M336 153h.1M-2 236h.1M319 336h.1M375 138h.1M95 277h.1M402 8h.1M333 58h.1M38 259h.1M476 51h.1M463 205h.1M78 271h.1M96 206h.1M335 223h.1M261 235h.1M75 7h.1M147 44h.1M56 198h.1M228 269h.1M470 -3h.1M-79 90h.1M-32 230h.1M331 213h.1M294 128h.1M-13 213h.1M199 276h.1M228 231h.1M324 314h.1M100 -11h.1M15 246h.1M145 43h.1M279 264h.1M325 27h.1M5 73h.1M59 78h.1M-84 222h.1M-40 126h.1M89 286h.1M453 11h.1M131 77h.1M320 274h.1M427 361h.1M-18 29h.1M451 164h.1M-56 110h.1M110 197h.1M481 178h.1M136 276h.1M116 259h.1M233 215h.1M31 213h.1M393 184h.1M273 148h.1M339 15h.1M11 253h.1M157 106h.1M175 171h.1M284 18h.1M139 296h.1M-3 182h.1M30 136h.1M229 200h.1M481 279h.1M218 325h.1M96 247h.1M26 -6h.1M464 304h.1M179 357h.1M162 -18h.1M110 161h.1M331 27h.1M159 114h.1M232 70h.1M428 254h.1M231 341h.1M244 -6h.1M463 275h.1M121 52h.1M107 87h.1M420 188h.1M-84 55h.1M153 220h.1M13 -8h.1" stroke="#d6e9ff" stroke-linecap="round" opacity="0.52" stroke-width="1"/><path d="M393 33h.1M171 64h.1M23 239h.1M422 -15h.1M319 214h.1M34 191h.1M425 92h.1M-72 119h.1M255 164h.1M-29 194h.1M-6 331h.1M457 225h.1M-31 257h.1M136 117h.1M149 122h.1M430 135h.1M440 335h.1M143 79h.1M32 220h.1M443 26h.1M183 276h.1M317 16h.1M275 37h.1M-58 342h.1M-79 59h.1M404 342h.1M433 351h.1M338 151h.1M34 228h.1M296 189h.1M412 137h.1M206 346h.1M114 322h.1M57 -14h.1M314 270h.1M152 58h.1M394 138h.1M248 196h.1M18 234h.1M307 -18h.1M204 237h.1M171 70h.1M-58 76h.1M479 233h.1M384 115h.1M361 12h.1M222 331h.1M99 131h.1M-49 50h.1M455 94h.1M178 52h.1M70 126h.1M98 224h.1M395 -11h.1M265 -2h.1M90 157h.1M371 121h.1M192 301h.1M292 166h.1" stroke="#d6e9ff" stroke-linecap="round" opacity="0.48" stroke-width="1.6"/><path d="M215 72h.1M360 5h.1M25 333h.1M437 59h.1M425 259h.1M344 229h.1M208 45h.1M52 225h.1M113 67h.1M462 65h.1M296 18h.1M311 56h.1M128 44h.1M248 40h.1M241 320h.1" stroke="#d6e9ff" stroke-linecap="round" opacity="0.7" stroke-width="2.1"/>
+ <circle cx="200" cy="170" r="154" stroke="#86b7de" stroke-width="2" stroke-dasharray="1 7.06" opacity=".52"/>
+ <path d="M200 8v14m0 296v14M38 170h14m296 0h14" stroke="#aec8e1" opacity=".6" stroke-width="1.6"/></g><g stroke-width="1.6" fill="none"><circle id="trackA" cx="200" cy="170" r="42" stroke="#88dfff"/><circle id="trackB" cx="200" cy="170" r="126" stroke="#ffd591" stroke-dasharray="3 4"/></g>
 <g id="starsB" transform="rotate(-27 200 170)"><path id="joinB" d="M158 170H326" stroke="#ffffff70" stroke-dasharray="3 4"/><circle id="starA" cx="158" cy="170" r="59" fill="url(#iceB)"/><circle id="starB" cx="326" cy="170" r="44" fill="url(#sunB)"/></g>
-<path d="M192 170h16M200 162v16" stroke="#fff" stroke-width="2"/>
+<circle cx="200" cy="170" r="10" fill="#070c19" fill-opacity=".72"/><path d="M192 170h16M200 162v16" stroke="#fff" stroke-width="2.4"/>
 
 </svg>
 <div class="binary-ruler">
@@ -601,19 +724,23 @@ body:not(.measuring) #doppler .d-task{display:none}
 <p class="binary-result" role="status">Blue’s target is 20% of the separation.</p>
 </div></div>
 <div class="desk">
-<p class="binary-hint" id="binary-hint">Hint. A more massive star orbits closer to the shared centre.</p>
+
 <noscript><p>At the starting setting, blue has three times gold’s mass and sits 25% of the separation from the centre. At four times gold’s mass, blue sits 20% from the centre and gold sits 80%.</p></noscript>
 <div class="vary">
 <label for="massB">Blue mass relative to gold <output id="ratioB" for="massB">3×</output></label><input id="massB" type="range" aria-describedby="binary-task binary-hint" min=".25" max="4" value="3" step=".25">
 <label for="phaseB">Orbital phase <output id="angleB" for="phaseB">27°</output></label><input id="phaseB" type="range" min="0" max="360" value="27" step="1">
 <div class="presets"><button id="turnB">Orbit together ▷</button><button id="equalB">Equal masses</button><button id="swapB">Gold heavier</button></div>
 </div>
+<p class="binary-hint" id="binary-hint">Hint. A more massive star orbits closer to the shared centre.</p>
 <p class="readout"><strong id="shareB">25%</strong><span>Blue star’s distance from the centre as a share of the separation</span></p>
 <details><summary>How does the balance work?</summary><p>Each star’s mass times its distance to the common centre gives the same product. If blue has three times the mass, its distance is one third of gold’s. The separation is the sum of both distances.</p><p>These are circular, face-on orbits with fixed separation. Each animation shows one turn. The clock, star sizes and colours are illustrative.</p><a href="https://spaceplace.nasa.gov/barycenter/en/">NASA · What is a barycentre? ↗</a></details>
+<a class="binary-question" href="read-deep-albireo-pair.html">
+ <span><small>Albireo · A puzzle in the sky</small>Do two stars that look close have to orbit each other? <b aria-hidden="true">↗</b></span>
+ </a>
 <a href="read-deep-kepler16.html">A world with two suns ↗</a></div></section>
 <section id="echo" class="experiment extra" aria-labelledby="echo-title">
   <div class="echo-intro">
-    <small>Space Lab · Scattered light</small>
+    <small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Scattered light</span></small>
     <h2 id="echo-title">Catch a light echo</h2>
     <p id="echo-task">Move the dust until the scattered flash arrives two years after the direct flash.</p>
   </div>
@@ -711,7 +838,7 @@ body:not(.measuring) #doppler .d-task{display:none}
   </div>
 </section>
 <section class="experiment extra" id="comet" aria-labelledby="ct-title">
- <div class="ct-intro"><small>Illustrated model</small>
+ <div class="ct-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Illustrated model</span></small>
  <h2 id="ct-title">Comet tails</h2>
  </div>
  <figure>
@@ -761,7 +888,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 </section>
 <section id="pulsar" class="experiment extra" aria-labelledby="pulsar-title">
   <div class="pulsar-intro">
-    <small>Space Lab · Simulated signal</small>
+    <small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Simulated signal</span></small>
     <h2 id="pulsar-title">Time a pulsar</h2>
     <p id="pulsar-task">The first marker stays at zero. Adjust the spacing to line up all five markers with the peaks.</p>
   </div>
@@ -852,7 +979,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <circle cx="200" cy="146" r="176" fill="url(#static-moonGlow)"/><circle cx="200" cy="146" r="122" fill="#040818"/>
 <image href="meridian/phase.webp" x="78" y="24" width="244" height="244" opacity=".14"/><image href="meridian/phase.webp" x="78" y="24" width="244" height="244" clip-path="url(#static-litClip)"/>
 <text id="static-moonName" x="200" y="303">First quarter</text></svg></noscript></div>
-<div class="desk"><small>07 &nbsp; / &nbsp; Lunar light</small><h2>Turn the Moon</h2>
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Lunar light</span></small><h2>Turn the Moon</h2>
 <noscript><p>The main view shows first quarter. Compare the two crescents below.</p></noscript>
 <div id="phase-pair" role="group" aria-label="Compare two crescents" aria-describedby="pair-note">
   <div data-cycle="10">
@@ -907,7 +1034,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <circle id="arcD" cx="200" cy="158" r="118" fill="none" stroke="#ffd892" stroke-width="8" pathLength="24" stroke-dasharray="12 24" transform="rotate(-180 200 158)"/>
 <circle id="noonD" cx="200" cy="40" r="26" fill="url(#dayStar)"/><circle id="midD" cx="200" cy="276" r="26" fill="url(#dayStar)" opacity="0"/>
 <text x="200" y="19">Noon</text><text x="200" y="309">Midnight</text><text x="42" y="163">06</text><text x="358" y="163">18</text></svg></div>
-<div class="desk"><small>08 &nbsp; / &nbsp; Earth’s seasons</small><h2>The midnight Sun</h2>
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Earth’s seasons</span></small><h2>The midnight Sun</h2>
 <p class="readout" role="status" aria-atomic="true"><strong id="hoursD">12 h 00 min</strong> <span id="spanD">Daylight</span><span id="limitD" class="day-limit">Sunrise 06:00 · Sunset 18:00</span></p>
 <div class="vary"><label for="latD">Latitude <output id="latOut" for="latD">52° N</output></label><input type="range" id="latD" min="-89" max="89" value="52">
 <label for="seasonD">Overhead Sun <output id="seasonOut" for="seasonD">Equator</output></label><input type="range" id="seasonD" min="-23.4" max="23.4" step=".1" value="0">
@@ -921,7 +1048,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 </details>
 <details><summary>How the clock works</summary><p>Gold marks the hours when the Sun’s centre is above the horizon. Each tick is one hour. The bright points mark noon and midnight only when the Sun is up.</p><p>At 70° N on the June solstice, the Sun stays 3.4° above the horizon at midnight. On the December solstice, it falls 3.4° short even at noon. At 70° S the seasons reverse. Polar night can still include twilight.</p><p>Earth’s tilt puts the overhead Sun as far as about 23.4° north or south of the equator. At each latitude the angle at which the Sun crosses the horizon sets the length of the golden arc.</p><p>The clock uses local solar time, with noon at the top. We use the Sun’s centre, a level horizon and no atmospheric bending. June and December represent the solstices. Times and durations are rounded separately to the nearest minute. The Earth portrait is decorative. Use a local forecast for actual sunrise.</p><a href="https://science.nasa.gov/earth/facts/">NASA · Earth’s tilt ↗</a><a href="https://aa.usno.navy.mil/faq/RST_defs">US Naval Observatory · Sunrise and twilight ↗</a></details><a href="worlds.html#earth">Earth map and credit ↗</a></div></section>
 <section class="experiment extra meridian" id="resonance">
-<div class="clock-intro"><small>Jupiter · Orbital resonance</small>
+<div class="clock-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Jupiter · Orbital resonance</span></small>
 <h2>Jupiter’s Moon Clock</h2>
 <p id="clock-task">Advance the slider. Find when Io next catches Europa on the same side of Jupiter.</p>
 <p class="clock-model">Simplified orbital model · No live positions</p></div>
@@ -988,7 +1115,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 <text id="pCap" x="210" y="297">Six months apart · Shift enlarged</text></svg>
 
 </div>
-<div class="desk"><small>10 &nbsp; / &nbsp; Stellar parallax</small><h2>One star, two views</h2>
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Stellar parallax</span></small><h2>One star, two views</h2>
 <p class="readout" role="status" aria-atomic="true"><strong id="pResult">4 parsecs</strong> <span id="pSteps">≈ 13 light-years</span></p>
 <div class="vary">
 <label for="pGap">Gap between sightings <output id="pVal" for="pGap">0.50″</output></label>
@@ -996,6 +1123,30 @@ body:not(.measuring) #doppler .d-task{display:none}
 <div class="presets" role="group" aria-label="Show sightings"><button aria-pressed="true" data-epoch="both">Overlay</button><button aria-pressed="false" data-epoch="a">View A</button><button aria-pressed="false" data-epoch="b">View B</button></div></div>
 <p class="p-task">Can you set the gap to <b>0.20″</b>?</p>
 <p class="verdict" id="pWin" role="status" hidden>0.20″ apart · 10 parsecs away.</p>
+<details class="ps-compare"><summary>What if the star were farther away?</summary>
+ <div class="ps-view" id="parallax-scale" tabindex="-1"><small>Six months apart</small><h3>Same orbit, smaller shift</h3>
+ <p>Each row shows one simulated star from opposite sides of Earth’s orbit. Compare the gold brackets.</p>
+ <div class="ps-line">
+ <div class="ps-data"><strong>4 parsecs</strong><span>Gap 0.50″</span></div>
+ <svg viewBox="0 0 360 86" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="ps50"><stop stop-color="#fff"/><stop offset=".09" stop-color="#e9fbff"/><stop offset=".19" stop-color="#6ac6ff"/><stop offset=".45" stop-color="#2b77f8" stop-opacity=".34"/><stop offset="1" stop-color="#2650ed" stop-opacity="0"/></radialGradient></defs>
+ <path d="M264 70h.1M245 19h.1M281 53h.1M324 12h.1M221 25h.1M268 11h.1M268 48h.1M97 28h.1M134 18h.1M280 74h.1M66 23h.1M287 60h.1M21 22h.1M296 75h.1M317 2h.1M180 25h.1M75 45h.1M20 32h.1M210 20h.1M286 23h.1M180 68h.1M142 65h.1M117 36h.1M165 57h.1M9 49h.1M93 18h.1M119 72h.1M47 33h.1M222 6h.1M341 50h.1M199 44h.1M175 55h.1M55 18h.1M245 65h.1M269 61h.1M347 49h.1M351 26h.1M106 32h.1M10 0h.1M299 48h.1M335 2h.1M164 1h.1M136 72h.1M289 35h.1M194 43h.1M181 25h.1M327 25h.1M126 72h.1M110 34h.1M177 14h.1M209 73h.1M214 40h.1M70 43h.1M5 5h.1M162 3h.1M184 5h.1M40 65h.1M230 58h.1M337 79h.1M2 51h.1M224 47h.1" stroke-width="1.75" stroke="#c1dbff" opacity=".75" stroke-linecap="round"/>
+ <path d="M180 0V86" stroke="#f1dba7" stroke-width="1.3" stroke-dasharray="3 4" opacity=".68"/>
+ <path d="M90 54v17h180V54" stroke="#ffda94" stroke-width="1.7" fill="none"/>
+ <g transform="translate(90 43)"><circle r="42" fill="url(#ps50)"/><path d="M-45 0L0 -1.1L45 0L0 1.1ZM0 -37L1.1 0L0 37L-1.1 0Z" fill="#ecf7ff"/><circle r="4" fill="white"/></g><g transform="translate(270 43)"><circle r="42" fill="url(#ps50)"/><path d="M-45 0L0 -1.1L45 0L0 1.1ZM0 -37L1.1 0L0 37L-1.1 0Z" fill="#ecf7ff"/><circle r="4" fill="white"/></g></svg>
+ <a class="ps-open" href="lab.html?run=parallax,50,both#parallax" aria-label="Set the gap to 0.50 arcseconds in Space Lab">Try 0.50″ <span aria-hidden="true">↑</span></a>
+ </div><div class="ps-line">
+ <div class="ps-data"><strong>10 parsecs</strong><span>Gap 0.20″</span></div>
+ <svg viewBox="0 0 360 86" aria-hidden="true" focusable="false">
+ <defs><radialGradient id="ps20"><stop stop-color="#fff"/><stop offset=".09" stop-color="#e9fbff"/><stop offset=".19" stop-color="#6ac6ff"/><stop offset=".45" stop-color="#2b77f8" stop-opacity=".34"/><stop offset="1" stop-color="#2650ed" stop-opacity="0"/></radialGradient></defs>
+ <path d="M264 70h.1M245 19h.1M281 53h.1M324 12h.1M221 25h.1M268 11h.1M268 48h.1M97 28h.1M134 18h.1M280 74h.1M66 23h.1M287 60h.1M21 22h.1M296 75h.1M317 2h.1M180 25h.1M75 45h.1M20 32h.1M210 20h.1M286 23h.1M180 68h.1M142 65h.1M117 36h.1M165 57h.1M9 49h.1M93 18h.1M119 72h.1M47 33h.1M222 6h.1M341 50h.1M199 44h.1M175 55h.1M55 18h.1M245 65h.1M269 61h.1M347 49h.1M351 26h.1M106 32h.1M10 0h.1M299 48h.1M335 2h.1M164 1h.1M136 72h.1M289 35h.1M194 43h.1M181 25h.1M327 25h.1M126 72h.1M110 34h.1M177 14h.1M209 73h.1M214 40h.1M70 43h.1M5 5h.1M162 3h.1M184 5h.1M40 65h.1M230 58h.1M337 79h.1M2 51h.1M224 47h.1" stroke-width="1.75" stroke="#c1dbff" opacity=".75" stroke-linecap="round"/>
+ <path d="M180 0V86" stroke="#f1dba7" stroke-width="1.3" stroke-dasharray="3 4" opacity=".68"/>
+ <path d="M144 54v17h72V54" stroke="#ffda94" stroke-width="1.7" fill="none"/>
+ <g transform="translate(144 43)"><circle r="42" fill="url(#ps20)"/><path d="M-45 0L0 -1.1L45 0L0 1.1ZM0 -37L1.1 0L0 37L-1.1 0Z" fill="#ecf7ff"/><circle r="4" fill="white"/></g><g transform="translate(216 43)"><circle r="42" fill="url(#ps20)"/><path d="M-45 0L0 -1.1L45 0L0 1.1ZM0 -37L1.1 0L0 37L-1.1 0Z" fill="#ecf7ff"/><circle r="4" fill="white"/></g></svg>
+ <a class="ps-open" href="lab.html?run=parallax,20,both#parallax" aria-label="Set the gap to 0.20 arcseconds in Space Lab">Try 0.20″ <span aria-hidden="true">↑</span></a>
+ </div>
+ <p>At 2½ times the distance, the gap shrinks to two fifths of its original width.</p>
+ <em>Illustration · Both shifts enlarged equally</em></div></details>
 <details><summary>Why halve the gap?</summary><p>You’re looking at the same star from opposite sides of Earth’s orbit. In this model we choose the two sightings with the biggest apparent shift. They span the diameter of the orbit. Parallax uses the radius, so measure from the midpoint to either sighting.</p><p>Divide 1 by the parallax in arcseconds to get the distance in parsecs. For a 0.50″ gap, the parallax is 0.25″ and the distance is 1 ÷ 0.25 = 4 parsecs. A smaller gap means a more distant star.</p><p>One arcsecond is 1/3,600 of a degree. One parsec is about 3.26 light-years. This simulated star sits against a fixed background. We magnify the shift and ignore the star’s own motion.</p><a href="https://astro.unl.edu/naap/distance/parallax.html">University of Nebraska · Parallax ↗</a><br><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/cosmic-distances">ESA · Cosmic distances ↗</a><br><a href="https://lab.astro.columbia.edu/images/8/89/TY_S19_Lab_09.pdf#page=2">Columbia · Parallax geometry (PDF) ↗</a></details>
 <nav><a href="read-quest-parallax.html">How Gaia measures distance ↗</a><a href="#doppler">Next · Motion ↓</a></nav></div></section>
 <section class="experiment extra measure" id="doppler">
@@ -1020,13 +1171,13 @@ body:not(.measuring) #doppler .d-task{display:none}
 <g class="scale"><text x="60" y="250">655.78</text><text x="210" y="250">656.28</text><text x="360" y="250">656.78</text></g>
 <text class="gold" x="210" y="291" id="dLive">Star · 656.06 nm</text></svg>
 </div>
-<div class="desk"><small>11 &nbsp; / &nbsp; Doppler · Magnified model</small><h2>Read a moving star</h2><p class="readout" role="status" aria-atomic="true"><strong id="dResult">Approaching</strong><span id="dSteps">Blueshift · 0.22 nm shorter</span></p>
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Doppler · Magnified model</span></small><h2>Read a moving star</h2><p class="readout" role="status" aria-atomic="true"><strong id="dResult">Approaching</strong><span id="dSteps">Blueshift · 0.22 nm shorter</span></p>
 <div class="vary"><label for="dSpeed">Radial velocity <output id="dVal" for="dSpeed">−100 km/s</output></label><div class="speed-adjust"><button type="button" id="dLess" aria-label="Decrease radial velocity by 5 kilometres per second">−</button><input id="dSpeed" type="range" min="-240" max="240" value="-100" step="5"><button type="button" id="dMore" aria-label="Increase radial velocity by 5 kilometres per second">+</button></div>
 <div class="presets"><button data-pick="dSpeed:-100">Approach</button><button data-pick="dSpeed:0">At rest</button><button data-pick="dSpeed:180">Recede</button></div></div>
 <p class="d-task" id="dTask">Move the lower line to <b>656.50 nm</b>. Is the star approaching or receding?</p>
 <p class="verdict" id="dWin" role="status" hidden>Moving away at 100 km/s. Sideways motion is unknown.</p>
 <details><summary>Why are both strips red?</summary><p>The top strip marks hydrogen alpha at rest. The lower strip shows the star. Both magnify a narrow red interval in nanometres. A blueshift moves the dark line to a shorter wavelength, still in the red here.</p><p>We represent hydrogen alpha by one line at 656.28 nanometres in air. Negative velocity means motion towards us and positive means away. Zero radial velocity still allows motion across the sky.</p><p>For speeds much smaller than light speed, the change in wavelength is approximately the reference wavelength times radial velocity divided by light speed. These are simulated spectra. We leave out gravity and cosmic expansion.</p><a href="https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/spectrum/doppler_derive.html">NASA · The Doppler equation ↗</a><br><a href="https://science.nasa.gov/svs/our-sun-in-the-light-of-the-hydrogen-alpha-spectral-line/">NASA · Hydrogen alpha ↗</a><br><a href="https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm">NIST · Hydrogen lines in air ↗</a></details>
-<nav><a href="read-quest-radial-velocity.html#wobble">Explore a star’s 10&nbsp;m/s wobble ↗</a><a href="#brightness">Next · Brightness ↓</a></nav></div></section>
+<nav><a id="compare-wobble" href="read-quest-radial-velocity.html#wobble">Explore a star’s 10&nbsp;m/s wobble ↗</a><a href="#brightness">Next · Brightness ↓</a></nav></div></section>
 <section class="experiment extra measure" id="brightness">
 <div class="diagram">
 <svg viewBox="0 0 420 230" role="img" aria-labelledby="fTitle fDesc">
@@ -1047,7 +1198,7 @@ body:not(.measuring) #doppler .d-task{display:none}
 </svg>
 <span id="fScale">Full bar = 100% of reference light</span>
 </div>
-<div class="desk"><small>12 &nbsp; / &nbsp; Inverse-square law</small><h2>Match the light</h2><div class="vary">
+<div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Inverse-square law</span></small><h2>Match the light</h2><div class="vary">
 <label for="fDist">Distance <output id="fDistOut" for="fDist">2×</output></label><input type="range" id="fDist" min="1" max="5" value="2" step=".25">
 <label for="fPower">Light output <output id="fPowerOut" for="fPower">1×</output></label><input type="range" id="fPower" min="1" max="25" value="1" step="1">
 <div class="presets"><button type="button" id="fMatch" aria-label="2× distance, 4× power" aria-current="false">2× distance<br>4× power</button><button data-pick="fDist:4" aria-label="Move to 4× distance and keep light output unchanged">Move to<br>4× distance</button><button id="fReset">Reset both</button></div></div>
@@ -1060,8 +1211,84 @@ body:not(.measuring) #doppler .d-task{display:none}
 </details>
 
 <p class="verdict" id="fWin" role="status" hidden>Same brightness, sixteen times the power. Light alone can hide how distant a star is.</p>
-<details><summary>Where did the light go?</summary><p>The gold bars show how much light reaches the same detector from each star. Divide light output by distance squared to get the test star’s brightness relative to the reference.</p><p>At twice the distance, four times the power gives the same reading. Can you match it again at four times the distance?</p><p>Light spreads across a sphere. Double the radius and the same energy crosses four times the area. With power held steady, moving four times as far away leaves a sixteenth of the original light per unit area.</p><p>We assume both stars shine equally in all directions, with no dust in the way. The percentages compare energy received per second per unit area, called flux. Both bars use the same linear scale, with the brighter reading filling its bar. The glow is illustrative and does not show stellar size.</p><a href="https://www.nasa.gov/stem-content/the-inverse-square-law-of-light/">NASA · The inverse-square law ↗</a></details>
+<details><summary>Where did the light go?</summary><div id="flux-walk" tabindex="-1" role="radiogroup" aria-labelledby="fx-title" aria-describedby="fx-intro">
+ <div class="fx-intro"><h3 id="fx-title">Move the detector</h3>
+ <p id="fx-intro">Follow a narrow beam from the same star. The gold detector stays the same size. Change its distance.</p></div>
+ <input type="radio" id="fx-1" name="flux-walk" aria-describedby="fx-read-1"><label for="fx-1">1×</label><input type="radio" id="fx-2" name="flux-walk" aria-describedby="fx-read-2" checked><label for="fx-2">2×</label><input type="radio" id="fx-4" name="flux-walk" aria-describedby="fx-read-4"><label for="fx-4">4×</label>
+ <svg viewBox="0 0 400 248" aria-hidden="true" focusable="false" fill="none">
+ <defs>
+ <radialGradient id="fx-star"><stop stop-color="white"/><stop offset=".12" stop-color="#fff9bf"/><stop offset=".19" stop-color="#ffb942"/><stop offset=".25" stop-color="#ff6f13" stop-opacity=".69"/><stop offset="1" stop-color="#fa5212" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fx-ray"><stop stop-color="#fff7b3" stop-opacity=".72"/><stop offset="1" stop-color="#ff9f32" stop-opacity=".08"/></linearGradient>
+ </defs>
+ <path d="M13 206h.1M6 207h.1M163 226h.1M5 208h.1M115 63h.1M248 195h.1M5 116h.1M271 16h.1M245 240h.1M256 162h.1M113 59h.1M18 217h.1M76 83h.1M103 138h.1M253 176h.1M259 168h.1M373 121h.1M191 111h.1M342 166h.1M20 67h.1M77 212h.1M294 179h.1M195 0h.1M173 80h.1M267 80h.1M275 112h.1M194 159h.1M385 168h.1M49 230h.1M72 202h.1M227 238h.1M156 129h.1M277 220h.1M227 147h.1M187 122h.1M311 28h.1M346 223h.1M29 33h.1M60 9h.1M237 16h.1M146 65h.1M2 47h.1M212 216h.1M66 12h.1M136 86h.1M322 217h.1M76 82h.1M244 73h.1M396 75h.1M89 206h.1M194 98h.1M237 110h.1M399 69h.1M231 200h.1M4 62h.1M14 152h.1M194 218h.1M70 234h.1M187 210h.1M293 101h.1M223 40h.1M151 196h.1M104 110h.1M395 164h.1M37 125h.1M229 153h.1M280 15h.1M372 146h.1M9 68h.1M158 109h.1M95 79h.1M197 49h.1M223 193h.1M293 82h.1M353 15h.1M362 1h.1M350 115h.1M152 236h.1M120 174h.1M111 207h.1M308 78h.1M34 213h.1M145 106h.1M258 77h.1M362 147h.1M49 118h.1M74 113h.1M34 68h.1M68 14h.1M242 70h.1M176 169h.1M318 194h.1M290 149h.1M147 75h.1M355 79h.1M51 111h.1M91 172h.1M387 105h.1M388 118h.1M369 149h.1M384 223h.1" stroke="#c2e0fa" stroke-width="1.5" stroke-linecap="round" opacity=".68"/>
+ <g class="flux-1">
+ <path d="M52 124L133 99v38l-26 12Z" fill="url(#fx-ray)"/>
+ <path d="M52 124L107 111M52 124L133 99M52 124L133 137M52 124L107 149" stroke="#ffcc88" stroke-opacity=".68" stroke-width="1.6"/>
+ <g transform="matrix(26 -12 0 38 107 111)">
+ <rect width="1" height="1" fill="#194778"/>
+ <rect class="flux-tile" width="1" height="1" fill="#ffcc71"/>
+ </g>
+ <path d="M107 111l26 -12v38l-26 12Z" stroke="#b9dffc" stroke-width="1.8"/>
+ <path d="M107 111l26 -12v38l-26 12Z" stroke="#fff3cd" stroke-width="2.5"/>
+ </g><g class="flux-2">
+ <path d="M52 124L214 74v76l-52 24Z" fill="url(#fx-ray)"/>
+ <path d="M52 124L162 98M52 124L214 74M52 124L214 150M52 124L162 174" stroke="#ffcc88" stroke-opacity=".68" stroke-width="1.6"/>
+ <g transform="matrix(26 -12 0 38 162 98)">
+ <rect width="2" height="2" fill="#194778"/>
+ <rect class="flux-tile" width="1" height="1" fill="#ffcc71"/>
+ </g>
+ <path d="M162 98l52 -24v76l-52 24ZM188 86v76M162 136l52 -24" stroke="#b9dffc" stroke-width="1.8"/>
+ <path d="M162 98l26 -12v38l-26 12Z" stroke="#fff3cd" stroke-width="2.5"/>
+ </g><g class="flux-4">
+ <path d="M52 124L376 24v152l-104 48Z" fill="url(#fx-ray)"/>
+ <path d="M52 124L272 72M52 124L376 24M52 124L376 176M52 124L272 224" stroke="#ffcc88" stroke-opacity=".68" stroke-width="1.6"/>
+ <g transform="matrix(26 -12 0 38 272 72)">
+ <rect width="4" height="4" fill="#194778"/>
+ <rect class="flux-tile" width="1" height="1" fill="#ffcc71"/>
+ </g>
+ <path d="M272 72l104 -48v152l-104 48ZM298 60v152M272 110l104 -48M324 48v152M272 148l104 -48M350 36v152M272 186l104 -48" stroke="#b9dffc" stroke-width="1.8"/>
+ <path d="M272 72l26 -12v38l-26 12Z" stroke="#fff3cd" stroke-width="2.5"/>
+ </g>
+ <g transform="translate(52 124)"><circle r="78" fill="url(#fx-star)"/><path d="M-42 0L0 -1.7L42 0L0 1.7ZM0 -64L1.6 0L0 64L-1.6 0Z" fill="#fff2c2"/><circle r="8" fill="white"/></g>
+ </svg>
+ <div class="fx-caption" aria-live="polite" aria-atomic="true"><p id="fx-read-1" class="flux-1">One patch. The detector catches all the light in this narrow beam.</p><p id="fx-read-2" class="flux-2">Four patches. The detector catches a quarter of the beam’s light.</p><p id="fx-read-4" class="flux-4">Sixteen patches. The detector catches one sixteenth of the beam’s light.</p></div>
+ <em>Illustration · Beam width exaggerated</em>
+ </div><p>The gold bars show how much light reaches the same detector from each star. Divide light output by distance squared to get the test star’s brightness relative to the reference.</p><p>At twice the distance, four times the power gives the same reading. Can you match it again at four times the distance?</p><p>Light spreads across a sphere. Double the radius and the same energy crosses four times the area. With power held steady, moving four times as far away leaves a sixteenth of the original light per unit area.</p><p>We assume both stars shine equally in all directions, with no dust in the way. The percentages compare energy received per second per unit area, called flux. Both bars use the same linear scale, with the brighter reading filling its bar. The glow is illustrative and does not show stellar size.</p><a href="https://www.nasa.gov/stem-content/the-inverse-square-law-of-light/">NASA · The inverse-square law ↗</a></details>
 <nav><a href="read-field-aperture-edges.html">How to measure starlight ↗</a><a href="#parallax">Back to distance ↑</a></nav></div></section>
+<section id="detector-lab" tabindex="-1" aria-labelledby="sensor-title">
+<div class="sensor-frame">
+<svg viewBox="0 0 480 318" aria-hidden="true" focusable="false">
+<defs>
+<radialGradient id="dr-ice"><stop stop-color="#fff"/><stop offset=".045" stop-color="#e2fbff"/><stop offset=".1" stop-color="#7ad3ff" stop-opacity=".97"/><stop offset=".18" stop-color="#4c81ff" stop-opacity=".8"/><stop offset=".42" stop-color="#4047d5" stop-opacity=".32"/><stop offset="1" stop-color="#2734ab" stop-opacity="0"/></radialGradient>
+<radialGradient id="dr-orange"><stop stop-color="#fff"/><stop offset=".08" stop-color="#fff3c7"/><stop offset=".19" stop-color="#ffb346" stop-opacity=".88"/><stop offset=".4" stop-color="#f96122" stop-opacity=".38"/><stop offset="1" stop-color="#d01a41" stop-opacity="0"/></radialGradient>
+<linearGradient id="dr-column" x2="0" y2="1"><stop stop-color="#7eceff"/><stop offset=".35" stop-color="white"/><stop offset=".65" stop-color="white"/><stop offset="1" stop-color="#7eceff"/></linearGradient>
+<pattern width="6" height="6" id="dr-mesh" patternUnits="userSpaceOnUse"><path d="M0 6V0H6" stroke="#b3e5ff" stroke-opacity=".23" fill="none"/></pattern>
+</defs>
+<rect width="480" height="318" fill="#030616"/>
+<circle cx="287" cy="134" r="310" fill="url(#dr-ice)" opacity=".56"/>
+<circle cx="100" cy="208" r="137" fill="url(#dr-orange)" opacity=".44"/>
+<path d="M281 295h.1M464 284h.1M208 98h.1M119 262h.1M99 175h.1M52 120h.1M90 213h.1M183 153h.1M290 90h.1M282 156h.1M315 113h.1M343 131h.1M126 316h.1M271 67h.1M253 172h.1M441 119h.1M315 233h.1M199 248h.1M30 61h.1M45 196h.1M0 9h.1M362 191h.1M238 95h.1M323 59h.1M31 59h.1M392 259h.1M249 198h.1M25 287h.1M106 224h.1M417 100h.1M306 204h.1M21 125h.1M160 277h.1M62 54h.1M29 86h.1M146 69h.1M32 23h.1M175 57h.1M263 8h.1M421 32h.1M389 117h.1M289 0h.1M182 308h.1M374 47h.1M92 73h.1M64 119h.1M35 40h.1M320 158h.1M303 194h.1M57 127h.1M221 87h.1M32 40h.1M274 77h.1M160 193h.1M59 99h.1M338 1h.1M370 312h.1M50 45h.1M79 225h.1M254 213h.1M391 277h.1M261 71h.1M345 79h.1M154 29h.1M212 163h.1M449 228h.1M232 46h.1M214 95h.1M119 68h.1M405 129h.1M131 26h.1M466 12h.1M276 82h.1M270 237h.1M229 253h.1M382 42h.1M339 77h.1M307 22h.1M42 273h.1M464 233h.1M141 19h.1M63 101h.1M282 45h.1M463 220h.1M32 276h.1M54 124h.1M177 104h.1M146 55h.1M219 233h.1M78 56h.1M441 28h.1M373 133h.1M285 309h.1M376 215h.1M200 187h.1M450 36h.1M190 208h.1M35 91h.1M377 193h.1M355 26h.1M235 111h.1M34 149h.1M231 141h.1M258 61h.1M256 103h.1M189 62h.1M285 32h.1M20 286h.1M298 267h.1M381 315h.1M193 216h.1M138 207h.1M354 280h.1M180 55h.1M426 106h.1M141 232h.1M3 241h.1M244 244h.1M71 112h.1M138 197h.1M100 183h.1M306 210h.1M17 306h.1M279 213h.1M148 202h.1M26 61h.1M242 49h.1M240 316h.1M253 293h.1M163 99h.1M463 102h.1M96 55h.1M52 36h.1M402 32h.1M160 258h.1M263 302h.1M103 30h.1M22 257h.1M413 10h.1M124 118h.1M10 39h.1M428 50h.1M134 117h.1M50 47h.1M272 25h.1M116 246h.1M392 309h.1M58 100h.1M352 274h.1M72 114h.1M411 312h.1M357 259h.1M77 248h.1M237 101h.1M10 209h.1M249 313h.1M269 142h.1M39 233h.1M200 67h.1M405 241h.1M132 113h.1M242 1h.1M74 34h.1M263 249h.1M146 307h.1M99 193h.1M364 59h.1M152 116h.1M173 313h.1M190 53h.1M184 216h.1M340 295h.1M230 243h.1M214 182h.1M171 221h.1M14 125h.1M216 95h.1M263 270h.1M256 51h.1M90 200h.1M337 64h.1M306 180h.1M209 315h.1M62 206h.1M391 17h.1M169 94h.1M236 137h.1M349 198h.1M199 265h.1M78 244h.1M38 106h.1M10 179h.1M204 261h.1M222 22h.1M226 197h.1M137 261h.1M463 4h.1M212 52h.1M309 131h.1M372 181h.1M114 296h.1M74 75h.1M269 242h.1M207 106h.1M331 302h.1M430 192h.1M22 223h.1M394 317h.1M174 69h.1M360 155h.1M431 213h.1M457 53h.1M376 203h.1M438 289h.1M356 300h.1M142 51h.1M479 234h.1M343 160h.1M336 148h.1M276 206h.1M350 157h.1M463 237h.1M22 169h.1M47 301h.1M445 222h.1M191 22h.1M194 36h.1M281 106h.1M160 125h.1M174 157h.1M50 211h.1M463 151h.1M412 147h.1M122 102h.1M381 75h.1M454 60h.1M280 259h.1M142 32h.1M147 133h.1M176 185h.1M223 21h.1M135 106h.1M146 162h.1M256 210h.1M219 302h.1M5 293h.1M172 34h.1M126 149h.1M410 167h.1M25 79h.1M233 40h.1M112 151h.1M171 297h.1M54 107h.1M12 270h.1M139 164h.1M322 211h.1M297 278h.1M375 168h.1M0 77h.1M83 50h.1M96 61h.1M108 90h.1M158 254h.1M302 69h.1M284 313h.1M52 93h.1M361 38h.1M416 23h.1M91 205h.1M112 24h.1M411 268h.1M372 143h.1M106 39h.1M326 180h.1M100 90h.1M461 178h.1M240 191h.1M288 183h.1M405 209h.1M142 17h.1M77 230h.1M211 175h.1M288 220h.1M83 105h.1M88 33h.1M41 184h.1M151 133h.1M23 106h.1M409 267h.1M302 196h.1M105 266h.1M17 300h.1M244 61h.1M199 32h.1M233 31h.1M460 157h.1M230 60h.1M41 100h.1M146 95h.1M300 276h.1M123 314h.1M256 315h.1M140 143h.1M396 294h.1M75 307h.1M478 15h.1M332 24h.1M118 32h.1M352 126h.1M423 128h.1M426 8h.1M311 134h.1M449 99h.1M170 123h.1M379 72h.1M392 304h.1M206 191h.1M449 226h.1M113 92h.1M260 307h.1M120 245h.1M283 102h.1M124 317h.1M351 56h.1M376 115h.1M252 148h.1M333 177h.1M401 80h.1M474 14h.1M298 189h.1M77 84h.1M218 301h.1M210 61h.1M272 120h.1M253 196h.1M180 150h.1M1 164h.1M40 287h.1M281 278h.1M126 309h.1M172 110h.1M345 220h.1M54 105h.1M228 125h.1M256 89h.1M281 145h.1M381 25h.1M458 101h.1M96 120h.1M17 55h.1M391 240h.1M223 104h.1M200 77h.1M466 194h.1M105 172h.1M235 46h.1M335 316h.1M59 119h.1M392 65h.1M49 42h.1M216 216h.1M434 305h.1M224 160h.1M149 140h.1M307 237h.1M372 81h.1M158 157h.1M471 213h.1M455 90h.1M316 136h.1M398 45h.1M434 143h.1M199 290h.1M31 188h.1M290 235h.1M43 208h.1M76 62h.1M92 192h.1M7 147h.1" stroke="#92b9ff" stroke-linecap="round" stroke-width="0.8" opacity=".78"/><path d="M18 217h.1M298 195h.1M216 101h.1M338 227h.1M114 144h.1M467 209h.1M29 4h.1M312 175h.1M263 124h.1M253 115h.1M189 162h.1M22 138h.1M399 251h.1M346 114h.1M182 7h.1M35 66h.1M469 204h.1M236 276h.1M440 206h.1M122 62h.1M44 174h.1M388 247h.1M112 285h.1M424 240h.1M190 158h.1M79 128h.1M227 213h.1M234 87h.1M395 210h.1M354 94h.1M387 163h.1M348 205h.1M330 229h.1M294 15h.1M397 119h.1M289 312h.1M257 276h.1M402 45h.1M286 61h.1M417 238h.1M109 235h.1M374 96h.1M231 182h.1M414 278h.1M447 35h.1M479 182h.1M79 284h.1M344 123h.1M296 85h.1M209 30h.1M323 29h.1M427 267h.1M459 120h.1M223 229h.1M330 9h.1M192 43h.1M9 161h.1M372 80h.1M404 233h.1M55 266h.1M406 66h.1M301 160h.1M245 148h.1M420 216h.1M353 245h.1M284 256h.1M313 165h.1M358 98h.1M103 22h.1M188 86h.1M66 302h.1M1 152h.1M181 55h.1M159 53h.1M87 190h.1M86 314h.1M195 188h.1M135 35h.1M136 29h.1M279 203h.1M375 83h.1M168 115h.1M239 115h.1M165 305h.1M386 158h.1M87 291h.1M363 62h.1M134 100h.1M475 247h.1M197 116h.1M420 127h.1M193 20h.1M177 175h.1M128 237h.1M345 267h.1M159 312h.1M1 0h.1M282 224h.1M344 152h.1M241 147h.1M327 203h.1M127 231h.1M352 154h.1M182 89h.1M447 231h.1M98 186h.1M428 216h.1M52 85h.1M67 75h.1M231 137h.1M326 85h.1M123 31h.1M269 145h.1M162 61h.1M219 198h.1M22 175h.1M134 168h.1M115 164h.1M393 26h.1M265 111h.1M240 179h.1M81 206h.1M114 209h.1M214 279h.1M72 272h.1M129 231h.1M43 107h.1M0 199h.1M296 272h.1M240 19h.1M264 159h.1M31 117h.1M443 55h.1M272 282h.1M389 241h.1M296 13h.1M273 110h.1M477 48h.1M477 272h.1M456 87h.1M40 4h.1M15 129h.1M475 139h.1M462 58h.1M175 84h.1M377 105h.1M250 52h.1M423 204h.1M140 51h.1M350 260h.1" stroke="#ceeaff" stroke-linecap="round" stroke-width="1.3" opacity=".78"/><path d="M123 74h.1M81 222h.1M286 28h.1M311 245h.1M422 210h.1M73 76h.1M461 243h.1M251 4h.1M229 40h.1M199 250h.1M74 204h.1M46 113h.1M276 311h.1M321 23h.1M229 35h.1M145 303h.1M182 263h.1M403 282h.1M424 218h.1M28 116h.1M211 304h.1M379 39h.1M211 218h.1M272 226h.1M46 160h.1M105 9h.1M12 218h.1M474 14h.1M197 1h.1M452 91h.1M453 163h.1M476 39h.1M401 2h.1M104 277h.1M224 140h.1M213 103h.1M96 47h.1M85 192h.1" stroke="#ffdc9f" stroke-linecap="round" stroke-width="1.6" opacity=".78"/><path d="M396 213h.1M373 259h.1M221 193h.1M457 0h.1M301 294h.1M23 85h.1M78 214h.1M458 92h.1M389 8h.1M72 122h.1M330 206h.1M294 67h.1" stroke="#fff" stroke-linecap="round" stroke-width="2.3" opacity=".78"/>
+<g fill="url(#dr-ice)"><circle cx="51" cy="123" r="24"/><circle cx="425" cy="203" r="49"/><circle cx="227" cy="60" r="18"/><circle cx="215" cy="242" r="48"/><circle cx="175" cy="173" r="12"/><circle cx="287" cy="134" r="125"/></g>
+<g fill="url(#dr-orange)"><circle cx="100" cy="208" r="56"/><circle cx="368" cy="55" r="25"/><circle cx="329" cy="258" r="11"/></g>
+<path d="M270 6H306V264H270Z" fill="url(#dr-mesh)"/>
+<path d="M287 9V260M425 163V243" stroke="#589dff" stroke-width="7" opacity=".45"/>
+<path d="M287 9V260M425 163V243" stroke="url(#dr-column)" stroke-width="3"/>
+<path d="M287 79V189" stroke="#fbffff" stroke-width="7"/>
+<path d="M100 163V253" stroke="#ffdda8" stroke-width="3"/>
+<g fill="white"><circle cx="287" cy="134" r="10"/><circle cx="100" cy="208" r="5"/><circle cx="425" cy="203" r="4"/></g>
+<path d="M20 34V19H35M445 19H460V34M20 284V299H35M445 299H460V284" fill="none" stroke="#c0dcff" stroke-width="1.5"/>
+<text x="240" y="298" text-anchor="middle" font-size="15" letter-spacing="2" fill="#d3e3ff">ILLUSTRATION</text>
+</svg>
+</div>
+<div class="sensor-text"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Detector lab · Three exercises</span></small>
+<h2 id="sensor-title">Is it in the sky?</h2>
+<p>Three bright stars. Three streaks pointing the same way. Turn the camera to see which part of the picture moves.</p>
+<div class="sensor-links">
+<a href="read-field-full-pixels.html#camera-roll"><span>01</span>Roll the camera<b aria-hidden="true">↗</b></a>
+<a href="read-field-webb-snowballs.html#catch-jump"><span>02</span>Find the jump<b aria-hidden="true">↗</b></a>
+<a href="read-path-ccd-charge-trails.html#charge-trap"><span>03</span>Follow the charge<b aria-hidden="true">↗</b></a>
+</div></div>
+</section>
 </main>
 <footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
 (() => {
@@ -1112,4 +1339,59 @@ body:not(.measuring) #doppler .d-task{display:none}
    if(document.activeElement===document.body||document.activeElement===a)a.scrollIntoView({block:'nearest',behavior:'instant'});
   });
  });
-})();</script></body></html>
+})();</script><script>(() => {
+ const chapter=document.getElementById('detector-lab');
+ chapter.addEventListener('click',event=>{
+  const a=event.target.closest('.sensor-links a');
+  if(!a||event.defaultPrevented||event.button||event.metaKey||event.altKey||event.ctrlKey||event.shiftKey)return;
+  try{history.replaceState({...history.state,detectorFrom:[a.getAttribute('href'),!event.detail]},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const saved=history.state?.detectorFrom;
+  if(!Array.isArray(saved))return;
+  try{const state={...history.state};delete state.detectorFrom;history.replaceState(state,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  const a=[...chapter.querySelectorAll('a')].find(link=>link.getAttribute('href')===saved[0]);
+  if(!a)return;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(![document.body,chapter,a].includes(document.activeElement))return;
+   if(saved[1])a.focus({preventScroll:true});
+   const box=a.getBoundingClientRect();
+   if(box.top<5||box.bottom>innerHeight-5)a.scrollIntoView({block:'center',behavior:'instant'});
+  }));
+ });
+})();
+</script><script>
+(()=>{
+ const control=document.getElementById('dSpeed'),link=document.getElementById('compare-wobble');
+ function connect(){
+  const v=control.valueAsNumber;
+  if(!Number.isInteger(v)||Math.abs(v)>240||v%5)return;
+  link.href='read-quest-radial-velocity.html?labSpeed='+v+'#wobble';
+  link.textContent=v===0?'See zero radial speed in a moving orbit ↗':
+   'Compare a star '+(v<0?'approaching':'receding')+' at 10 m/s ↗';
+ }
+ new MutationObserver(connect).observe(control,{attributes:true,attributeFilter:['aria-valuetext']});
+ control.addEventListener('input',connect);
+ window.addEventListener('pageshow',connect);
+ document.addEventListener('DOMContentLoaded',connect);
+})();
+</script><style>
+#parallax-scale,#flux-walk{scroll-margin-top:16px}
+#parallax-scale:focus-visible,#flux-walk:focus-visible{outline:2px solid #aadfff;outline-offset:3px}
+</style>
+<script>
+(()=>{
+ function reveal(){
+  if(!['#parallax-scale','#flux-walk'].includes(location.hash))return;
+  const target=document.getElementById(location.hash.slice(1));
+  const panel=target.closest('details');
+  if(!panel.open)panel.open=true;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'});
+ }
+ if(['#parallax-scale','#flux-walk'].includes(location.hash))
+  document.addEventListener('DOMContentLoaded',reveal,{once:true});
+ window.addEventListener('hashchange',reveal);
+})();
+</script></body></html>

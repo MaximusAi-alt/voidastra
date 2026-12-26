@@ -17,7 +17,7 @@ const interactive=rows.filter(row=>row.el.querySelector('.model-note')).map(row=
 const gravity=interactive.filter(item=>item.gravity);
 const experimentsByArticle=interactive.filter(item=>item.experiment);
 const guideFor=s=>/^(?:small worlds|small world)(?: path| trail| journey)?$/.test(s)?"smallworlds":/^tonight(?: s|s)? sky(?: path| trail| journey)?$/.test(s)?'stargaze':/^beneath the ice(?: path| trail| journey)?$/.test(s)?'ice':/^counting light(?: path| trail| journey)?$/.test(s)?'light':null;
-const onShelf=s=>interactiveQuery(s)||!!guideFor(s)||experimentsByArticle.some(item=>item.terms.includes(s));
+const onShelf=s=>readingSets.has(s)||interactiveQuery(s)||!!guideFor(s)||experimentsByArticle.some(item=>item.terms.includes(s));
 const interactiveQuery=s=>/^(?:interactive (?:article|read|reading|model)s?|hands on (?:article|read|reading)s?)$/.test(s);
 const moonVoyageQueries=new Set([
  'moon voyage','moon tour','guided moon voyage','guided moon tour',
@@ -30,6 +30,13 @@ const starPatternSubjects=[
 const starPatternQueries=new Map(starPatternSubjects.flatMap(([subject,pattern])=>
  ['find ','find the ','locate ','locate the '].map(action=>[action+subject,pattern])
 ));
+// Only explicit viewing-angle questions belong to the projection study.
+const turnDisc=new Set(['tilt a galaxy','tilt galaxy','tilt the galaxy','turn a galaxy','turn galaxy','turn the galaxy','rotate a galaxy','rotate the galaxy','rotate galaxy','turn the disc','tilt a spiral galaxy','turn a spiral galaxy','rotate a spiral galaxy','where do the arms go']);
+const discViews=new Set(['face on galaxy','face on spiral galaxy','face on spiral','edge on spiral','edge on spiral galaxy','compare galaxy views','galaxy inclination','inclination of a galaxy','inclination of a spiral galaxy','galaxy viewing angle','face on vs edge on','edge on vs face on','face on and edge on galaxy','face on vs edge on galaxy','edge on vs face on galaxy',norm('same stars different shape')]);
+const swordGuide=new Set([
+ 'm42','messier 42','orion sword','orions sword','orion s sword','orion belt','orions belt','orion s belt',
+ 'find m42','find messier 42','find the orion nebula','how to find the orion nebula','the mist in the sword','orion finder'
+]);
 const journalQueries=new Set([
  'journal','void journal','journal 01','void journal 01','journal issue 01','void journal issue 01',
  'journal issue 1','void journal issue 1','a pulse in the dark','pulse in the dark'
@@ -57,6 +64,13 @@ const meteorTraceQueries=new Set([
 ].map(norm));
 // Match the two printable Journal resources by name. Keep general sky searches broad.
 const printGuides=new Map();
+for(const name of ['Orion','Orion’s Sword','Orion Sword','M42','M 42','Messier 42','Orion Nebula']){
+ for(const kind of ['sheet','observing sheet','field sheet','finder chart','sketch sheet','printable chart','printable sheet']){
+  printGuides.set(norm(name+' '+kind),'orion');
+  printGuides.set(norm('print '+name+' '+kind),'orion');
+ }
+ for(const kind of ['chart','sheet','observing sheet','field sheet'])printGuides.set(norm('printable '+name+' '+kind),'orion');
+}
 for(const name of ['mizar','alcor','mizar and alcor','alcor and mizar','mizar & alcor','alcor & mizar','plough','big dipper']){
  for(const item of ['chart','charts','star chart','star charts']){
   for(const words of ['print '+name+' '+item,'printable '+name+' '+item,name+' printable '+item,name+' '+item+' printable'])
@@ -68,18 +82,44 @@ for(const item of ['field sheet','observing sheet','observation sheet','observin
  for(const words of ['saturn '+item,'print saturn '+item,'printable saturn '+item,'saturn printable '+item,'saturn '+item+' printable'])
   printGuides.set(words,'rings');
 }
-const titleOnly=query=>printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const titleOnly=query=>turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
-const exerciseRoutes=new Map(all('#model-reads a[href]').map(a=>{
+const exerciseRoutes=new Map(all('#model-reads .g-index a[href]').map(a=>{
  const href=a.getAttribute('href');
  return [href.split(/[?#]/)[0],href];
 }));
+// Resolve only precise activity names. The visible shelf owns the order and deep links.
+const readingSets=new Map(),readingNames=new Map();
+{
+ const index=new Map(interactive.map(({row})=>[row.el.getAttribute('href'),row]));
+ const register=(selector,names)=>{
+  const group=all(selector).map(a=>index.get(a.getAttribute('href').split(/[?#]/)[0]));
+  if(!group.length||!group.every(Boolean))return;
+  const label=names[0].replace('the inner','Inner').replace(/^./,c=>c.toUpperCase()).replace('solar system','Solar System');
+  for(const name of names){
+   readingSets.set(norm(name),group);
+   readingNames.set(norm(name),label);
+  }
+ };
+ register('#sky-practice a',['observing practice','observing exercises']);
+ register('#signals a',['signals and motion','signals & motion']);
+ // Keep the sky finder beside the double star, with the named article first.
+ const albireo=['read-deep-albireo-pair.html','read-field-triangle-neighbours.html'].map(href=>index.get(href));
+ if(albireo.every(Boolean)){
+  readingSets.set('albireo',albireo);
+  readingNames.set('albireo','Albireo');
+ }
+ register('#solar-readings a',['the inner solar system','inner solar system','sun & planets','sun and planets']);
+ register('#sky-practice a:is([href$="#camera-roll"],[href$="#catch-jump"],[href$="#charge-trap"])',
+  ['detector lab','detector experiments','detector exercises']);
+}
+
 function resultHref(row){
  const query=resultQuery;
  const context='?q='+encodeURIComponent(queryLimit(q.value));
- if(interactiveQuery(query)){
+ if(interactiveQuery(query)||readingSets.has(query)){
   const route=exerciseRoutes.get(row.el.getAttribute('href'));
   if(route)return route.replace(/^[^?#]+/,base=>base+context).replace(/\?trail=/,'&trail=');
  }
@@ -100,7 +140,7 @@ function getText(){
  status='pending';
  const script=document.createElement('script');
  const fail=()=>{status='failed';script.remove();search()};
- script.src='parallax/words.js?v=skywords1';
+ script.src='parallax/words.js?v=tycho1';
  script.onerror=fail;
  script.onload=()=>{
   const index=window.voidWords;
@@ -142,6 +182,12 @@ function draw(){
  const current=document.activeElement;
  const anchors=matched.slice(0,limit).map(row=>{
   const el=row.el.cloneNode(true);
+  if(row.id==='deep-ngc5907-stream'&&/\b(condor|lanzetta|eastern stream|western stream)\b/.test(resultQuery))
+   el.querySelector('small').textContent='Condor · NGC 5907';
+  if(row.id==='deep-ngc891-dust'&&/\b(wiyn|howk|savage)\b/.test(resultQuery))
+   el.querySelector('small').textContent='WIYN · NGC 891';
+  if(resultQuery.includes("tycho")&&row.id==="terrain-tycho-melt")el.querySelector("small").textContent="Moon · Tycho crater";
+  if(resultQuery.includes("tycho")&&row.id==="sky-tycho-shock-stripes")el.querySelector("small").textContent="Tycho · Supernova remnant";
   if(row.id==='field-moon-ruler'&&/\b(?:xdf|fornax|hubble|galaxy|widths)\b/.test(norm(q.value)))
    el.querySelector('small').textContent='Hubble XDF · 5,500 galaxies';
   if(row.id==='expansion'&&/^(?:(?:sn ?|supernova )1994 ?d|ngc4526)$/.test(resultQuery))
@@ -361,7 +407,7 @@ function cometObservation(query){
 }
 // Keep "radial velocity" and generic Doppler questions with the spectrum experiment.
 function wobbleModel(query){
- const name=/^(?:make the signal disappear|tilt the orbit|stellar reflex motion|stellar wobble|star(?: s)? wobble|planet wobble method|can a star s wobble reveal an unseen planet|how does orbital inclination affect radial velocity|how do we find planet with radial velocity)$/;
+ const name=/^(?:when does the curve go flat|star wobble method|make the signal disappear|tilt the orbit|stellar reflex motion|stellar wobble|star(?: s)? wobble|planet wobble method|can a star s wobble reveal an unseen planet|how does orbital inclination affect radial velocity|how do we find planet with radial velocity)$/;
  const method=/^(?:(?:exoplanet|planet|stellar) radial velocity(?: method| curve| model)?|radial velocity (?:method|curve|model|planet|exoplanet|orbit|inclination|amplitude|planet detection))$/;
  if(!name.test(query)&&!method.test(query))return null;
  const id='quest-radial-velocity';
@@ -433,6 +479,11 @@ function jump(query,observation,namedPlanet){
   link.classList.add('mode-view');
   link.insertAdjacentHTML('beforeend',"<div aria-hidden=\"true\" class=\"mode-strip\"><div><i style=\"left:0.000000%;width:14.571429%;background:#8bdfff\"></i></div><div><i style=\"left:0.714286%;width:57.321429%;background:#a4e5bc\"></i></div><div><i style=\"left:11.607143%;width:35.392857%;background:#ffb287\"></i><i style=\"left:51.035714%;width:47.964286%;background:#ffb287\"></i></div><div><i style=\"left:0.000000%;width:100.000000%;background:#d2b6ff\"></i></div></div>");
  }
+ if(match[2]==='journal.html#orion'){
+  link.className='sword-entry';
+  const icon=document.getElementById('sword-icon');
+  if(icon)link.append(icon.content.cloneNode(true));
+ }
  slot.replaceChildren(link);
 }
 // Keep a host designation and its planet suffix together. Only expand a second
@@ -493,14 +544,28 @@ function modeComparison(query){
  return ['WASP-39 b · Webb','Compare four observing modes','read-'+id+'.html?q='+encodeURIComponent(queryLimit(q.value))+'#coverage',id];
 }
 function contextualActivity(words,libraryQuery=''){
+ if(/^(?:same orbit smaller shift|what if the star were farther away|compare parallax|compare two views six months apart|compare 4 and 10 parsecs)$/.test(words))
+  return ['Space Lab · Parallax','Compare two stars at 4 and 10 parsecs','lab.html#parallax-scale','quest-parallax','model'];
+ if(/^(?:move the detector|where did the light go|move the light detector|inverse square detector)$/.test(words))
+  return ['Space Lab · Inverse square','Move the detector','lab.html#flux-walk',null,'model'];
+ if(words==='match the light')return ['Space Lab','Match the light','lab.html#brightness',null,'model'];
+ if(words==='read a moving star')return ['Space Lab','Read a moving star','lab.html#doppler','quest-radial-velocity','model'];
+ if(words==='doppler imaging')return ['Luhman 16 B · Doppler imaging','Follow a cloud in the spectrum','read-beyond-luhman-doppler-clouds.html'+libraryQuery+'#cloudspin','beyond-luhman-doppler-clouds','model'];
  const moon=moonOrbits.get(words);
  if(moon)return ['Moon flight · Select Explore for orbit facts','Fly around '+(moon==='Moon'?'the ':'')+moon,'planets.html#'+moon.toLowerCase()];
+ if(turnDisc.has(words))
+  return ['Interactive model · Spiral galaxy','Turn a galaxy','galaxy.html','deep-ngc891-dust'];
+ if(discViews.has(words)||words==='edge on galaxy')
+  return ['Spiral model · 0° / 90°','See both angles','galaxy.html#profiles','deep-ngc891-dust'];
+ if(swordGuide.has(words)||words==='orion nebula')
+  return ['VOID Journal · Orion','Trace the Belt to M42','journal.html#orion','fly-orion-sword'];
  if(pictureQuizQueries.has(words))return ['VOID Journal · Picture quiz','Dust or gravity?','journal.html#two-rings'];
  if(meteorTraceQueries.has(words))
   return ['Perseids · Simulated trails','Which trail doesn’t belong?','read-fly-perseid-radiant.html#trace-sky'];
  if(binocularFieldQueries.has(words))
   return ['Binocular field · Interactive model','Will both stars fit?','read-field-binocular-label.html#two-pointers'];
  const resource=printGuides.get(words);
+ if(resource==='orion')return ['VOID Journal · Printable sheet','Orion’s Sword','read-fly-orion-sword.html#orion-sheet'];
  if(resource==='pair')return ['VOID Journal · Printable charts','Mizar and Alcor in the Plough','journal-pair.html'];
  if(resource==='rings')return ['VOID Journal · Printable sheet','Sketch Saturn’s rings','journal-rings.html'];
  if(pairJournalQueries.has(words))
@@ -547,8 +612,10 @@ function search(){
  const screening=filmFor(query);
  const keys=[...new Set(designations(query))];
  matched=titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(query,rows):[];
- if(!keys.length&&active){
-  if(interactiveQuery(query)){
+ if(active&&(!keys.length||onShelf(query))){
+  if(readingSets.has(query)){
+   matched=readingSets.get(query);
+  }else if(interactiveQuery(query)){
    matched=interactive.map(item=>item.row);
    limit=Math.max(limit,matched.length);
   }else if(guideFor(query)){
@@ -565,13 +632,14 @@ function search(){
  const comparison=modeComparison(query);
  const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
- if(activity?.[4]==='article'||(comparison&&!keys.length))matched=[];
+ if(activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
  jump(query,observation,keys.length>0);
  $('#jump').toggleAttribute('data-timing',!!activity);
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
  }
+ results.toggleAttribute('data-collection',readingNames.has(query));
  keepReading(reading?current.getAttribute("href"):returnHref);
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
@@ -580,6 +648,12 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ if(readingNames.has(query)){
+  const size=document.createElement('small');
+  size.className='reading-size';
+  size.textContent=matched.length+' exercises';
+  count.replaceChildren(size,' '+readingNames.get(query));
+ }
  if(activity?.[4]==='preset'&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
@@ -597,7 +671,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
@@ -625,7 +699,7 @@ function update(event){
 const shelf=$('#model-reads');
 if(shelf){
  document.addEventListener('click',e=>{
-  const a=e.target.closest?.('#model-reads a,.outer-thread a');
+  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a');
   if(!a||e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const from=a.getAttribute('href');
   try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread')]},'')}catch{}
@@ -635,7 +709,7 @@ if(shelf){
   if(!Array.isArray(visit))return;
   try{const s={...history.state};delete s.modelFrom;history.replaceState(s,'')}catch{}
   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  const a=all(visit[2]?'.outer-thread a':'#model-reads a').find(a=>a.getAttribute('href')===visit[0]);
+  const a=all(visit[2]?'.outer-thread a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
   if(!a||q.value.trim())return;
   if(visit[2]){
    // The browser can restore #paths after pageshow, moving the anchor off screen.
@@ -649,10 +723,14 @@ if(shelf){
    return;
   }
   shelf.open=true;
-  requestAnimationFrame(()=>{
-   if(visit[1]&&document.activeElement===document.body)a.focus({preventScroll:true});
+  // Fragment navigation can refocus the topic heading on Back.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(!shelf.open||!a.offsetWidth||q.value.trim())return;
+   const active=document.activeElement;
+   if(active!==document.body&&active!==a&&!(active?.matches('#model-reads .g-index h3, #choose-reading')&&location.hash==='#'+active.id))return;
+   if(visit[1])a.focus({preventScroll:true});
    a.scrollIntoView({block:'nearest',behavior:'instant'});
-  });
+  }));
  });
 }
 function restore(){

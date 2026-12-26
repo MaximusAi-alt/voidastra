@@ -255,7 +255,59 @@ footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-co
 <style>
 #inside .observing em{display:block;margin-top:.6rem;font:500 .875rem/1.4 system-ui,sans-serif;letter-spacing:0;color:var(--tint);text-wrap:pretty}
 </style>
-</head>
+<style>#inside .observing .ori-link{--tint:#b8d4ff}
+@media(min-width:65rem){#inside .observing{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.2vw}#inside .observing a{gap:.9rem}}
+#orion{background:linear-gradient(152deg,#101e31,#040914);border-top:1px solid var(--rule);overflow-wrap:break-word}
+#orion .pagehead{margin-bottom:1.55rem}
+#orion a{display:inline-flex;min-height:44px;align-items:center}
+.ori-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:1.3rem 6vw}
+.ori-lead{align-self:end}.ori-lead h2{letter-spacing:-.05em;margin-bottom:.9rem}
+.ori-lead p,.ori-foot p{max-width:42ch;font:clamp(1.16rem,1.48vw,1.45rem)/1.55 Georgia,serif;text-wrap:pretty}
+.ori-foot p{color:#c7d6ed;font-size:1.06rem;margin:0 0 .7rem}
+.ori-foot a{color:#ffdaaa;width:fit-content;max-width:100%;font-weight:600}
+.ori-foot a+a{display:flex;color:#bbd3e8;font-size:.9rem}
+.ori-chart{align-self:center;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-area:1/2/3/3;border:0;margin:0;padding:0;min-width:0;gap:.72rem .48rem}
+.ori-chart input,.ori-chart legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0;padding:0}
+.ori-chart label{cursor:pointer;display:grid;place-items:center;padding:.45em .12em;color:#d8e5ff;border-radius:2em;border:1px solid #6987a9;background:#101d31;min-height:46px;font-weight:600}
+.ori-chart input:checked+label{background:#ffd397;color:#19111a;border-color:#ffd397}
+.ori-chart input:focus+label{outline:3px solid #9be3ff;outline-offset:2px}
+.ori-chart svg{grid-column:1/-1;grid-row:1;display:block;width:100%;height:auto}
+.ori-note{grid-column:1/-1;color:#e0ebff;min-height:4.65em}
+.ori-chart .ori-guide-b,.ori-chart .ori-guide-s,.ori-chart .ori-guide-c,.ori-note p{display:none}
+#ori-belt:checked~svg .ori-guide-b,#ori-sword:checked~svg .ori-guide-s,#ori-cloud:checked~svg .ori-guide-c{display:inline}
+#ori-belt:checked~* #ori-first,#ori-sword:checked~* #ori-next,#ori-cloud:checked~* #ori-last{display:block}
+#orion{container-type:inline-size}
+@container(max-width:48rem){.ori-layout{display:block;max-width:36rem;margin:auto}.ori-chart{margin:1rem 0}.ori-foot{padding-top:.85rem;border-top:1px solid var(--rule)}.ori-lead p{font-size:1.08rem}.ori-note{min-height:6.2em}.ori-lead h2{font-size:clamp(2.4rem,10vw,4rem)}}
+@media(max-width:32rem){main #orion{padding-top:.6rem}#orion .pagehead{margin-bottom:.75rem}.ori-chart svg{width:calc(100% + 2 * var(--edge));margin-inline:calc(-1 * var(--edge))}}
+@container(max-width:13rem){.ori-chart{grid-template-columns:1fr}}
+@media(forced-colors:active){.ori-chart svg{forced-color-adjust:none}.ori-chart input:checked+label{text-decoration:underline;outline:2px solid Highlight}}
+
+@media(max-width:22.4rem){#orion .pagehead{margin-bottom:.3rem}.ori-lead h2{font-size:2.13rem;margin-bottom:.58rem}.ori-lead p{font-size:1rem}}
+</style><style>#orion .ori-warm,#ori-limit{display:none}
+@supports selector(#orion:has(input:checked)){
+ @media screen and (forced-colors:none){
+ #orion .ori-warm{display:flex;position:relative;align-items:center;gap:.45em;min-height:44px;padding:0 .2em;cursor:pointer;letter-spacing:.045em;font:600 .86rem/1.2 system-ui,sans-serif;text-transform:none;color:#ddecff}
+ .ori-warm input{position:absolute;inset:0;cursor:pointer;width:100%;height:100%;opacity:0;margin:0}
+ .ori-warm span{width:1.05em;height:1.05em;border:1.5px solid;border-radius:50%;background:linear-gradient(120deg,currentColor 50%,transparent 50%);flex:none}
+ .ori-warm:has(:focus-visible){outline:3px solid currentColor;outline-offset:1px}
+ .ori-warm input:checked+span{background:currentColor;box-shadow:inset 0 0 0 3px #100402}
+ #orion:has(#ori-warm:checked){--warm:#ff9e67;--rule:#763522;--ivory:#eb9368;background:#0a0201;color:var(--ivory)}
+ #orion:has(#ori-warm:checked) :is(a,.ori-warm,.ori-foot p,.ori-note){color:#e68f62}
+ #orion:has(#ori-warm:checked) #ori-limit{display:block;font:500 .94rem/1.48 system-ui,sans-serif}
+ #orion:has(#ori-warm:checked) .ori-chart label{background:#170703;color:#e99068;border-color:#ab5433}
+ #orion:has(#ori-warm:checked) .ori-chart input:checked+label{background:#c66737;color:#100400;border-color:#cd7842}
+ #orion:has(#ori-warm:checked) :focus-visible,#orion:has(#ori-warm:checked) .ori-chart input:focus+label{outline-color:#ff9f62}
+ #orion:has(#ori-warm:checked) svg{--dot:#ffa36a;--halo:#dc5420}
+ #orion:has(#ori-warm:checked) #ori-field stop{stop-color:#070101}
+ #orion:has(#ori-warm:checked) #ori-field stop:first-child{stop-color:#280c05}
+ #orion:has(#ori-warm:checked) :is(#ori-light,#ori-haze) stop{stop-color:var(--halo)}
+ #orion:has(#ori-warm:checked) :is(#ori-light,#ori-haze) stop:nth-child(-n+2){stop-color:var(--dot)}
+ #orion:has(#ori-warm:checked) :is(svg text,#ori-dots circle){fill:#df8350}
+ #orion:has(#ori-warm:checked) svg [stroke]{stroke:#eb7940}
+ }
+}
+@media(max-width:24rem){#orion .pagehead{gap:.45rem;letter-spacing:.13em}#orion .pagehead i{min-width:0;width:auto}}
+</style></head>
 <body>
 <a class="skip" href="#story">Skip to the story</a>
 <header id="top"><a class="brand" href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="94" height="25" alt="VOID"></a><span class="mast">Journal</span><span class="edition">Issue 01</span><a class="contents" href="#inside">Inside <span aria-hidden="true">↓</span></a></header>
@@ -290,7 +342,7 @@ footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-co
  <a href="#story"><span>01</span> The remnant</a><a href="#seconds"><span>02</span> One second</a><a href="#north"><span>03</span> True north</a>
 </div>
 <div class="observing"><a href="journal-pair.html"><svg viewBox="0 0 160 128" aria-hidden="true"><circle cx="80" cy="64" r="59" fill="none" stroke="currentColor"/><path d="M21 64H10M139 64H150M80 5V0M80 123V128M68 60L88 67" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60" cy="57" r="4" fill="currentColor"/><circle cx="100" cy="71" r="8" fill="currentColor"/></svg><b><small>Mizar &amp; Alcor</small>Two lights at the bend<em>Two printable star charts</em></b><i aria-hidden="true">↗</i></a>
-<a href="journal-rings.html"><svg viewBox="-80 -55 160 110" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-20)"><ellipse rx="78" ry="20"/><circle r="34" fill="#171d28" stroke-width="1.8"/><path d="M-78 0a78 20 0 0 0 156 0M-70 0a70 16 0 0 0 140 0" stroke-width="3"/></g></svg><b><small>Saturn</small>Why do the rings disappear?<em>Printable observing sheet</em></b><i aria-hidden="true">↗</i></a></div>
+<a href="#orion" class="ori-link"><svg viewBox="0 0 160 128" aria-hidden="true" fill="currentColor"><path d="M42 52L116 12M82 75V114" stroke="currentColor" stroke-dasharray="2 4"/><circle cx="42" cy="52" r="5"/><circle cx="79" cy="32" r="6"/><circle cx="116" cy="12" r="5"/><circle cx="82" cy="75" r="3"/><circle cx="82" cy="95" r="12" opacity=".3"/><circle cx="82" cy="95" r="5"/><circle cx="82" cy="114" r="4"/></svg><b><small>Orion</small>The mist in the Sword<em>Three steps to the nebula</em></b><i aria-hidden="true">↓</i></a><a href="journal-rings.html"><svg viewBox="-80 -55 160 110" fill="none" stroke="currentColor" aria-hidden="true"><g transform="rotate(-20)"><ellipse rx="78" ry="20"/><circle r="34" fill="#171d28" stroke-width="1.8"/><path d="M-78 0a78 20 0 0 0 156 0M-70 0a70 16 0 0 0 140 0" stroke-width="3"/></g></svg><b><small>Saturn</small>Why do the rings disappear?<em>Printable observing sheet</em></b><i aria-hidden="true">↗</i></a></div>
 <a href="#two-rings" class="arc-index"><span>04</span><b>Picture quiz · Dust or gravity?</b><i aria-hidden="true">↓</i></a>
 </nav>
 <article id="story">
@@ -367,6 +419,53 @@ footer{border-top:1px solid var(--rule)}.refs{align-items:start;grid-template-co
 </figure>
 </div>
 </section>
+<section id="orion" aria-labelledby="ori-title">
+<div class="pagehead"><span>Orion</span><i></i><label class="ori-warm"><input type="checkbox" id="ori-warm" aria-describedby="ori-limit"><span aria-hidden="true"></span>Low glare</label><a href="#inside" aria-label="Issue contents">Issue ↑</a></div>
+<div class="ori-layout">
+<div class="ori-lead"><h2 id="ori-title">The mist in the Sword</h2>
+<p>Find Orion’s three Belt stars. Can you see the shorter line hanging below?</p></div>
+<fieldset class="ori-chart">
+<legend>Trace a path to the Orion Nebula</legend>
+<input type="radio" id="ori-belt" name="ori" aria-describedby="ori-first" checked><label for="ori-belt">Belt</label>
+<input type="radio" id="ori-sword" name="ori" aria-describedby="ori-next"><label for="ori-sword">Sword</label>
+<input type="radio" id="ori-cloud" name="ori" aria-describedby="ori-last"><label for="ori-cloud">M42</label>
+<svg viewBox="0 0 400 363" focusable="false" aria-hidden="true">
+<defs>
+<radialGradient id="ori-field"><stop stop-color="#162a4b"/><stop offset="1" stop-color="#040914"/></radialGradient>
+<radialGradient id="ori-light"><stop stop-color="#fff"/><stop offset=".075" stop-color="#fff"/><stop offset=".14" stop-color="#bfedff"/><stop offset=".27" stop-color="#60b0ff" stop-opacity=".67"/><stop offset=".51" stop-color="#5185ff" stop-opacity=".26"/><stop offset="1" stop-color="#4c83ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="ori-haze"><stop stop-color="#f3eded" stop-opacity=".9"/><stop offset=".4" stop-color="#ccd7f5" stop-opacity=".48"/><stop offset="1" stop-color="#acbbdd" stop-opacity="0"/></radialGradient>
+<pattern id="ori-dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#98bcdf" opacity=".24"/></pattern>
+</defs>
+<rect width="400" height="363" fill="url(#ori-field)"/><rect width="400" height="363" fill="url(#ori-dots)"/>
+<g fill="#b9cde1" font-size="14" letter-spacing="1.4"><text x="22" y="30">N ↑</text><text x="22" y="54">← E</text><text x="378" y="343" text-anchor="end">SCHEMATIC</text></g>
+<g fill="none" stroke="#ffcb88" stroke-width="1.7" stroke-dasharray="4 6">
+<path class="ori-guide-b" d="M99 149L193 100L289 49"/><path class="ori-guide-s" d="M204 218L205 258L204 298"/>
+</g>
+<g fill="url(#ori-light)"><circle cx="99" cy="149" r="42"/><circle cx="193" cy="100" r="49"/><circle cx="289" cy="49" r="39"/>
+<circle cx="204" cy="218" r="17"/><circle cx="204" cy="298" r="24"/></g>
+<g transform="rotate(-23 205 258)" fill="url(#ori-haze)"><ellipse cx="205" cy="258" rx="30" ry="16"/><ellipse cx="206" cy="260" rx="11" ry="21" opacity=".58"/></g>
+<g fill="none" stroke="#ffd698" stroke-width="1.65">
+<path class="ori-guide-b" d="M203 124L232 158H278"/>
+<path class="ori-guide-s" d="M178 205h-10v106h10M168 258H136"/>
+<path class="ori-guide-c" d="M239 258H293"/><circle class="ori-guide-c" cx="205" cy="258" r="30"/>
+</g>
+<g font-size="17" fill="#ffdbac" letter-spacing="1.7" font-weight="600">
+<text class="ori-guide-b" x="288" y="164">BELT</text>
+<text class="ori-guide-s" x="126" y="264" text-anchor="end">SWORD</text>
+<text class="ori-guide-c" x="304" y="264">M42</text>
+</g></svg>
+<div class="ori-note">
+<p id="ori-first">Start with the Belt. On this north-up sketch it rises to the right. Your view can be tilted or upside down.</p>
+<p id="ori-next">Look south of the Belt. The Sword runs across the direction of the Belt. Compare its middle with its two ends.</p>
+<p id="ori-last">The middle looks softly blurred in a dark sky. Binoculars can help you spot the glow of Messier 42, a cloud where stars form.</p>
+</div>
+</fieldset>
+<div class="ori-foot"><p id="ori-limit">Warm colours apply to this guide only. The rest of the Journal stays in full colour.</p>
+<p>Choose a clear night when Orion is above your horizon. Step away from streetlights and let your eyes adjust. The drawing shows the pattern, with the mist exaggerated.</p>
+<a href="read-fly-orion-sword.html">What makes the Sword glow? ↗</a>
+<a href="https://science.nasa.gov/solar-system/skywatching/night-sky-network/a-flame-in-the-sky-the-orion-nebula/">NASA Night Sky Network · Orion ↗</a>
+</div>
+</div></section>
 <section id="two-rings" aria-labelledby="arc-heading">
  <div class="arc-hat"><span>04</span> Picture quiz <i></i> <a href="#inside">In this issue ↑</a></div>
  <div class="arc-title"><h2 id="arc-heading">Dust or <em>gravity?</em></h2>
@@ -467,14 +566,14 @@ window.addEventListener('pageshow',e=>{
  }));
 });
 
-const columns=[...document.querySelectorAll('#inside .observing a')];
+const columns=[...document.querySelectorAll('#inside .observing a:not(.ori-link), #orion a[href^=read-]')];
 columns.forEach((a,i)=>a.addEventListener('click',e=>{
  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  try{history.replaceState({...history.state,issueColumn:[i,e.detail===0]},'')}catch{}
 }));
 window.addEventListener('pageshow',e=>{
  const state=history.state?.issueColumn;
- if(!Array.isArray(state)||![0,1].includes(state[0]))return;
+ if(!Array.isArray(state)||!Number.isInteger(state[0])||!columns[state[0]])return;
  try{const entry={...history.state};delete entry.issueColumn;history.replaceState(entry,'')}catch{}
  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
  requestAnimationFrame(()=>{

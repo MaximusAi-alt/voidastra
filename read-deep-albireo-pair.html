@@ -12,16 +12,23 @@
 #double-view .strip{margin:1rem auto .6rem;max-width:450px}
 #double-view svg{display:block;width:100%;height:auto;overflow:hidden}
 #double-view .heading{display:block;font:600 .81rem/1.4 system-ui;letter-spacing:.06em;border-top:1px solid #526079;padding-top:8px}
-#double-view .move{position:relative;margin:0 auto}
-#double-view input{position:absolute;opacity:0;width:1px;height:1px;margin:0;top:24px;left:50%}
-#double-view .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:10px auto 15px}
+#double-view .move{display:grid;grid-template-columns:minmax(0,1fr);margin:0 auto;container-type:inline-size}
+#double-view .move>svg{grid-area:1/1}
+#move-tip{grid-area:2/1}
+#double-view .reply{grid-area:4/1}
+#double-view input{grid-area:3/1;place-self:center;opacity:0;width:1px;height:1px;margin:0;scroll-margin-block:3rem}
+#double-view .keys{grid-area:3/1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 15px}
 #double-view label{display:grid;place-items:center;min-height:48px;text-align:center;font:550 .93rem/1.2 system-ui;color:#c7e1ff;border-radius:7px;border:1px solid #506884;cursor:pointer;overflow-wrap:anywhere;padding:6px}
 #double-view .near,#double-view .level,#double-view .far{display:none}
 #double-view .reply{min-height:4.5rem;display:grid}
 #double-view .reply p{grid-area:1/1;display:block;visibility:hidden}
 #double-view #near:checked~.reply .near,#double-view #level:checked~.reply .level,#double-view #far:checked~.reply .far{visibility:visible}
 #double-view .fine{color:#bcc9df;font-size:.875rem;margin-top:10px}
-@media(max-width:370px){#double-view .keys{grid-template-columns:repeat(auto-fit,minmax(min(100%,4.65rem),1fr))}}
+@container (max-width:14.5rem){
+ #double-view .keys{grid-template-columns:1fr;gap:8px}
+ #double-view #near{align-self:start;margin-top:1.2rem}
+ #double-view #far{align-self:end;margin-bottom:1.2rem}
+}
 @media(forced-colors:active){#double-view svg{forced-color-adjust:none;background:#090e1d}}
 #double-view #near:checked~* .near{display:block}
 #double-view #near:checked~.keys [for=near]{background:#b9e3ff;color:#0a1428;box-shadow:inset 0 -3px #77bcec;border-color:currentColor}
@@ -32,9 +39,59 @@
 #double-view #far:checked~* .far{display:block}
 #double-view #far:checked~.keys [for=far]{background:#b9e3ff;color:#0a1428;box-shadow:inset 0 -3px #77bcec;border-color:currentColor}
 #double-view #far:focus~.keys [for=far]{outline:3px solid #fff;outline-offset:2px}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Albireo</small><h1>Does a beautiful double star have to be a true pair?</h1><p>Albireo’s amber and blue points appear close together on the sky. Whether the two visible components actually travel together is a surprisingly difficult test.</p><div class="actions"><a class="pill" href="#double-view">Move a star ↓</a><a href="lab.html#binary">Balance two stars ↗</a></div></div></div>
-<div class="copy" id="explained"><div id="double-view" role="group" aria-labelledby="view-title">
+</style><style>.clue-link{display:flex;min-height:44px;align-items:center;gap:.65rem;font-weight:550;color:#ffdcab;margin-block:2rem;border-block:1px solid #92a1b458;padding:.86rem 0;justify-content:space-between}</style><style>
+body>header{position:relative}
+.twin-led{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;isolation:isolate;position:relative;min-height:min(84svh,1000px);padding:2vw var(--g) 5vw;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#0b1f4099,transparent 46%)}
+.twin-led .intro{width:auto;grid-area:1/1;z-index:1}
+.binary-print{grid-area:1/2;text-align:center;position:relative}
+.binary-print svg{display:block;overflow:visible;width:120%;margin:0 -10%;mask-image:linear-gradient(90deg,transparent -15%,black 17%);-webkit-mask-image:linear-gradient(90deg,transparent -15%,black 17%)}
+.binary-print em{position:relative;margin:1rem auto 0;color:#c5ccda;letter-spacing:.055em;font-size:.78rem}
+@media(min-width:720px) and (max-width:1020px){
+ .twin-led{padding:1vw var(--g) 2vw}
+ .twin-led .intro h1{font-size:clamp(2rem,4.5vw,3rem);margin:8px 0 12px}
+ .twin-led .intro p{font-size:1.02rem}
+ .twin-led .actions{margin-top:1rem;gap:8px 16px}
+}
+@media(min-width:720px) and (max-height:500px){
+ .binary-print svg{width:106%;margin:0 -3%}
+ .binary-print em{margin-top:.35rem}
+}
+@media(max-width:719px){
+ .twin-led{display:block;min-height:0;padding:0 var(--g) 14px;background:linear-gradient(#06080e,transparent 40px),radial-gradient(ellipse 80% 35% at 52% 23%,#10295188,transparent)}
+ .binary-print{max-width:515px;margin:auto}
+ .binary-print svg{width:calc(100% + var(--g) * 2);margin:0 calc(-1 * var(--g));mask-image:none;-webkit-mask-image:none}
+ .binary-print em{margin:.25rem auto 1rem;font-size:.75rem}
+ .twin-led .intro h1{font-size:clamp(2.15rem,9.6vw,3.85rem);line-height:1.06;margin:10px 0 14px}
+}
+@media(forced-colors:active){.binary-print svg{forced-color-adjust:none}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="twin-led"><div class="binary-print"><svg viewBox="0 0 800 520" aria-hidden="true" focusable="false">
+ <path d="M65 319h.1M49 418h.1M844 214h.1M442 25h.1M-120 266h.1M478 201h.1M919 523h.1M926 51h.1M142 448h.1M877 15h.1M307 510h.1M789 14h.1M77 466h.1M-151 371h.1M963 447h.1M543 98h.1M22 107h.1M842 35h.1M752 541h.1M336 209h.1M453 360h.1M2 361h.1M112 471h.1M435 336h.1M-50 394h.1M735 309h.1M711 96h.1M321 142h.1M255 422h.1M730 14h.1M968 484h.1M523 217h.1M435 144h.1M833 6h.1M447 -43h.1M594 266h.1M503 424h.1M732 193h.1M719 158h.1M545 85h.1M118 263h.1M572 177h.1M676 54h.1M561 -45h.1M-10 543h.1M469 4h.1M841 62h.1M390 286h.1M766 439h.1M547 54h.1M645 255h.1M28 478h.1M253 529h.1M51 399h.1M475 404h.1M230 523h.1M260 161h.1M30 513h.1M35 568h.1M923 92h.1M647 144h.1M253 270h.1M-66 557h.1M604 114h.1M68 423h.1M260 268h.1M532 364h.1M-25 373h.1M-31 358h.1M520 233h.1M979 502h.1M333 386h.1M-28 392h.1M-132 395h.1M713 269h.1M672 71h.1M972 183h.1M397 408h.1M706 260h.1M251 324h.1M831 413h.1M-32 293h.1M646 569h.1M172 408h.1M75 351h.1M-123 363h.1M585 211h.1M752 94h.1M513 441h.1M222 329h.1M829 256h.1M934 -5h.1M478 269h.1M783 515h.1M328 376h.1M146 222h.1M500 321h.1M939 141h.1M456 239h.1M731 337h.1M367 196h.1M348 251h.1M454 209h.1M-145 428h.1M788 10h.1M947 60h.1M764 343h.1M445 137h.1M-109 565h.1M106 550h.1M864 -4h.1M565 72h.1M87 364h.1M-87 543h.1M129 21h.1M663 96h.1M299 18h.1M-99 296h.1M963 290h.1M264 428h.1M928 236h.1M193 345h.1M108 269h.1M812 41h.1M4 159h.1M280 438h.1M715 168h.1M109 456h.1M-13 384h.1M291 553h.1M528 211h.1M-8 66h.1M101 408h.1M109 155h.1M649 194h.1M-4 398h.1M-31 540h.1M127 404h.1M765 -6h.1M-122 396h.1M870 121h.1M148 451h.1M65 286h.1M497 307h.1M906 197h.1M829 100h.1M544 290h.1M177 170h.1M202 405h.1M-72 413h.1M756 377h.1M752 114h.1M56 436h.1M64 508h.1M756 263h.1M555 508h.1M118 471h.1M813 52h.1M768 387h.1M213 -1h.1M207 348h.1M-98 474h.1M-112 570h.1M274 300h.1M634 162h.1M826 225h.1M99 526h.1M490 37h.1M-180 521h.1M500 322h.1M490 224h.1M389 172h.1M-69 283h.1M656 127h.1M168 357h.1M600 127h.1M808 9h.1M355 565h.1M753 155h.1M120 -32h.1M682 -24h.1M435 116h.1M-182 478h.1M494 312h.1M932 392h.1M893 2h.1M393 52h.1M702 243h.1M887 97h.1M780 109h.1M206 396h.1M283 463h.1M464 156h.1M-176 -15h.1M141 451h.1M85 484h.1M424 155h.1M446 294h.1M124 478h.1M-59 510h.1M232 531h.1M-28 145h.1M507 -35h.1M957 341h.1M734 -9h.1M709 238h.1M723 519h.1M916 159h.1M272 387h.1M267 221h.1M952 167h.1M513 243h.1M28 474h.1M369 252h.1M465 337h.1M111 409h.1M930 471h.1M446 14h.1M870 178h.1M365 245h.1M569 413h.1M261 147h.1M470 -1h.1M-22 453h.1M-80 34h.1M230 502h.1M903 374h.1M690 548h.1M829 179h.1M277 388h.1M-80 519h.1M378 1h.1M826 245h.1M280 447h.1M273 157h.1M128 332h.1M199 414h.1M502 -36h.1M614 365h.1M260 -34h.1M828 -37h.1M691 121h.1M224 308h.1M-176 387h.1M172 346h.1M927 139h.1M621 38h.1M984 479h.1M416 244h.1M172 520h.1M835 -13h.1M-99 241h.1M266 241h.1M799 61h.1M894 -47h.1M627 392h.1M343 224h.1M203 389h.1M675 -37h.1M162 232h.1M-109 513h.1M265 3h.1M72 64h.1M546 189h.1M485 500h.1M71 455h.1M823 396h.1M593 62h.1M-42 336h.1M637 217h.1M185 370h.1M226 453h.1M844 321h.1M743 84h.1M83 349h.1M480 453h.1M950 166h.1M-21 346h.1M528 383h.1M-123 436h.1M420 105h.1M746 197h.1M410 309h.1M862 -12h.1M328 146h.1M-35 330h.1M250 458h.1M6 440h.1M115 298h.1M506 229h.1M-132 371h.1M648 308h.1M858 505h.1M719 271h.1M295 564h.1M847 -43h.1M-182 288h.1M613 97h.1M103 384h.1M505 79h.1M942 100h.1M488 151h.1M444 374h.1M68 288h.1M88 458h.1M801 166h.1M934 29h.1M18 394h.1M273 347h.1M-32 479h.1M311 16h.1M887 76h.1M112 196h.1M-73 344h.1M916 -42h.1M701 110h.1M644 417h.1M154 294h.1M58 546h.1M616 -23h.1M-22 105h.1M320 195h.1M-156 416h.1M34 452h.1M527 259h.1M473 199h.1M785 221h.1M-99 518h.1M219 194h.1M660 159h.1M4 209h.1M-127 504h.1M561 521h.1M12 368h.1M331 92h.1M902 -35h.1M636 175h.1M878 -37h.1M419 302h.1M-70 414h.1M-176 14h.1M738 181h.1M316 214h.1M566 221h.1M-73 540h.1M819 -4h.1M-86 264h.1M973 70h.1M840 254h.1M537 294h.1M514 349h.1M535 92h.1M-68 426h.1M-102 512h.1M166 547h.1M307 197h.1M182 453h.1M563 247h.1M-178 417h.1M899 97h.1M-184 193h.1M216 442h.1M-44 227h.1M773 12h.1M358 346h.1M504 352h.1M631 138h.1M339 334h.1M202 327h.1M483 309h.1M524 100h.1M-106 342h.1M505 243h.1M238 237h.1M-101 279h.1M283 336h.1M433 248h.1M288 347h.1M55 -33h.1M473 167h.1M870 334h.1M971 -16h.1M565 110h.1M-87 436h.1M792 -39h.1M262 229h.1M963 83h.1M0 444h.1M220 416h.1M409 374h.1M758 -46h.1M-105 26h.1M294 291h.1M-99 343h.1M696 -12h.1M855 331h.1M921 34h.1M215 -3h.1M470 280h.1M329 137h.1M336 268h.1M-25 270h.1M612 53h.1M710 -6h.1M939 103h.1M439 432h.1M825 24h.1M447 346h.1M376 324h.1M583 196h.1M581 -50h.1M250 104h.1M248 206h.1M851 120h.1M726 82h.1M208 502h.1M465 145h.1M343 197h.1M-137 541h.1M971 80h.1M733 38h.1M-83 414h.1M680 132h.1M-99 427h.1M570 49h.1M-149 206h.1M-126 354h.1M857 408h.1M385 43h.1M225 432h.1M845 44h.1M853 507h.1M817 113h.1M473 486h.1M468 282h.1M-183 113h.1M178 169h.1M840 90h.1M-73 385h.1M-126 61h.1M747 280h.1M297 189h.1M818 -21h.1M536 168h.1M453 303h.1M738 348h.1M-99 365h.1M193 26h.1M26 387h.1M430 327h.1M843 75h.1M205 294h.1M67 310h.1M612 519h.1M193 551h.1M499 345h.1M938 12h.1M434 302h.1M852 103h.1M644 342h.1M133 368h.1M-84 -41h.1M17 526h.1M922 550h.1M-31 477h.1M637 383h.1M-5 421h.1M319 341h.1M605 99h.1M171 556h.1M470 262h.1M752 278h.1M619 276h.1M378 330h.1M432 494h.1M736 129h.1M76 316h.1M708 43h.1M537 17h.1M514 289h.1M596 496h.1M489 255h.1M311 102h.1M428 165h.1M497 6h.1M105 301h.1M-142 235h.1M688 42h.1M267 435h.1M283 359h.1M796 429h.1M590 251h.1M110 249h.1M167 423h.1M96 558h.1M-25 286h.1M264 473h.1M834 74h.1M-73 540h.1M348 215h.1M478 145h.1M315 306h.1M927 437h.1M739 56h.1M83 73h.1M218 216h.1M780 324h.1M486 162h.1M528 403h.1M108 394h.1M447 10h.1M392 257h.1M435 203h.1M89 336h.1M846 295h.1M304 220h.1M756 461h.1M656 -9h.1M490 483h.1M491 -15h.1M532 223h.1M203 45h.1M-94 467h.1M557 312h.1M-90 518h.1M293 97h.1M98 425h.1M487 388h.1M655 129h.1M-36 162h.1M528 157h.1M-146 293h.1M7 375h.1M939 -22h.1M177 502h.1M908 467h.1M313 363h.1M-22 192h.1M130 452h.1M-32 371h.1M226 302h.1M-101 71h.1M412 177h.1M901 450h.1M-128 449h.1M-26 -3h.1M334 174h.1M778 455h.1M665 239h.1M654 42h.1M734 32h.1M296 408h.1M909 70h.1M-81 133h.1M-88 408h.1M230 320h.1M441 493h.1M60 59h.1M808 133h.1M283 289h.1M-73 490h.1M819 500h.1M547 121h.1M971 -29h.1M240 352h.1M795 419h.1M439 433h.1M169 566h.1M588 171h.1M137 526h.1M232 480h.1M-163 454h.1M138 272h.1M646 219h.1M285 299h.1M333 161h.1M104 452h.1M422 426h.1M655 276h.1M-182 483h.1M109 193h.1M-44 4h.1M70 441h.1M91 -14h.1M662 15h.1M594 284h.1M168 483h.1M779 459h.1M506 410h.1M702 200h.1M-14 281h.1M406 273h.1M500 557h.1" stroke="#accbff" stroke-width="1.25" stroke-linecap="round" opacity="0.37"/><path d="M670 46h.1M-141 -13h.1M760 19h.1M396 213h.1M-163 438h.1M498 549h.1M139 444h.1M748 70h.1M355 211h.1M953 265h.1M765 26h.1M86 7h.1M847 424h.1M-116 366h.1M846 503h.1M252 335h.1M203 264h.1M589 206h.1M871 72h.1M805 123h.1M476 548h.1M727 113h.1M74 -14h.1M350 319h.1M68 -38h.1M51 343h.1M-25 295h.1M0 341h.1M430 3h.1M44 377h.1M974 237h.1M461 322h.1M207 61h.1M745 314h.1M861 159h.1M753 33h.1M-44 12h.1M374 180h.1M909 202h.1M847 135h.1M533 556h.1M557 224h.1M673 408h.1M-159 479h.1M-184 471h.1M587 74h.1M93 99h.1M93 112h.1M-125 309h.1M771 256h.1M648 30h.1M978 -15h.1M-68 110h.1M858 4h.1M692 120h.1M913 132h.1M218 342h.1M816 4h.1M182 340h.1M309 134h.1M377 428h.1M504 149h.1M907 161h.1M124 195h.1M469 303h.1M-82 -22h.1M38 437h.1M597 290h.1M934 13h.1M205 284h.1M-165 73h.1M-154 319h.1M845 455h.1M947 125h.1M401 288h.1M795 3h.1M182 320h.1M894 -50h.1M854 471h.1M242 426h.1M181 -19h.1M133 245h.1M-158 56h.1M137 346h.1M172 334h.1M782 -23h.1M169 382h.1M-36 -29h.1M687 63h.1M319 553h.1M59 333h.1M93 464h.1M670 243h.1M681 131h.1M90 447h.1M598 129h.1M359 371h.1M509 142h.1M708 151h.1M-98 292h.1M820 15h.1M559 352h.1M239 312h.1M600 -21h.1M207 243h.1M643 -6h.1M769 534h.1M108 245h.1M925 32h.1M670 197h.1M544 141h.1M353 547h.1M317 140h.1M69 442h.1M303 231h.1M825 -26h.1M-75 289h.1M161 349h.1M555 443h.1M263 306h.1M-79 513h.1M30 447h.1M458 138h.1M-85 473h.1M451 88h.1" stroke="#d2e6ff" stroke-width="1.9" stroke-linecap="round" opacity="0.67"/><path d="M-52 369h.1M-142 237h.1M375 106h.1M865 234h.1M431 185h.1M-127 356h.1M371 153h.1M474 449h.1M-17 227h.1M-51 550h.1M161 334h.1M882 192h.1M748 190h.1M226 396h.1M568 72h.1M513 452h.1M767 -30h.1M719 326h.1M338 203h.1M81 399h.1M555 278h.1M-65 299h.1M846 53h.1M295 308h.1M402 251h.1M-106 471h.1M708 96h.1M-6 227h.1M787 179h.1M81 53h.1M740 150h.1M302 398h.1M325 326h.1M135 21h.1M737 143h.1M518 329h.1M660 136h.1M584 -32h.1M-66 556h.1M14 471h.1M-72 1h.1M902 -49h.1M893 448h.1M855 38h.1M128 254h.1M666 40h.1M946 -30h.1M102 148h.1M652 123h.1M295 -15h.1M502 203h.1M645 252h.1M705 163h.1M225 -47h.1" stroke="#ffd29b" stroke-width="2.3" stroke-linecap="round" opacity="0.61"/><path d="M516 79h.1M461 171h.1M653 453h.1M420 209h.1M257 269h.1M126 377h.1M1 -12h.1M607 154h.1M309 258h.1M344 282h.1M845 445h.1M-94 462h.1M740 433h.1M648 134h.1M-126 120h.1" stroke="#eafaff" stroke-width="3.4" stroke-linecap="round" opacity="0.87"/>
+ <g fill="none" stroke="#cbdcff" opacity=".45"><circle cx="400" cy="260" r="243" stroke-width="1.3" stroke-dasharray="2 8.05"/>
+ <path d="M400 7v23m0 460v23M146 260h24m460 0h24" stroke-width="2.5"/></g>
+ <g transform="translate(298 219) scale(1.12)">
+ <defs><radialGradient id="iris-a">
+ <stop stop-color="white"/><stop offset=".036" stop-color="#fffefa"/><stop offset=".059" stop-color="#ffe5a0"/><stop offset=".105" stop-color="#ff881f" stop-opacity=".95"/><stop offset=".18" stop-color="#ff881f" stop-opacity=".5"/><stop offset=".42" stop-color="#ff881f" stop-opacity=".13"/><stop offset="1" stop-color="#ff881f" stop-opacity="0"/>
+ </radialGradient></defs>
+ <circle r="300" opacity=".36" fill="url(#iris-a)"/>
+ <circle r="185" fill="url(#iris-a)"/>
+ <circle r="87" fill="url(#iris-a)"/>
+ <g fill="#ffe5a0" transform="rotate(-13)">
+ <path d="M-208 0L0 -1.8L208 0L0 1.8ZM0 -155L1.6 0L0 155L-1.6 0Z" opacity=".9"/>
+ <path d="M-84 0L0 -1L84 0L0 1ZM0 -84L1 0L0 84L-1 0Z" opacity=".66" transform="rotate(45)"/></g>
+ <circle r="13" fill="white"/></g>
+ <g transform="translate(502 301) scale(0.83)">
+ <defs><radialGradient id="iris-b">
+ <stop stop-color="white"/><stop offset=".036" stop-color="#fffefa"/><stop offset=".059" stop-color="#b9e9ff"/><stop offset=".105" stop-color="#3e8cff" stop-opacity=".95"/><stop offset=".18" stop-color="#3e8cff" stop-opacity=".5"/><stop offset=".42" stop-color="#3e8cff" stop-opacity=".13"/><stop offset="1" stop-color="#3e8cff" stop-opacity="0"/>
+ </radialGradient></defs>
+ <circle r="300" opacity=".36" fill="url(#iris-b)"/>
+ <circle r="185" fill="url(#iris-b)"/>
+ <circle r="87" fill="url(#iris-b)"/>
+ <g fill="#b9e9ff" transform="rotate(-13)">
+ <path d="M-208 0L0 -1.8L208 0L0 1.8ZM0 -155L1.6 0L0 155L-1.6 0Z" opacity=".9"/>
+ <path d="M-84 0L0 -1L84 0L0 1ZM0 -84L1 0L0 84L-1 0Z" opacity=".66" transform="rotate(45)"/></g>
+ <circle r="13" fill="white"/></g>
+ </svg><em>Illustration · Not to scale</em></div><div class="intro"><small>Albireo</small><h1>Does a beautiful double star have to be a true pair?</h1><p>Albireo’s amber and blue stars look close from Earth. What if one is much farther away?</p><div class="actions"><a class="pill" href="#double-view">Move a star ↓</a><a href="lab.html#binary">Balance two stars ↗</a></div></div></div>
+<div class="copy" id="explained"><div id="double-view" tabindex="-1" role="group" aria-labelledby="view-title">
 <small>Thought experiment</small><h2 id="view-title">Two lights, one missing dimension</h2>
 <p>Move the blue star along its line of sight. Does the gap change in both views?</p>
 <div class="strip"><span class="heading">From Earth</span>
@@ -54,7 +111,7 @@
 <p class="fine">A hypothetical pair. The colours identify the stars. Angles, distances and brightness are illustrative.</p></div><small class="mission">Gaia, Hipparcos and archival astrometry</small>
 <p>From Earth, two distant stars can sit close in the sky by chance. A bound pair can also have a wide projected gap. Researchers compare their distances and space motions, accounting for orbital movement and the fact that the bright amber component is itself a close pair.</p><h2>What the evidence shows</h2><p>An analysis combined Gaia, Hipparcos and archival astrometry for Albireo. Drimmel and colleagues found in 2021 that the wider pair was unlikely to be gravitationally bound. The motion of the close pair makes the wider system harder to measure.</p>
 <aside><small>A closer look</small><p>Proving the wider pair is bound requires a reliable separation in three dimensions as well as their relative speeds. Two colours alone provide neither.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/2012.01277">Drimmel and colleagues’ analysis of the Albireo system <b aria-hidden="true">↗</b></a></section>
+<a class="clue-link" href="read-field-sharp-night.html#colour-clue">Field test · The coloured edge <span aria-hidden="true">↗</span></a><section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/2012.01277">Drimmel and colleagues’ analysis of the Albireo system <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c32">← Stars in company</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
 <div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Albireo</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-deep-eta-car-echo.html"><small>Eta Carinae</small><span>Can dust let us see a nineteenth-century eruption again?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-deep-wr140-shells.html"><small>Wolf–Rayet 140</small><span>Why does this pair of stars leave one dust shell after another?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

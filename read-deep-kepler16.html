@@ -4,9 +4,86 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-deep-kepler16.html"><meta property="og:type" content="article"><meta property="og:title" content="Kepler-16 b · What happens when a planet has two suns?"><meta property="og:description" content="Kepler-16 b moves around a pair of stars. Its transits left dips that arrived at different intervals as the two stars moved around each other."><meta property="og:url" content="https://www.voidastra.com/read-deep-kepler16.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What happens when a planet has two suns?","description":"Kepler-16 b moves around a pair of stars. Its transits left dips that arrived at different intervals as the two stars moved around each other.","url":"https://www.voidastra.com/read-deep-kepler16.html","mainEntityOfPage":"https://www.voidastra.com/read-deep-kepler16.html","inLanguage":"en-GB","articleSection":"Other worlds","citation":["https://arxiv.org/abs/1109.3432"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Kepler-16 b","item":"https://www.voidastra.com/read-deep-kepler16.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener transit"><div class="art ink"><img src="library/transit.svg" alt=""><em>Concept illustration · VOID</em></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What happens when a planet has two suns?","description":"Kepler-16 b moves around a pair of stars. Its transits left dips that arrived at different intervals as the two stars moved around each other.","url":"https://www.voidastra.com/read-deep-kepler16.html","mainEntityOfPage":"https://www.voidastra.com/read-deep-kepler16.html","inLanguage":"en-GB","articleSection":"Other worlds","citation":["https://arxiv.org/abs/1109.3432"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Kepler-16 b","item":"https://www.voidastra.com/read-deep-kepler16.html"}]}</script><style>
+body>header{position:relative}
+.k16-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:5vw;padding:2vw var(--g) 4vw;min-height:min(84svh,900px);overflow:hidden}
+.k16-lead .intro{grid-area:1/1;width:auto;position:relative}
+#two-shadows{grid-area:1/2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;container-type:inline-size}
+#two-shadows .k16-plate{grid-area:1/1/2/-1;text-align:center}
+.k16-plate svg{display:block;width:100%;overflow:visible}
+.k16-plate em{font-size:.8rem;margin:.35em auto 1em;color:#d8cbbb}
+#two-shadows input{grid-row:2;place-self:center;width:1px;height:1px;opacity:0;margin:0}
+#two-shadows label{position:relative;z-index:1;grid-row:2;display:grid;place-items:center;border:1px solid #71605a;color:#ffe6ce;min-height:46px;line-height:1.2;text-align:center;font-size:1rem;font-weight:600;padding:6px;border-radius:26px;cursor:pointer}
+#two-shadows :is(#k16-first,[for=k16-first]){grid-column:1}
+#two-shadows :is(#k16-second,[for=k16-second]){grid-column:2}
+#two-shadows :is(#k16-pair,[for=k16-pair]){grid-column:3}
+.k16-answer{grid-column:1/-1;display:grid;text-align:center;margin:.5rem auto .75rem;font-size:1.06rem;line-height:1.42;color:#ede6e1;max-width:38ch;text-wrap:pretty}
+.k16-answer p{grid-area:1/1;visibility:hidden}
+.k16-dwarf{transform:translate(562px,220px)}
+.k16-world{transform:translate(264px,221px)}
+#k16-second:checked~.k16-plate .k16-world{transform:translate(551px,209px)}
+#k16-pair:checked~.k16-plate .k16-world{display:none}
+#k16-pair:checked~.k16-plate .k16-dwarf{transform:translate(373px,207px)}
+#k16-first:checked~.k16-answer #k16-a,#k16-second:checked~.k16-answer #k16-b,#k16-pair:checked~.k16-answer #k16-c{visibility:visible}
+@container(max-width:16rem){
+ #two-shadows :is(#k16-first,[for=k16-first]){grid-area:2/1/3/-1}
+ #two-shadows :is(#k16-second,[for=k16-second]){grid-area:3/1/4/-1}
+ #two-shadows :is(#k16-pair,[for=k16-pair]){grid-area:4/1/5/-1}
+}
+@media(max-width:900px){
+ .k16-lead{display:block;padding:0 var(--g) 22px;min-height:0}
+ #two-shadows{max-width:540px;margin:0 auto 1.5rem}
+ .k16-plate svg{width:110%;margin:0 -5%;mask-image:linear-gradient(transparent 0%,black 9%,black 88%,transparent 100%);-webkit-mask-image:linear-gradient(transparent 0%,black 9%,black 88%,transparent 100%)}
+ .k16-lead h1{font-size:clamp(2.2rem,10vw,3.75rem);margin:.25em 0 .4em}
+}
+@media(min-width:680px) and (max-height:500px) and (orientation:landscape){
+ .k16-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:4vw;padding:0 var(--g) 1rem;align-items:start}
+ .k16-lead h1{font-size:clamp(1.9rem,4.1vw,2.65rem)}
+ .k16-lead .intro p{font-size:1rem}
+ #two-shadows{width:100%}
+ .k16-plate svg{height:clamp(128px,42svh,216px);width:100%;margin:auto}
+ .k16-plate em{font-size:.76rem}
+}
+@media(forced-colors:active){.k16-plate svg{forced-color-adjust:none;background:#06080e}}
+#k16-first:checked~label[for=k16-first]{background:#ffdc9e;border-color:currentColor;color:#17101a;box-shadow:inset 0 -3px #e5ac61}
+#k16-first:focus~label[for=k16-first]{outline:3px solid #a2dfff;outline-offset:2px}
+@media(forced-colors:active){#k16-first:checked~label[for=k16-first]{border:4px double Highlight}}
+#k16-second:checked~label[for=k16-second]{background:#ffdc9e;border-color:currentColor;color:#17101a;box-shadow:inset 0 -3px #e5ac61}
+#k16-second:focus~label[for=k16-second]{outline:3px solid #a2dfff;outline-offset:2px}
+@media(forced-colors:active){#k16-second:checked~label[for=k16-second]{border:4px double Highlight}}
+#k16-pair:checked~label[for=k16-pair]{background:#ffdc9e;border-color:currentColor;color:#17101a;box-shadow:inset 0 -3px #e5ac61}
+#k16-pair:focus~label[for=k16-pair]{outline:3px solid #a2dfff;outline-offset:2px}
+@media(forced-colors:active){#k16-pair:checked~label[for=k16-pair]{border:4px double Highlight}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="k16-lead">
+<div id="two-shadows" role="radiogroup" aria-labelledby="k16-name" aria-describedby="k16-note">
+ <span id="k16-name" class="sr">Kepler-16 · Compare three ways to block starlight</span>
+ <input id="k16-first" type="radio" name="crossing" checked aria-describedby="k16-a">
+ <input id="k16-second" type="radio" name="crossing" aria-describedby="k16-b">
+ <input id="k16-pair" type="radio" name="crossing" aria-describedby="k16-c">
+ <div class="k16-plate"><svg viewBox="0 0 720 420" focusable="false" aria-hidden="true">
+ <defs>
+ <pattern id="k16-grain" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><g fill="none"><path d="M23 30h1M18 26h0M28 0h1M54 42h2M16 15h2M14 0h1M19 52h1M42 9h2M38 19h0M50 14h2M16 1h0M51 38h2M40 1h1M29 38h2M45 18h0M50 19h1M16 26h0M22 31h1M33 41h0M60 36h1M37 2h1M62 5h0M33 23h0M31 9h1M19 20h1M29 4h0M44 30h2M54 0h1M53 55h1M0 58h1M44 50h0M29 53h2M5 31h2M1 61h0M45 14h1M57 23h0M34 2h2M41 25h2M20 30h2M42 60h2M41 53h0M14 20h0M45 5h2M7 15h0M25 40h0M58 53h0M47 43h0M60 54h1M9 57h2M44 16h0M11 37h0M15 33h0M58 7h0M41 9h1M24 26h0M25 29h2M29 29h1M2 3h0M45 12h1M42 16h2M24 6h0M7 26h2M6 18h0M29 27h0M53 25h0M8 56h0M56 25h1M32 14h1M11 23h2M31 52h0M55 26h0M42 27h0M31 19h2M18 62h0M54 4h1M47 31h0M34 41h1M13 37h1M32 8h1M35 5h2M42 6h2M42 20h0M29 5h1M46 48h0M32 21h2M10 6h2M23 25h1M25 4h0M12 29h0M45 0h2M0 14h1M25 38h2M13 3h1M57 40h0M24 40h0M9 42h2M44 60h0M13 32h2M54 34h2M52 40h2M47 60h1M32 1h2M39 51h2M62 13h1M37 30h1M8 45h1M47 45h0M6 12h0M5 59h1M46 18h2M52 41h0M9 2h0M59 39h2M48 44h0M46 60h0M22 13h2M27 5h0M59 5h1M5 56h0M36 9h0M43 46h0M49 13h1M2 48h1M7 43h1M26 16h0M39 24h2M12 22h2M28 23h1M1 22h0M52 5h0M60 24h1M56 50h0M37 13h1M49 46h2M35 21h0M33 25h1M1 41h0M26 15h1M10 25h0M24 2h1M40 54h2M28 41h0M9 57h0M10 47h0M42 37h1M39 42h2M26 61h0M3 7h2M52 34h0M62 8h1M38 39h0M37 34h1M28 9h2" stroke="#fff9df" opacity="0.42" stroke-width="1.9" stroke-linecap="round"/><path d="M27 60h1M36 39h1M34 5h2M49 59h0M39 2h1M16 19h2M61 44h1M58 46h1M4 57h2M16 24h1M55 41h2M50 30h0M7 7h1M56 25h1M60 55h1M18 53h0M17 61h0M30 44h0M46 12h0M51 26h0M61 37h0M59 21h1M36 49h0M47 62h1M62 56h0M20 62h0M23 26h2M18 23h0M10 41h0M51 46h2M2 34h0M17 0h2M1 35h0M54 47h1M12 6h0M31 31h1M1 0h0M45 16h2M26 55h0M21 26h2M30 24h0M38 12h1M10 14h2M11 11h1M47 61h1M61 4h0M1 41h0M48 9h2M26 5h2M16 60h1M56 27h1M44 50h1M50 60h1M12 21h0M29 1h2M62 1h1M1 28h2M26 32h1M58 37h0M33 9h2M15 34h0M1 11h0M10 16h0M23 31h0M31 62h0M53 53h0M20 30h1M60 40h1M46 21h0M18 26h2M0 62h1M56 0h0M61 40h2M27 40h0M0 13h2M58 38h2M8 1h2M6 57h2M12 39h0M60 59h1M17 0h1M3 58h1M47 19h1M44 21h0M15 2h2M18 9h2M16 20h1M7 15h0M31 3h1M40 15h1M25 33h0M46 18h2M3 52h1M24 0h0M22 5h2M20 21h1M27 32h1M15 62h2M51 7h0M39 46h2M41 56h0M37 8h1M35 11h2M57 35h2M57 8h0M38 10h0M44 46h2M29 33h0M13 9h1M39 18h0M6 14h2M50 41h1M53 53h2M51 18h0M40 61h2M3 36h0M0 5h2M42 6h0M57 9h0M24 27h1M19 14h2M10 11h1M44 22h2M39 25h2M37 26h2M55 15h2M19 26h2M9 22h2M6 60h1M24 31h1M9 24h0M27 59h2M51 52h1M36 48h2M11 12h1M35 60h0M48 38h1M34 26h0M0 33h2M15 29h2M20 22h1M4 60h2M49 35h2M58 11h1M5 6h2M23 49h1M39 53h2M56 17h2M3 48h0M27 6h1M61 27h0M43 34h1M4 53h1" stroke="#921d00" opacity="0.22" stroke-width="1.25" stroke-linecap="round"/><path d="M29 59h0M58 32h1M55 17h1M33 20h1M32 5h0M50 21h2M0 15h0M39 62h2M28 19h2M22 10h2M58 23h2M39 41h0M48 24h1M40 39h1M8 9h2M6 23h2M33 25h1M39 12h0M51 21h1M36 57h1M10 22h2M48 60h1M41 19h2M51 8h1M27 24h0M17 45h2M19 55h1M47 53h1M23 49h1M56 59h1M35 61h1M20 51h2M19 3h1M10 31h2M61 22h1M13 1h0M21 30h0M17 2h2M55 31h2M31 41h1M24 15h2M55 19h2M25 49h1M24 58h1M45 21h1M13 4h0M53 22h1M11 6h2M0 48h1M18 46h1M23 23h0M12 51h1M45 10h1M19 45h0M19 31h0M41 28h2M3 19h2M34 15h1M62 3h2M24 48h2M3 37h0M32 21h0M12 12h1M49 38h1M49 28h0M39 42h1M7 1h2M5 22h2M22 17h2M54 54h0M31 16h0M55 15h1M13 58h0M31 3h0M18 47h2M36 1h0M0 10h2M6 11h1M25 8h1M6 54h2M33 9h0M0 4h0M49 38h2M3 0h1M61 24h0M28 56h1M0 28h0M50 7h0M35 53h2M58 13h0M37 25h1M4 54h0M36 49h0M39 19h2M17 5h2M23 0h0M53 38h2M33 3h2M12 13h0M42 39h2M36 15h1M29 16h2M57 42h1M48 24h1M29 19h2M62 59h2M0 11h0M33 52h1M28 42h1M43 16h2M35 42h0M24 33h0M6 31h1M44 26h0M23 33h0M25 10h0M17 47h2M23 10h2M30 28h0M61 58h1M32 23h2M11 30h1M28 29h0M48 56h0M42 58h0M18 56h1M42 55h1M57 15h1M43 6h2M47 59h2M23 40h2M55 57h0M34 28h1M8 37h2M18 54h2M13 48h0M33 38h0M3 57h1M60 30h0M21 58h0M8 50h2M4 19h0M29 42h1M2 20h1M36 58h1M13 13h2M20 7h1M57 14h0M44 15h2M15 1h2M38 33h1M42 17h2M39 55h0" stroke="#ffda73" opacity="0.63" stroke-width="0.85" stroke-linecap="round"/></g></pattern>
+ <radialGradient id="k16-flare"><stop stop-color="#ff8426"/><stop offset=".53" stop-color="#ffad3e"/><stop offset=".587" stop-color="#ff7300" stop-opacity=".75"/><stop offset=".65" stop-color="#ff6c00" stop-opacity=".26"/><stop offset="1" stop-color="#e94400" stop-opacity="0"/></radialGradient>
+ <radialGradient id="k16-amber"><stop stop-color="#fffad6"/><stop offset=".48" stop-color="#fff4ad"/><stop offset=".78" stop-color="#ffce61"/><stop offset=".95" stop-color="#ff9630"/><stop offset=".992" stop-color="#e75709"/><stop offset="1" stop-color="#fff9ad"/></radialGradient>
+ <radialGradient id="k16-red"><stop stop-color="#ffe984"/><stop offset=".45" stop-color="#ff9541"/><stop offset=".9" stop-color="#f1420e"/><stop offset=".994" stop-color="#c22204"/><stop offset="1" stop-color="#ffb66b"/></radialGradient>
+ </defs>
+ <path d="M107 309h.1M132 190h.1M486 171h.1M706 371h.1M359 77h.1M538 128h.1M360 260h.1M92 372h.1M71 145h.1M772 408h.1M690 351h.1M715 179h.1M94 373h.1M648 313h.1M107 294h.1M685 64h.1M474 216h.1M738 366h.1M249 241h.1M733 176h.1M484 302h.1M805 192h.1M326 184h.1M787 336h.1M558 161h.1M546 410h.1M90 231h.1M-16 230h.1M402 387h.1M583 48h.1M205 400h.1M750 107h.1M67 309h.1M466 63h.1M188 381h.1M118 34h.1M381 29h.1M29 379h.1M157 3h.1M225 280h.1M344 333h.1M545 72h.1M-72 249h.1M517 28h.1M542 50h.1M219 199h.1M538 224h.1M194 13h.1M498 370h.1M56 184h.1M110 359h.1M732 158h.1M771 47h.1M733 166h.1M10 412h.1M535 405h.1M338 276h.1M472 378h.1M-50 136h.1M69 226h.1M748 167h.1M514 224h.1M362 323h.1M323 217h.1M283 402h.1M596 167h.1M611 218h.1M310 92h.1M210 393h.1M492 358h.1M564 113h.1M412 326h.1M116 97h.1M222 272h.1M283 140h.1M379 379h.1M414 363h.1M-4 198h.1M156 157h.1M217 377h.1M675 360h.1M536 238h.1M442 262h.1M-4 245h.1M182 178h.1M773 383h.1M391 29h.1M424 148h.1M753 235h.1M299 297h.1M338 42h.1M582 272h.1M97 279h.1M386 62h.1M-35 405h.1M269 108h.1M809 315h.1M373 128h.1M687 292h.1M-15 266h.1M-60 81h.1M591 94h.1M38 256h.1M808 218h.1M188 137h.1M-65 59h.1M-12 18h.1M-4 27h.1M291 324h.1M652 82h.1M571 290h.1M707 62h.1M359 65h.1M575 234h.1M607 77h.1M203 42h.1M-59 17h.1M495 195h.1M191 152h.1M203 154h.1M335 209h.1M446 392h.1M386 46h.1M223 15h.1M808 208h.1M95 312h.1M708 245h.1" stroke="#ffeacb" stroke-width="1.8" stroke-linecap="round" opacity=".54"/>
+ <g transform="translate(242 205)">
+ <circle r="290" fill="url(#k16-flare)"/><circle r="164" fill="url(#k16-amber)"/>
+ <circle r="163" fill="url(#k16-grain)" opacity=".86"/>
+ </g>
+ <g class="k16-dwarf"><circle r="145" fill="url(#k16-flare)" opacity=".67"/><circle r="78" fill="url(#k16-red)"/><circle r="77" fill="url(#k16-grain)"/></g>
+ <circle class="k16-world" r="24" stroke="#390d00" stroke-width="1.5" fill="#060508"/>
+ </svg><em id="k16-note">Illustration · Separate events · Not to scale</em></div>
+ <label for="k16-first">Star A</label><label for="k16-second">Star B</label><label for="k16-pair">Eclipse</label>
+ <div class="k16-answer" role="status" aria-atomic="true">
+ <p id="k16-a">The dark dot is the planet crossing the larger star. Try the smaller star next.</p>
+ <p id="k16-b">The same planet now hides a larger fraction of the smaller star’s face.</p>
+ <p id="k16-c">This time one star blocks part of the other. Both stars still give off light.</p>
+ </div>
+</div>
 <div class="intro"><small>Kepler-16 b</small><h1>What happens when a planet has two suns?</h1><p>Kepler-16 b moves around a pair of stars. Its transits left dips that arrived at different intervals as the two stars moved around each other.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html#eclipse">Make an eclipse ↗</a> <a href="lab.html?run=binary,3,27#binary" title="Explore an illustrative binary-star model, not a reconstruction of Kepler-16">Balance two suns ↗</a></div></div></div>
-<div class="copy" id="explained"><small class="mission">Kepler photometry</small>
+<div class="copy" id="explained" tabindex="-1"><small class="mission">Kepler photometry</small>
 <p>Picture looking along the plane of a binary star. The two stars take turns blocking each other, so a steady rhythm of eclipses marks their shared orbit. A planet farther out can cross either star. That adds extra dips to the sequence, and where those fall depends on where each of the stars happens to be.</p><h2>What the evidence shows</h2><p>Kepler measured both kinds of stellar eclipse and recorded the planet crossing both stars. The combined pattern showed that the planet took about 229 days to go around the pair.</p>
 <aside><small>A closer look</small><p>The timing gives a good account of the present orbit. Several different paths through planet formation and migration could have brought it there.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/1109.3432">Doyle and colleagues’ Kepler discovery paper <b aria-hidden="true">↗</b></a></section>

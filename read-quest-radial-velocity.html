@@ -46,12 +46,42 @@
 @media(forced-colors:active){#linezoom input:checked+label{border:4px double ButtonText}#linezoom .spectrum-model i{background:CanvasText}}
 </style>
 <noscript><style>#linezoom .spectro a{display:none!important}</style></noscript>
-</head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Radial velocity</small><h1>Can a star’s wobble reveal an unseen planet?</h1><p>A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.</p><div class="actions"><a class="pill" href="#wobble">Tilt the orbit ↓</a><a href="lab.html#doppler">Read a Doppler shift ↗</a></div></div></div>
-<div class="copy" id="explained"><section id="wobble" aria-labelledby="rv-title">
-<small>Model · Circular orbit</small>
-<h2 id="rv-title">Make the signal disappear</h2>
-<p>The star circles a shared centre at 10&nbsp;m/s. How much of that motion is towards us or away from us?</p>
+<style>
+.rv-live,#wobble:has(#rv-controls:not([hidden])) .rv-still{display:none}
+#wobble:has(#rv-controls:not([hidden])) .rv-live{display:inline}
+body>header{position:relative}
+.rv-lead{background:linear-gradient(#06080e,transparent 90px),radial-gradient(ellipse at 75% 40%,#101b34,transparent 58%);display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);align-content:center;gap:0 5vw;padding:2vw var(--g) 4vw;min-height:min(86svh,990px)}
+.rv-lead .intro{width:auto;align-self:end}
+.rv-text{grid-column:1;align-self:start}
+.rv-text p{max-width:38ch;font-size:clamp(1.1rem,1.55vw,1.38rem);line-height:1.53;color:#e0e6f3}
+.rv-lead #wobble{grid-area:1/2/3/3;align-self:center;margin:0;width:100%;max-width:730px;justify-self:center}
+#wobble>small{color:#aedbff;letter-spacing:.12em}
+#wobble h2{margin:.29em 0 .18em;font-size:clamp(1.6rem,2.72vw,2.3rem)}
+#wobble>p{margin:.4em 0}
+#wobble .rv-plot{position:relative;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 15% 47%,#1b3554,transparent 45%),radial-gradient(ellipse at 83% 0%,#352032,transparent 47%),#080f1f;margin:.9rem 0;padding:.58rem .3rem;border-color:#a9c9fc47}
+#wobble .rv-plot svg{max-width:580px}
+#wobble #rv-state{margin:.3rem .3rem .1rem;font-weight:500}
+#wobble .rv-presets{gap:10px;margin-bottom:.55em}
+#wobble .rv-presets button{font-weight:550}
+#wobble summary{margin-top:.8em}
+@media(max-width:900px){
+ .rv-lead{display:block;min-height:0;padding:6px var(--g) 0;background:radial-gradient(ellipse 87% 46% at 20% 40%,#0f2039,transparent)}
+ .rv-lead .intro,.rv-text,.rv-lead #wobble{max-width:600px;margin-inline:auto}
+ .rv-lead .intro h1{font-size:clamp(2rem,9.45vw,3.6rem);line-height:1.05;margin:.24em 0 .6em}
+ #wobble h2{font:600 1.03rem/1.3 system-ui;letter-spacing:-.01em;margin:.38rem 0}
+ #wobble>p{font-size:1rem}
+ #wobble .rv-plot{margin:.65rem 0;padding-inline:0}
+ .rv-text{margin-block:1.25rem 0}
+}
+@media(forced-colors:active){.rv-plot svg{forced-color-adjust:none;background:#080f1f}}
+</style><style>
+.rv-return{min-height:46px;display:flex;justify-content:space-between;align-items:center;gap:6px 1rem;flex-wrap:wrap;padding:9px 12px;border-radius:10px;margin:.45em 0 .8em;background:linear-gradient(105deg,#152a45,#141b30);border:1px solid #79b5ff55;color:#e8f5ff;font-weight:550}
+.rv-return[data-direction="away"]{background:linear-gradient(105deg,#3b241e,#181928);border-color:#ffbd8270}
+.rv-return strong{color:#ffda94;font-weight:550;font-size:.94em}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="rv-lead"><div class="intro"><small>Radial velocity</small><h1>Can a star’s wobble reveal an unseen planet?</h1></div><section tabindex="-1" id="wobble" aria-labelledby="rv-title">
+<small>Circular orbit · Simulation</small>
+<h2 id="rv-title">When does the curve go flat?</h2>
+<p>The star orbits at 10&nbsp;m/s. <span class="rv-live">Try changing the tilt.</span><span class="rv-still">A face-on orbit gives no radial signal.</span></p>
 <div class="rv-plot">
 <svg viewBox="0 0 320 152" role="img" aria-labelledby="rv-graphic rv-desc">
 <title id="rv-graphic">The star’s orbit on the sky and its radial velocity over one orbit</title>
@@ -59,12 +89,15 @@
 <defs>
 <radialGradient id="rv-light"><stop stop-color="#fff"/><stop offset=".17" stop-color="#fffbd9"/><stop offset=".24" stop-color="#ffca7a"/><stop offset=".43" stop-color="#ffb048" stop-opacity=".32"/><stop offset="1" stop-color="#ff9336" stop-opacity="0"/></radialGradient>
 <linearGradient id="rv-shift" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="32" y2="120"><stop stop-color="#ff935c"/><stop offset=".5" stop-color="#f7eeda"/><stop offset="1" stop-color="#61bcff"/></linearGradient>
-</defs>
+</defs><path d="M35 79h.1M63 58h.1M11 64h.1M44 28h.1M10 87h.1M2 40h.1M37 41h.1M40 121h.1M84 30h.1M80 34h.1M18 60h.1M102 120h.1M20 53h.1M109 123h.1M92 80h.1M10 104h.1M53 44h.1M90 33h.1M5 48h.1M42 58h.1M46 125h.1M93 66h.1M13 78h.1M12 28h.1M97 68h.1M41 126h.1M50 115h.1M113 121h.1M68 110h.1M69 106h.1M94 105h.1M104 115h.1M83 58h.1M76 110h.1M8 89h.1M48 52h.1M45 45h.1M81 126h.1M3 57h.1M64 117h.1M80 80h.1M38 52h.1M54 75h.1M107 74h.1M19 100h.1M59 96h.1M12 97h.1M50 33h.1M113 91h.1M79 29h.1M80 95h.1M85 106h.1M67 124h.1M37 66h.1M39 47h.1M24 27h.1M80 61h.1M7 77h.1M112 39h.1M1 105h.1M74 117h.1M47 105h.1M36 84h.1M57 51h.1M43 60h.1M32 108h.1M81 92h.1M85 54h.1M64 29h.1M20 28h.1M77 59h.1M109 87h.1M13 48h.1M79 53h.1M101 34h.1" stroke="#91bcff" opacity=".62" stroke-width=".87" stroke-linecap="round"/>
+ <circle cx="57" cy="76" r="51" stroke="#a3c9fd" stroke-opacity=".58" stroke-dasharray=".8 3.2" fill="none"/>
+ <path d="M2 76h7m96 0h7M57 23v6m0 94v6" fill="none" stroke="#fbdeb6"/>
+ <rect x="160" y="32" width="150" height="88" fill="url(#rv-shift)" opacity=".082"/>
 <g fill="#e4e9fb" font-size="13" text-anchor="middle"><text x="57" y="18">Sky view</text><text x="228" y="18">Radial velocity · m/s</text>
 <text x="57" y="142">Star’s path</text><text x="160" y="142">0</text><text x="235" y="142">½</text><text x="310" text-anchor="end" y="142">1 orbit</text></g>
-<g stroke="#889bb3" fill="none"><path id="rv-line" d="M13 76h88" stroke-width="1.6" visibility="hidden"/><ellipse id="rv-ring" cx="57" cy="76" rx="44" ry="22" stroke-width="1.6"/><path d="M53 76h8M57 72v8"/><path d="M160 32h150M160 120h150M235 32v88" opacity=".35" stroke-dasharray="3 4"/><path d="M160 32v88M160 76h150"/></g>
+<g stroke="#a6c6ea" fill="none"><path id="rv-line" d="M13 76h88" stroke-width="1.6" visibility="hidden"/><ellipse id="rv-ring" cx="57" cy="76" rx="44" ry="22" stroke-width="1.6"/><path d="M53 76h8M57 72v8"/><path d="M160 32h150M160 120h150M235 32v88" opacity=".35" stroke-dasharray="3 4"/><path d="M160 32v88M160 76h150"/></g>
 <g fill="#d2deeb" text-anchor="end" font-size="13"><text x="154" y="36">+10</text><text x="154" y="80">0</text><text x="154" y="124">−10</text></g>
-<circle id="rv-star" fill="url(#rv-light)" cx="88.113" cy="91.556" r="21"/>
+<circle id="rv-star" fill="url(#rv-light)" cx="88.113" cy="91.556" r="27"/>
 <polyline id="rv-wave" points="160,37.895 161.5,37.970 163,38.195 164.5,38.570 166,39.092 167.5,39.760 169,40.571 170.5,41.521 172,42.608 173.5,43.827 175,45.172 176.5,46.640 178,48.223 179.5,49.915 181,51.711 182.5,53.602 184,55.582 185.5,57.643 187,59.776 188.5,61.973 190,64.225 191.5,66.524 193,68.860 194.5,71.224 196,73.607 197.5,76.000 199,78.393 200.5,80.776 202,83.140 203.5,85.476 205,87.775 206.5,90.027 208,92.224 209.5,94.357 211,96.418 212.5,98.398 214,100.289 215.5,102.085 217,103.777 218.5,105.360 220,106.828 221.5,108.173 223,109.392 224.5,110.479 226,111.429 227.5,112.240 229,112.908 230.5,113.430 232,113.805 233.5,114.030 235,114.105 236.5,114.030 238,113.805 239.5,113.430 241,112.908 242.5,112.240 244,111.429 245.5,110.479 247,109.392 248.5,108.173 250,106.828 251.5,105.360 253,103.777 254.5,102.085 256,100.289 257.5,98.398 259,96.418 260.5,94.357 262,92.224 263.5,90.027 265,87.775 266.5,85.476 268,83.140 269.5,80.776 271,78.393 272.5,76.000 274,73.607 275.5,71.224 277,68.860 278.5,66.524 280,64.225 281.5,61.973 283,59.776 284.5,57.643 286,55.582 287.5,53.602 289,51.711 290.5,49.915 292,48.223 293.5,46.640 295,45.172 296.5,43.827 298,42.608 299.5,41.521 301,40.571 302.5,39.760 304,39.092 305.5,38.570 307,38.195 308.5,37.970 310,37.895" fill="none" stroke="url(#rv-shift)" stroke-width="2.4" stroke-linejoin="round"/>
 <path id="rv-cursor" d="M178.75 32v88" stroke="#ffecbb" stroke-dasharray="2 3"/>
 <circle id="rv-dot" cx="178.75" cy="49.056" r="4.4" fill="#fff" stroke="#172232" stroke-width="1.4"/>
@@ -85,8 +118,8 @@
 <p>We hold the star’s speed fixed and subtract the system’s overall motion. Tilt is measured from face on. For this circular orbit, radial velocity is 10 m/s × sin(tilt) × cos(360° × fraction of orbit). Time starts at the peak away from us when the orbit is tilted.</p>
 <p>This is an illustrative orbit. Real spectra contain noise, and a star’s own activity can mimic a planet’s signal.</p>
 </details>
-</section>
-<details id="linezoom">
+</section><div class="rv-text"><p>A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.</p><div class="actions"><a class="pill" href="#linezoom">See the shift ↓</a><a href="lab.html#doppler">Read a Doppler shift ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1">
+<details id="linezoom" tabindex="-1">
 <summary>How small is the shift?</summary>
 <p>One Space Lab step is 500 times the star’s peak radial speed in an edge-on orbit.</p>
 <div class="spectro">
@@ -125,6 +158,9 @@
 <div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Radial velocity</span></nav><section data-path="motion"><small>Hidden motion · 2 / 3</small><a class="row" href="read-beyond-luhman-doppler-clouds.html?trail=motion"><small>Luhman 16 B</small><span>Can a cloud leave a moving mark in starlight?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-microlensing.html#lens"><small>Gravitational microlensing</small><span>How can a foreground system act as a cosmic magnifying glass?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-quest-interferometer-baselines.html"><small>Earth-rotation synthesis</small><span>How does Earth’s rotation help a telescope see sideways?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
 (()=>{
  const panel=document.getElementById('linezoom'),get=id=>document.getElementById(id);
+ document.querySelector('.rv-text a[href="#linezoom"]').addEventListener('click',e=>{
+  if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)panel.open=true;
+ });
  panel.querySelector('summary').addEventListener('click',()=>requestAnimationFrame(()=>{
   if(panel.open&&panel.querySelector('.spectro').getBoundingClientRect().bottom>innerHeight&&panel.getBoundingClientRect().top>16)
    panel.scrollIntoView({behavior:'instant',block:'start'});
@@ -153,4 +189,32 @@
  });
 })();
 </script>
-</body></html>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const params=new URLSearchParams(location.search).getAll('labSpeed');
+ if(params.length!==1||!(/^-?(?:0|[1-9][0-9]{0,2})$/).test(params[0]))return;
+ const v=Number(params[0]);
+ if(Math.abs(v)>240||v%5||String(v)!==params[0])return;
+ const control=document.getElementById('rv-controls');
+ if(control.hidden)return;
+ const link=document.querySelector('.rv-text a[href="lab.html#doppler"]');
+ if(!link)return;
+ const direction=v<0?'towards':v>0?'away':'zero';
+ const value=(v<0?'−':v>0?'+':'')+Math.abs(v)+' km/s';
+ const ret=document.createElement('strong');
+ ret.textContent='Return ↗';
+ link.className='rv-return';
+ link.dataset.direction=direction;
+ link.href='lab.html?run=doppler,'+v+'#doppler';
+ link.replaceChildren('Space Lab · '+value,ret);
+ document.getElementById('rv-title').before(link);
+ const motion=v>0?'away from us':v<0?'towards us':'sideways';
+ document.querySelector('#wobble > p').textContent='A second model starts with a star moving '+motion+' at 10 m/s.';
+ const angle=document.getElementById('rv-angle'),phase=document.getElementById('rv-phase');
+ if(!history.state?.lineReturn){
+  angle.value=90;
+  phase.value=v<0?50:v>0?0:25;
+  phase.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+},{once:true});
+</script></body></html>
