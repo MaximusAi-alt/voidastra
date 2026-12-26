@@ -120,8 +120,8 @@ body>header{position:relative}
 </details>
 </section><div class="rv-text"><p>A planet and star tug on each other, producing a small change in the star’s motion along our line of sight.</p><div class="actions"><a class="pill" href="#linezoom">See the shift ↓</a><a href="lab.html#doppler">Read a Doppler shift ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1">
 <details id="linezoom" tabindex="-1">
-<summary>How small is the shift?</summary>
-<p>One Space Lab step is 500 times the star’s peak radial speed in an edge-on orbit.</p>
+<summary>How far does a spectral line move?</summary>
+<p>As a star moves towards us, its line shifts to shorter wavelengths. One Space Lab step is 500 times this model star’s peak radial speed in an edge-on orbit.</p>
 <div class="spectro">
 <input type="radio" name="sense" id="nearward" checked autocomplete="off"><label for="nearward">Towards us</label>
 <input type="radio" name="sense" id="farward" autocomplete="off"><label for="farward">Away</label>
@@ -158,6 +158,12 @@ body>header{position:relative}
 <div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Radial velocity</span></nav><section data-path="motion"><small>Hidden motion · 2 / 3</small><a class="row" href="read-beyond-luhman-doppler-clouds.html?trail=motion"><small>Luhman 16 B</small><span>Can a cloud leave a moving mark in starlight?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-quest-microlensing.html#lens"><small>Gravitational microlensing</small><span>How can a foreground system act as a cosmic magnifying glass?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-quest-interferometer-baselines.html"><small>Earth-rotation synthesis</small><span>How does Earth’s rotation help a telescope see sideways?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer><script>
 (()=>{
  const panel=document.getElementById('linezoom'),get=id=>document.getElementById(id);
+ // A reader can arrive from the cloud model, a bookmark or another fragment.
+ // Keep native summary activation and the browser's scroll restoration.
+ const revealShift=()=>{if(location.hash==='#linezoom')panel.open=true};
+ revealShift();
+ window.addEventListener('hashchange',revealShift);
+
  document.querySelector('.rv-text a[href="#linezoom"]').addEventListener('click',e=>{
   if(!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)panel.open=true;
  });

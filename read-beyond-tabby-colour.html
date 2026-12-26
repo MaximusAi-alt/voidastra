@@ -38,12 +38,86 @@
 .dc-row{padding:8px 0 14px}
 }
 @media(forced-colors:active){.dc-grid input:checked+label{border:3px solid Highlight;text-decoration:underline}.dc-track span{border:2px solid CanvasText}.dc-track i{border-color:Highlight}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Boyajian’s Star</small><h1>What colour is the missing light from Boyajian’s Star?</h1><p>During some dips, this star loses more blue light than red. That gives a clue to what crosses the line of sight.</p><div class="actions"><a class="pill" href="#elsie">Compare the dip ↓</a><a href="lab.html#transit">Try a transit ↗</a></div></div></div>
-<section id="elsie" tabindex="-1" aria-labelledby="dc-title">
-<small>Elsie · 2017</small>
-<h2 id="dc-title">One dip, three colours</h2>
-<fieldset><legend>Compare the fraction of light lost in each filter. Far red sets the scale at 1.</legend>
+</style><style>
+body>header{position:relative}
+.photons{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 6%;padding:3vw var(--g);overflow-wrap:anywhere;background:radial-gradient(ellipse at 74% 35%,#67213a56,transparent 47%),linear-gradient(#070914,#101120 72%,transparent)}
+.photons .intro{width:auto;align-self:end}
+.photons .intro small{color:#ffc894;letter-spacing:.13em}
+.photons .intro h1{font-size:clamp(2.4rem,4.45vw,5.55rem);margin:.22em 0 .4em;line-height:1.05;text-wrap:balance;letter-spacing:-.043em}
+.photo-lead{font:1.12rem/1.5 system-ui;color:#e1e2ec;max-width:43ch}
+.photons>.plate{width:100%;max-width:525px;grid-area:1/2/3/3;align-self:center;justify-self:center}
+#elsie{border:none;margin:0;padding:0;background:none;width:100%;scroll-margin-top:100px;overflow-wrap:anywhere}
+#elsie h2{font:600 .79rem/1.4 system-ui;letter-spacing:.115em;color:#acd8ff;text-transform:uppercase;margin:0 0 .5rem}
+#elsie:focus{outline:none}
+#elsie:focus h2{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .photons{display:block;padding:8px 5vw 1.4rem;background:radial-gradient(ellipse 90% 340px at 50% 38%,#67213a66,transparent),linear-gradient(#070914,#101120 72%,transparent)}
+ .photons .intro,.photo-lead,.photons>.plate{width:100%;max-width:510px;margin:auto}
+ .photons .intro h1{font-size:clamp(1.55rem,7.66vw,2.85rem);margin:.22em 0 .59em}
+ .photons .intro small{font-size:.75rem}
+ .photo-lead{margin-top:1.3rem}
+ #elsie{scroll-margin-top:clamp(14px,100svh - 418px,clamp(230px,64vw,305px))}
+ #elsie legend{font-size:.96rem}
+}
+@media(max-height:460px) and (min-width:570px) and (max-width:900px){
+ .photons{display:grid;gap:1rem 4%;padding-inline:4vw;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+ .photons .intro,.photo-lead,.photons>.plate{align-self:start;margin:0}
+ .photons .intro h1{font-size:clamp(1.7rem,4.3vw,2.2rem)}
+ #elsie{scroll-margin-top:10px}
+
+}
+.photons{position:relative;overflow:clip;background:radial-gradient(ellipse at 21% 16%,#14264f,transparent 50%),radial-gradient(ellipse at 86% 51%,#471c3c66,transparent 48%),linear-gradient(#070914,#090e1e 67%,transparent)}
+.photons .intro{position:relative;isolation:isolate;padding-top:clamp(112px,12vw,180px);align-self:start}
+.photons .flare{position:absolute;pointer-events:none;inset:0;z-index:-1;width:100%;height:clamp(165px,18vw,255px);overflow:visible}
+.photons .intro h1{text-shadow:0 1px 12px #030915}
+#elsie .dc-grid{margin-top:10px;gap:8px}
+#elsie .dc-plot{border-bottom:1px solid #fcf1e129;padding-bottom:.25rem}
+#elsie .dc-credit{margin:.7rem 0}
+#elsie legend{font-size:1rem;font-weight:500;text-wrap:balance}
+#elsie .dc-rel{font-size:.9rem;color:#c6d5eb;line-height:1.32;margin:.32rem 0 0}
+#elsie .dc-track{height:14px}
+#elsie .dc-track i{height:20px}
+#elsie .dc-track i:before{inset:9px 0}
+#elsie .dc-axis{grid-template-columns:auto 1fr auto}
+#elsie .dc-axis span:nth-child(2){transform:translateX(.27rem)}
+#elsie .dc-label{display:block;text-align:center;font-size:.91rem;margin:.25rem 0;color:#cfdbef}
+#elsie #dc1:checked~.dc-key .model,#elsie #dc2:checked~.dc-key .fit{display:none}
+#elsie .dc-key{grid-column:1/-1;color:#c5cfdf;font-size:.9rem}
+@media(max-width:900px){
+ .photons .intro{padding-top:8px;padding-right:12%;max-width:510px}
+ .photons .intro h1{font-size:clamp(1.55rem,7.2vw,2.75rem)}
+ .photons .intro .flare{width:100%;left:47%;height:140px;top:-3px}
+ #elsie .dc-row{padding:5px 0 7px}
+}
+@media(max-height:460px) and (min-width:570px){.photons .intro .flare{left:40%}}
+</style><style>
+div.plate{container-type:inline-size}
+section.light-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.light-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.light-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#292042,#0b1425);border-radius:12px;min-height:70px}
+.light-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.light-next .next-step small{grid-area:1/2;color:#ffd6a8;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.light-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.light-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.light-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.light-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.light-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.light-next .next-step svg{grid-area:1/1/2/-1}
+.light-next .next-step small{grid-area:2/1}
+.light-next .next-step span{grid-area:3/1/4/-1}
+.light-next .next-step b{grid-area:2/2}
+}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="photons"><div class="intro"><svg class="flare" viewBox="0 0 420 170" aria-hidden="true" focusable="false">
+ <defs>
+  <radialGradient id="dc-flare"><stop stop-color="#fff"/><stop offset=".045" stop-color="#fffdf0"/><stop offset=".09" stop-color="#ffde98"/><stop offset=".21" stop-color="#f19c82" stop-opacity=".45"/><stop offset=".46" stop-color="#b075c8" stop-opacity=".28"/><stop offset="1" stop-color="#409eff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="dc-beam"><stop stop-color="#9ad9ff" stop-opacity="0"/><stop offset=".43" stop-color="#99d7ff"/><stop offset=".51" stop-color="#fff0bb"/><stop offset=".65" stop-color="#f77189"/><stop offset="1" stop-color="#ee7895" stop-opacity="0"/></linearGradient>
+ </defs><path stroke="#dde8ff" stroke-width="0.9" stroke-opacity="0.42" stroke-linecap="round" d="M23 103h.01M171 72h.01M343 43h.01M-112 121h.01M289 126h.01M-63 51h.01M435 90h.01M359 52h.01M-174 10h.01M93 52h.01M-35 39h.01M-40 60h.01M59 123h.01M488 118h.01M219 131h.01M424 17h.01M130 46h.01M518 115h.01M338 124h.01M180 64h.01M-116 25h.01M-62 148h.01M-25 3h.01M447 51h.01M278 130h.01M-64 115h.01M-109 96h.01M28 129h.01M16 82h.01M250 80h.01M102 7h.01M310 9h.01M456 125h.01M139 47h.01M154 29h.01M-54 54h.01M210 120h.01M408 139h.01M-1 -1h.01M440 154h.01M243 131h.01M-30 81h.01M155 33h.01M-113 104h.01M198 47h.01M-4 10h.01M514 133h.01M-21 113h.01M296 126h.01M205 86h.01M318 28h.01M-99 55h.01M222 3h.01M15 68h.01M346 113h.01M208 105h.01M383 62h.01M-70 10h.01M-68 21h.01M144 0h.01M84 57h.01M98 53h.01M-39 152h.01M510 144h.01M-10 109h.01M-19 131h.01M202 23h.01M253 146h.01M175 15h.01M427 104h.01M-8 81h.01M437 14h.01M-169 129h.01M24 87h.01M501 33h.01M47 37h.01M338 130h.01M36 146h.01M93 154h.01M265 152h.01M21 55h.01M238 96h.01M-133 116h.01M474 117h.01M498 72h.01M-88 12h.01M93 60h.01M260 71h.01M464 44h.01M313 3h.01M-142 122h.01M-123 84h.01M-105 62h.01M313 6h.01M-60 29h.01M-143 144h.01M-88 116h.01"/><path stroke="#dde8ff" stroke-width="1.42" stroke-opacity="0.59" stroke-linecap="round" d="M325 -5h.01M14 61h.01M281 135h.01M418 120h.01M356 123h.01M172 41h.01M174 68h.01M247 64h.01M199 41h.01M-160 -7h.01M449 9h.01M286 141h.01M-175 14h.01M46 69h.01M-172 86h.01M-11 38h.01M-123 110h.01M413 45h.01M358 86h.01M-36 122h.01M108 145h.01M370 82h.01M-60 46h.01M30 123h.01M-20 84h.01M-110 27h.01M407 111h.01M-67 5h.01M73 64h.01M457 107h.01M472 103h.01M-92 60h.01M-61 48h.01M-35 59h.01M381 57h.01M-97 100h.01M-92 32h.01M132 104h.01M318 94h.01M501 -10h.01M415 27h.01M303 31h.01M247 0h.01M474 137h.01M-76 116h.01M426 -5h.01M199 74h.01M71 101h.01M135 104h.01M327 72h.01M-5 49h.01"/><path stroke="#dde8ff" stroke-width="1.94" stroke-opacity="0.76" stroke-linecap="round" d="M229 126h.01M437 16h.01M256 27h.01M460 66h.01M18 81h.01M298 116h.01M391 6h.01M-130 45h.01M306 -3h.01M475 140h.01M470 108h.01M-139 5h.01"/><g transform="translate(148 61)"><circle r="109" fill="url(#dc-flare)"/><ellipse rx="170" ry="1.5" fill="url(#dc-beam)" opacity=".72"/>
+ <path fill="#fff6e1" d="M0-53C2-5 5-2 51 0C6 1 2 6 0 54C-1 6-6 1-51 0C-5-2-1-6 0-53"/>
+ <circle r="6" fill="#fff"/></g></svg><small>Boyajian’s Star</small><h1>What colour is the missing light from Boyajian’s Star?</h1></div><div class="plate"><section id="elsie" tabindex="-1" aria-labelledby="dc-title">
+
+<h2 id="dc-title">Elsie · 2017 · Three filters</h2>
+<fieldset><legend>Relative dip depth · Far red = 1</legend><p class="dc-rel">Compare how much each colour dimmed.</p>
 <div class="dc-grid">
 <input type="radio" name="dip" id="dc1" checked aria-describedby="dc-data"><label for="dc1">Measured</label>
 <input type="radio" name="dip" id="dc2" aria-describedby="dc-model"><label for="dc2">Equal dip</label>
@@ -62,17 +136,52 @@
 <div class="dc-track" aria-hidden="true"><span style="width:50.0%"></span></div></div><div class="dc-row" style="--tip:#ff9ecb;--base:#bb3363">
 <div class="dc-name"><span>Far red · i′</span><b>1.00</b></div>
 <div class="dc-track" aria-hidden="true"><span style="width:50.0%"></span></div></div><p>This model removes the same fraction of light in each filter. All three bars stop at 1. Does that match Elsie?</p></div>
-<div class="dc-axis" aria-hidden="true"><span>0</span><span>1</span><span>2×</span></div>
-</div></div></fieldset>
-<div class="dc-credit">Data · Boyajian et al. (2018), Fig. 7</div>
+<div class="dc-axis" aria-hidden="true"><span>0</span><span>1×</span><span>2×</span></div>
+</div><div class="dc-key"><span class="fit">Fitted ratios · Boyajian et al. (2018), Fig. 7</span><span class="model">Comparison model · Equal fractions lost</span></div></div></fieldset>
+
 <details><summary>What do these numbers mean?</summary>
 <p>A dip depth is the fraction of a star’s usual light that goes missing. A blue ratio of 1.94 means the blue dip was 1.94 times as deep as the far-red one. It does not mean that the star lost 94% of its light.</p>
 <p>The team fitted one ratio per filter pair across the Elsie event using Las Cumbres Observatory data. The far-red filter i′ is compared with itself, so its ratio is exactly 1 by definition. The original brightness measurements still have uncertainty.</p>
 <p>Fine dust could explain the stronger blue dip. The colours alone cannot identify the cause or rule out changes on the star itself.</p>
-</details></section><div class="copy" id="explained"><small class="mission">Kepler and multi-colour ground-based photometry</small>
+</details></section><section class="light-next" data-path="light"><small>Counting light · 2 / 3</small><a class="next-step" href="read-beyond-delta-ceph-bow.html?trail=light#wake"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="pl2-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#d9532b" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#pl2-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/><g transform="rotate(-12 90 40)"><defs><linearGradient id="pl2-w"><stop stop-color="#ff7931" stop-opacity="0"/><stop offset=".8" stop-color="#ff9942"/><stop offset="1" stop-color="#fff6da"/></linearGradient></defs><g fill="url(#pl2-w)">
+<path d="M22 0C153 9 156 70 22 80C171 75 161 4 22 0"/>
+<path opacity=".48" d="M55 11C143 19 145 64 55 70C132 60 142 25 55 11"/></g></g><g transform="translate(89 41)"><path fill="#fffbdc" d="M0 -20Q1 -1 25 0Q1 2 0 20Q-1 2 -25 0Q-1 -1 0 -20"/><circle r="3" fill="white"/></g></svg><small>Next · Delta Cephei</small><span>Trace a stellar wind</span><b aria-hidden="true">→</b></a></section><script>(()=>{
+ const nav=document.querySelector('section.light-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='light'){nav.hidden=true;return}
+ const jump=nav.querySelector('a');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='light'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const lightReturn={keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,lightReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.lightReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.lightReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div><div class="photo-lead"><p>During some dips, this star loses more blue light than red. That gives a clue to what crosses the line of sight.</p><div class="actions"><a class="pill" href="#explained">Read the science ↓</a><a href="lab.html#transit">Try a transit ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1"><small class="mission">Kepler and multi-colour ground-based photometry</small>
 <p>An opaque body covers much the same fraction of the star at nearby visible wavelengths. A screen of fine dust can remove more short-wavelength light because its grains scatter and absorb different colours by different amounts. Measuring several colours during the same dip lets astronomers test whether the missing light has that signature.</p><h2>What the evidence shows</h2><p>After the original Kepler detections, a ground-based campaign caught fresh fades in KIC 8462852. The measured dip depths varied with wavelength. That pattern fits small grains along the line of sight better than a simple opaque screen.</p>
 <aside><small>A closer look</small><p>If dust is responsible, its effect on different colours gives clues to the size of the grains. Where they might form and how they would stay in the line of sight remain open questions.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/1801.00732">Boyajian et al. · Elsie depth ratios, section 3.1 and figure 7 <b aria-hidden="true">↗</b></a><a href="https://arxiv.org/abs/1801.00720">Deeg et al. · Five wavelength bands with the Gran Telescopio Canarias <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c72">← Variable stars</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Boyajian’s Star</span></nav><section data-path="light"><small>Counting light · 2 / 3</small><a class="row" href="read-beyond-delta-ceph-bow.html?trail=light"><small>Delta Cephei</small><span>Can a star used as a cosmic yardstick blow a wind?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-beyond-rcrb-dust.html"><small>R Coronae Borealis</small><span>How can a star briefly hide itself behind its own dust?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-beyond-fu-ori-feeding.html"><small>FU Orionis</small><span>Can a stream of gas keep an outbursting young star bright?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Boyajian’s Star</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-beyond-rcrb-dust.html"><small>R Coronae Borealis</small><span>How can a star briefly hide itself behind its own dust?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-beyond-fu-ori-feeding.html"><small>FU Orionis</small><span>Can a stream of gas keep an outbursting young star bright?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

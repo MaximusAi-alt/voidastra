@@ -70,6 +70,36 @@
 #mimas-motion .mm-core,#mimas-motion .mm-solid,#mm-models:checked~* .mm-motion,#mm-shift:checked~* .mm-wet{display:none}
 #mimas-motion #mm-models:checked~* .mm-core,#mimas-motion #mm-shift:checked~* .mm-solid{display:inline}
 @media print{#mimas-motion #mm-shift+label{display:none}}
+</style><style>
+  #mimas-motion{scroll-margin-top:clamp(100px,14vh,180px)}
+  @media(max-width:900px){
+   #mimas-motion{scroll-margin-top:clamp(14px,100svh - 375px,clamp(256px,74vw,338px))}
+  }
+  @media(min-width:570px) and (max-width:900px) and (max-height:460px){
+    .mm-open{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:1rem 4%;padding-inline:4vw;align-items:start}
+    .mm-open .intro{align-self:start}
+    .mm-open .intro h1{font-size:clamp(1.7rem,4.45vw,2.15rem);line-height:1.06}
+    .mm-open .mm-panel{grid-area:1/2/3/3;align-self:start;max-width:clamp(262px,78svh,355px)}
+    .mm-open .mm-lead{grid-area:2/1;margin:0;padding-top:.7rem}
+    #mimas-motion{scroll-margin-top:12px}
+  }
+  </style><style>
+section.ice-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.ice-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.ice-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#162c42,#0b1425);border-radius:12px;min-height:70px}
+.ice-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.ice-next .next-step small{grid-area:1/2;color:#acdcfc;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.ice-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.ice-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.ice-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.ice-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.ice-next .next-step svg{grid-area:1/1/2/-1}
+.ice-next .next-step small{grid-area:2/1}
+.ice-next .next-step span{grid-area:3/1/4/-1}
+.ice-next .next-step b{grid-area:2/2}
+}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="mm-open"><div class="intro"><small>Mimas</small><h1>How did Mimas hide an ocean under old craters?</h1></div><div class="mm-panel"><fieldset id="mimas-motion">
 <legend>Explore Mimas’s wobble, orbit and possible interiors</legend>
@@ -139,7 +169,45 @@
 <p id="mm-b"><strong>Now follow the closest approach</strong>The gold dot marks where Mimas comes closest to Saturn. Compare the solid orbit with the dashed one to see that point shift. The rate of this shift favoured an ocean.</p>
 <p id="mm-c"><strong><span class="mm-wet">An ocean under the ice</span><span class="mm-solid">A stretched rocky core</span></strong><span class="mm-wet">The blue band represents liquid water. A model with a global ocean beneath about 20–30 km of ice fits both the wobble and the orbital drift.</span><span class="mm-solid">An unusually long core inside a solid moon could explain the wobble. It predicts a different orbital drift from the one Cassini’s observations revealed.</span></p>
 </div>
-</fieldset></div>
+</fieldset><section class="ice-next" data-path="ice"><small>Beneath the ice · 3 / 6</small><a class="next-step" href="read-mercury.html?trail=ice#rim-light"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it3-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#ffae43" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it3-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#62555b"/><stop offset="1" stop-color="#0a1123"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it3-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <circle r="14" cx="28" cy="27" fill="#fff1b6"/>
+ <path d="M0 56L38 43 51 29 77 66 105 66 142 40 161 46 180 34V85H0Z" fill="url(#it3-moon)"/>
+ <path d="M51 29L78 66 104 66 139 42Z" fill="#081327"/>
+ <path d="M73 63L95 59 115 61 105 66H78Z" fill="#89d9ff"/>
+ <path d="M43 27L162 42M45 21L168 36" stroke="#ffdc8f" stroke-width="1.4" opacity=".85"/></svg><small>Next · Mercury</small><span>Move the shadow</span><b aria-hidden="true">→</b></a></section><script>(()=>{
+ const nav=document.querySelector('section.ice-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='ice'){nav.hidden=true;return}
+ const jump=nav.querySelector('a');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='ice'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const iceReturn={keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,iceReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.iceReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.iceReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div>
 <div class="mm-lead"><div class="mm-portrait"><div><img class="atlas-globe" src="meridian/mimas.webp" alt="Illustration of Mimas with simulated sunlight" fetchpriority="high"><span>Illustration</span></div><p>Mimas wears the scars of a world that looks long inactive. The stronger clue to what lies inside came from tracking its slightly shifting orbit.</p></div><div class="actions"><a class="pill" href="planets.html#mimas">Fly to Mimas ↗</a><a href="compare.html?a=mimas">Compare size ↗</a></div></div></div>
 <div class="copy"><small class="mission">Cassini imaging and astrometry</small><p>Saturn’s gravity pulls on Mimas unevenly, making the moon rock slightly as it orbits. If liquid water separates its ice shell from its core, the shell can rock more freely. A solid body with an unusually elongated core could also produce a large wobble, but that interior would affect Mimas’s orbit in a different way. Measuring how the orbit’s closest point to Saturn shifts helps distinguish the two explanations.</p><h2>How we know</h2><p>Valéry Lainey’s team used Cassini observations to track Mimas and measure the slow turning of its elliptical orbit. Models with a global ocean beneath roughly 20 to 30 kilometres of ice reproduced the observed motion better than models with an elongated solid core. Simulations of how the orbit and interior evolved favoured a geologically recent ocean, which could explain why the heavily cratered surface still looks so old.</p><aside><small>Still open</small><p>The depth and age estimates depend on models of how tides heated the interior through time. The orbital record leaves open what started the melting, how quickly the ice has thinned and whether fractures will eventually change the surface.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/25324382/">Tajeddine et al. · Tracking the wobble, Science (2014) <b aria-hidden="true">↗</b></a><a href="https://www.nature.com/articles/s41586-023-06975-9">Lainey et al. · Tracking the orbit, Nature (2024) <b aria-hidden="true">↗</b></a><a href="https://observatoiredeparis.psl.eu/presence-of-a-young-ocean.html">Paris Observatory’s analysis of a young ocean <b aria-hidden="true">↗</b></a><a href="https://www.usgs.gov/publications/evolution-a-young-ocean-within-mimas">USGS study of Mimas’s young ocean <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#mimas">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Mimas</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html">Open Space Lab ↗</a></p><section data-path="ice"><small>Beneath the ice · 3 / 6</small><a class="row" href="read-mercury.html?trail=ice"><small>Mercury</small><span>How does Mercury keep ice next to the Sun?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-saturn.html"><small>Saturn</small><span>How do Saturn’s rings give away its hidden core?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-europa.html"><small>Europa</small><span>How did Galileo sense an ocean through ice?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/25324382/">Tajeddine et al. · Tracking the wobble, Science (2014) <b aria-hidden="true">↗</b></a><a href="https://www.nature.com/articles/s41586-023-06975-9">Lainey et al. · Tracking the orbit, Nature (2024) <b aria-hidden="true">↗</b></a><a href="https://observatoiredeparis.psl.eu/presence-of-a-young-ocean.html">Paris Observatory’s analysis of a young ocean <b aria-hidden="true">↗</b></a><a href="https://www.usgs.gov/publications/evolution-a-young-ocean-within-mimas">USGS study of Mimas’s young ocean <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#mimas">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Mimas</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html">Open Space Lab ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-saturn.html"><small>Saturn</small><span>How do Saturn’s rings give away its hidden core?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-europa.html"><small>Europa</small><span>How did Galileo sense an ocean through ice?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

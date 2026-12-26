@@ -70,6 +70,36 @@ input.extra+label:hover{border-color:var(--gold)}
 #impact-clues label.extra{display:flex;gap:.7rem}
 #mi-open:not(:checked)~.mi-caption .mi-seen,#mi-before:not(:checked)~.mi-caption .mi-then,#mi-mark:not(:checked)~.mi-caption .mi-here{display:none}
 .mi-caption em{color:#b7eef9;font-style:normal}
+</style><style>
+  #impact-clues{scroll-margin-top:clamp(100px,14vh,180px)}
+  @media(max-width:900px){
+   #impact-clues{scroll-margin-top:clamp(14px,100svh - 375px,clamp(256px,74vw,338px))}
+  }
+  @media(min-width:570px) and (max-width:900px) and (max-height:460px){
+    .mi-open{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:1rem 4%;padding-inline:4vw;align-items:start}
+    .mi-open .intro{align-self:start}
+    .mi-open .intro h1{font-size:clamp(1.7rem,4.45vw,2.15rem);line-height:1.06}
+    .mi-open .mi-panel{grid-area:1/2/3/3;align-self:start;max-width:clamp(262px,78svh,355px)}
+    .mi-open .mi-lead{grid-area:2/1;margin:0;padding-top:.7rem}
+    #impact-clues{scroll-margin-top:12px}
+  }
+  </style><style>
+section.ice-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.ice-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.ice-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#162c42,#0b1425);border-radius:12px;min-height:70px}
+.ice-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.ice-next .next-step small{grid-area:1/2;color:#acdcfc;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.ice-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.ice-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.ice-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.ice-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.ice-next .next-step svg{grid-area:1/1/2/-1}
+.ice-next .next-step small{grid-area:2/1}
+.ice-next .next-step span{grid-area:3/1/4/-1}
+.ice-next .next-step b{grid-area:2/2}
+}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="mi-open"><div class="intro"><small>Mars</small><h1>What did a Christmas Eve impact dig up on Mars?</h1></div><div class="mi-panel"><fieldset id="impact-clues">
 <legend>Follow the evidence from the ground to orbit</legend>
@@ -134,7 +164,46 @@ input.extra+label:hover{border-color:var(--gold)}
 <p id="mi-b"><strong>February 2022 · A new crater</strong>A team spotted a fresh crater in a Context Camera image. Daily Mars weather images narrowed the timing to around the day of the quake. <em class="mi-then">The earlier view shows no crater at the centre.</em></p>
 <p id="mi-c"><strong>HiRISE · Ice in the debris</strong>A closer look revealed blocks of water ice around the 150-metre crater. The impact had dug into buried ice at 35° north. Its full extent remains unknown. <em class="mi-here">The circles mark example blocks beyond the rim.</em></p>
 </div>
-</fieldset></div>
+</fieldset><section class="ice-next" data-path="ice"><small>Beneath the ice · 5 / 6</small><a class="next-step" href="read-bennu.html?trail=ice#brine-test"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it5-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#57cadf" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it5-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <path d="M0 58Q30 49 70 59T180 55V80H0Z" fill="#205578"/>
+ <path d="M0 58Q30 49 70 59T180 55" fill="none" stroke="#7eebf9"/>
+ <g stroke="#dafcff" stroke-width=".9">
+ <path d="M40 38L76 21 108 34 73 52V77L40 63Z" fill="#90d9e5"/><path d="M40 38L76 21 108 34 73 52Z" fill="#e6fffa"/><path d="M73 52L108 34V60L73 77Z" fill="#3b829f"/>
+ <path d="M118 26L132 19 146 25 132 32V46L118 39Z" fill="#e1c49a"/><path d="M132 32L146 25V39L132 46Z" fill="#976754"/>
+ </g></svg><small>Next · Bennu</small><span>Concentrate brine</span><b aria-hidden="true">→</b></a></section><script>(()=>{
+ const nav=document.querySelector('section.ice-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='ice'){nav.hidden=true;return}
+ const jump=nav.querySelector('a');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='ice'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const iceReturn={keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,iceReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.iceReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.iceReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div>
 <div class="mi-lead"><div class="mi-portrait"><div><img class="atlas-globe" src="meridian/mars.webp" alt="Illustration of Mars with simulated sunlight" fetchpriority="high"><span>Illustration</span></div><p>On 24 December 2021, InSight recorded a tremor. Orbital photographs later showed a fresh hole in the rusty plain, with boulders of water ice strewn around it.</p></div><div class="actions"><a class="pill" href="planets.html#mars">Fly to Mars ↗</a><a href="compare.html?a=mars">Compare size ↗</a></div></div></div>
 <div class="copy"><small class="mission">InSight and Mars Reconnaissance Orbiter</small><p>Water ice in the Martian mid-latitudes can survive under soil even where it would gradually turn to vapour if left exposed. An impact tests that concealment in an instant. The collision sends a shock into the ground and excavates material from below, throwing blocks beyond the crater rim. A photograph of the debris can reveal material invisible in ordinary orbital views. At the same time, some of the collision’s energy spreads through the ground as seismic waves. Once an orbiter locates the crater, the seismic record has a known starting point, which makes it easier to interpret the rocks the waves passed through.</p><h2>How we know</h2><p>InSight’s seismometer registered the event on Christmas Eve. The Mars Reconnaissance Orbiter’s Context Camera found a new crater in Amazonis Planitia in before-and-after images. The orbiter’s high-resolution HiRISE camera then picked out bright blocks of excavated water ice around the roughly 150-metre crater at 35 degrees north. Together with observations of another large impact, the known crater location let researchers use waves travelling along the surface to estimate how quickly vibrations move through the crust far from InSight.</p><aside><small>Still open</small><p>One crater gives a local sample. The ice may be patchy, and the fresh blocks alone tell us little about how thick the deposit is or when it accumulated. Those details could reveal how the distribution of ice changed as Mars’s climate shifted.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/36302013/">Posiolova et al. · Linking impacts and quakes, Science (2022) <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/resource/context-camera-views-an-impact-crater-in-amazonis-planitia/">NASA · Compare the Context Camera images <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/resource/hirise-views-a-mars-impact-crater-surrounded-by-water-ice/">NASA · See the HiRISE image of the ice blocks <b aria-hidden="true">↗</b></a><a href="https://www.jpl.nasa.gov/images/pia22320-cutaway-of-seis-artists-concept/">NASA/JPL · Look inside the seismometer shield <b aria-hidden="true">↗</b></a><a href="https://www.nasa.gov/missions/insight/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/">NASA’s record of the Christmas Eve strike <b aria-hidden="true">↗</b></a><a href="https://research-information.bris.ac.uk/en/publications/surface-waves-and-crustal-structure-on-mars/">Science study of Martian surface waves <b aria-hidden="true">↗</b></a><a href="https://www.nasa.gov/solar-system/nasa-is-locating-ice-on-mars-with-this-new-map/">NASA’s map of buried Martian ice <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#mars">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Mars</span></nav><p class="context"><a href="library.html#c0">← Sun &amp; planets</a> &nbsp; · &nbsp; <a href="lab.html#signal">Call Mars ↗</a></p><section data-path="ice"><small>Beneath the ice · 5 / 6</small><a class="row" href="read-bennu.html?trail=ice"><small>Bennu</small><span>How can a dry asteroid remember water?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-phobos.html"><small>Phobos</small><span>Is Mars pulling grooves open on Phobos?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-deimos.html"><small>Deimos</small><span>Could one impact have smoothed Deimos?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/36302013/">Posiolova et al. · Linking impacts and quakes, Science (2022) <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/resource/context-camera-views-an-impact-crater-in-amazonis-planitia/">NASA · Compare the Context Camera images <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/resource/hirise-views-a-mars-impact-crater-surrounded-by-water-ice/">NASA · See the HiRISE image of the ice blocks <b aria-hidden="true">↗</b></a><a href="https://www.jpl.nasa.gov/images/pia22320-cutaway-of-seis-artists-concept/">NASA/JPL · Look inside the seismometer shield <b aria-hidden="true">↗</b></a><a href="https://www.nasa.gov/missions/insight/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/">NASA’s record of the Christmas Eve strike <b aria-hidden="true">↗</b></a><a href="https://research-information.bris.ac.uk/en/publications/surface-waves-and-crustal-structure-on-mars/">Science study of Martian surface waves <b aria-hidden="true">↗</b></a><a href="https://www.nasa.gov/solar-system/nasa-is-locating-ice-on-mars-with-this-new-map/">NASA’s map of buried Martian ice <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#mars">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Mars</span></nav><p class="context"><a href="library.html#c0">← Sun &amp; planets</a> &nbsp; · &nbsp; <a href="lab.html#signal">Call Mars ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-phobos.html"><small>Phobos</small><span>Is Mars pulling grooves open on Phobos?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-deimos.html"><small>Deimos</small><span>Could one impact have smoothed Deimos?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

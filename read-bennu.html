@@ -77,6 +77,61 @@ input.extra+label:hover{border-color:var(--gold)}
 [data-path="ice"] h2{margin:.6rem 0}
 [data-path="ice"] p{font-size:1.05rem;color:#d5e6f8;max-width:46ch}
 [data-path="ice"] .complete{font-size:1rem;line-height:1.36;display:inline-flex;align-items:center;min-height:48px;border-bottom:1px solid #dfbe87;margin-top:.6rem;color:var(--gold);font-weight:600}
+</style><style>
+  #brine-test{scroll-margin-top:clamp(100px,14vh,180px)}
+  @media(max-width:900px){
+   #brine-test{scroll-margin-top:clamp(14px,100svh - 375px,clamp(256px,74vw,338px))}
+  }
+  @media(min-width:570px) and (max-width:900px) and (max-height:460px){
+    .bn-open{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:1rem 4%;padding-inline:4vw;align-items:start}
+    .bn-open .intro{align-self:start}
+    .bn-open .intro h1{font-size:clamp(1.7rem,4.45vw,2.15rem);line-height:1.06}
+    .bn-open .bn-panel{grid-area:1/2/3/3;align-self:start;max-width:clamp(262px,78svh,355px)}
+    .bn-open .bn-lead{grid-area:2/1;margin:0;padding-top:.7rem}
+    #brine-test{scroll-margin-top:12px}
+  }
+  </style><style>
+section.ice-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.ice-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.ice-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#162c42,#0b1425);border-radius:12px;min-height:70px}
+.ice-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.ice-next .next-step small{grid-area:1/2;color:#acdcfc;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.ice-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.ice-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.ice-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.ice-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.ice-next .next-step svg{grid-area:1/1/2/-1}
+.ice-next .next-step small{grid-area:2/1}
+.ice-next .next-step span{grid-area:3/1/4/-1}
+.ice-next .next-step b{grid-area:2/2}
+}
+</style><style>
+section.ice-next[data-path=ice]{padding:clamp(13px,3vw,25px);margin:1rem auto 0}
+section.ice-next[data-path=ice] h2{font-size:clamp(1.55rem,3vw,2rem);line-height:1.14;text-wrap:balance}
+section.ice-next[data-path=ice] p{font:1rem/1.43 system-ui;color:#dee9f2}
+.ice-recall{margin-top:1rem;border-bottom:1px solid #53739170}
+.ice-recall details{border-top:1px solid #53739170}
+.ice-recall summary{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.62rem;align-items:center;min-height:50px;line-height:1.3;padding:10px 0;list-style:none;color:#f2f4ff}
+.ice-recall summary::-webkit-details-marker{display:none}
+.ice-recall summary small{font:500 .76rem system-ui;letter-spacing:.025em;color:#addffd}
+.ice-recall summary:after{content:"+";color:#98d9ff;font:1.25rem/1 system-ui}
+.ice-recall [open] summary:after{content:"−"}
+.ice-recall [open] summary{color:#f8d498}
+.ice-recall summary:focus-visible{outline:2px solid #b6ecff;outline-offset:2px}
+.ice-recall .ice-answer{margin:0 0 .7rem;background:#070f20a6;padding:12px;border-radius:10px}
+.ice-answer .key-art{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .7rem;margin-bottom:.55rem}
+.ice-answer svg{width:min(38%,7rem);height:auto;display:block;border-radius:6px}
+.ice-answer strong{font:500 1.4rem/1.1 var(--type);color:#fff2d1}
+.ice-answer a{display:inline-flex;align-items:center;color:#b7edff;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+@media(min-width:901px){
+ .bn-open:has(section.ice-next:not([hidden])) .bn-panel{display:contents}
+ .bn-open #brine-test{grid-area:1/2/3/3}
+ .bn-open section.ice-next[data-path="ice"]{grid-area:3/1/4/-1;width:100%;margin:.5rem 0}
+ .ice-recall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;align-items:start}
+}
+@media print{.ice-recall details:not([open]){display:none}}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="bn-open"><div class="intro"><small>Bennu</small><h1>How can a dry asteroid remember water?</h1></div><div class="bn-panel"><fieldset id="brine-test">
 <legend>Concentrate a model brine and investigate Bennu’s returned samples</legend>
@@ -140,7 +195,101 @@ input.extra+label:hover{border-color:var(--gold)}
 <p id="bn-b"><strong>Less room for the same salts</strong>The dashed line marks the old water level. As water evaporates, the brine becomes more concentrated. <em class="bn-then">Once a salt reaches saturation, crystals can grow. Choose Sample to see what survived.</em></p>
 <p id="bn-c"><strong>A clue that vanished</strong>Scientists found halite and sylvite in a particle returned by OSIRIS-REx. These salts preserve evidence of ancient brine. <em class="bn-here">After eight months in a drying chamber containing air, the team saw gaps where the grains had been.</em></p>
 </div>
-</fieldset></div>
+</fieldset><section class="ice-next" data-path="ice"><small>Beneath the ice · 6 / 6</small><h2>Six worlds, six clues</h2><p>Which world left each clue? Make a guess, then open the clue to see the evidence.</p><div class="ice-recall"><details><summary><small aria-hidden="true">01</small><span>A quake on Christmas Eve</span></summary><div class="ice-answer">
+  <div class="key-art"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it4-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#ff7646" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it4-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <path d="M0 31L28 24 59 33 98 12 141 23 180 17V80H0Z" fill="#a25336"/>
+ <path d="M0 41L34 33 65 42 108 28 180 34V80H0Z" fill="#d78a52"/>
+ <ellipse cx="99" cy="51" rx="50" ry="19" fill="#713729" stroke="#ffd391" stroke-width="4"/>
+ <ellipse cx="103" cy="53" rx="36" ry="12" fill="#341d24"/>
+ <path d="M67 55L82 49 98 53 119 48 138 52 126 60 104 63 80 60Z" fill="#d1edf6"/>
+ <path d="M32 50l11 -4 3 4 -10 5M139 26l13 -4 2 5 -12 3M52 71l11 -3 8 6 -12 1" fill="#fff1dd"/></svg><strong>Mars</strong></div><p>InSight felt the impact. An orbiter found the new crater and blocks of excavated water ice.</p>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/36302013/">Impact study ↗</a></div></details><details><summary><small aria-hidden="true">02</small><span>A field that flipped direction</span></summary><div class="ice-answer">
+  <div class="key-art"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it0-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#4abfdf" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it0-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#743d3b"/><stop offset="1" stop-color="#0a1123"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it0-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <circle r="62" cx="-31" cy="44" fill="url(#it0-moon)"/><path d="M0 16L25 18M0 33L30 36M0 54L30 56" stroke="#97523d" stroke-width="6"/>
+ <circle cx="125" cy="40" r="33" fill="url(#it0-moon)"/>
+ <path d="M102 17L129 43 112 58 116 71M97 52L118 26 113 10M133 9L128 29 133 35" fill="none" stroke="#61373c" opacity=".81"/>
+ <path d="M140 12Q175 42 140 68L121 40Z" fill="#225287" stroke="#dcfeff" stroke-width="2"/>
+ <path d="M140 18Q164 40 140 62" fill="none" stroke="#65ebfd" stroke-width="5"/>
+ <path d="M43 40H78L70 32M78 40L70 48" fill="none" stroke="#ffe2ae" stroke-width="2.6"/></svg><strong>Europa</strong></div><p>Galileo saw this moon’s response change as Jupiter’s field reversed direction along the planet–moon line. A salty ocean could carry the currents.</p>
+  <a href="https://www.jpl.nasa.gov/news/galileo-evidence-points-to-possible-water-world-under-europas-icy-crust/">Galileo flybys ↗</a></div></details><details><summary><small aria-hidden="true">03</small><span>Ice so close to the Sun</span></summary><div class="ice-answer">
+  <div class="key-art"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it3-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#ffae43" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it3-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#62555b"/><stop offset="1" stop-color="#0a1123"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it3-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <circle r="14" cx="28" cy="27" fill="#fff1b6"/>
+ <path d="M0 56L38 43 51 29 77 66 105 66 142 40 161 46 180 34V85H0Z" fill="url(#it3-moon)"/>
+ <path d="M51 29L78 66 104 66 139 42Z" fill="#081327"/>
+ <path d="M73 63L95 59 115 61 105 66H78Z" fill="#89d9ff"/>
+ <path d="M43 27L162 42M45 21L168 36" stroke="#ffdc8f" stroke-width="1.4" opacity=".85"/></svg><strong>Mercury</strong></div><p>Crater walls keep some polar ground in permanent shadow. Temperature models show where water ice could survive.</p>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/23196905/">Polar temperatures ↗</a></div></details><details><summary><small aria-hidden="true">04</small><span>A grain of kitchen salt</span></summary><div class="ice-answer">
+  <div class="key-art"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it5-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#57cadf" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it5-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <path d="M0 58Q30 49 70 59T180 55V80H0Z" fill="#205578"/>
+ <path d="M0 58Q30 49 70 59T180 55" fill="none" stroke="#7eebf9"/>
+ <g stroke="#dafcff" stroke-width=".9">
+ <path d="M40 38L76 21 108 34 73 52V77L40 63Z" fill="#90d9e5"/><path d="M40 38L76 21 108 34 73 52Z" fill="#e6fffa"/><path d="M73 52L108 34V60L73 77Z" fill="#3b829f"/>
+ <path d="M118 26L132 19 146 25 132 32V46L118 39Z" fill="#e1c49a"/><path d="M132 32L146 25V39L132 46Z" fill="#976754"/>
+ </g></svg><strong>Bennu</strong></div><p>The returned sample contained halite. It preserves a trace of brine from the larger world this asteroid came from.</p>
+  <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11779627/">Returned samples ↗</a></div></details><details><summary><small aria-hidden="true">05</small><span>An orbit that slowly turns</span></summary><div class="ice-answer">
+  <div class="key-art"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it2-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#e3bd73" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it2-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#796862"/><stop offset="1" stop-color="#0a1123"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it2-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <ellipse cx="90" cy="40" rx="88" ry="23" transform="rotate(-15 90 40)" fill="none" stroke="#b1d4ff" opacity=".7" stroke-dasharray="4 4"/>
+ <circle r="29" cx="98" cy="43" fill="url(#it2-moon)"/>
+ <circle r="11" cx="89" cy="36" fill="#554f54" stroke="#fcdfb7" stroke-width="2"/>
+ <circle r="4" cx="104" cy="26" fill="#87766d"/><circle r="6" cx="108" cy="55" fill="#62595a"/>
+ <path d="M56 36Q62 10 85 5M56 26V36L65 30M139 39Q141 59 119 74M137 50L139 39 146 46" fill="none" stroke="#fbd99b" stroke-width="2"/></svg><strong>Mimas</strong></div><p>The way this moon’s orbit turns fits a hidden ocean better than an elongated solid core. The ocean is an inference from motion.</p>
+  <a href="https://www.nature.com/articles/s41586-023-06975-9">Orbit study ↗</a></div></details><details><summary><small aria-hidden="true">06</small><span>Hydrogen in a polar plume</span></summary><div class="ice-answer">
+  <div class="key-art"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it1-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#65eaff" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it1-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#285080"/><stop offset="1" stop-color="#0a1123"/></radialGradient><linearGradient x2="0" y2="1" id="it1-jet"><stop stop-color="#67d5fb" stop-opacity="0"/><stop offset="1" stop-color="#ddfbff"/></linearGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it1-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <path d="M-8 80Q76 28 192 64V94H-8Z" fill="url(#it1-moon)"/>
+ <path d="M-8 80Q76 28 192 64" fill="none" stroke="#e8fdff" stroke-width="2"/>
+ <path d="M69 53Q62 28 41 11Q67 19 73 50M78 50Q79 11 87 -5Q98 14 83 51M88 51Q100 24 130 8Q105 33 94 51" fill="url(#it1-jet)"/>
+ <path d="M51 70L74 58 110 55M96 73L120 63 147 63" fill="none" stroke="#99eafe"/>
+ <g fill="#b2f5ff"><circle cx="85" cy="19" r="1.7"/><circle cx="69" cy="25" r="1.4"/><circle cx="93" cy="24" r="1.1"/><circle cx="111" cy="32" r="1.5"/></g></svg><strong>Enceladus</strong></div><p>Cassini detected molecular hydrogen as it flew through the spray. One possible source is warm water reacting with rock below the ice.</p>
+  <a href="https://pubmed.ncbi.nlm.nih.gov/28408597/">Plume study ↗</a></div></details></div><a class="complete" href="library.html#paths">Choose another path →</a></section><script>(()=>{
+ const nav=document.querySelector('section.ice-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='ice'){nav.hidden=true;return}
+ const jump=nav.querySelector('.complete');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='ice'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const iceReturn={reveals:Array.from(nav.querySelectorAll('details'),d=>d.open),keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,iceReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.iceReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.iceReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   nav.querySelectorAll('details').forEach((d,i)=>d.open=trip.reveals?.[i]===true);
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div>
 <div class="bn-lead"><div class="bn-portrait"><div><img src="library/bennu.svg" alt=""><span>Illustration · VOID</span></div><p>Leave a drop of seawater on a plate and a white rim appears. Grains brought back from Bennu preserve a much older version of that experiment.</p></div><div class="actions"><a class="pill" href="read-enceladus.html">Follow the water ↗</a></div></div></div>
 <div class="copy"><small class="mission">OSIRIS-REx · Sample return</small><p>As salty water evaporates, the dissolved ingredients crowd closer together. Different minerals begin to crystallise at different stages. Together the crystals can tell us about a liquid that disappeared long ago. Bennu is made of debris from a larger body. On that earlier world, water had time to react with rock and concentrate into brine. Some of the solids left behind eventually became part of the small asteroid that a spacecraft visited.</p><h2>How we know</h2><p>NASA’s OSIRIS-REx delivered the material to Earth in 2023. In laboratories, scientists identified minerals including halite, the familiar salt in a kitchen, and sylvite, a potassium salt. Keeping the sample protected mattered because moisture on Earth can change delicate salts. A separate analysis found amino acids. Such molecules can form through chemistry alone, so their presence does not establish that anything lived there.</p><aside><small>Still open</small><p>How common were these pockets of salty water on early Solar System bodies? One sample gives us the chemistry of one family of rocks. Other families may tell a different story.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11779627/">McCoy et al. · Ancient brine in Bennu samples, Nature (2025) <b aria-hidden="true">↗</b></a><a href="https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/">NASA · Minerals and molecules in Bennu’s sample <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/svs/discoveries-from-asteroid-bennu-media-briefing-graphics/">NASA · Laboratory images and findings <b aria-hidden="true">↗</b></a></section></div><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Bennu</span></nav><p class="context"><a href="library.html#c2">← Spaceflight &amp; samples</a> &nbsp; · &nbsp; <a href="lab.html#orbit">Change an orbit ↗</a></p><section data-path="ice"><small>Beneath the ice · 6 / 6</small><h2>Six worlds, six clues</h2><p>From the changing field around Europa to grains of salt from Bennu, you’ve followed water even where no liquid is visible.</p><a class="complete" href="library.html#paths">Path complete · Choose another →</a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-tauri.html"><small>HL Tauri</small><span>What dug the dark lanes around HL Tauri?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-mercury.html"><small>Mercury</small><span>How does Mercury keep ice next to the Sun?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<section class="references"><h2>Go to the evidence</h2><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11779627/">McCoy et al. · Ancient brine in Bennu samples, Nature (2025) <b aria-hidden="true">↗</b></a><a href="https://www.nasa.gov/news-release/nasas-asteroid-bennu-sample-reveals-mix-of-lifes-ingredients/">NASA · Minerals and molecules in Bennu’s sample <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/svs/discoveries-from-asteroid-bennu-media-briefing-graphics/">NASA · Laboratory images and findings <b aria-hidden="true">↗</b></a></section></div><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Bennu</span></nav><p class="context"><a href="library.html#c2">← Spaceflight &amp; samples</a> &nbsp; · &nbsp; <a href="lab.html#orbit">Change an orbit ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-tauri.html"><small>HL Tauri</small><span>What dug the dark lanes around HL Tauri?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-mercury.html"><small>Mercury</small><span>How does Mercury keep ice next to the Sun?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

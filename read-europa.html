@@ -17,9 +17,9 @@
 #ice-field input:focus+label{outline:3px solid var(--gold);outline-offset:2px}
 #ice-field label:hover{border-color:var(--gold)}
 .ef-view{position:relative;grid-area:1/1/2/-1;aspect-ratio:400/260;width:100%;isolation:isolate;border-radius:1.1rem;overflow:hidden;background:radial-gradient(circle at 62% 50%,#245479 12%,#122841 43%,transparent 56%),radial-gradient(ellipse at 0 50%,#78403272,transparent 36%),#050b16}
-.ef-view svg,.ef-view img{position:absolute;display:block}
+.ef-view svg,.ef-view .ef-globe{position:absolute;display:block}
 .ef-view svg{inset:0;width:100%;height:100%}
-.ef-view img{left:33.25%;top:5.384615%;width:58%;height:auto}
+.ef-view .ef-globe{left:33.25%;top:5.384615%;width:58%;height:auto}
 .ef-view span{position:absolute;font-size:clamp(.77rem,1.07vw,1rem);font-weight:600;line-height:1.3;color:#ffddb2}
 .ef-view .ef-jupiter{left:4%;top:9%;padding:.16em .4em;border-radius:.4em;background:#0a1121d9}
 .ef-view .ef-tag{bottom:3%;left:10%;font-size:clamp(.72rem,.95vw,.95rem);font-weight:400;color:#c2cedd}
@@ -53,13 +53,50 @@
  .ef-view .ef-jupiter,.ef-view .ef-sea,.ef-view .ef-tag{font-size:.82rem;position:static;transform:none;line-height:1.35;padding:0;background:none}
  .ef-view{aspect-ratio:auto;padding-top:65%;border-radius:.75rem}
  .ef-view svg{height:auto}
- .ef-view img{top:0;transform:translateY(6.03448%)}
+ .ef-view .ef-globe{top:0;transform:translateY(6.03448%)}
  .ef-view .ef-tag{display:block;padding:.3em .65em}
  .ef-view .ef-jupiter,.ef-view .ef-sea,.ef-section>path,.ef-section>circle{display:none!important}
 }
 @media(max-height:460px) and (min-width:570px) and (max-width:900px){.ef-panel{max-width:clamp(320px,90svh,420px)}}
 @media(forced-colors:active){#ice-field input:checked+label{border:3px double Highlight}}
 @media print{.ef-caption p{display:block;margin-bottom:1em}#ice-field label{display:none}}
+</style><style>
+  #ice-field{scroll-margin-top:clamp(100px,14vh,180px)}
+  @media(max-width:900px){
+   #ice-field{scroll-margin-top:clamp(14px,100svh - 375px,clamp(256px,74vw,338px))}
+  }
+  @media(min-width:570px) and (max-width:900px) and (max-height:460px){
+    .ef-open{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:1rem 4%;padding-inline:4vw;align-items:start}
+    .ef-open .intro{align-self:start}
+    .ef-open .intro h1{font-size:clamp(1.7rem,4.45vw,2.15rem);line-height:1.06}
+    .ef-open .ef-panel{grid-area:1/2/3/3;align-self:start;max-width:clamp(262px,78svh,355px)}
+    .ef-open .ef-lead{grid-area:2/1;margin:0;padding-top:.7rem}
+    #ice-field{scroll-margin-top:12px}
+  }
+  </style>
+   <link rel="preload" href="meridian/europa.webp" as="image" fetchpriority="high">
+   <style>
+   .ef-view .ef-globe{aspect-ratio:1;border-radius:50%;background:
+    url("meridian/europa.webp") center/contain no-repeat,
+    radial-gradient(circle at 31% 29%,#f6ebd7,#c3a68e 37%,#8c6c68 51%,#433c48 65%,#091329 83%);
+    box-shadow:0 0 22px #7daefb14}
+   </style><style>
+section.ice-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.ice-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.ice-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#162c42,#0b1425);border-radius:12px;min-height:70px}
+.ice-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.ice-next .next-step small{grid-area:1/2;color:#acdcfc;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.ice-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.ice-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.ice-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.ice-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.ice-next .next-step svg{grid-area:1/1/2/-1}
+.ice-next .next-step small{grid-area:2/1}
+.ice-next .next-step span{grid-area:3/1/4/-1}
+.ice-next .next-step b{grid-area:2/2}
+}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="ef-open"><div class="intro"><small>Europa</small><h1>How did Galileo sense an ocean through ice?</h1></div><div class="ef-panel"><fieldset id="ice-field">
 <legend>Compare Galileo’s flybys and explore the ocean hypothesis</legend>
@@ -67,7 +104,7 @@
 <input type="radio" id="ef-jan" name="galileo" aria-describedby="ef-b"><label for="ef-jan">Jan 2000</label>
 <input type="radio" id="ef-ocean" name="galileo" aria-describedby="ef-c"><label for="ef-ocean">Cutaway</label>
 <div class="ef-view" aria-hidden="true">
-<img class="atlas-globe" src="meridian/europa.webp" alt="Illustration of Europa with simulated sunlight" fetchpriority="high">
+<div class="ef-globe"></div>
 <svg viewBox="0 0 400 260" focusable="false">
 <defs>
  <linearGradient id="ef-gas">
@@ -112,7 +149,45 @@
 <p id="ef-b"><strong>The arrow flips</strong>On 3 January, the radial part of Jupiter’s field pointed back towards the planet. Europa’s response changed too, just as expected if currents flowed inside the moon.</p>
 <p id="ef-c"><strong>What could carry the current?</strong>Salty water beneath the ice could carry currents that produce a changing field. The blue layer is a hypothesis. Galileo didn’t measure its thickness.</p>
 </div>
-</fieldset></div>
+</fieldset><section class="ice-next" data-path="ice"><small>Beneath the ice · 1 / 6</small><a class="next-step" href="read-enceladus.html?trail=ice#plume-lab"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it1-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#65eaff" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it1-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#285080"/><stop offset="1" stop-color="#0a1123"/></radialGradient><linearGradient x2="0" y2="1" id="it1-jet"><stop stop-color="#67d5fb" stop-opacity="0"/><stop offset="1" stop-color="#ddfbff"/></linearGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it1-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <path d="M-8 80Q76 28 192 64V94H-8Z" fill="url(#it1-moon)"/>
+ <path d="M-8 80Q76 28 192 64" fill="none" stroke="#e8fdff" stroke-width="2"/>
+ <path d="M69 53Q62 28 41 11Q67 19 73 50M78 50Q79 11 87 -5Q98 14 83 51M88 51Q100 24 130 8Q105 33 94 51" fill="url(#it1-jet)"/>
+ <path d="M51 70L74 58 110 55M96 73L120 63 147 63" fill="none" stroke="#99eafe"/>
+ <g fill="#b2f5ff"><circle cx="85" cy="19" r="1.7"/><circle cx="69" cy="25" r="1.4"/><circle cx="93" cy="24" r="1.1"/><circle cx="111" cy="32" r="1.5"/></g></svg><small>Next · Enceladus</small><span>Sample a plume</span><b aria-hidden="true">→</b></a></section><script>(()=>{
+ const nav=document.querySelector('section.ice-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='ice'){nav.hidden=true;return}
+ const jump=nav.querySelector('a');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='ice'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const iceReturn={keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,iceReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.iceReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.iceReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div>
 <div class="ef-lead"><p>Galileo flew past Europa without ever touching its frozen surface. A change in magnetic field gave the spacecraft a way to probe what lay beneath.</p><div class="actions"><a class="pill" href="planets.html#europa">Fly to Europa ↗</a><a href="compare.html?a=europa">Compare size ↗</a></div></div></div>
 <div class="copy"><small class="mission">Galileo magnetometer</small><p>Jupiter’s magnetic field sweeps past Europa, changing the field the moon experiences. A changing field drives looping electric currents in a conductor, just as it does in a coil. If Europa contains a layer of salty water, dissolved ions can carry those currents. The currents make a secondary magnetic field that a passing spacecraft can measure. The direction and strength of that response help test how much electrically conductive material lies under the ice.</p><h2>How we know</h2><p>On 3 January 2000, Galileo passed Europa well south of Jupiter’s magnetic equator, where the radial part of Jupiter’s field pointed in the opposite direction from that sampled on earlier close passes. The moon’s magnetic response changed as predicted for a conductor exposed to that reversed field. The Galileo team inferred that a layer wrapping around the moon, most plausibly a salty ocean, could carry the necessary currents.</p><aside><small>Still open</small><p>A strong response can come from a thinner, saltier ocean or a thicker, less conductive one. Additional measurements of Europa’s field and its response to tides can help separate the effects of salinity, ocean depth and ice thickness.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://www.jpl.nasa.gov/news/galileo-evidence-points-to-possible-water-world-under-europas-icy-crust/">NASA/JPL · Why the timing of the flybys mattered <b aria-hidden="true">↗</b></a><a href="https://courses.seas.harvard.edu/climate/eli/Courses/EPS281r/Sources/Origin-of-life/geothermal-vents/more/Cody-etal-2000.pdf#page=5">Galileo measurement paper, Harvard course excerpt <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">NASA’s Europa ocean evidence and mission context <b aria-hidden="true">↗</b></a><a href="https://pubmed.ncbi.nlm.nih.gov/10958778/">Galileo’s January 2000 Europa magnetometer study <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#europa">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Europa</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html">Open Space Lab ↗</a></p><section data-path="ice"><small>Beneath the ice · 1 / 6</small><a class="row" href="read-enceladus.html?trail=ice"><small>Enceladus</small><span>What does Enceladus vent from its ocean?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-enceladus.html"><small>Enceladus</small><span>What does Enceladus vent from its ocean?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-ganymede.html"><small>Ganymede</small><span>How does Ganymede make its own magnetic field?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<section class="references"><h2>Go to the evidence</h2><a href="https://www.jpl.nasa.gov/news/galileo-evidence-points-to-possible-water-world-under-europas-icy-crust/">NASA/JPL · Why the timing of the flybys mattered <b aria-hidden="true">↗</b></a><a href="https://courses.seas.harvard.edu/climate/eli/Courses/EPS281r/Sources/Origin-of-life/geothermal-vents/more/Cody-etal-2000.pdf#page=5">Galileo measurement paper, Harvard course excerpt <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/">NASA’s Europa ocean evidence and mission context <b aria-hidden="true">↗</b></a><a href="https://pubmed.ncbi.nlm.nih.gov/10958778/">Galileo’s January 2000 Europa magnetometer study <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#europa">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Europa</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html">Open Space Lab ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-enceladus.html"><small>Enceladus</small><span>What does Enceladus vent from its ocean?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-ganymede.html"><small>Ganymede</small><span>How does Ganymede make its own magnetic field?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

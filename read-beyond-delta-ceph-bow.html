@@ -33,38 +33,91 @@
 .sw-plot p{font-size:1.08rem}
 }
 @media(forced-colors:active){.sw-grid input:checked+label{border:3px solid Highlight;text-decoration:underline}}
-</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener stars"><div class="art ink"><img src="library/stars.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Delta Cephei</small><h1>Can a star used as a cosmic yardstick blow a wind?</h1><p>Delta Cephei pulses with a regular rhythm. Far outside its visible surface, dusty gas forms an arc in the direction the star is travelling.</p><div class="actions"><a class="pill" href="#wake">Reveal the wake ↓</a><a href="lab.html#brightness">Match two stars ↗</a></div></div></div>
-<section id="wake" tabindex="-1" aria-labelledby="sw-title">
-<small>Delta Cephei · Illustration</small><h2 id="sw-title">A wind leaves a wake</h2>
-<fieldset><legend>Switch from dust to gas. What trails behind the star?</legend>
+</style><style>
+body>header{position:relative}
+.photons{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 6%;padding:3vw var(--g);overflow-wrap:anywhere;background:radial-gradient(ellipse at 74% 35%,#67213a56,transparent 47%),linear-gradient(#070914,#101120 72%,transparent)}
+.photons .intro{width:auto;align-self:end}
+.photons .intro small{color:#ffc894;letter-spacing:.13em}
+.photons .intro h1{font-size:clamp(2.4rem,4.45vw,5.55rem);margin:.22em 0 .4em;line-height:1.05;text-wrap:balance;letter-spacing:-.043em}
+.photo-lead{font:1.12rem/1.5 system-ui;color:#e1e2ec;max-width:43ch}
+.photons>.plate{width:100%;max-width:525px;grid-area:1/2/3/3;align-self:center;justify-self:center}
+#wake{border:none;margin:0;padding:0;background:none;width:100%;scroll-margin-top:100px;overflow-wrap:anywhere}
+#wake h2{font:600 .79rem/1.4 system-ui;letter-spacing:.115em;color:#acd8ff;text-transform:uppercase;margin:0 0 .5rem}
+#wake:focus{outline:none}
+#wake:focus h2{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .photons{display:block;padding:8px 5vw 1.4rem;background:radial-gradient(ellipse 90% 340px at 50% 38%,#67213a66,transparent),linear-gradient(#070914,#101120 72%,transparent)}
+ .photons .intro,.photo-lead,.photons>.plate{width:100%;max-width:510px;margin:auto}
+ .photons .intro h1{font-size:clamp(1.55rem,7.66vw,2.85rem);margin:.22em 0 .59em}
+ .photons .intro small{font-size:.75rem}
+ .photo-lead{margin-top:1.3rem}
+ #wake{scroll-margin-top:clamp(14px,100svh - 458px,clamp(230px,64vw,305px))}
+ #wake legend{font-size:.96rem}
+}
+@media(max-height:460px) and (min-width:570px) and (max-width:900px){
+ .photons{display:grid;gap:1rem 4%;padding-inline:4vw;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+ .photons .intro,.photo-lead,.photons>.plate{align-self:start;margin:0}
+ .photons .intro h1{font-size:clamp(1.7rem,4.3vw,2.2rem)}
+ #wake{scroll-margin-top:10px}
+
+}
+.photons{background:radial-gradient(ellipse at 71% 42%,#541e2c77,transparent 53%),linear-gradient(#080d19,transparent)}
+.photons:has(#sw2:checked){background:radial-gradient(ellipse at 70% 45%,#113c6fcc,transparent 58%),linear-gradient(#080d19,transparent)}
+#wake .sw-grid{margin-top:9px}
+#wake .sw-plot svg{background:radial-gradient(ellipse,#030719a6,transparent 70%);max-height:none}
+#wake .sw-plot b{display:block;margin-top:.4rem}
+#wake .sw-plot p{margin:5px 0 12px;line-height:1.42}
+#wake .sw-credit{color:#dae2ee;line-height:1.35}
+#wake #sw2:checked+label{background:#b8f6ff;box-shadow:inset 0 -3px #60b7e4}
+@media(max-width:900px){#wake h2{font-size:.74rem;letter-spacing:.077em}}
+</style><style>
+div.plate{container-type:inline-size}
+section.light-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.light-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.light-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#292042,#0b1425);border-radius:12px;min-height:70px}
+.light-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.light-next .next-step small{grid-area:1/2;color:#ffd6a8;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.light-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.light-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.light-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.light-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.light-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.light-next .next-step svg{grid-area:1/1/2/-1}
+.light-next .next-step small{grid-area:2/1}
+.light-next .next-step span{grid-area:3/1/4/-1}
+.light-next .next-step b{grid-area:2/2}
+}
+</style><style>.photons:has(.light-next:not([hidden])) .actions a[href="lab.html#brightness"]{display:none}</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="photons"><div class="intro"><small>Delta Cephei</small><h1>Can a star used as a cosmic yardstick blow a wind?</h1></div><div class="plate"><section id="wake" tabindex="-1" aria-labelledby="sw-title">
+<h2 id="sw-title">A stellar wind · Two illustrations</h2>
+<fieldset><legend>Look for the arc ahead of the star. Switch to radio to see what trails behind.</legend>
 <div class="sw-grid">
 <input type="radio" name="wind" id="sw1" checked aria-describedby="dust-text"><label for="sw1">Infrared</label>
 <input type="radio" name="wind" id="sw2" aria-describedby="gas-text"><label for="sw2">Radio</label>
 <div class="sw-plot">
 <div id="sw-dust"><svg viewBox="0 0 360 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
- <defs><radialGradient id="sw-halo-dust"><stop stop-color="white"/><stop offset=".14" stop-color="#fff4cc"/><stop offset=".3" stop-color="#ffb85a" stop-opacity=".52"/><stop offset="1" stop-color="#ffb85a" stop-opacity="0"/></radialGradient></defs>
+ <path stroke="#deeaff" stroke-linecap="round" stroke-opacity="0.32" stroke-width="0.9" d="M111 64h.01M217 85h.01M261 146h.01M50 121h.01M195 64h.01M259 155h.01M117 14h.01M296 66h.01M97 137h.01M191 4h.01M24 100h.01M116 158h.01M145 36h.01M347 55h.01M345 62h.01M254 162h.01M38 130h.01M79 75h.01M201 107h.01M34 69h.01M229 113h.01M24 92h.01M225 53h.01M252 102h.01M28 97h.01M315 27h.01M48 52h.01M324 89h.01M247 55h.01M135 178h.01M308 28h.01M129 150h.01M48 50h.01M317 90h.01M185 108h.01M102 131h.01M248 22h.01M21 130h.01M282 144h.01M165 55h.01M44 141h.01M183 145h.01M264 75h.01M258 22h.01M297 53h.01M163 164h.01M137 35h.01M48 68h.01M226 9h.01M281 87h.01M323 42h.01M350 16h.01M153 173h.01M38 46h.01M265 73h.01M121 74h.01M73 140h.01M357 113h.01M151 35h.01M337 47h.01M337 130h.01M331 54h.01M6 79h.01M208 106h.01M91 47h.01M348 97h.01M268 64h.01M226 13h.01M275 50h.01M29 2h.01M316 114h.01M70 38h.01M235 162h.01M2 106h.01M297 173h.01M320 47h.01M132 72h.01M79 176h.01M62 27h.01M52 60h.01M27 66h.01M38 32h.01M11 165h.01M266 104h.01M193 18h.01M185 60h.01M328 6h.01M33 101h.01M157 154h.01M202 65h.01M118 12h.01M262 152h.01M91 48h.01M101 78h.01M73 0h.01M277 130h.01M295 146h.01M145 11h.01M314 20h.01M331 113h.01M266 89h.01M127 121h.01M310 175h.01M49 54h.01M325 18h.01M193 22h.01M144 109h.01M354 83h.01M90 21h.01M194 58h.01"/><path stroke="#deeaff" stroke-linecap="round" stroke-opacity="0.45" stroke-width="1.3" d="M178 45h.01M310 12h.01M48 122h.01M14 71h.01M332 0h.01M95 5h.01M273 116h.01M120 102h.01M75 69h.01M325 97h.01M92 43h.01M124 55h.01M212 113h.01M109 10h.01M296 12h.01M318 114h.01M249 127h.01M46 130h.01M63 42h.01M57 172h.01M106 103h.01M246 61h.01M59 60h.01M64 42h.01M66 5h.01M165 55h.01M219 67h.01M141 135h.01M338 27h.01M72 66h.01M14 112h.01M219 125h.01M334 77h.01M232 125h.01M38 108h.01M128 39h.01M132 23h.01M42 87h.01M264 155h.01"/><path stroke="#deeaff" stroke-linecap="round" stroke-opacity="0.5800000000000001" stroke-width="1.7000000000000002" d="M246 118h.01M75 34h.01M305 90h.01M185 33h.01M19 170h.01M179 113h.01M148 180h.01M18 55h.01M21 165h.01"/><defs><radialGradient id="sw-halo-dust"><stop stop-color="white"/><stop offset=".14" stop-color="#fff4cc"/><stop offset=".3" stop-color="#ffb85a" stop-opacity=".52"/><stop offset="1" stop-color="#ffb85a" stop-opacity="0"/></radialGradient></defs>
  <defs>
  <linearGradient id="sw-arc"><stop stop-color="#cf4941" stop-opacity="0"/><stop offset=".54" stop-color="#ff6c32" stop-opacity=".55"/><stop offset=".9" stop-color="#ffc063"/><stop offset="1" stop-color="#fff6c5"/></linearGradient>
  <radialGradient id="sw-warm" cx="78%" cy="54%" r="65%"><stop stop-color="#ff8250" stop-opacity=".48"/><stop offset="1" stop-color="#e33d31" stop-opacity="0"/></radialGradient></defs>
  <g transform="rotate(-13 172 93)">
  <path fill="url(#sw-warm)" d="M32 -10Q444 92 32 195Q330 92 32 -10"/>
- <path fill="url(#sw-arc)" d="M43 1C305 27 328 141 41 180C309 128 283 40 43 1"/>
+ <path fill="none" d="M64 4C300 31 321 135 61 176" stroke="#ff803a" stroke-linecap="round" stroke-width="30" opacity="0.03"/><path fill="none" d="M64 4C300 31 321 135 61 176" stroke="#ff803a" stroke-linecap="round" stroke-width="18" opacity="0.06"/><path fill="none" d="M64 4C300 31 321 135 61 176" stroke="#ff803a" stroke-linecap="round" stroke-width="11" opacity="0.09"/><path fill="none" d="M64 4C300 31 321 135 61 176" stroke="#ff803a" stroke-linecap="round" stroke-width="6" opacity="0.12"/><path fill="none" d="M64 4C300 31 321 135 61 176" stroke="#ff803a" stroke-linecap="round" stroke-width="3" opacity="0.18"/><path fill="url(#sw-arc)" d="M43 1C305 27 328 141 41 180C309 128 283 40 43 1"/>
  <path fill="url(#sw-arc)" d="M80 0C288 33 367 126 108 173C349 125 299 40 80 0" opacity=".47"/>
  <path fill="url(#sw-arc)" d="M103 33C242 53 259 120 97 151C241 117 247 61 103 33" opacity=".46"/>
  <path stroke="#ffca88" stroke-width="2" stroke-linecap="round" stroke-dasharray=".3 8 1 19 .3 3 .5 11" fill="none" d="M112 12C305 51 327 126 124 163M111 36C244 62 263 116 128 143"/>
  </g><g transform="translate(172 93)">
  <circle r="39" fill="url(#sw-halo-dust)"/>
  <path d="M-41 0L-3 -1L0 -36L2 -1L41 0L2 1L0 36L-3 1Z" fill="#fff" opacity=".82"/>
- <circle r="5" fill="#fffdf6"/></g></svg><div id="dust-text"><b>Spitzer · 70 µm</b><p>Warm dust glows in an arc ahead of the star, where a wind pushing outwards meets gas between the stars.</p></div></div>
+ <circle r="5" fill="#fffdf6"/></g></svg><div id="dust-text"><b>Spitzer · 70 µm</b><p>Warm dust traces an arc ahead of the star. The shape suggests a wind pressing against the surrounding gas.</p></div></div>
 <div id="sw-gas"><svg viewBox="0 0 360 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
- <defs><radialGradient id="sw-halo-gas"><stop stop-color="white"/><stop offset=".14" stop-color="#fff4cc"/><stop offset=".3" stop-color="#6be6ff" stop-opacity=".52"/><stop offset="1" stop-color="#6be6ff" stop-opacity="0"/></radialGradient></defs>
+ <path stroke="#deeaff" stroke-linecap="round" stroke-opacity="0.32" stroke-width="0.9" d="M315 25h.01M35 162h.01M72 122h.01M163 24h.01M336 93h.01M289 157h.01M150 10h.01M175 119h.01M81 104h.01M40 93h.01M271 170h.01M337 8h.01M113 143h.01M254 19h.01M291 137h.01M101 149h.01M46 124h.01M329 164h.01M104 101h.01M229 149h.01M17 99h.01M135 179h.01M319 97h.01M124 106h.01M162 88h.01M273 143h.01M7 157h.01M248 0h.01M51 118h.01M339 83h.01M231 79h.01M160 18h.01M158 172h.01M199 53h.01M100 30h.01M313 145h.01M92 24h.01M337 173h.01M310 42h.01M27 107h.01M118 45h.01M91 103h.01M42 68h.01M348 20h.01M286 78h.01M110 163h.01M272 150h.01M197 33h.01M216 107h.01M153 39h.01M293 73h.01M349 153h.01M94 138h.01M277 0h.01M350 154h.01M281 152h.01M196 53h.01M357 121h.01M44 36h.01M113 61h.01M165 15h.01M174 158h.01M159 33h.01M273 172h.01M344 7h.01M10 120h.01M7 37h.01M288 162h.01M276 180h.01M164 24h.01M272 156h.01M329 58h.01M150 155h.01M237 62h.01M353 9h.01M87 113h.01M5 89h.01M256 159h.01M244 88h.01M311 54h.01M169 80h.01M114 5h.01M253 52h.01M110 52h.01M6 155h.01M176 67h.01M164 120h.01M219 63h.01M272 111h.01M88 172h.01M97 84h.01M4 97h.01M161 141h.01M195 81h.01M275 157h.01M298 150h.01M59 115h.01M211 116h.01M263 46h.01M360 7h.01M42 116h.01M111 64h.01M182 99h.01M260 151h.01M30 69h.01M150 104h.01M2 49h.01M188 148h.01M333 115h.01M292 144h.01"/><path stroke="#deeaff" stroke-linecap="round" stroke-opacity="0.45" stroke-width="1.3" d="M111 96h.01M245 153h.01M158 45h.01M138 163h.01M16 11h.01M188 4h.01M332 3h.01M43 43h.01M246 126h.01M101 117h.01M70 127h.01M261 64h.01M240 43h.01M273 71h.01M101 180h.01M59 89h.01M100 83h.01M341 40h.01M55 136h.01M265 126h.01M100 178h.01M232 76h.01M115 50h.01M306 65h.01M94 89h.01M90 53h.01M341 169h.01M103 68h.01M134 51h.01M11 53h.01M205 126h.01M156 129h.01M118 19h.01M243 113h.01M275 82h.01M198 64h.01M52 127h.01M156 116h.01M277 13h.01"/><path stroke="#deeaff" stroke-linecap="round" stroke-opacity="0.5800000000000001" stroke-width="1.7000000000000002" d="M200 121h.01M49 114h.01M12 36h.01M169 78h.01M92 169h.01M115 75h.01M108 24h.01M14 33h.01M213 95h.01"/><defs><radialGradient id="sw-halo-gas"><stop stop-color="white"/><stop offset=".14" stop-color="#fff4cc"/><stop offset=".3" stop-color="#6be6ff" stop-opacity=".52"/><stop offset="1" stop-color="#6be6ff" stop-opacity="0"/></radialGradient></defs>
  <defs>
  <linearGradient id="sw-wake"><stop stop-color="#4b40fe" stop-opacity="0"/><stop offset=".4" stop-color="#437dff" stop-opacity=".48"/><stop offset=".88" stop-color="#62edff"/><stop offset="1" stop-color="#d0ffff"/></linearGradient>
  <radialGradient id="sw-cool"><stop stop-color="#71d6ff" stop-opacity=".55"/><stop offset="1" stop-color="#0d7eff" stop-opacity="0"/></radialGradient></defs>
  <g transform="rotate(-10 253 82)">
  <ellipse cx="210" cy="82" rx="142" ry="66" fill="url(#sw-cool)"/>
- <g fill="url(#sw-wake)">
+ <path fill="none" d="M35 66C113 98 118 34 196 41C251 35 287 5 306 78" stroke="#5485ff" stroke-linecap="round" stroke-width="30" opacity="0.03"/><path fill="none" d="M35 66C113 98 118 34 196 41C251 35 287 5 306 78" stroke="#5485ff" stroke-linecap="round" stroke-width="18" opacity="0.06"/><path fill="none" d="M35 66C113 98 118 34 196 41C251 35 287 5 306 78" stroke="#5485ff" stroke-linecap="round" stroke-width="11" opacity="0.09"/><path fill="none" d="M35 66C113 98 118 34 196 41C251 35 287 5 306 78" stroke="#5485ff" stroke-linecap="round" stroke-width="6" opacity="0.12"/><path fill="none" d="M35 66C113 98 118 34 196 41C251 35 287 5 306 78" stroke="#5485ff" stroke-linecap="round" stroke-width="3" opacity="0.18"/><path fill="none" d="M29 121C75 57 117 141 176 105S271 142 304 90" stroke="#5485ff" stroke-linecap="round" stroke-width="30" opacity="0.03"/><path fill="none" d="M29 121C75 57 117 141 176 105S271 142 304 90" stroke="#5485ff" stroke-linecap="round" stroke-width="18" opacity="0.06"/><path fill="none" d="M29 121C75 57 117 141 176 105S271 142 304 90" stroke="#5485ff" stroke-linecap="round" stroke-width="11" opacity="0.09"/><path fill="none" d="M29 121C75 57 117 141 176 105S271 142 304 90" stroke="#5485ff" stroke-linecap="round" stroke-width="6" opacity="0.12"/><path fill="none" d="M29 121C75 57 117 141 176 105S271 142 304 90" stroke="#5485ff" stroke-linecap="round" stroke-width="3" opacity="0.18"/><g fill="url(#sw-wake)">
  <path opacity=".52" d="M4 52C74 85 121 50 160 52C226 56 247 8 290 47Q341 101 276 125C222 134 195 87 152 116S56 98 10 119C63 55 96 116 143 85C86 109 43 50 4 52"/>
  <path d="M21 60C113 98 118 34 196 41C251 35 287 5 306 78C274 22 252 51 198 44C128 47 116 101 21 60"/>
  <path d="M29 121C75 57 117 141 176 105S271 142 304 90C265 150 232 98 180 116S80 65 29 121"/>
@@ -72,16 +125,51 @@
  </g></g><g transform="translate(253 82)">
  <circle r="39" fill="url(#sw-halo-gas)"/>
  <path d="M-41 0L-3 -1L0 -36L2 -1L41 0L2 1L0 36L-3 1Z" fill="#fff" opacity=".82"/>
- <circle r="5" fill="#fffdf6"/></g></svg><div id="gas-text"><b>Very Large Array · 21 cm</b><p>Radio waves from neutral hydrogen reveal a broad head and a tail of gas trailing behind Delta Cephei.</p></div></div>
+ <circle r="5" fill="#fffdf6"/></g></svg><div id="gas-text"><b>Very Large Array · 21 cm</b><p>Neutral hydrogen forms a broad head and a long tail. Some of that gas may have been swept up along the way.</p></div></div>
 </div></div></fieldset>
-<div class="sw-credit">Separate sketches · Different scales</div>
+<div class="sw-credit">Different scales · Illustrative colours</div>
 <details><summary>Where did the gas come from?</summary>
 <p>A stellar wind carries material away from a star. As the star moves, its wind can also sweep up gas that was already there. Counting every atom as material lost by Delta Cephei would overestimate its contribution.</p>
 <p>The radio survey traced a cloud about one parsec across. Its head lines up closely with the infrared arc. Together these clues support a wind interacting with its surroundings.</p>
-<p>The sketches highlight the shapes. They omit the companion star and use illustrative colours. Their positions and sizes cannot be compared directly.</p></details></section><div class="copy" id="explained"><small class="mission">Spitzer infrared imaging and VLA neutral hydrogen observations</small>
+<p>The sketches highlight the shapes. They omit the companion star and use illustrative colours. Their positions and sizes cannot be compared directly.</p></details></section><section class="light-next" data-path="light"><small>Counting light · 3 / 3</small><a class="next-step" href="lab.html#brightness"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="pl0-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#ec7141" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#pl0-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/><g transform="translate(90 40)">
+<defs><radialGradient id="pl0-a"><stop stop-color="#ffffff"/><stop offset=".26" stop-color="#ffb24d" stop-opacity=".85"/><stop offset="1" stop-color="#ff7655" stop-opacity="0"/></radialGradient></defs>
+<circle r="31" fill="url(#pl0-a)"/><g fill="none" stroke="#ffda9a"><circle r="12"/><circle r="24"/><circle r="36" stroke-dasharray="2 3"/></g><path fill="#fffbdc" d="M0 -20Q1 -1 25 0Q1 2 0 20Q-1 2 -25 0Q-1 -1 0 -20"/><circle r="3" fill="white"/></g></svg><small>Next · Space Lab</small><span>Match two stars</span><b aria-hidden="true">→</b></a></section><script>(()=>{
+ const nav=document.querySelector('section.light-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='light'){nav.hidden=true;return}
+ const jump=nav.querySelector('a');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='light'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const lightReturn={keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,lightReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.lightReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.lightReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div><div class="photo-lead"><p>Delta Cephei pulses with a regular rhythm. Far outside its visible surface, dusty gas forms an arc in the direction the star is travelling.</p><div class="actions"><a class="pill" href="#explained">Read the science ↓</a><a href="lab.html#brightness">Match two stars ↗</a></div></div></div><div class="copy" id="explained" tabindex="-1"><small class="mission">Spitzer infrared imaging and VLA neutral hydrogen observations</small>
 <p>When a wind moving away from a star meets the interstellar gas through which the star travels, the flows can meet at a bow-shaped boundary. Material gathers in this region and can radiate at infrared wavelengths. Finding such a structure around a Cepheid matters because losing mass can affect the star’s evolution and its pulsations.</p><h2>What the evidence shows</h2><p>Spitzer imaged a bright arc at 70 micrometres aligned with Delta Cephei’s motion. Follow-up radio observations detected surrounding neutral hydrogen, adding evidence for extended material associated with the star.</p>
 <aside><small>A closer look</small><p>Some of the gas in the bow may have been swept up from the surroundings. Estimating the rate of mass loss requires separating it from material supplied by the star.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://arxiv.org/abs/1102.0305">Marengo and colleagues’ infrared discovery <b aria-hidden="true">↗</b></a><a href="https://arxiv.org/abs/1112.0028">Matthews et al. · Neutral hydrogen at 21 cm <b aria-hidden="true">↗</b></a><a href="https://arxiv.org/abs/1112.0619">Marengo et al. · Comparing the Spitzer and VLA observations <b aria-hidden="true">↗</b></a></section>
 <p class="context"><a href="library.html#c72">← Variable stars</a> &nbsp; </p></div>
 <p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article>
-<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Delta Cephei</span></nav><section data-path="light"><small>Counting light · 3 / 3</small><a class="row" href="lab.html#brightness"><small>Try it in Space Lab</small><span>Match two stars</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-beyond-rrlyr-alternation.html"><small>RR Lyrae</small><span>Why can alternate pulses from the same star reach different heights?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-beyond-tabby-colour.html"><small>Boyajian’s Star</small><span>What colour is the missing light from Boyajian’s Star?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Delta Cephei</span></nav><section id="related"><h2>Keep exploring</h2><a class="row" href="read-beyond-rrlyr-alternation.html"><small>RR Lyrae</small><span>Why can alternate pulses from the same star reach different heights?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-beyond-tabby-colour.html"><small>Boyajian’s Star</small><span>What colour is the missing light from Boyajian’s Star?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

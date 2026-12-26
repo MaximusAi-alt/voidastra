@@ -55,6 +55,36 @@
 @media(max-height:460px) and (min-width:570px) and (max-width:900px){.pl-panel{max-width:clamp(320px,90svh,420px)}}
 @media(forced-colors:active){#plume-lab input:checked+label{border:3px double Highlight}}
 @media print{.pl-caption p{display:block;margin-bottom:1em}#plume-lab label{display:none}}
+</style><style>
+  #plume-lab{scroll-margin-top:clamp(100px,14vh,180px)}
+  @media(max-width:900px){
+   #plume-lab{scroll-margin-top:clamp(14px,100svh - 375px,clamp(256px,74vw,338px))}
+  }
+  @media(min-width:570px) and (max-width:900px) and (max-height:460px){
+    .pl-open{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto 1fr;gap:1rem 4%;padding-inline:4vw;align-items:start}
+    .pl-open .intro{align-self:start}
+    .pl-open .intro h1{font-size:clamp(1.7rem,4.45vw,2.15rem);line-height:1.06}
+    .pl-open .pl-panel{grid-area:1/2/3/3;align-self:start;max-width:clamp(262px,78svh,355px)}
+    .pl-open .pl-lead{grid-area:2/1;margin:0;padding-top:.7rem}
+    #plume-lab{scroll-margin-top:12px}
+  }
+  </style><style>
+section.ice-next{margin:1.12rem 0 0;color:#e7f2fe;overflow-wrap:anywhere;font-size:1rem}
+section.ice-next>small{display:block;color:#b4c9df;letter-spacing:.08em;margin-bottom:.52rem}
+section.ice-next a.next-step{display:grid;grid-template-columns:31% minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 10px;border:1px solid #7397bb65;background:linear-gradient(115deg,#162c42,#0b1425);border-radius:12px;min-height:70px}
+.ice-next .next-step svg{grid-area:1/1/3/2;width:100%;border-radius:6px}
+.ice-next .next-step small{grid-area:1/2;color:#acdcfc;align-self:end;font-size:.71rem;letter-spacing:.08em}
+.ice-next .next-step span{grid-area:2/2;align-self:start;line-height:1.25;color:#fff1d3}
+.ice-next .next-step b{grid-area:1/3/3/4;font-size:1.26rem;color:#ffd899}
+section.ice-next a:focus-visible{outline:3px solid #b4eeff;outline-offset:3px}
+section.ice-next a:hover{border-color:#f4ca8e}
+@container (max-width:15rem){
+section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
+.ice-next .next-step svg{grid-area:1/1/2/-1}
+.ice-next .next-step small{grid-area:2/1}
+.ice-next .next-step span{grid-area:3/1/4/-1}
+.ice-next .next-step b{grid-area:2/2}
+}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="pl-open"><div class="intro"><small>Enceladus</small><h1>What does Enceladus vent from its ocean?</h1></div><div class="pl-panel"><fieldset id="plume-lab">
 <legend>Compare Cassini’s gas and dust samples with a possible origin</legend>
@@ -129,7 +159,45 @@
 <p id="pl-b"><strong>A second clue in Saturn’s dust</strong>In a separate study, Cassini’s dust analyser picked up tiny silicon-rich grains. The team proposed that silica escaped in ice from Enceladus and broke free in Saturn’s E ring.</p>
 <p id="pl-c"><strong>Where water meets warm rock</strong>Both clues point to hot water reacting with rock beneath the ice. This is a possible source of the hydrogen. Neither instrument detected life.</p>
 </div>
-</fieldset></div>
+</fieldset><section class="ice-next" data-path="ice"><small>Beneath the ice · 2 / 6</small><a class="next-step" href="read-mimas.html?trail=ice#mimas-motion"><svg viewBox="0 0 180 80" focusable="false" aria-hidden="true">
+ <defs><radialGradient id="it2-gleam" cx="45%" cy="65%" r="60%"><stop stop-color="#e3bd73" stop-opacity=".36"/><stop offset="1" stop-color="#050b19" stop-opacity="0"/></radialGradient><radialGradient id="it2-moon" cx=".27" cy=".18" r=".8"><stop stop-color="#fff4de"/><stop offset=".62" stop-color="#796862"/><stop offset="1" stop-color="#0a1123"/></radialGradient></defs>
+ <rect width="180" height="80" fill="#070d19"/><rect width="180" height="80" fill="url(#it2-gleam)"/>
+ <path d="M7 9h.1M57 12h.1M153 8h.1M47 26h.1M141 38h.1M166 18h.1M108 13h.1M14 23h.1" stroke-linecap="round" stroke="#d9f8ff" stroke-width="1.8"/>
+ <ellipse cx="90" cy="40" rx="88" ry="23" transform="rotate(-15 90 40)" fill="none" stroke="#b1d4ff" opacity=".7" stroke-dasharray="4 4"/>
+ <circle r="29" cx="98" cy="43" fill="url(#it2-moon)"/>
+ <circle r="11" cx="89" cy="36" fill="#554f54" stroke="#fcdfb7" stroke-width="2"/>
+ <circle r="4" cx="104" cy="26" fill="#87766d"/><circle r="6" cx="108" cy="55" fill="#62595a"/>
+ <path d="M56 36Q62 10 85 5M56 26V36L65 30M139 39Q141 59 119 74M137 50L139 39 146 46" fill="none" stroke="#fbd99b" stroke-width="2"/></svg><small>Next · Mimas</small><span>Check the wobble</span><b aria-hidden="true">→</b></a></section><script>(()=>{
+ const nav=document.querySelector('section.ice-next');
+ const args=new URLSearchParams(location.search);
+ if(args.get('trail')!=='ice'){nav.hidden=true;return}
+ const jump=nav.querySelector('a');
+ const page=new URL(jump.href);
+ const q=Array.from(args.get('q')||'').slice(0,100).join('');
+ if(q&&page.searchParams.get('trail')==='ice'){
+  page.searchParams.set('q',q);
+  jump.search=page.search;
+ }
+ const controls=Array.from(nav.parentElement.querySelectorAll('fieldset input'));
+ jump.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+  const iceReturn={keys:event.detail===0,on:controls.filter(t=>t.checked).map(t=>t.id)};
+  try{history.replaceState({...history.state,iceReturn},'')}catch{}
+ });
+ addEventListener('pageshow',event=>{
+  const trip=history.state?.iceReturn;
+  if(!trip||!Array.isArray(trip.on))return;
+  try{const next={...history.state};delete next.iceReturn;history.replaceState(next,'')}catch{}
+  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+  requestAnimationFrame(()=>{
+   for(const input of controls){
+    if(input.type==='checkbox'||trip.on.includes(input.id))input.checked=trip.on.includes(input.id);
+   }
+   if(trip.keys)jump.focus({preventScroll:true});
+   jump.scrollIntoView({block:'nearest',behavior:'instant'});
+  });
+ });
+})();</script></div>
 <div class="pl-lead"><div class="pl-portrait"><div><img class="atlas-globe" src="meridian/enceladus.webp" alt="Illustration of Enceladus with simulated sunlight" fetchpriority="high"><span>Illustration</span></div><p>Cassini flew through an icy jet and picked up a gas that pointed much deeper, to where a dark ocean meets warm rock.</p></div><div class="actions"><a class="pill" href="planets.html#enceladus">Fly to Enceladus ↗</a><a href="compare.html?a=enceladus">Compare size ↗</a></div></div></div>
 <div class="copy"><small class="mission">Cassini Ion and Neutral Mass Spectrometer</small><p>Warm water moving through reactive minerals in Enceladus’s core can release molecular hydrogen. If that water circulates into the ocean, some of the gas can escape with water vapour through fractures in the south polar ice. Hydrogen matters because organisms on Earth can gain energy by reacting it with dissolved carbon dioxide. An ocean that makes hydrogen could support similar chemistry even in the absence of sunlight, provided the right reactants meet.</p><h2>How we know</h2><p>On 28 October 2015, Cassini passed through the south polar plume about 49 kilometres above the surface. Its Ion and Neutral Mass Spectrometer detected molecular hydrogen. An earlier Cosmic Dust Analyzer study had identified tiny silica particles consistent with warm water reacting with rock. Together, the gas and grains supported the interpretation that hydrothermal reactions supply hydrogen to the buried ocean. Both measurements sampled material carried out into space.</p><aside><small>Still open</small><p>The plume gives a sample of what escapes through the ice. How the gas concentration varies across the ocean, how long water has circulated through the core and whether any organisms use the available chemical energy are open questions.</p></aside>
-<section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/28408597/">Waite et al. · Hydrogen in the plume, Science (2017) <b aria-hidden="true">↗</b></a><a href="https://pubmed.ncbi.nlm.nih.gov/25762281/">Hsu et al. · Silica grains, Nature (2015) <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/missions/cassini/hydrothermal-activity/">NASA’s Cassini hydrothermal evidence <b aria-hidden="true">↗</b></a><a href="https://www.swri.org/newsroom/press-releases/swri-scientists-discover-evidence-habitable-region-within-saturn-s-moon-enceladus">Southwest Research Institute’s Cassini hydrogen findings <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#enceladus">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Enceladus</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html#spectrum">Stretch the light ↗</a></p><section data-path="ice"><small>Beneath the ice · 2 / 6</small><a class="row" href="read-mimas.html?trail=ice"><small>Mimas</small><span>How did Mimas hide an ocean under old craters?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-near-enceladus-ocean-phosphate.html"><small>Phosphate in Enceladus’s ice grains</small><span>How did a grain of frozen seawater preserve a dissolved ingredient?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-mimas.html"><small>Mimas</small><span>How did Mimas hide an ocean under old craters?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-triton.html"><small>Triton</small><span>Could weak sunlight power Triton’s geysers?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
+<section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/28408597/">Waite et al. · Hydrogen in the plume, Science (2017) <b aria-hidden="true">↗</b></a><a href="https://pubmed.ncbi.nlm.nih.gov/25762281/">Hsu et al. · Silica grains, Nature (2015) <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/missions/cassini/hydrothermal-activity/">NASA’s Cassini hydrothermal evidence <b aria-hidden="true">↗</b></a><a href="https://www.swri.org/newsroom/press-releases/swri-scientists-discover-evidence-habitable-region-within-saturn-s-moon-enceladus">Southwest Research Institute’s Cassini hydrogen findings <b aria-hidden="true">↗</b></a></section></div><p class="context"><a href="worlds.html#enceladus">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Enceladus</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html#spectrum">Stretch the light ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-near-enceladus-ocean-phosphate.html"><small>Phosphate in Enceladus’s ice grains</small><span>How did a grain of frozen seawater preserve a dissolved ingredient?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-mimas.html"><small>Mimas</small><span>How did Mimas hide an ocean under old craters?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-triton.html"><small>Triton</small><span>Could weak sunlight power Triton’s geysers?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>

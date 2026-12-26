@@ -62,12 +62,57 @@
  #outer-path .op-next small{font-size:.62rem}
  .op-next b{font-size:1rem}
 }
-</style></head>
-<body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="opener assist"><div class="art"><img src="library/assist.svg" alt=""><em>Illustration · VOID</em></div><div class="intro"><small>Voyager 2</small><h1>How did Voyager borrow speed from a planet?</h1><p>Imagine watching a spacecraft round Jupiter from two different seats. From one, it leaves as fast as it arrived. From the other, it has picked up speed.</p><div class="actions"><a class="pill" href="planets.html#jupiter">Fly to Jupiter ↗</a><a href="#experiment-start">Try a flyby ↓</a></div></div></div>
-<div class="copy"><small class="mission">Voyager 2 · Gravity assist</small><p>Take the first seat beside Jupiter. In an ideal flyby with the engines off, the spacecraft speeds up as it falls in and slows as it climbs out. Far away on either side its speed relative to Jupiter is the same, but its direction has turned. Now watch from the Sun. Jupiter itself is moving. Adding the planet’s motion to those two different directions can give the outgoing spacecraft a higher speed around the Sun.</p><section class="lab" aria-labelledby="experiment" id="experiment-start" tabindex="-1">
-<small>Flight lab · Model</small>
+</style><style>
+body>header{position:relative}
+.av-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 4%;padding:1.5vw var(--g) 2rem;overflow-wrap:anywhere;background:#090d19}
+.av-lead{width:100%;position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:end;flex-direction:column;padding:5% 3%;min-height:clamp(380px,39vw,640px)}
+.av-lead img{position:absolute;right:0;width:96%;height:auto;top:0;mix-blend-mode:screen;z-index:-2;transform:rotate(-12deg)}
+.av-lead:after{position:absolute;content:'';inset:0;z-index:-1;background:linear-gradient(5deg,#090d19 3%,#090d19dc 36%,transparent 78%);pointer-events:none}
+.av-lead small{color:#ffe1ae;font:600 .8rem/1.4 system-ui;letter-spacing:.1em;text-shadow:0 1px 5px black}
+.av-lead h1{font-size:clamp(2.55rem,4.35vw,5.45rem);letter-spacing:-.04em;line-height:1.04;text-wrap:balance;margin:.18em 0 0;text-shadow:0 1px 11px #050811}
+.av-blurb{padding:1em 3%;font:1.12rem/1.52 system-ui;color:#dee3f2}
+#experiment-start{grid-area:1/2/3/3;padding:18px 0;width:100%;margin:0 auto;background:none;border:0;max-width:540px}
+#experiment-start h2{margin:.2em 0;font-size:clamp(1.45rem,3.2vw,2.1rem)}
+#experiment-start .av-key{margin:.55rem 0}
+#experiment-start #turn{display:block;width:100%}
+#experiment-start .av-lab-caption{font-size:.92rem;margin:.35rem 0;color:#c5d1e2}
+#experiment-start #result{font-size:1rem}
+@media(max-width:860px){
+.av-hero{display:block;padding:0 0 1rem}
+.av-lead{min-height:clamp(162px,46vw,260px);padding:13px 5vw}
+.av-lead img{width:81%;top:-15%;right:-20%}
+.av-lead:after{background:linear-gradient(0deg,#090d19,transparent 50%),linear-gradient(90deg,#080b15 1%,#080b15cf 45%,#080b1566 74%,transparent 95%)}
+.av-lead h1{font-size:clamp(1.66rem,7.75vw,2.8rem);max-width:14ch}
+.av-lead small{letter-spacing:.03em;font-size:.76rem}
+#experiment-start,.av-blurb{padding:12px 0 0;width:90%;margin:auto;max-width:540px}
+#interactive label{margin:8px 0 0}
+.av-presets{margin-top:0}
+}
+</style><style>
+#experiment-start{scroll-margin-top:18px}
+#experiment-start:focus{outline:none}
+#experiment-start:focus h2{text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:2px;text-decoration-color:#93d9ff}
+@media(forced-colors:active){#experiment-start:focus h2{outline:2px solid Highlight}}
+@media(max-width:860px){
+ #experiment-start{scroll-margin-top:clamp(14px,100svh - 432px,min(280px,max(166px,48vw)))}
+}
+</style><style>
+#outer-path{padding:.75rem 0 .1rem;border-block:1px solid #28384f;margin:0 0 1.65rem;background:radial-gradient(ellipse at 50% 40%,#142a486b,transparent 73%)}
+#outer-path ol{margin:.6rem 0 .4rem;background:repeating-linear-gradient(90deg,#91b7db70 0 2px,transparent 2px 6px) center 24px/80% 1px no-repeat}
+#outer-path li svg{display:block;overflow:visible;border-radius:50%;background:#070d17;width:48px;height:48px}
+#outer-path li [aria-current] svg{box-shadow:0 0 14px #eeb16038,0 0 0 1px #ffd993}
+#outer-path .op-next{margin-bottom:1rem}
+#outer-path .op-note{margin:.45rem 0 .78rem}
+@container(max-width:17.4rem){
+ #outer-path ol{background:none}
+ #outer-path li svg{width:42px;height:42px}
+ #outer-path li [aria-current]{outline:1px solid #ffd993}
+}
+</style><style>#assist-story{scroll-margin-top:20px}</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="av-hero"><div class="av-lead intro"><img src="meridian/jupiter.webp" fetchpriority="high" alt="Illustration of Jupiter with simulated sunlight"><small>Voyager 2 · Illustration</small><h1>How did Voyager borrow speed from a planet?</h1></div><section class="lab" aria-labelledby="experiment" id="experiment-start" tabindex="-1">
+<small>Jupiter flyby · Model</small>
 <h2 id="experiment">One turn, two views</h2>
-<p>Each arrow shows speed and direction far from the planet. Longer means faster.</p>
+<p class="av-lab-caption">Longer arrows mean higher speeds.</p>
 <div class="av-key"><span>Before</span><span>After</span><span>km/s</span></div>
 <div class="av-pair"><div class="seat" id="frame-planet" role="group" aria-label="Speed relative to the planet in kilometres per second">
  <div class="seat-title">From the planet</div>
@@ -110,9 +155,49 @@
 </div>
 </div>
 <p id="result" role="status" aria-atomic="true">60° right. From the Sun, speed rises from 14.4 to 19.3 km/s. From the planet, it’s 8 km/s before and after.</p>
-<p id="av-frame">In this example the planet moves right at 12 km/s relative to the Sun. From the planet the craft approaches straight up at 8 km/s. A right turn adds speed around the Sun. A left turn takes speed away. These are example speeds, not Voyager measurements.</p>
+<p id="av-frame">We compare speeds far from the planet, before and after the turn. In this example the planet moves right at 12 km/s relative to the Sun. From the planet the craft approaches straight up at 8 km/s. A right turn adds speed around the Sun. A left turn takes speed away. These are example speeds, not Voyager measurements.</p>
 <details><summary>How the numbers work</summary><p>In the planet’s frame the incoming velocity points up. The flyby rotates that arrow while keeping its length. To view either velocity from the Sun, add 12 km/s to its horizontal component. Square each component, add the squares and take the square root to get speed.</p><p>The dotted guides mark where the gold arrow can end. The values are invented for this experiment. We compare velocities far from the planet, treating its motion as constant during the encounter and ignoring other forces and engines. How far a real turn can go depends on the planet’s gravity, the approach speed and how close the craft can safely pass.</p></details>
-</section><nav id="outer-path" aria-label="Beyond Jupiter experiments"><div class="op-head"><strong>Beyond Jupiter</strong><span>Stop 1 of 5</span></div><ol><li><span aria-current="step"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="15" fill="#f3c799"/><path d="M11 12q10 5 25 2M9 18q12 6 29 3M10 27q12 6 26 2" stroke="#a45739" stroke-width="3"/><ellipse cx="29" cy="26" rx="4" ry="2.2" fill="#9a4339"/></svg>Jupiter</span></li><li><a href="read-saturn.html?trail=voyager#ring-scan" aria-label="Saturn · Scan Saturn’s rings"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-24 23 21)"><ellipse cx="23" cy="21" rx="21" ry="6" stroke="#d9b07c" stroke-width="2.6"/><circle cx="23" cy="21" r="12" fill="#ebc992"/><path d="M2 21a21 6 0 0 0 42 0" stroke="#fff0c9" stroke-width="2.6"/></g></svg>Saturn</a></li><li><a href="read-uranus.html?trail=voyager#wind-shift" aria-label="Uranus · Compare the solar wind"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><ellipse cx="23" cy="21" rx="7" ry="20" transform="rotate(22 23 21)" stroke="#8cdeeb"/><circle cx="23" cy="21" r="12" fill="#8bdadd"/><path d="M15 27q11 0 14-15" stroke="#cef9ff" stroke-opacity=".68" stroke-width="2"/></svg>Uranus</a></li><li><a href="read-neptune.html?trail=voyager#muse-view" aria-label="Neptune · Switch wavelengths"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="12" fill="#6d9df3"/><g transform="rotate(-15 23 21)"><ellipse cx="27" cy="19" rx="4.6" ry="2.9" fill="#193a78"/><path d="M13 26q7 2 18 0m-16-2h4" stroke="#e1efff" stroke-width="1.5"/></g></svg>Neptune</a></li><li><a href="read-triton.html?trail=voyager#ice-plume" aria-label="Triton · Look beneath Triton’s ice"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="10" fill="#debdba"/><path d="M14 19l5 2 5-3 3-6q6 4 5 10l-8 4-1 5q-8-1-9-12" fill="#c5dff2"/><path d="M17 25l6-4 5 2" stroke="#937788" stroke-width="1.6"/></svg>Triton</a></li></ol><div class="op-note">VOID illustrations · Sizes not to scale</div><a class="op-next" href="read-saturn.html?trail=voyager#ring-scan"><span><small>Cassini · VIMS</small>Scan Saturn’s rings</span><b aria-hidden="true">→</b></a></nav><script>(()=>{
+</section><div class="av-blurb"><p>Imagine watching a spacecraft round Jupiter from two different seats. From one, it leaves as fast as it arrived. From the other, it has picked up speed.</p><div class="actions"><a class="pill" href="planets.html#jupiter">Fly to Jupiter ↗</a><a href="#assist-story">How it works ↓</a></div></div></div><div class="copy"><nav id="outer-path" aria-label="Beyond Jupiter experiments"><div class="op-head"><strong>Beyond Jupiter</strong><span>Stop 1 of 5</span></div><ol><li><span aria-current="step"><svg viewBox="0 0 88 88" focusable="false" aria-hidden="true">
+ <defs>
+ <radialGradient id="outer-jove-body" cx=".24" cy=".24" r=".85"><stop stop-color="#ffeac4"/><stop offset="1" stop-color="#b96d51"/></radialGradient>
+ <radialGradient id="outer-jove-shade" cx=".22" cy=".22" r=".89"><stop stop-color="#fffcde" stop-opacity=".2"/><stop offset=".45" stop-color="#151531" stop-opacity=".03"/><stop offset=".76" stop-color="#080b20" stop-opacity=".45"/><stop offset=".94" stop-color="#04091c" stop-opacity=".95"/></radialGradient>
+ <clipPath id="outer-jove-rim"><circle cx="44" cy="44" r="34"/></clipPath><clipPath id="outer-jove-front"><rect y="44" width="88" height="44"/></clipPath>
+ </defs><circle cx="44" cy="44" r="34" fill="url(#outer-jove-body)"/>
+ <g clip-path="url(#outer-jove-rim)"><g transform="rotate(-11 44 44)" fill="none">
+ <path d="M8 23Q33 31 98 23M4 49Q25 60 85 54M3 63Q24 71 84 65" stroke="#fff3ca" stroke-width="6"/>
+ <path d="M4 29Q28 40 76 35M6 50Q28 56 88 49" stroke="#853b25" stroke-width="4"/>
+ <path d="M4 35Q23 42 82 39M6 58Q14 61 40 60T83 58M10 69Q34 74 77 70" stroke="#fbdfb6" stroke-width="2"/>
+ <ellipse cx="36" cy="54" rx="10" ry="5" fill="#a44126" stroke="#f7c08e" stroke-width="2"/>
+ </g></g>
+ <circle cx="44" cy="44" r="34" stroke="#ffeac4" stroke-width=".6" stroke-opacity=".55" fill="url(#outer-jove-shade)"/></svg>Jupiter</span></li><li><a href="read-saturn.html?trail=voyager#ring-scan" aria-label="Saturn · Scan Saturn’s rings"><svg viewBox="0 0 88 88" focusable="false" aria-hidden="true">
+ <defs>
+ <radialGradient id="outer-sat-body" cx=".24" cy=".24" r=".85"><stop stop-color="#fff9d9"/><stop offset="1" stop-color="#c49f7d"/></radialGradient>
+ <radialGradient id="outer-sat-shade" cx=".22" cy=".22" r=".89"><stop stop-color="#fffcde" stop-opacity=".2"/><stop offset=".45" stop-color="#151531" stop-opacity=".03"/><stop offset=".76" stop-color="#080b20" stop-opacity=".45"/><stop offset=".94" stop-color="#04091c" stop-opacity=".95"/></radialGradient>
+ <clipPath id="outer-sat-rim"><circle cx="44" cy="44" r="23"/></clipPath><clipPath id="outer-sat-front"><rect y="44" width="88" height="44"/></clipPath>
+ </defs><g transform="rotate(-24 44 44)" fill="none" stroke="#ffdda0"><ellipse cx="44" cy="44" rx="40" ry="10" stroke-width="5"/><ellipse cx="44" cy="44" rx="44" ry="13" stroke-width=".8"/></g><circle cx="44" cy="44" r="23" fill="url(#outer-sat-body)"/>
+ <g clip-path="url(#outer-sat-rim)"><path d="M16 32H72M16 40H72M16 51H72" stroke="#b07f42" stroke-width="4" opacity=".29" transform="rotate(-24 44 44)"/></g>
+ <circle cx="44" cy="44" r="23" stroke="#fff9d9" stroke-width=".6" stroke-opacity=".55" fill="url(#outer-sat-shade)"/><g transform="rotate(-24 44 44)" fill="none" stroke="#ffdda0"><ellipse clip-path="url(#outer-sat-front)" cx="44" cy="44" rx="40" ry="10" stroke-width="5"/><ellipse clip-path="url(#outer-sat-front)" cx="44" cy="44" rx="44" ry="13" stroke-width=".8"/></g></svg>Saturn</a></li><li><a href="read-uranus.html?trail=voyager#wind-shift" aria-label="Uranus · Compare the solar wind"><svg viewBox="0 0 88 88" focusable="false" aria-hidden="true">
+ <defs>
+ <radialGradient id="outer-ura-body" cx=".24" cy=".24" r=".85"><stop stop-color="#d4ffff"/><stop offset="1" stop-color="#52bfc4"/></radialGradient>
+ <radialGradient id="outer-ura-shade" cx=".22" cy=".22" r=".89"><stop stop-color="#fffcde" stop-opacity=".2"/><stop offset=".45" stop-color="#151531" stop-opacity=".03"/><stop offset=".76" stop-color="#080b20" stop-opacity=".45"/><stop offset=".94" stop-color="#04091c" stop-opacity=".95"/></radialGradient>
+ <clipPath id="outer-ura-rim"><circle cx="44" cy="44" r="27"/></clipPath><clipPath id="outer-ura-front"><rect y="44" width="88" height="44"/></clipPath>
+ </defs><g transform="rotate(114 44 44)" fill="none" stroke="#a9ecff"><ellipse cx="44" cy="44" rx="40" ry="12" stroke-width="1.3"/><ellipse cx="44" cy="44" rx="44" ry="15" stroke-width=".8"/></g><circle cx="44" cy="44" r="27" fill="url(#outer-ura-body)"/>
+ <g clip-path="url(#outer-ura-rim)"><path d="M19 32Q42 52 68 33M20 38Q38 57 69 40" stroke="#fff" stroke-width="1.2" opacity=".21" fill="none" transform="rotate(79 44 44)"/></g>
+ <circle cx="44" cy="44" r="27" stroke="#d4ffff" stroke-width=".6" stroke-opacity=".55" fill="url(#outer-ura-shade)"/><g transform="rotate(114 44 44)" fill="none" stroke="#a9ecff"><ellipse clip-path="url(#outer-ura-front)" cx="44" cy="44" rx="40" ry="12" stroke-width="1.3"/><ellipse clip-path="url(#outer-ura-front)" cx="44" cy="44" rx="44" ry="15" stroke-width=".8"/></g></svg>Uranus</a></li><li><a href="read-neptune.html?trail=voyager#muse-view" aria-label="Neptune · Switch wavelengths"><svg viewBox="0 0 88 88" focusable="false" aria-hidden="true">
+ <defs>
+ <radialGradient id="outer-nep-body" cx=".24" cy=".24" r=".85"><stop stop-color="#7bcafa"/><stop offset="1" stop-color="#325bad"/></radialGradient>
+ <radialGradient id="outer-nep-shade" cx=".22" cy=".22" r=".89"><stop stop-color="#fffcde" stop-opacity=".2"/><stop offset=".45" stop-color="#151531" stop-opacity=".03"/><stop offset=".76" stop-color="#080b20" stop-opacity=".45"/><stop offset=".94" stop-color="#04091c" stop-opacity=".95"/></radialGradient>
+ <clipPath id="outer-nep-rim"><circle cx="44" cy="44" r="30"/></clipPath><clipPath id="outer-nep-front"><rect y="44" width="88" height="44"/></clipPath>
+ </defs><circle cx="44" cy="44" r="30" fill="url(#outer-nep-body)"/>
+ <g clip-path="url(#outer-nep-rim)"><g transform="rotate(-16 44 44)"><path d="M12 48Q40 61 81 50M21 29Q41 36 75 31M18 53Q38 65 69 58" fill="none" stroke="#ecfbff" opacity=".7" stroke-width="2"/><ellipse cx="34" cy="43" rx="9" ry="5" fill="#173668"/><path d="M23 39q8-6 19-1" stroke="#fff" fill="none" stroke-width="2"/></g></g>
+ <circle cx="44" cy="44" r="30" stroke="#7bcafa" stroke-width=".6" stroke-opacity=".55" fill="url(#outer-nep-shade)"/></svg>Neptune</a></li><li><a href="read-triton.html?trail=voyager#ice-plume" aria-label="Triton · Look beneath Triton’s ice"><svg viewBox="0 0 88 88" focusable="false" aria-hidden="true">
+ <defs>
+ <radialGradient id="outer-tri-body" cx=".24" cy=".24" r=".85"><stop stop-color="#c9dee9"/><stop offset="1" stop-color="#ac8980"/></radialGradient>
+ <radialGradient id="outer-tri-shade" cx=".22" cy=".22" r=".89"><stop stop-color="#fffcde" stop-opacity=".2"/><stop offset=".45" stop-color="#151531" stop-opacity=".03"/><stop offset=".76" stop-color="#080b20" stop-opacity=".45"/><stop offset=".94" stop-color="#04091c" stop-opacity=".95"/></radialGradient>
+ <clipPath id="outer-tri-rim"><circle cx="44" cy="44" r="24"/></clipPath><clipPath id="outer-tri-front"><rect y="44" width="88" height="44"/></clipPath>
+ </defs><circle cx="44" cy="44" r="24" fill="url(#outer-tri-body)"/>
+ <g clip-path="url(#outer-tri-rim)"><path d="M18 44L27 48 30 41 35 47 47 39 54 46 69 42V66H20Z" fill="#fdf3ed" opacity=".82"/><path d="M29 20L42 29 34 41 43 51M56 22L42 29 57 40 51 54" stroke="#866e62" stroke-width="1.7" fill="none" opacity=".7"/><circle cx="32" cy="32" r="4" fill="#a48272" opacity=".6"/></g>
+ <circle cx="44" cy="44" r="24" stroke="#c9dee9" stroke-width=".6" stroke-opacity=".55" fill="url(#outer-tri-shade)"/></svg>Triton</a></li></ol><div class="op-note">VOID illustrations · Sizes not to scale</div><a class="op-next" href="read-saturn.html?trail=voyager#ring-scan"><span><small>Cassini · VIMS</small>Scan Saturn’s rings</span><b aria-hidden="true">→</b></a></nav><script>(()=>{
  const nav=document.getElementById('outer-path');
  const params=new URLSearchParams(location.search);
  if(params.get('trail')!=='voyager'){nav.hidden=true;return}
@@ -133,9 +218,8 @@
   if(!target||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
   try{
    const state={...history.state,outerStop:{index:links.indexOf(target),keys:e.detail===0}};
-   // A keyboard activation can navigate before the cutaway's next animation frame.
-   const cut=document.getElementById('ice-engine');
-   if(cut)state.tritonCutaway=cut.open;
+   state.outerStop.math=document.querySelector('#experiment-start details').open;
+   state.outerStop.turn=document.getElementById('turn').value;
    history.replaceState(state,'');
   }catch{}
  });
@@ -147,11 +231,17 @@
   const link=links[visit.index];
   if(!link)return;
   requestAnimationFrame(()=>{
+   document.querySelector('#experiment-start details').open=visit.math===true;
+   const turn=document.getElementById('turn');
+   if(typeof visit.turn==='string'&&Number.isInteger(+visit.turn)&&Math.abs(+visit.turn)<=90){
+    turn.value=visit.turn;
+    turn.dispatchEvent(new Event('input',{bubbles:true}));
+   }
    if(visit.keys)link.focus({preventScroll:true});
    link.scrollIntoView({behavior:'instant',block:'nearest'});
   });
  });
 })();
-</script>
+</script><small class="mission" id="assist-story" tabindex="-1">Voyager 2 · Gravity assist</small><p>Take the first seat beside Jupiter. In an ideal flyby with the engines off, the spacecraft speeds up as it falls in and slows as it climbs out. Far away on either side its speed relative to Jupiter is the same, but its direction has turned. Now watch from the Sun. Jupiter itself is moving. Adding the planet’s motion to those two different directions can give the outgoing spacecraft a higher speed around the Sun.</p>
 <script defer src="library/flyby.js?v=seats1"></script><h2>How we know</h2><p>Voyager 2 flew past Jupiter in 1979 and continued to Saturn, Uranus and Neptune. Each encounter had to put the spacecraft on the right path for what came next. The energy gained in a boost comes from the planet’s orbit. Because the planet is so massive, the corresponding change in its motion is extraordinarily small.</p><aside><small>Change the approach</small><p>Could a particular encounter slow a spacecraft instead? The answer depends on the approach. To predict the change you need the planet’s motion and the geometry of the turn, as well as its mass.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/learn/basics-of-space-flight/primer/">NASA · A gravity assist primer <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/mission/voyager/voyager-2/">NASA · Voyager 2 flight record <b aria-hidden="true">↗</b></a></section></div><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Voyager 2</span></nav><p class="context"><a href="library.html#c2">← Spaceflight &amp; samples</a> &nbsp; · &nbsp; <a href="lab.html#orbit">Change an orbit ↗</a></p><section data-path="voyager"><small>Beyond Jupiter · 1 / 5</small><a class="row" href="read-saturn.html?trail=voyager"><small>Saturn</small><span>How do Saturn’s rings give away its hidden core?</span><b aria-hidden="true">↗</b></a></section><section id="related"><h2>Keep exploring</h2><a class="row" href="read-jupiter.html"><small>Jupiter</small><span>How does Jupiter make lightning so high up?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-neptune.html"><small>Neptune</small><span>What makes a storm on blue Neptune look dark?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
