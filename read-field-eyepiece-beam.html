@@ -4,8 +4,56 @@
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
 <link rel="canonical" href="https://www.voidastra.com/read-field-eyepiece-beam.html"><meta property="og:type" content="article"><meta property="og:title" content="Exit pupil · Why does a telescope’s beam matter more than the size of its eyepiece?"><meta property="og:description" content="The small beam coming out of the eyepiece must fit inside your eye’s pupil for the whole available beam to enter."><meta property="og:url" content="https://www.voidastra.com/read-field-eyepiece-beam.html">
 <link rel="stylesheet" href="library/style.css"><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does a telescope’s beam matter more than the size of its eyepiece?","description":"The small beam coming out of the eyepiece must fit inside your eye’s pupil for the whole available beam to enter.","url":"https://www.voidastra.com/read-field-eyepiece-beam.html","mainEntityOfPage":"https://www.voidastra.com/read-field-eyepiece-beam.html","inLanguage":"en-GB","articleSection":"Starlight through a telescope","citation":["https://britastro.org/2017/eyepieces"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Exit pupil","item":"https://www.voidastra.com/read-field-eyepiece-beam.html"}]}</script></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener telescope"><div class="art ink"><img src="library/telescope.svg" alt=""><em>Concept illustration · VOID</em></div>
-<div class="intro"><small>Exit pupil</small><h1>Why does a telescope’s beam matter more than the size of its eyepiece?</h1><p>The small beam coming out of the eyepiece must fit inside your eye’s pupil for the whole available beam to enter.</p><div class="actions"><a class="pill" href="#explained">Read on ↓</a><a href="lab.html">Explore Space Lab ↗</a></div></div></div>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Why does a telescope’s beam matter more than the size of its eyepiece?","description":"The small beam coming out of the eyepiece must fit inside your eye’s pupil for the whole available beam to enter.","url":"https://www.voidastra.com/read-field-eyepiece-beam.html","mainEntityOfPage":"https://www.voidastra.com/read-field-eyepiece-beam.html","inLanguage":"en-GB","articleSection":"Starlight through a telescope","citation":["https://britastro.org/2017/eyepieces"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><script defer src="library/app.js?v=expanse1"></script><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Exit pupil","item":"https://www.voidastra.com/read-field-eyepiece-beam.html"}]}</script><style>
+#beam-fit{max-width:37rem;margin:0 auto;padding:1rem var(--g,18px);color:#f4f6fa;text-align:center;background:radial-gradient(ellipse at center,#11213c,transparent 68%)}
+#beam-fit small{font-size:.75rem;letter-spacing:.1em;color:#f7d39d;text-transform:uppercase}
+#beam-fit h1{font:500 clamp(1.75rem,5vw,2.6rem)/1.08 Spectral,Georgia,serif;margin:.8rem 0}
+#beam-fit p{font:400 1rem/1.45 system-ui;margin:.6rem auto;max-width:28em}
+#beam-fit fieldset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 0;padding:0;border:0;min-width:0;gap:6px}
+#beam-fit legend,#beam-fit input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#beam-fit label{display:grid;place-items:center;min-height:46px;color:white;border:1px solid #64768c;border-radius:30px;font:600 1rem/1.2 system-ui;cursor:pointer}
+#beam-fit input:checked+label{background:#f7d598;color:#171310;border-color:#f7d598}
+#beam-fit input:focus-visible+label{outline:2px solid white;outline-offset:2px}
+#beam-fit fieldset p,#beam-fit svg{grid-column:1/-1}
+#beam-fit svg{display:block;position:static;width:min(100%,32svh,300px);height:auto;margin:10px auto}
+#beam-fit fieldset p{display:none;margin:0 auto;min-height:4.5em}
+#beam-fit b{display:block;color:#ffdca2}
+#beam-fit #wide:checked~.wide,#beam-fit #match:checked~.match,#beam-fit #tight:checked~.tight{display:block}
+#beam-fit input:not(#wide):checked~svg .spill{display:none}
+#beam-fit #tight:checked~svg .disk{transform:scale(.5)}
+#beam-fit .note{color:#bdcde0;font-size:.85rem}
+
+article{padding-top:max(70px,calc(env(safe-area-inset-top) + 64px))}
+#beam-fit .actions{justify-content:center}
+#beam-fit h1{max-width:none;text-wrap:balance}
+#beam-fit:target{scroll-margin-top:0}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><section id="beam-fit" aria-labelledby="beam-title">
+<small>Exit pupil · 100 mm telescope</small>
+<h1 id="beam-title">How much light gets through?</h1>
+<p>The white ring marks a 4 mm pupil. Which magnification gives an exact fit?</p>
+<fieldset><legend>Magnification</legend>
+<input type="radio" name="power" id="wide" checked><label for="wide">20×</label>
+<input type="radio" name="power" id="match"><label for="match">25×</label>
+<input type="radio" name="power" id="tight"><label for="tight">50×</label>
+<svg viewBox="-142 -142 284 284" aria-hidden="true">
+<defs>
+<radialGradient id="iris-sky"><stop stop-color="#163447"/><stop offset=".72" stop-color="#08182d"/><stop offset="1" stop-color="#070b13"/></radialGradient>
+<radialGradient id="beam-glow"><stop stop-color="#ffecbc"/><stop offset="1" stop-color="#daa15e"/></radialGradient>
+<pattern id="beam-cut" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V6" stroke="#32170c" stroke-width="3"/></pattern>
+</defs>
+<circle r="141" fill="url(#iris-sky)" stroke="#355472"/>
+<circle r="130" fill="none" stroke="#90b7cb" stroke-width="4" stroke-dasharray="1 5.8058"/>
+<circle r="110" fill="#d79853" class="spill"/><circle r="110" fill="url(#beam-cut)" class="spill"/>
+<circle r="88" fill="#020718"/><circle r="88" class="disk" fill="url(#beam-glow)"/>
+<circle r="88" fill="none" stroke="white" stroke-width="2.5"/>
+<path d="M-123 0H-94M94 0H123M0 -123V-94M0 94V123" stroke="#e0edff" stroke-width="1.5"/>
+</svg>
+<p class="wide"><b>5 mm beam</b> The striped rim falls outside the pupil. Only the central 4 mm passes through.</p>
+<p class="match"><b>4 mm beam</b> An exact fit. The edge of the beam meets the white ring.</p>
+<p class="tight"><b>2 mm beam</b> The beam fits with room to spare. A larger image of a faint nebula can still look dimmer.</p>
+</fieldset>
+<p class="note">Centred view, drawn to scale. The pupil size is an example. Gold marks the part that enters the eye. Brightness is schematic.</p>
+<div class="actions"><a class="pill" href="#explained">How it works ↓</a><a href="lab.html">Space Lab ↗</a></div></section>
 <div class="copy" id="explained"><small class="mission">Visual telescope exit pupil</small>
 <p>At fixed telescope aperture, higher magnification makes this exit pupil smaller. Dividing the aperture in millimetres by the magnification gives its diameter. A very small beam can make an extended, faint object harder to see. A beam larger than your eye’s pupil spills light outside the opening and leaves you working with effectively less aperture.</p><h2>What the evidence shows</h2><p>For example, the same 100-millimetre telescope gives a five-millimetre beam at twenty power and a two-millimetre beam at fifty power. The British Astronomical Association uses this relationship to explain why eyepiece selection changes the brightness and comfort of the view.</p>
 <aside><small>A closer look</small><p>The pupil of your eye varies with illumination and between observers. There is no single best beam diameter for all targets or all people.</p></aside>

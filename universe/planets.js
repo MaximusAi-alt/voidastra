@@ -579,6 +579,16 @@
    $('fill').setAttribute('aria-pressed',String(fill));
    $('fill').querySelector('b').textContent=fill?'On':'Off';
  }
+ function nameInBar(){
+   const dialog=$('record');
+   if(!dialog.open)return;
+   const label=$('class'),title=$('title');
+   const clipped=title.getBoundingClientRect().top<dialog.querySelector('.bar').getBoundingClientRect().bottom-2;
+   const text=clipped?title.textContent:label.dataset.full;
+   if(label.textContent!==text)label.textContent=text;
+ }
+ $('record').addEventListener('scroll',nameInBar,{passive:true});
+ addEventListener('resize',nameInBar);
  function panel(id){
    brake();const el=$(id);
    if(id==='manual')lightControl();
@@ -587,7 +597,9 @@
      const moon=active>=8,host=worlds[homeOf(active)];
      $('title').textContent=v.name;$('class').textContent=moon?'Moon of '+host.name:v.kind+' · 0'+(active+1)+' / 08';
      for(const k of ['feature','caption'])$(k).textContent=v[k];
+     $('class').dataset.full=$('class').textContent;
      $('record-radar').hidden=v.id!=='titan';
+     for(const link of el.querySelectorAll('.visit-links [data-planet]'))link.hidden=link.dataset.planet!==v.id;
      $('reading').href='read-'+v.id+'.html';
      $('reading').textContent='Read about '+v.name+' ↗';
      const days=moon?parseFloat(v.period):0;

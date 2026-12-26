@@ -129,7 +129,51 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 #top .bar nav .j-open{color:#ffd299}
 @media(max-width:420px){#top .bar nav{column-gap:8px}#top .bar .light i{display:none}}
 @media(max-width:365px){#top .bar nav{font-size:12px;column-gap:7px}#top .bar .time-link{min-width:0}}
-</style></head>
+</style><style>
+/* Keep the Earth framed independently of the film shelf below it. */
+@media (orientation:portrait),(min-height:600px) {
+ #top:not(:has(:is(#first-light,#dark-star):target)) #eventide{justify-content:flex-start}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide:not(:has(#dark-star:target)) :is(.ap-field,.ev-image){height:100svh;bottom:auto}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide:not(:has(#dark-star:target)) #ap-drag{top:10svh;height:36svh;bottom:auto}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide .launch{padding-top:clamp(190px,calc(44svh - 82px),740px)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide:not(:has(#dark-star:target)) .ev-footer{flex-direction:column;padding:0 0 max(18px,env(safe-area-inset-bottom));gap:16px;border:0;align-items:stretch;z-index:1}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:clamp(10px,1.25vw,24px)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-main.launch~.ev-footer .ev-films a:not(.ev-back){position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:stretch;justify-content:flex-end;flex-direction:column;min-height:clamp(105px,min(11.8vw,15.8svh),240px);padding:clamp(12px,1.25vw,24px);border-radius:12px;text-align:left;box-shadow:0 0 0 1px #b6d8ff35}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back) img{position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%;border:none;border-radius:0;z-index:-2}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back):after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#03050a05 12%,#06081010 30%,#040713c9 76%,#030710f7)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back) span{display:flex;align-items:baseline;gap:.3em;flex-wrap:wrap;justify-content:space-between;font:500 clamp(1.05rem,1.72vw,2.05rem)/1.16 Spectral,Georgia,serif;letter-spacing:-.025em;color:#fffaf0;text-shadow:0 1px 6px #000}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back) small{display:block;font:550 .72rem/1.3 system-ui;color:#fbdfb0;font-variant-numeric:tabular-nums;letter-spacing:.03em;white-space:nowrap}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-more{width:100%;justify-content:center;font-size:.92rem;gap:clamp(18px,4vw,72px);color:#e0e6f5}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer a:focus-visible{outline:3px solid #ffdda2;outline-offset:4px}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:hover img{transform:none}
+}
+@media (min-height:600px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back) img{transition:transform .65s cubic-bezier(.18,.68,.22,1)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back):hover img{transform:scale(1.065)}
+}
+@media (orientation:portrait) and (max-width:960px),(min-height:600px) and (max-width:850px){
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide .launch{padding-top:calc(54svh - 70px)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide .launch .ev-line{font-size:clamp(.72rem,3vw,.91rem);letter-spacing:.26em}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-main.launch~.ev-footer .ev-films a:not(.ev-back){min-height:clamp(108px,32vw,200px);padding:12px;border-radius:9px}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back) span{display:block;font-size:clamp(1rem,4.65vw,1.48rem)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films a:not(.ev-back) small{font-size:.68rem}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide:not(:has(#dark-star:target)) .ev-footer{gap:7px}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-more{justify-content:space-between;font-size:.85rem;gap:6px}
+}
+@media (orientation:portrait) and (max-width:700px) {
+ @container opening (max-width:16.8rem) {
+  :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-films{grid-template-columns:minmax(0,1fr)}
+  :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-footer .ev-more{display:grid;grid-template-columns:100%}
+ }
+}
+@media (min-width:1025px) and (min-height:600px){
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide .launch{padding-top:clamp(192px,calc(46svh - 98px),710px)}
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) #eventide .launch .ev-cta{margin-top:2.9svh}
+}
+@media (max-width:355px) and (orientation:portrait) {
+ :where(#top:not(:has(:is(#first-light,#dark-star):target))) .ev-main.launch~.ev-footer .ev-films a:not(.ev-back){padding-inline:8px}
+}</style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
@@ -197,7 +241,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
  <div class="ev-footer">
   <nav class="ev-films" aria-label="More films">
     <a class="new-flight" href="solar.html" aria-label="The Long Light, 4K, one minute"><img alt="" src="cinema/solar-small.jpg"><span>The Long Light<small>4K · 01:00</small></span></a>
-    <a href="#first-light"><img alt="" src="cinema/thumbs/dawn.jpg"><span>First Light<small>00:40</small></span></a>
+    <a href="#first-light"><img alt="" decoding="async" fetchpriority="low" src="data:image/webp;base64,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"><span>First Light<small>00:40</small></span></a>
     <a href="ringfall/"><img alt="" src="ringfall/scene-rings.jpg"><span>Ringfall<small>00:16</small></span></a>
     <a class="ev-back" href="#eventide"><img loading="lazy" alt="" src="cinema/rise.jpg"><span>Eventide<small>00:20</small></span></a>
     <a href="#dark-star" data-film="Dark-Star" aria-label="Play Dark Star with sound, 8 seconds"><img alt="" src="cinema/dark.jpg"><span>Dark Star<small>00:08</small></span></a>
