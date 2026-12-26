@@ -203,3 +203,28 @@
  header>a[aria-label="VOID home"] img { display:none; }
  header>a[aria-label="VOID home"]:before { content:"VOID"; letter-spacing:.12em; font-weight:700; }
 }
+
+.topic-shelf:focus-visible { outline:0 }
+.topic-shelf:focus-visible .topic-shelf-heading { outline:2px solid var(--topic); outline-offset:2px; border-radius:5px }
+.invitation {
+ display:grid; align-items:stretch; overflow:hidden; position:relative; isolation:isolate;
+ border-radius:11px; min-height:97px; margin:13px 0 6px; background:#0a0f22; border:1px solid #8e9ee04f;
+}
+.invitation svg { position:absolute; height:146px; right:-30px; top:calc(50% - 51px); mask-image:linear-gradient(90deg,transparent,#000 42%,#000 87%,transparent); z-index:-1 }
+.invitation div { padding:14px 12px; display:grid; align-content:center; background:linear-gradient(90deg,#0a0f22 0%,#0a0f22c4 48%,transparent 71%) }
+.invitation small { font-size:.69rem; line-height:1.35; letter-spacing:.055em; color:#c3d6ff; max-width:64%; text-wrap:balance }
+.invitation strong { display:block; margin-top:6px; font:500 clamp(1.22rem,3vw,1.6rem)/1.09 Spectral,Georgia,serif; max-width:58%; color:#fff; letter-spacing:-.025em; text-wrap:balance }
+.invitation span { font:500 .85em system-ui; color:#ffd593 }
+.invitation:is(:hover,:focus-visible) { border-color:var(--topic) }
+@container library (min-width:32rem) {
+ .invitation svg { height:200px; right:-9px; top:calc(50% - 70px) }
+ .invitation { background:radial-gradient(ellipse at 70% 58%,#1e2b50,#0a0f22 72%) }
+}
+@container library (max-width:17rem) {
+ .invitation svg { height:144px; top:calc(50% - 49px); opacity:.42 }
+ .invitation :is(small,strong) { max-width:100%; overflow-wrap:anywhere }
+}
+@media(forced-colors:active) {
+ .topic-shelf:focus-visible .topic-shelf-heading { outline-color:Highlight }
+ .invitation svg { display:none }
+}
