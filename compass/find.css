@@ -167,3 +167,20 @@
  #jump a.voyage-start{padding-block:14px}
  #jump .route-moons{max-width:406px}
 }
+
+/* Keep the original browse filters and offline navigation intact. */
+#search-tools{display:contents}
+#search-tools:has(#copy-search:not([hidden])){
+ display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+ gap:0 1rem;margin-block:16px 26px;border-block:1px solid var(--folio-line,#7a98bf59)
+}
+#search-tools:has(#copy-search:not([hidden])) #filters{display:flex;margin:0;border:0}
+#copy-search:not([hidden]){
+ display:inline-flex;align-items:center;justify-content:center;gap:.52em;
+ font-size:.97rem;color:var(--gold);min-height:44px;max-width:100%;text-align:start
+}
+#copy-search svg{width:1.1em;height:1.1em;flex:none}
+#copy-search:hover span{text-decoration:underline;text-underline-offset:.22em}
+#copy-search:focus-visible,#search-address:focus-visible{outline:2px solid #bbdeff;outline-offset:2px}
+#search-manual:not([hidden]){display:block;width:100%;min-width:0;margin-block:8px 18px;color:#cde3fd}
+#search-address{display:block;width:100%;padding-inline:12px;height:48px;margin-top:6px;border-radius:8px;font-size:1rem;user-select:text;-webkit-user-select:text}

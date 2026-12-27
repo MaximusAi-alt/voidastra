@@ -854,6 +854,7 @@ function search(){
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
+ searchCopy?.show(active);
  // The catalogue is hidden while filtering. Open it in a fresh history entry
  // so Back recovers the query, including in file viewers that block URL edits.
  for(const link of all('.folio-entry a')){
@@ -892,9 +893,52 @@ for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...readin
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
 }
+// A submitted search opens at its results. Editing the query leaves scroll alone.
+function searchPath(submitted){
+ const value=queryLimit(q.value);
+ return location.pathname+(value?'?q='+encodeURIComponent(value):'')+(submitted&&value.trim()?'#chapters':'');
+}
+const searchCopy=prepareSearchCopy();
+function prepareSearchCopy(){
+ const button=$('#copy-search'),label=button?.querySelector('span');
+ const manual=$('#search-manual'),address=$('#search-address');
+ // An older cached Library or an offline file can still run the full search.
+ if(!label||!manual||!address||!['http:','https:'].includes(location.protocol))return;
+ let generation=0,timer;
+ function reset(){
+  generation++;
+  clearTimeout(timer);
+  manual.hidden=true;
+  address.value='';
+  if(label.textContent!=='Copy link')label.textContent='Copy link';
+ }
+ button.onclick=async()=>{
+  if(button.hidden||!q.value.trim())return;
+  reset();
+  const request=generation,href=new URL(location.origin+searchPath(true)).href;
+  try{
+   await navigator.clipboard.writeText(href);
+   if(request!==generation)return;
+   label.textContent='Copied';
+   timer=setTimeout(reset,2400);
+  }catch{
+   if(request!==generation)return;
+   address.value=href;
+   manual.hidden=false;
+   address.focus();
+   address.select();
+  }
+ };
+ address.onclick=()=>address.select();
+ address.onkeydown=e=>{
+  if(e.key==='Escape'){reset();button.focus()}
+ };
+ return {reset,show(active){button.hidden=!active}};
+}
 let lookupTimer=0;
 function update(event){
- try{history.replaceState(null,'',location.pathname+(q.value?'?q='+encodeURIComponent(q.value):''))}catch{
+ searchCopy?.reset();
+ try{history.replaceState(null,'',searchPath(event?.type==='submit'))}catch{
   // Some file viewers allow per-entry state but forbid query rewrites.
   if(location.protocol==='file:')try{history.replaceState({libraryQuery:queryLimit(q.value)},'')}catch{}
  }
@@ -953,6 +997,7 @@ if(shelf){
  });
 }
 function restore(){
+ searchCopy?.reset();
  clearTimeout(lookupTimer);lookupTimer=0;
  const saved=location.protocol==='file:'?history.state?.libraryQuery:null;
  q.value=queryLimit(typeof saved==='string'?saved:new URLSearchParams(location.search).get('q')||'');
@@ -960,7 +1005,7 @@ function restore(){
 }
 $('form').hidden=false;
 q.addEventListener('input',update);
-$('form').onsubmit=e=>{e.preventDefault();if(q.value.trim())getText();update();count.focus();count.scrollIntoView()};
+$('form').onsubmit=e=>{e.preventDefault();if(q.value.trim())getText();update(e);count.focus();count.scrollIntoView()};
 $('#filters button').onclick=()=>{q.value='';update();q.focus()};
 more.onclick=()=>{const i=limit;limit+=24;draw();results.children[i]?.focus()};
 window.addEventListener('online',()=>{if(q.value.trim())getText()});
