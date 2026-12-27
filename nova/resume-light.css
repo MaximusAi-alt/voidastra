@@ -1,0 +1,33 @@
+#light-resume{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:0 6px;min-height:46px;padding:3px 0;color:#dfedff;text-decoration:none;line-height:1.24}
+#light-resume svg{width:24px;height:24px;grid-row:1/3;filter:drop-shadow(0 0 6px #95cbff45)}
+#light-resume strong{align-self:end;color:#ffe1b7;font:650 .86rem/1.35 system-ui}
+#light-resume span{align-self:start;color:#b7dafa;font:550 .81rem/1.4 system-ui;letter-spacing:.04em}
+#light-resume:hover strong{text-decoration:underline;text-underline-offset:.2em}
+#light-resume:focus-visible{outline:3px solid #b1f8ff;outline-offset:3px}
+@media screen{
+ html body.folio-reader>header.light-context{display:flex;align-items:center;justify-content:space-between;gap:4px clamp(8px,2vw,28px);flex-wrap:wrap}
+ #light-resume{margin-inline-end:auto;flex-wrap:nowrap;align-content:center}
+ html body.folio-reader>header.light-context nav{margin-inline-start:auto;flex-wrap:wrap}
+}
+@media screen and (max-width:535px){
+ html body.folio-reader>header.light-context{column-gap:7px}
+ html body.folio-reader>header.light-context nav{column-gap:10px}
+ #light-resume strong{font-size:.79rem}
+ #light-resume span{font-size:.77rem}
+ #light-resume{column-gap:4px;grid-template-columns:20px auto}
+ #light-resume svg{width:20px;height:20px}
+}
+@media screen and (max-width:389px){
+ html body.folio-reader>header.light-context img{width:49px;height:auto}
+ html body.folio-reader>header.light-context nav{column-gap:8px}
+ html body.folio-reader>header.light-context nav a#back{font-size:1rem}
+ html body.folio-reader>header.light-context nav a:last-child{font-size:.8rem}
+ #light-resume strong{font-size:.76rem}
+}
+@media print{#light-resume{display:none}}
+#light-resume i{font-style:normal}
+@media screen and (max-width:425px){
+ #light-resume i{display:none}
+ #light-resume span{font-size:.73rem;letter-spacing:0}
+}
+html body.folio-reader>header.light-context.light-wrap{position:relative}

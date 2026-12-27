@@ -154,7 +154,7 @@
     const link=get('story');
     let href=story;
     // A still illustration has no adjustable light or crop to carry into the article.
-    if((id==='europa'||id==='miranda')&&root.classList.contains('db-ready')&&
+    if(root.classList.contains('db-ready')&&
         /^https?:$/.test(location.protocol)&&!navigator.connection?.saveData){
       const q=new URLSearchParams({light:String(phase)});
       if(detail&&typeof renderer?.radius==='function'){
