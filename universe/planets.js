@@ -92,6 +92,34 @@
    a.hidden=false;
    a.parentElement.classList.add('with-study');
  }
+ // A view, never an address. Units are microradians and millionths of zoom.
+ function europaView(value){
+   if(!value||value.length>46)return null;
+   const m=/^europa\.([01])([01])([136])([01])(?:\.(-?\d{1,7})\.(-?\d{1,7})\.(\d{6,7}))?$/.exec(value);
+   if(!m)return null;
+   const pose=m[5]!==undefined;
+   if(pose&&(Math.abs(+m[5])>6283186||Math.abs(+m[6])>1450000||+m[7]<520000||+m[7]>2750000))return null;
+   return {crescent:m[1]==='1',voyage:m[2]==='1',speed:+m[3],fill:m[4]==='1',pose,az:+m[5]/1e6,el:+m[6]/1e6,zoom:+m[7]/1e6};
+ }
+ function galileoLink(v,a=$('visit-galileo')){
+   if(!a||v.id!=='europa')return;
+   const flags=[+inCrescent,+(voyageStop>=0),speed,+fill].join('');
+   const pose=mode==='orbit'?[camera.az%tau,camera.el,magnification].map(value=>Math.round(value*1e6)):[];
+   const q=new URLSearchParams({flight:['europa',flags,...pose].join('.')});
+   if(originStudy)q.set('study',new URLSearchParams(location.search).get('study'));
+   a.href='read-europa.html?'+q+'#galileo';
+ }
+ function resumeGalileo(q){
+   if(location.hash!=='#europa'||q.getAll('orbit').length!==1)return;
+   const view=europaView(q.get('orbit'));
+   if(!view||view.crescent!==inCrescent||view.voyage!==(voyageStop>=0)||worlds[active].id!=='europa')return;
+   speed=view.speed;
+   if(view.pose){
+     camera.az=view.az;camera.el=view.el;magnification=view.zoom;fill=view.fill;
+     place();
+   }
+   update();
+ }
  function lightLink(v){
    const a=$('study-current'),same=originStudy?.body.id===v.id;
    a.href=same?originStudy.href:studyHome+'?world='+v.id+'&light=46#sky-orbits';
@@ -159,7 +187,8 @@
    $('moonvoyage-feature').textContent=world.feature;
    $('moonvoyage-caption').textContent=world.caption;
    $('moonvoyage-source').href=world.source;
-   $('voyage-name').hidden=world.id==='titan';
+   if(encounter)encounter.hidden=world.id!=='europa';
+   $('voyage-name').hidden=world.id==='titan'||(!!encounter&&world.id==='europa');
    $('voyage-radar').hidden=world.id!=='titan';
    voyageNext.textContent=stop+1<voyage.length?'Next: '+worlds[voyage[stop+1]].name+' →':'Finish voyage';
    voyagePanel.hidden=false;
@@ -188,6 +217,26 @@
  voyageSkip.onclick=()=>{reset();voyageNext.focus({preventScroll:true})};
  voyageResume.onclick=()=>{if(voyageStop>=0&&mode==='pause')fly()};
  $('moonvoyage-exit').onclick=()=>endVoyage(true);
+ const encounter=$('voyage-galileo');
+ if(encounter){
+   const refresh=()=>galileoLink(worlds[active],encounter);
+   for(const name of ['focus','pointerdown','contextmenu'])encounter.addEventListener(name,refresh);
+   encounter.addEventListener('click',e=>{
+     refresh();
+     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button)return;
+     const value=new URL(encounter.href).searchParams.get('flight');
+     try{history.replaceState({...history.state,galileoReturn:{value,keyboard:!e.detail}},'')}catch{}
+   });
+   addEventListener('pageshow',e=>{
+     const saved=history.state?.galileoReturn;
+     if(!saved)return;
+     const state={...history.state};delete state.galileoReturn;
+     try{history.replaceState(state,'')}catch{}
+     if(encounter.hidden||voyagePanel.hidden||document.querySelector('dialog[open]'))return;
+     if(!e.persisted)resumeGalileo(new URLSearchParams({orbit:saved.value}));
+     if(saved.keyboard)encounter.focus({preventScroll:true});
+   });
+ }
  // Preserve a keyboard reader's place without opening a new history entry.
  $('voyage-radar').addEventListener('click',e=>{
    if(e.detail||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
@@ -397,6 +446,7 @@
    if(mode!=='orbit')fill=false;
    menu();displayOrbit();phaseState();
    if(voyageStop>=0){
+     if(encounter&&!encounter.hidden)galileoLink(worlds[active],encounter);
      const isPaused=mode==='pause',arriving=mode==='fly'||isPaused;
      const focused=document.activeElement;
      if((!arriving&&focused===voyageSkip)||(!isPaused&&focused===voyageResume)){
@@ -434,6 +484,8 @@
  }
  function route(){
    const url=new URL(location.href);
+   // Consume a replay snapshot only on arrival. Later world changes must not revive it.
+   if(url.searchParams.get('orbit')?.startsWith('europa.'))url.searchParams.delete('orbit');
    if(voyageStop<0&&url.searchParams.get('voyage')==='moons')url.searchParams.delete('voyage');
    if(inCrescent)url.searchParams.set('view','crescent');
    else if(url.searchParams.get('view')==='crescent')url.searchParams.delete('view');
@@ -704,6 +756,7 @@
      $('duration').textContent=moon?'One orbit, approx.':'One orbit';
      $('au').textContent=moon?host.name:v.au+' AU';
      $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
+     galileoLink(v);
      lightLink(v);
      $('atlas').href='worlds.html#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
      $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
@@ -822,7 +875,8 @@
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
  $('cockpit').hidden=false;$('fallback').hidden=true;$('how').hidden=false;
  viewButton.hidden=false;
- size();restore();
+ const arrival=new URLSearchParams(location.search);
+ size();restore();resumeGalileo(arrival);
  if(window.ResizeObserver)new ResizeObserver(size).observe(space);else addEventListener('resize',size);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    try{skyDraw=window.makeSky(sky,true);lastSky=[];wake()}catch{sky.hidden=true}
