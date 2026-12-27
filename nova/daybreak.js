@@ -149,8 +149,24 @@
     const href='planets.html'+state+'#'+id;
     if(get('fly').getAttribute('href')!==href)get('fly').setAttribute('href',href);
   }
+  function studyLink(){
+    const [id,,,,,story]=worlds[active];
+    const link=get('story');
+    let href=story;
+    // A still illustration has no adjustable light or crop to carry into the article.
+    if(id==='europa'&&root.classList.contains('db-ready')&&
+        /^https?:$/.test(location.protocol)&&!navigator.connection?.saveData){
+      const q=new URLSearchParams({light:String(phase)});
+      if(detail&&typeof renderer?.radius==='function'){
+        q.set('detail','2');
+        q.set('centre',cx+','+cy);
+      }
+      href+='?'+q;
+    }
+    if(link.getAttribute('href')!==href)link.setAttribute('href',href);
+  }
   function remember(){
-    flightLink();
+    flightLink();studyLink();
     // Keep the current stop shareable without adding a browser history entry per degree.
     if(location.protocol==='file:')return;
     const url=new URL(location.href);
@@ -173,7 +189,7 @@
   }
   function setPhase(n,render=true){
     phase=Math.min(145,Math.max(0,Math.round(n)));
-    phaseDisc();flightLink();
+    phaseDisc();flightLink();studyLink();
     range.value=String(phase);
     range.setAttribute('aria-valuetext',phase+' degrees'+(phase===0?', full disc':phase===90?', half lit':phase===145?', crescent':''));
     range.style.setProperty('--db-stop',phase/1.45+'%');
@@ -188,7 +204,7 @@
     const ticket=++photoId,[id,name]=worlds[active];
     clearTimeout(loadTimer);
     root.classList.remove('db-ready');
-    root.classList.add('db-static');cameraUI();flightLink();
+    root.classList.add('db-static');cameraUI();flightLink();studyLink();
     get('value').hidden=true;
     caption.textContent='';
     range.disabled=true;play.disabled=true;stopCycle();
@@ -219,7 +235,7 @@
     get('value').hidden=false;
     caption.textContent='Move the light';
     root.classList.remove('db-static');
-    root.classList.add('db-ready');cameraUI();flightLink();
+    root.classList.add('db-ready');cameraUI();flightLink();studyLink();
   }
   function draw(){
     if(!started)return;
@@ -234,7 +250,7 @@
     stopCycle();play.disabled=true;
     active=next;
     if(save)origin();
-    const [id,name,diameter,scene,label,story,tease]=worlds[active];
+    const [id,name,diameter,scene,label,,tease]=worlds[active];
     const isMoon=lunar(),parent=isMoon?byId(scene):active;
     if(isMoon){
       lastMoon=active;
@@ -282,13 +298,12 @@
       get('film').href=scene;
       get('film').setAttribute('aria-label','Film scene, '+label+' in The Long Light');
     }
-    get('story').href=story;
     get('story').querySelector('span').textContent=tease;
     get('atlas').href='worlds.html#'+id;
     get('model').textContent=isMoon?label:active>5?'Artist’s model':'Illustrated map';
     get('map-source').hidden=active>5;
     get('drawn-source').hidden=isMoon||active<=5;
-    root.classList.remove('db-ready','db-static');cameraUI();
+    root.classList.remove('db-ready','db-static');cameraUI();studyLink();
     caption.textContent='Move the light';
     get('value').hidden=false;
     range.disabled=false;
@@ -384,7 +399,7 @@
   root.addEventListener('focusin',begin,{once:true});
   root.addEventListener('pointerdown',begin,{once:true});
   addEventListener('popstate',()=>{
-    stopCycle();const [i,a]=settings();setPhase(a);readCamera();cameraUI();
+    stopCycle();const [i,a]=settings();setPhase(a);readCamera();cameraUI();studyLink();
     if(active!==i)select(i,false);
   });
   // WebKit can discard the scroll position on a reload after rapid URL replacements.
