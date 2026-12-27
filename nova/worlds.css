@@ -1,0 +1,187 @@
+/* Library opening experiments. Existing imagery, calibration and interaction remain in each reader. */
+.aurora-worlds :where(
+  .av-hero, .polar, .bn-open, .pl-open, .ef-open, .mi-open, .mr-open, .mm-open,
+  .polar-story, .survey-cover, .occult, .ty-guide, #ring-tilt, #shadow-length,
+  #inside-itokawa, #tail-test, #trace-uracil, .occ-cover
+) {
+  --world-ice: #a6efea;
+  --world-gold: #ffda9c;
+  --world-accent: var(--world-ice);
+  --world-air: #16373e;
+  --world-glow: #284b52;
+  --world-locus: 75% 25%;
+  --world-border: color-mix(in srgb, var(--world-accent) 35%, #17202c);
+  --world-frame: color-mix(in srgb, var(--world-air) 45%, #090e17);
+}
+
+.aurora-worlds :is(
+  .av-hero, .polar, .bn-open, .pl-open, .ef-open, .mi-open, .mr-open, .mm-open,
+  .polar-story, .survey-cover, .occult, .ty-guide, #ring-tilt, #shadow-length,
+  #inside-itokawa, #tail-test, #trace-uracil, .occ-cover
+) {
+  background:
+    radial-gradient(ellipse at var(--world-locus), var(--world-air), transparent 63%),
+    linear-gradient(180deg, #0a101a, #070b13 70%, #060910);
+}
+
+.aurora-worlds .av-hero      { --world-accent: #ffda9c; --world-air: #332637; --world-glow: #624536; }
+.aurora-worlds .polar        { --world-accent: #98f5cb; --world-air: #0e3431; --world-glow: #235b48; --world-locus: 24% 12%; }
+.aurora-worlds .bn-open      { --world-accent: #a6efea; --world-air: #163334; --world-glow: #28524e; }
+.aurora-worlds .pl-open      { --world-accent: #bce9ff; --world-air: #192c4b; --world-glow: #294876; }
+.aurora-worlds .ef-open      { --world-accent: #f8d3b2; --world-air: #322637; --world-glow: #67463c; }
+.aurora-worlds .mi-open      { --world-accent: #ffc3a6; --world-air: #492522; --world-glow: #783927; --world-locus: 83% 22%; }
+.aurora-worlds .mr-open      { --world-accent: #ffda9c; --world-air: #352b28; --world-glow: #674837; }
+.aurora-worlds .mm-open      { --world-accent: #c6d9ff; --world-air: #282b47; --world-glow: #414a79; }
+.aurora-worlds .polar-story:has(#muse-view) { --world-accent: #aacaff; --world-air: #142b4b; --world-glow: #2d5190; }
+.aurora-worlds .polar-story:has(#ice-plume) { --world-accent: #bbf2f4; --world-air: #173541; --world-glow: #2c5162; }
+.aurora-worlds .polar-story:has(#wind-shift) { --world-accent: #a6efea; --world-air: #12353d; --world-glow: #245866; }
+.aurora-worlds .survey-cover { --world-accent: #d2e3f8; --world-air: #263042; --world-glow: #425170; --world-locus: 28% 24%; }
+.aurora-worlds .occult       { --world-accent: #ffda9c; --world-air: #473425; --world-glow: #7d5838; }
+.aurora-worlds .ty-guide     { --world-accent: #dde4f0; --world-air: #2d303d; --world-glow: #525764; --world-locus: 25% 20%; }
+.aurora-worlds #ring-tilt    { --world-accent: #ffda9c; --world-air: #342c3e; --world-glow: #5f495d; }
+.aurora-worlds #shadow-length { --world-accent: #b9ddff; --world-air: #242d50; --world-glow: #3c4b79; }
+.aurora-worlds #inside-itokawa { --world-accent: #f4d6a9; --world-air: #362c29; --world-glow: #674c3d; }
+.aurora-worlds #tail-test    { --world-accent: #ffc397; --world-air: #432522; --world-glow: #744136; }
+.aurora-worlds #trace-uracil { --world-accent: #b4e4f9; --world-air: #202c47; --world-glow: #3c537a; }
+.aurora-worlds .occ-cover    { --world-accent: #a6efea; --world-air: #10333a; --world-glow: #27616b; --world-locus: 35% 24%; }
+
+.aurora-worlds main > article > :first-child :is(.intro, .polar-intro) > small {
+  color: var(--world-accent, #a6efea);
+  letter-spacing: .16em;
+  font-size: .72rem;
+  font-weight: 650;
+}
+
+.aurora-worlds main > article > :first-child :is(.intro, .polar-intro) > small::before {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  height: 1px;
+  margin-inline-end: .65em;
+  vertical-align: .31em;
+  background: var(--world-gold, #ffda9c);
+}
+
+.aurora-worlds main > article > :first-child :is(.intro, .polar-intro) > h1 {
+  font-family: Spectral, Georgia, serif;
+  color: #fff6e8;
+  font-weight: 500;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #02040bb3;
+}
+
+.aurora-worlds main > article > :first-child :is(.intro, .polar-intro) > p {
+  color: #e6edf0;
+  text-wrap: pretty;
+}
+
+.aurora-worlds :is(.lab, #muse-view, #wind-shift, #ice-plume, #ring-scan, #flickers) {
+  padding-inline: clamp(8px, 1.3vw, 18px);
+  border: 1px solid var(--world-border);
+  border-top-color: color-mix(in srgb, var(--world-accent) 80%, #263142);
+  border-radius: 14px;
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--world-air) 70%, #0a101b), transparent 80%),
+    #0a101b;
+  box-shadow: 0 18px 55px -30px var(--world-glow);
+}
+
+.aurora-worlds :is(
+  .bn-view, .pl-view, .ef-view, .mi-view, .mr-view, .mm-view, .polar-sky,
+  .muse-art, .wind-plot, .ice-scene, #ring-chart, .survey-view > svg, .ty-frame,
+  .ck-scene, .hm-scene, .ik-scene, .st-scene, .ry-scene
+) {
+  outline: 1px solid var(--world-border);
+  outline-offset: 1px;
+  box-shadow: 0 14px 44px -20px var(--world-glow), 0 5px 18px #0305095c;
+}
+
+.aurora-worlds :is(.lab, #muse-view, #wind-shift, #ice-plume, #ring-scan, #flickers) h2 {
+  color: #fff5e7;
+  font-family: Spectral, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.aurora-worlds :is(.lab, #muse-view, #wind-shift, #ice-plume, #ring-scan, #flickers) small {
+  color: var(--world-accent);
+}
+
+.aurora-worlds :is(
+  .bn-caption, .pl-caption, .ef-caption, .mi-caption, .mr-caption, .mm-caption,
+  .ck-report, .hm-report, .ik-report, .st-results, .ry-report, .polar-reading
+) {
+  border-top: 1px solid var(--world-border);
+  padding-block-start: .6rem;
+  color: #e1eaf0;
+}
+
+.aurora-worlds :is(.bn-caption, .pl-caption, .ef-caption, .mi-caption, .mr-caption, .mm-caption) strong {
+  color: #fff4e2;
+}
+
+.aurora-worlds :is(
+  #brine-test, #plume-lab, #ice-field, #impact-clues, #rim-light, #mimas-motion, #tycho, .emissions
+) > input[type="radio"]:checked + label,
+.aurora-worlds :is(.ck-steps, .hm-steps, .ik-steps, .st-steps, .ry-steps, .muse-choices) label:has(input:checked) > span {
+  background: var(--world-accent);
+  border-color: var(--world-accent);
+  color: #08131b;
+}
+
+.aurora-worlds :is(
+  #brine-test, #plume-lab, #ice-field, #impact-clues, #rim-light, #mimas-motion, #tycho, .emissions
+) > input:focus-visible + label,
+.aurora-worlds :is(.ck-steps, .hm-steps, .ik-steps, .st-steps, .ry-steps, .muse-choices) label:has(input:focus-visible) > span,
+.aurora-worlds :is(.lab, #muse-view, #wind-shift, #ice-plume, #ring-scan, #flickers) :is(button, summary, input[type="range"]):focus-visible {
+  outline: 2px solid var(--world-ice);
+  outline-offset: 3px;
+}
+
+.aurora-worlds :is(#turn, #ring-pos, #hm-border) {
+  accent-color: var(--world-gold);
+}
+
+@media (max-width: 560px) {
+  .aurora-worlds main > article > :first-child :is(.intro, .polar-intro) > h1 {
+    letter-spacing: -.038em;
+  }
+  .aurora-worlds :is(.lab, #muse-view, #wind-shift, #ice-plume, #ring-scan, #flickers) {
+    border-radius: 10px;
+  }
+}
+
+@media (forced-colors: active) {
+  .aurora-worlds main > article > :first-child :is(.intro, .polar-intro) > h1 { text-shadow: none; }
+  .aurora-worlds :is(
+    #brine-test, #plume-lab, #ice-field, #impact-clues, #rim-light, #mimas-motion, #tycho, .emissions
+  ) > input[type="radio"]:checked + label,
+  .aurora-worlds :is(.ck-steps, .hm-steps, .ik-steps, .st-steps, .ry-steps) label:has(input:checked) > span {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}
+
+/* At large reading sizes reserve a separate skyline for the planet. */
+@media (max-width: 660px) {
+  .aurora-worlds :is(.occult,.polar-story) {container: horizon / inline-size}
+  @container horizon (max-width: 21rem) {
+    .aurora-worlds :is(.occult,.polar-story) .intro {
+      padding-block: 33vw 1rem;
+      background: radial-gradient(ellipse at 63% 16%, var(--world-air), transparent 70%), #070d19;
+    }
+    .aurora-worlds .occult .intro .art {
+      width: 94%; left: 6%; top: 21vw;
+    }
+    .aurora-worlds .polar-story .intro img {
+      width: 75%; left: 19%; top: 29vw;
+    }
+    .aurora-worlds .occult .intro::before,
+    .aurora-worlds .polar-story .intro::after {
+      background: linear-gradient(transparent 15vw, #070d19dc 36vw, #070d19 50vw);
+    }
+    .aurora-worlds :is(.occult,.polar-story) .intro h1 {max-width: none}
+  }
+}

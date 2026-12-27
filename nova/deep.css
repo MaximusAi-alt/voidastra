@@ -1,0 +1,56 @@
+/* VOID Library — opening treatments. Scoped to the assigned stories. */
+body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead,#time-stretch){
+  --aurora-ice:#a6efea; --aurora-gold:#ffda9c;
+  color:#f5f7f5;
+}
+body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead) .intro h1,
+body.aurora-deep #time-stretch h1{
+  font-family:Spectral,Georgia,serif; font-weight:500; letter-spacing:-.035em; line-height:1.04; text-wrap:balance;
+  color:#f8f7f1;
+}
+body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead) .intro small,
+body.aurora-deep #time-stretch > small{
+  color:var(--aurora-ice); letter-spacing:.18em; text-transform:uppercase; font-weight:650;
+}
+body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead) .intro p{color:#e1e8e9; line-height:1.6}
+body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead) .intro .actions a{
+  border-color:#a6efea76; color:#e8fbf8;
+}
+body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead) .intro .actions .pill{
+  background:#a6efea; color:#071b20; border-color:#a6efea;
+}
+body.aurora-deep :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead,#time-stretch) :is(a,button,input,summary,label):focus-visible{
+ outline:3px solid #ffda9c; outline-offset:4px;
+}
+/* Each field is framed as its own observation; the figures remain untouched. */
+body.aurora-deep .photons{background:radial-gradient(ellipse at 78% 2%,#25344b 0,transparent 37%),linear-gradient(145deg,#0b1722,#080b13 65%)}
+body.aurora-deep .photons .intro{border-bottom:1px solid #a6efea40}
+body.aurora-deep .cs-sky{background:radial-gradient(ellipse at 80% 8%,#543025 0,transparent 38%),linear-gradient(145deg,#17151d,#090d17 70%)}
+body.aurora-deep .twin-led{background:radial-gradient(ellipse at 25% 30%,#30324a,transparent 45%),linear-gradient(135deg,#111622,#080b13)}
+body.aurora-deep .k16-lead{background:radial-gradient(ellipse at 25% 40%,#403025,transparent 50%),linear-gradient(140deg,#161b27,#090c14)}
+body.aurora-deep #barred-spiral{background:radial-gradient(ellipse at 60% 20%,#28283d,transparent 55%),#0a0d16}
+body.aurora-deep #dust-lane{background:radial-gradient(ellipse at 55% 35%,#292923,transparent 55%),#0b0e13}
+body.aurora-deep .stream-cover{background:radial-gradient(ellipse at 73% 36%,#1c3340,transparent 50%),linear-gradient(135deg,#101721,#080b12)}
+body.aurora-deep .sword-lead{background:radial-gradient(ellipse at 28% 35%,#253847,transparent 48%),linear-gradient(145deg,#111b2b,#080b14)}
+body.aurora-deep .rv-lead{background:radial-gradient(ellipse at 75% 30%,#253b43,transparent 48%),linear-gradient(140deg,#101d27,#080c15)}
+body.aurora-deep #time-stretch{background:radial-gradient(ellipse at 82% 12%,#34334d,transparent 46%),linear-gradient(145deg,#121a2b,#080b14);border-block:1px solid #a6efea45}
+body.aurora-deep :is(#wake,#elsie,#sungold,#cloudspin,#wobble){border-color:#a6efea55;box-shadow:0 20px 70px #0005, inset 0 1px #ffffff12}
+body.aurora-deep :is(#stream,#two-shadows,#wobble,#cloudspin,#wake,#elsie,#sungold,#time-stretch) :is(button,label){transition:background-color .18s,border-color .18s,color .18s}
+body.aurora-deep :is(#stream,#two-shadows,#wobble,#cloudspin,#wake,#elsie,#sungold,#time-stretch) :is(button,label):hover{border-color:#a6efea}
+body.aurora-deep #stream input:checked + label{background:#a6efea;color:#071b20;border-color:#a6efea}
+@media (max-width:600px){
+ body.aurora-deep article > :is(.photons,.cs-sky,.twin-led,.k16-lead,.veil,.stream-cover,.sword-lead,.rv-lead) .intro h1,
+ body.aurora-deep #time-stretch h1{letter-spacing:-.025em;line-height:1.07}
+}
+@media (prefers-reduced-motion:reduce){body.aurora-deep :is(#stream,#two-shadows,#wobble,#cloudspin,#wake,#elsie,#sungold,#time-stretch) :is(button,label){transition:none}}
+/* Keep the touch targets as generous as the flight controls. */
+.aurora-deep .veil-picture label{min-height:44px;padding-block:6px;border-radius:10px}
+.aurora-deep .veil-picture label:has(input:checked){background:#1c3b49;border-color:#9ceee5;color:#eafffc}
+.aurora-deep :is(#wake,#elsie,#sungold,#cloudspin,#two-shadows,#stream,#time-stretch,#wobble) :is(label[for],button){border-radius:10px}
+.aurora-deep :is(#wake,#elsie,#sungold,#cloudspin,#two-shadows,#stream,#time-stretch) input:checked+label{box-shadow:0 0 20px #ffcd802b,inset 0 1px #ffffff9c}
+.aurora-deep #time-stretch fieldset label{min-height:44px}
+.aurora-deep .photons .intro small,.aurora-deep .cs-sky .intro small,.aurora-deep .rv-lead .intro small,.aurora-deep .sword-lead .intro small{display:inline-block;padding-left:10px;border-left:2px solid #ffcc89;line-height:1.45}
+.aurora-deep #wobble input[type=range]{accent-color:#ffd699}
+@media(min-width:960px){
+ .aurora-deep .rv-lead #wobble,.aurora-deep .photons :is(#sungold,#wake,#elsie){padding:clamp(16px,1.8vw,26px);border:1px solid #b6e7ff3d;border-radius:20px;background:linear-gradient(155deg,#152237e0,#070c1c)}
+}

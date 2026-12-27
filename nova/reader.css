@@ -1,0 +1,66 @@
+/* The shared reading column begins below each instrument. */
+:root{--aurora-ice:#aceee9;--aurora-gold:#ffd79e;--aurora-line:#99cffe35}
+body[class^="aurora-"]{background:#050912}
+body[class^="aurora-"]>header{
+ background:linear-gradient(104deg,#091423f5,#060b17f0 66%,#0d1321fa);
+ box-shadow:inset 0 -1px var(--aurora-line)
+}
+body[class^="aurora-"]>header a{color:#ecf6ff}
+body[class^="aurora-"]>header nav a:last-child{color:var(--aurora-ice)}
+body[class^="aurora-"]>header a:is(:hover,:focus-visible){color:var(--aurora-gold)}
+body[class^="aurora-"] :is(header a,footer a,.copy a,.more a,.copy summary):focus-visible{
+ outline:3px solid var(--aurora-ice);outline-offset:4px;border-radius:3px
+}
+article .copy{color:#e4ecf6;padding-top:clamp(34px,5vw,86px)}
+article .copy .mission{color:var(--aurora-ice);letter-spacing:.15em;line-height:1.55;text-wrap:balance}
+article .copy>.mission{display:block;margin:0 0 1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--aurora-line)}
+article .copy :is(h2,h3){color:#fff8ec;letter-spacing:-.04em;line-height:1.11;text-wrap:balance}
+article .copy h2{font-size:clamp(1.86rem,3.4vw,2.75rem)}
+article .copy>p,article .copy aside p{color:#dce6f2;text-wrap:pretty}
+article .copy>aside{position:relative;background:linear-gradient(112deg,#62432040,#0c132080);border:0;border-left:2px solid #ffcf8f;padding:clamp(16px,3vw,32px);border-radius:0 12px 12px 0}
+article .copy>aside small{color:var(--aurora-gold)}
+article .copy .references{counter-reset:source;margin-top:clamp(42px,6vw,78px)}
+article .copy .references h2{display:flex;align-items:center;gap:.52em;margin:0 0 1.4rem}
+article .copy .references h2:before{content:"";flex:none;width:.86em;height:.86em;background:radial-gradient(circle,#ffda99 9%,transparent 14% 34%,#a4eff2 36% 39%,transparent 42% 58%,#a4eff277 60% 63%,transparent 65%)}
+article .copy .references a{counter-increment:source;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(.65rem,1.7vw,1.35rem);min-height:60px;padding:1rem 0;line-height:1.45;color:#e3edf8;border-color:var(--aurora-line)}
+article .copy .references a:before{content:counter(source,decimal-leading-zero);color:#9ed6da;font:500 .76rem/1.4 ui-monospace,monospace;letter-spacing:.04em}
+article .copy .references a b{font-weight:400;line-height:1.15;color:var(--aurora-gold);font-size:1.22em}
+article .copy .references a:is(:hover,:focus-visible){background:linear-gradient(90deg,transparent,#76d5e710,transparent);color:#ffdfaa}
+article .colophon{color:#aab9cb;line-height:1.6}
+article .colophon a,.more .crumbs a{color:var(--aurora-ice);text-underline-offset:.2em}
+.more #related .row{border-color:var(--aurora-line)}
+.more #related .row small{color:#ffc98f}
+.more #related .row:is(:hover,:focus-visible) span{color:var(--aurora-ice)}
+body[class^="aurora-"]>footer{background:linear-gradient(110deg,#0c1b2c,#060913);border-top:1px solid var(--aurora-line)}
+@media(max-width:480px){
+ article .copy{padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right))}
+ article .copy>p,article .copy aside p{font-size:1.1rem;line-height:1.65}
+ article .copy .references a{font-size:1rem;line-height:1.48}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+ article .copy .references a b{transition:transform .22s ease}
+ article .copy .references a:hover b{transform:translate(2px,-2px)}
+}
+@media(forced-colors:active){
+ body[class^="aurora-"] :is(a,summary,button,input):focus-visible{outline:3px solid Highlight}
+ article .copy .references a:before{color:CanvasText}
+}
+/* Give the two compact instruments room to breathe on a wide screen. */
+@media(min-width:58rem) and (min-height:500px){
+ body:is(.aurora-field,.aurora-deep) article > :is(#beam-fit,#time-stretch){
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:7%;grid-template-rows:1fr auto auto auto 1fr;
+  margin:0;max-width:none;padding:clamp(48px,6vw,112px) max(var(--g),calc((100vw - 1420px)/2));text-align:left;overflow:clip;
+  background:radial-gradient(ellipse at 85% 42%,#13404896,transparent 66%),linear-gradient(146deg,#0b1628,#050912)
+ }
+ body.aurora-deep article > #time-stretch{background:radial-gradient(ellipse at 79% 25%,#482651aa,transparent 65%),linear-gradient(141deg,#121425,#060a13)}
+ body:is(.aurora-field,.aurora-deep) article > :is(#beam-fit,#time-stretch):before{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:url(../aperture/stars.svg) center/820px;mask-image:linear-gradient(105deg,#0009,transparent 66%)}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch)>small{align-self:end;margin:0;justify-self:start}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch)>h1{font:500 clamp(3.3rem,5.5vw,6.6rem)/1.03 var(--type);letter-spacing:-.055em;text-wrap:balance;margin:.25em 0}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch)>p{max-width:40ch;margin:.45rem 0;text-wrap:pretty;line-height:1.54}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch)>p:first-of-type{font-size:clamp(1.1rem,1.45vw,1.4rem)}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch)>.actions{align-self:start;justify-content:flex-start}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch)>fieldset{grid-area:1/2/6/3;align-self:center;text-align:center;margin:0 auto;width:100%;max-width:556px;padding:clamp(18px,2.3vw,34px);border-radius:20px;border:1px solid #b7e6ff40;background:linear-gradient(146deg,#142037,#070d1a);box-shadow:0 22px 74px #0106146b}
+ body.aurora-deep #time-stretch legend{width:auto;padding:0 14px;background:#172036;border-radius:12px;font-size:.92rem;line-height:1.7;color:#c0e8f7}
+ body.aurora-field #beam-fit fieldset svg{width:min(100%,42svh,365px)}
+ body:is(.aurora-field,.aurora-deep) :is(#beam-fit,#time-stretch) fieldset b{font:500 1.7rem/1.2 var(--type);letter-spacing:-.025em}
+}

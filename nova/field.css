@@ -1,0 +1,296 @@
+/* Library field instruments. The opening owns its palette and frame.
+   Signal graphics, scales and state visibility are defined by each article. */
+.aurora-field article > :is(
+  #faint-stars, .photons, .silver, #drift, #beam-fit, #camera-roll, #star-match,
+  #meteor-watch, #moon-hours, #night-window, #air-lens, #star-pair, #triangle,
+  #dusk-line, #catch-jump, #charge-trap
+) {
+  --field-ice: #a6efea;
+  --field-gold: #ffda9c;
+  --field-tone: var(--field-ice);
+  --field-floor: #080c17;
+  --field-light: #183145;
+  --field-origin: 71% 35%;
+  --field-edge: 69%;
+  --field-trace: color-mix(in srgb, var(--field-tone) 32%, transparent);
+  background:
+    radial-gradient(ellipse at var(--field-origin), var(--field-light), transparent var(--field-edge)),
+    linear-gradient(180deg, var(--field-floor) 20%, #080a12 85%, transparent);
+}
+
+.aurora-field article > #faint-stars {
+  --field-light: #192448;
+  --field-origin: 74% 44%;
+}
+.aurora-field article > .photons {
+  --field-tone: var(--field-gold);
+  --field-light: #3c243a;
+  --field-edge: 56%;
+}
+.aurora-field article > .silver {
+  --field-light: #243536;
+  --field-origin: 81% 44%;
+}
+.aurora-field article > #drift {
+  --field-tone: var(--field-gold);
+  --field-light: #263953;
+  --field-origin: 66% 43%;
+}
+.aurora-field article > #beam-fit {
+  --field-light: #0f3943;
+  --field-origin: 50% 44%;
+  --field-edge: 63%;
+}
+.aurora-field article > #camera-roll {
+  --field-light: #17394a;
+  --field-origin: 79% 34%;
+}
+.aurora-field article > #star-match {
+  --field-light: #203355;
+  --field-origin: 73% 51%;
+}
+.aurora-field article > #meteor-watch {
+  --field-tone: var(--field-gold);
+  --field-light: #302c49;
+  --field-origin: 81% 28%;
+}
+.aurora-field article > #moon-hours {
+  --field-tone: var(--field-gold);
+  --field-light: #34334b;
+  --field-origin: 76% 36%;
+}
+.aurora-field article > #night-window {
+  --field-tone: var(--field-gold);
+  --field-light: #172e47;
+  --field-origin: 65% 44%;
+  --field-edge: 60%;
+}
+.aurora-field article > #air-lens {
+  --field-light: #27304c;
+  --field-origin: 80% 57%;
+  background:
+    radial-gradient(ellipse at 82% 72%, #3b233e, transparent 42%),
+    radial-gradient(ellipse at var(--field-origin), var(--field-light), var(--field-floor) var(--field-edge));
+}
+.aurora-field article > #star-pair {
+  --field-tone: var(--field-gold);
+  --field-light: #272a48;
+  --field-origin: 88% 47%;
+}
+.aurora-field article > #triangle {
+  --field-tone: var(--field-gold);
+  --field-light: #33254b;
+  --field-origin: 78% 40%;
+}
+.aurora-field article > #dusk-line {
+  --field-tone: var(--field-gold);
+  --field-light: #432d43;
+  --field-origin: 79% 65%;
+  --field-floor: #121222;
+}
+.aurora-field article > #catch-jump {
+  --field-light: #1c2d4a;
+  --field-origin: 85% 44%;
+}
+.aurora-field article > #charge-trap {
+  --field-tone: var(--field-gold);
+  --field-light: #373345;
+  --field-origin: 84% 39%;
+}
+
+.aurora-field article > :is(
+  #faint-stars, .photons, .silver, #drift, #beam-fit, #camera-roll, #star-match,
+  #meteor-watch, #moon-hours, #night-window, #air-lens, #star-pair, #triangle,
+  #dusk-line, #catch-jump, #charge-trap
+) h1 {
+  color: #f9f5ed;
+  font-family: Spectral, Georgia, serif;
+  font-weight: 500;
+  line-height: 1.01;
+  letter-spacing: -.052em;
+  text-wrap: balance;
+  text-shadow: 0 5px 28px #030711bb;
+}
+
+.aurora-field article > :is(
+  #faint-stars, .photons, .silver, #drift, #beam-fit, #camera-roll, #star-match,
+  #meteor-watch, #moon-hours, #night-window, #air-lens, #star-pair, #triangle,
+  #dusk-line, #catch-jump, #charge-trap
+) > :is(.intro, .silver-head, .roll-lead, .pair-head, .jump-intro, .charge-lead) > small,
+.aurora-field article > #beam-fit > small {
+  display: inline-block;
+  color: var(--field-tone);
+  border-inline-start: 2px solid var(--field-trace);
+  border-block-end: 1px solid var(--field-trace);
+  padding: .05em 0 .48em .65em;
+  font: 700 .74rem/1.35 system-ui, sans-serif;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+
+.aurora-field article > :is(.photons, #drift, #air-lens) h1 {
+  font-size: clamp(2.1rem, 4.05vw, 4.8rem);
+}
+.aurora-field article > #beam-fit h1 {
+  font-size: clamp(2.2rem, 5vw, 3.65rem);
+}
+
+.aurora-field #faint-stars .fv-view,
+.aurora-field #star-match .gm-scene,
+.aurora-field #meteor-watch .mw-scene,
+.aurora-field #moon-hours .mh-scene,
+.aurora-field #dusk-line .dl-scene,
+.aurora-field #triangle .tri-field {
+  border-radius: 12px;
+  outline: 1px solid var(--field-trace);
+  outline-offset: -1px;
+  box-shadow: 0 14px 38px #03061185, 0 0 33px color-mix(in srgb, var(--field-light) 72%, transparent);
+}
+
+.aurora-field #night-window .dial-map {
+  background: radial-gradient(circle at 50% 47%, #24415066, transparent 65%);
+}
+.aurora-field #night-window .orrery {
+  filter: drop-shadow(0 10px 20px #030711bb);
+}
+.aurora-field #beam-fit fieldset > svg,
+.aurora-field #drift fieldset > svg {
+  filter: drop-shadow(0 12px 21px #02050dbd);
+}
+
+.aurora-field .photons #aperture,
+.aurora-field #air-lens .instrument,
+.aurora-field #drift fieldset,
+.aurora-field #beam-fit fieldset {
+  border-block-start: 1px solid var(--field-trace);
+  border-block-end: 1px solid var(--field-trace);
+  box-shadow: 0 14px 35px -25px #020610;
+}
+.aurora-field #air-lens .instrument {
+  padding-block: 10px;
+}
+
+.aurora-field .silver .silver-field {
+  outline: 1px solid var(--field-trace);
+  outline-offset: -1px;
+}
+
+.aurora-field #camera-roll .roll-status,
+.aurora-field #charge-trap .charge-status,
+.aurora-field #star-pair .pair-caption,
+.aurora-field #catch-jump .jump-notes,
+.aurora-field #drift .meter {
+  border-block-start: 1px solid var(--field-trace);
+  border-block-end: 1px solid var(--field-trace);
+  padding-block: .55rem;
+}
+
+.aurora-field #camera-roll .roll-status small,
+.aurora-field #charge-trap .charge-status small,
+.aurora-field #night-window .measure {
+  color: var(--field-tone);
+}
+
+.aurora-field #faint-stars .fv-switch label,
+.aurora-field #drift .steps label,
+.aurora-field #beam-fit label[for],
+.aurora-field #star-match .gm-steps label,
+.aurora-field #meteor-watch .mw-steps label,
+.aurora-field #moon-hours .mh-options label,
+.aurora-field #night-window .steps label,
+.aurora-field #air-lens .states label,
+.aurora-field #dusk-line .dl-steps label,
+.aurora-field :is(.silver-panel, .roll-panel, .charge-panel, .pair-stage, .jump-panel) > label {
+  border-radius: 7px;
+}
+
+.aurora-field article > :is(
+  #faint-stars, .photons, .silver, #drift, #beam-fit, #camera-roll, #star-match,
+  #meteor-watch, #moon-hours, #night-window, #air-lens, #star-pair, #triangle,
+  #dusk-line, #catch-jump, #charge-trap
+) :is(button, a, summary, input:not([type="radio"]):not([type="checkbox"])):focus-visible {
+  outline: 2px solid #fff4cb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .aurora-field article > :is(
+    #faint-stars, .photons, .silver, #drift, #beam-fit, #camera-roll, #star-match,
+    #meteor-watch, #moon-hours, #night-window, #air-lens, #star-pair, #triangle,
+    #dusk-line, #catch-jump, #charge-trap
+  ) {
+    --field-origin: 58% 31%;
+  }
+  .aurora-field article > :is(.photons, #drift, #air-lens) h1 {
+    font-size: clamp(1.9rem, 7.7vw, 2.8rem);
+  }
+  .aurora-field article > #air-lens {
+    background:
+      radial-gradient(ellipse at 73% 64%, #3b233e, transparent 44%),
+      radial-gradient(ellipse at var(--field-origin), var(--field-light), var(--field-floor) var(--field-edge));
+  }
+}
+
+/* Sky frames and detector plates keep their different types of spatial cues. */
+.aurora-field article > #beam-fit {
+  background: radial-gradient(ellipse 50% 48% at 50% 54%, var(--field-light), transparent);
+}
+.aurora-field #night-window .dial-map {
+  background:
+    radial-gradient(circle at 50% 47%, #24415075, transparent 64%),
+    radial-gradient(ellipse at 50% 40%, #c5e2ff12, transparent 56%);
+}
+.aurora-field #triangle .tri-field {
+  box-shadow: inset 0 0 48px #0c0a24b8, 0 20px 48px #08071394;
+}
+.aurora-field #star-match .gm-scene {
+  border-radius: 5px 5px 13px 13px;
+}
+.aurora-field #moon-hours .mh-scene {
+  border-radius: 18px 18px 6px 6px;
+}
+.aurora-field #dusk-line .dl-scene {
+  box-shadow: 0 13px 34px #10051c99, 0 0 30px #d78a5a24;
+}
+.aurora-field #catch-jump .jump-panel > svg {
+  box-shadow: 0 1px 0 var(--field-trace), 0 10px 30px -13px #02050f;
+}
+.aurora-field #camera-roll .roll-panel > svg {
+  box-shadow: 0 0 28px -8px #79d3f84b, 0 1px 0 #88c9f344;
+}
+.aurora-field #charge-trap .charge-panel > svg {
+  box-shadow: 0 1px 0 #ffda9c47, 0 14px 32px -14px #03050e;
+}
+
+@media (max-width: 720px) {
+  .aurora-field article > :is(
+    #faint-stars, .photons, .silver, #drift, #beam-fit, #camera-roll, #star-match,
+    #meteor-watch, #moon-hours, #night-window, #air-lens, #star-pair, #triangle,
+    #dusk-line, #catch-jump, #charge-trap
+  ) > :is(.intro, .silver-head, .roll-lead, .pair-head, .jump-intro, .charge-lead) > small,
+  .aurora-field article > #beam-fit > small {
+    padding-block-end: .22em;
+  }
+  .aurora-field article > :is(.photons, #drift, #air-lens) h1 {
+    margin-block: .28rem .48rem;
+  }
+  .aurora-field article > .photons h1 {
+    font-size: clamp(1.6rem, 7.7vw, 2.75rem);
+  }
+  .aurora-field article > #beam-fit h1 {
+    font-size: clamp(1.85rem, 7vw, 2.65rem);
+    margin-block: .55rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .aurora-field article > .photons h1 {
+    font-size: clamp(1.53rem, 7.4vw, 1.98rem);
+  }
+  .aurora-field article > #air-lens h1 {
+    margin-block-end: 0;
+  }
+  .aurora-field #air-lens .instrument {
+    padding-block-start: 5px;
+  }
+}
