@@ -1102,6 +1102,36 @@ function showFlight(link,pair){
  link.insertBefore(route,action);
  link.setAttribute('aria-label',action.textContent+' and fly to '+(pair[1]==='Moon'?'the Moon':pair[1])+' · Illustrated flight');
 }
+// Whole questions only. Keep angular size, rings and comparisons on their own paths.
+function singleDiameter(raw){
+ const text=raw.trim().toLowerCase().replace(/[?!.]$/,'').replace(/\s+/g,' ').replace(/’/g,"'");
+ const m=/^(?:how (?:big|wide|large) is (?:the )?([a-z]+)|(?:(?:what is|what's) )?(?:the )?(?:size|diameter|mean diameter) of (?:the )?([a-z]+)|(?:(?:what is|what's) )?(?:the )?([a-z]+)(?:'s)? (?:size|diameter|mean diameter))$/.exec(text);
+ if(!m)return null;
+ const id=m[1]||m[2]||m[3],body=worlds.find(w=>w.toLowerCase()===id);
+ if(!body)return null;
+ const peers={earth:'Moon',phobos:'Deimos',deimos:'Phobos',ganymede:'Mercury',titan:'Mercury',mercury:'Ganymede'};
+ const other=peers[id]||(hosts[id]&&id!=='moon'?'Moon':'Earth');
+ return ['Mean diameter','Compare with '+(other==='Moon'?'the Moon':other),'compare.html?a='+id+'&b='+other.toLowerCase(),id,'single-size',body];
+}
+function showSingleDiameter(link,body){
+ const id=body.toLowerCase(),r=meanRadius[id],label=link.querySelector('span');
+ const art=document.createElement('div'),disc=document.createElement('i');
+ const name=document.createElement('strong'),value=document.createElement('b');
+ link.className='single-size';
+ art.className='size-art';art.setAttribute('aria-hidden','true');
+ if(!navigator.connection?.saveData){
+  const image=document.createElement('img');
+  image.alt='';image.width=256;image.height=256;image.decoding='async';
+  image.onerror=()=>image.remove();
+  image.src='compass/discs/'+id+'.webp';
+  disc.append(image);
+ }
+ art.append(disc);
+ name.textContent=body==='Moon'?'The Moon':body;
+ value.textContent=(2*r).toLocaleString('en-GB',{maximumFractionDigits:r<50?1:0})+' km';
+ link.prepend(name);
+ link.append(value,art,label);
+}
 function worldComparison(raw){
  const pair=[];
  const text=queryLimit(raw).toLowerCase().trim().replace(/\bvs\.(?=\s)/g,'vs').replace(/[?.!]$/,'').replace(/[,:\s]+/g,' ').trim().replace(/\bthe moon\b/g,'moon');
@@ -1174,7 +1204,7 @@ function jump(query,observation,namedPlanet){
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
- const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('cruise')===(match[4]==='cruise')&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
+ const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('single-size')===(match[4]==='single-size')&&slot.firstChild.classList.contains('cruise')===(match[4]==='cruise')&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
  if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon')){
   slot.hidden=false;
   if(!previousWorld||!same)offerWorld(slot,world,match[2]);
@@ -1198,6 +1228,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='diameters')showDiameters(link,match[5]);
+ if(match[4]==='single-size')showSingleDiameter(link,match[5]);
  if(match[4]==='cruise'){cruiseCard(slot,link,match[5]);return}
  if(match[4]==='leg')showFlight(link,match[5]);
  if(match[4]==='radio')drawRadio(link,match[5]);
@@ -1528,7 +1559,7 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
+ const activity=libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
  if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
@@ -1543,6 +1574,11 @@ function search(){
  if(activity?.[4]==='beam'){
   const more=activity[6]?['field-lunar-crosslink','field-queqiao-high-route']:['world-earthshine-crescent','field-lunar-crosslink'];
   matched=more.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+ }
+ if(activity?.[4]==='single-size'){
+  // Keep the result list about the named world, not every mention of size.
+  const word=' '+activity[3]+' ';
+  matched=matched.filter(row=>[row.name,row.title,row.body].some(field=>(' '+field+' ').includes(word)));
  }
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
@@ -1582,7 +1618,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='single-size'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});

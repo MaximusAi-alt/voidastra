@@ -678,3 +678,30 @@
 }
 #time-journey:focus-visible{border-radius:14px;outline:2px solid #e2bd85;outline-offset:7px}
 @media(forced-colors:active){#time-journey:focus-visible{outline-color:Highlight}}
+
+/* One illustrated disc. The width mark spans the globe, excluding any rings. */
+#jump a.single-size{grid-template-columns:35% minmax(0,1fr);gap:0 clamp(12px,4vw,26px);align-items:center;text-align:left;padding:16px 14px 0;border-color:#7f9cb468;background:radial-gradient(ellipse at 12% 45%,#224462 0%,transparent 52%),linear-gradient(130deg,#0c182a,#090f1b 92%);overflow-wrap:anywhere}
+#jump a.single-size:before,#jump a.single-size:after{content:none}
+#jump a.single-size:focus-visible{outline:3px solid #afe3ff;outline-offset:3px}
+#jump .single-size strong{grid-area:1/2;font:500 clamp(1.44rem,4.5vw,1.95rem)/1.08 var(--type);align-self:end}
+#jump .single-size small{grid-area:2/2;align-self:center;margin:6px 0 3px;color:#b2d9f4;font-size:.68rem;letter-spacing:.08em;line-height:1.25}
+#jump .single-size b{grid-area:3/2;align-self:start;color:#ffe0aa;font:550 clamp(1.32rem,4.3vw,1.75rem)/1.18 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+#jump .single-size span{grid-area:4/1/5/3;display:block;margin-top:14px;padding:12px 0;border-top:1px solid #a4c5db42;text-align:center;color:#e1efff;font:560 1rem/1.35 system-ui}
+#jump .single-size span:after{content:' ↗';color:#ffda9e}
+#jump .size-art{grid-area:1/1/4/2;display:grid;justify-items:center;gap:7px}
+#jump .size-art:after{content:'Illustration';font:500 .69rem/1.2 system-ui;letter-spacing:.04em;color:#bfd4eb}
+#jump .size-art i{display:grid;position:relative;width:min(100%,128px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 28% 18%,#c6e2ff,#5d7995 36%,#172735 73%,#060b14);box-shadow:0 0 20px #9dc8f52e}
+#jump .size-art img{width:100%;height:100%;border-radius:50%}
+#jump .size-art i:after{content:'';position:absolute;inset:0;height:11px;margin:auto;background:linear-gradient(#fff1cd,#fff1cd) center/100% 1px no-repeat;border-inline:2px solid #fff1cd;filter:drop-shadow(0 1px 2px black)}
+#jump:has(> .single-size){container-type:inline-size}
+#count:has(~ #jump .single-size){font-size:clamp(1.35rem,4.5vw,1.7rem);line-height:1.2}
+@container (max-width:15rem){
+ #jump a.single-size{grid-template-columns:minmax(0,1fr);text-align:center}
+ #jump .single-size :is(strong,small,b,.size-art,span){grid-area:auto}
+ #jump .single-size .size-art{margin-top:12px}
+ #jump .size-art i{width:min(100%,94px)}
+}
+@media(forced-colors:active){
+ #jump .size-art i{outline:1px solid CanvasText}
+ #jump .size-art i:after{border-color:CanvasText}
+}
