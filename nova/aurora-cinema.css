@@ -1,0 +1,64 @@
+/* Aurora Cinema: an editorial frame for the existing films and experiments.
+   Images and interaction geometry remain owned by the original pages. */
+@media screen {
+ body[data-screening] { --aurora-ice:#d6eaf6; --aurora-gold:#ffdda8; --aurora-rule:#b4c8dc3d; }
+ body[data-screening] :is(h1,h2) { text-wrap:balance; }
+ body[data-screening] :is(.eyebrow,.source,.kicker) { letter-spacing:.17em; }
+
+ /* The three watch pages: a cinema programme above, a quiet reading room below. */
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) {
+   background:radial-gradient(ellipse 75% 410px at 18% 0%,color-mix(in srgb,var(--accent) 11%,#0c1726),transparent 75%),#05080e;
+ }
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) > header {border-bottom:1px solid var(--aurora-rule)}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .lead {margin-top:1.25rem}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .lead h1 {letter-spacing:-.052em}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .eyebrow {display:flex;align-items:center;gap:.6rem;line-height:1.45}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .eyebrow::before {content:"";width:1.2rem;height:1px;flex:none;background:currentColor;opacity:.85}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .screen {box-shadow:0 16px 44px #0009,0 0 48px color-mix(in srgb,var(--accent) 9%,transparent)}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .tools {padding-block:.8rem .7rem;border-bottom:1px solid var(--aurora-rule)}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .rail {margin-top:1rem}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .rail img {border-radius:2px}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .insight {padding-block:.5rem 1.3rem;border-bottom:1px solid var(--aurora-rule)}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .insight h2 {font-size:clamp(2rem,3vw,3rem);line-height:1.05}
+ body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .notes {border-top:0;margin-top:1rem}
+
+ /* Scene guide: photograph, source and numbered thumbnails form one sequence. */
+ body[data-screening="scenes"] {background:radial-gradient(ellipse 80% 480px at 60% 0%,#13263880,transparent 72%),#05080e}
+ body[data-screening="scenes"] .story h1 {font-size:clamp(2.6rem,5vw,5.8rem);line-height:1.03;letter-spacing:-.055em}
+ body[data-screening="scenes"] .source {display:flex;align-items:baseline;gap:.7rem;line-height:1.5}
+ body[data-screening="scenes"] .source::before {content:"";width:1.1rem;height:1px;flex:none;background:#f3d1a4;align-self:center}
+ body[data-screening="scenes"] .source span {margin-right:0}
+ body[data-screening="scenes"] nav {border-color:var(--aurora-rule)}
+ body[data-screening="scenes"] nav img {border-radius:2px}
+ body[data-screening="scenes"] .clip b {box-shadow:0 0 0 5px #ffe5bd1a}
+
+ /* The Solar flight keeps its complete frame and transport, with a quieter chapter rail. */
+ body[data-screening="solar"] {background:radial-gradient(ellipse 80% 350px at 18% 0%,#26334780,transparent 75%),#080c14}
+ body[data-screening="solar"] .heading .eyebrow::before {content:"";display:inline-block;vertical-align:middle;width:1.2rem;height:1px;margin-right:.65rem;background:currentColor}
+ body[data-screening="solar"] .chapter-panel {border-color:#9fb6d044;background:linear-gradient(145deg,#172335,#0b111b);border-radius:3px}
+ body[data-screening="solar"] .chapters a {border-color:#a1bad13a}
+ body[data-screening="solar"] .reading h2 {line-height:1.02}
+
+ /* Planet X retains its illustrated limb and the unconfirmed-world caption. */
+ body[data-screening="planet-x"] .stage {box-shadow:inset 0 -1px #bdd1df38}
+ body[data-screening="planet-x"] .intro .kicker::before {content:"";display:inline-block;vertical-align:middle;width:1.2rem;height:1px;margin-right:.7rem;background:currentColor}
+ body[data-screening="planet-x"] .toolbar {background:#0a1019}
+ body[data-screening="planet-x"] :is(.lead,#case,.essay) h2 {line-height:1.05}
+
+ /* Boötes and its worksheet are screen-only changes; the print master is untouched. */
+ body:has(#experiment) .intro .eyebrow::before {content:"";display:inline-block;vertical-align:middle;width:1.2rem;height:1px;margin-right:.65rem;background:currentColor}
+ body:has(#experiment) .activity {border-radius:4px;box-shadow:0 20px 50px #0005}
+ body:has(.sheet.student) {background:radial-gradient(ellipse 80% 400px at 10% 0%,#1c2b3d,#080d15 80%)}
+ body:has(.sheet.student) .sheet {box-shadow:0 18px 55px #0006}
+ body:has(.sheet.student) .sheet h1,body:has(.sheet.student) .sheet h2 {font-family:Spectral,Georgia,serif;letter-spacing:-.035em;text-wrap:balance}
+ body:has(.sheet.student) .fact {background:linear-gradient(100deg,#233549,#152332);border-left-color:#ffdb9b}
+ @media(max-width:620px) {
+   body[data-screening="scenes"] .story h1 {font-size:clamp(2.4rem,10.5vw,3.8rem);margin:.25em 0 .18em}
+   body[data-screening="scenes"] .story {padding-bottom:.4rem}
+   body[data-screening="scenes"] .lead {font-size:1rem;line-height:1.5}
+   body[data-screening="scenes"] nav {padding-top:14px}
+   body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .lead {margin-top:1rem}
+   body:is([data-screening="eventide"],[data-screening="first-light"],[data-screening="dark-star"]) .insight h2 {font-size:2.1rem}
+   body[data-screening="solar"] .heading .eyebrow::before {width:1rem}
+ }
+}

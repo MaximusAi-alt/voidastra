@@ -1,0 +1,545 @@
+/* Shared finish for the observing windows, cockpit, lab and Ringfall. */
+body:is(.nova-lab,[data-screening^="ringfall-"],:has(> #cockpit),:has(> main > .viewer)) {
+  --orbit-ground: #080c16;
+  --orbit-ice: #c3edf2;
+  --orbit-ivory: #fff5e3;
+  --orbit-gold: #f4ce9a;
+  --orbit-line: #aac5df49;
+  --orbit-muted: #c4d2e3;
+  --orbit-serif: Spectral, Georgia, serif;
+  --orbit-metal: linear-gradient(110deg, #fff2d3, #f4c68e);
+  --orbit-glass: linear-gradient(140deg, #172b40, #0c1524 62%, #0b1321);
+}
+
+body:is(.nova-lab,[data-screening^="ringfall-"],:has(> #cockpit),:has(> main > .viewer))
+  :is(button, a, summary, select, input):focus-visible {
+  outline-color: var(--orbit-ice);
+}
+
+html body:is(.nova-lab,[data-screening^="ringfall-"],:has(> #cockpit),:has(> main > .viewer)) .lumen-title {
+  --lumen-top: #d4edff;
+  --lumen-base: #ffdab0;
+  --lumen-glow: #7ab4f526;
+}
+html body[data-screening^="ringfall-"] .lumen-title em {
+  color: var(--orbit-gold);
+  font-family: Baskerville, Georgia, serif;
+  font-weight: 500;
+  font-style: italic;
+}
+
+body:is(.nova-lab,:has(> main > .viewer),[data-screening="ringfall-index"]) > header {
+  background: linear-gradient(104deg, #08111e, #0b1422 69%, #122335);
+  border-color: var(--orbit-line);
+}
+body:is(.nova-lab,[data-screening^="ringfall-"],:has(> main > .viewer)) header a:focus-visible {
+  outline-offset: 2px;
+}
+
+/* The lighted course rule joins the sky to the instruments. */
+#cockpit .helm {
+  background: linear-gradient(120deg, #112538, #0e1624 58%, #0c1320);
+  border-color: #d7eafa59;
+  box-shadow: 0 -12px 42px #020818a6, inset 0 1px #f7dbb32b;
+}
+#cockpit .helm::before {
+  background: linear-gradient(0deg, #0c1825c7, #0a132162 44%, transparent);
+}
+#cockpit .course > div { min-width: 0; }
+#cockpit .course button {
+  border-color: #badcf16e;
+  background: #091521b0;
+  color: var(--orbit-ice);
+}
+#cockpit .course button:hover { background: #1f3e51; }
+#cockpit #target {
+  color: var(--orbit-ivory);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+#cockpit #status { color: var(--orbit-gold); }
+#cockpit .actions button {
+  border-radius: 5px;
+  min-height: 48px;
+}
+#cockpit .actions .gold { background: var(--orbit-metal); }
+#cockpit .actions .gold:hover { background: #fff3d6; }
+#cockpit #observe {
+  border-color: #bce6f0a6;
+  background: linear-gradient(123deg, #172e43, #101c2d);
+}
+#cockpit #observe:hover { background: #203b53; }
+#cockpit .tools { border-block-end: 1px solid var(--orbit-line); }
+#cockpit .tools button { color: var(--orbit-muted); border-radius: 3px; }
+#cockpit .tools button:is(:hover,[aria-pressed=true]) { color: var(--orbit-gold); }
+#cockpit #disclosure { color: #c1d0df; }
+#cockpit > #clear-view {
+  border-radius: 5px;
+  border-color: #c4e6f583;
+  background: #091523ed;
+}
+body:has(> #cockpit) > header .orbit-link { color: var(--orbit-gold); }
+body:has(> #cockpit) :is(#chart,#record,#manual) {
+  background: var(--orbit-glass);
+  border-color: #adcce77a;
+  border-radius: 9px;
+}
+body:has(> #cockpit) :is(#chart,#record,#manual) .bar { background: #101d2df7; }
+body:has(> #cockpit) :is(#tour,.facts-actions .gold) {
+  border-radius: 5px;
+  background: var(--orbit-metal);
+}
+body:has(> #cockpit) #choices button[aria-current] {
+  background: linear-gradient(90deg, #deb9811c, transparent);
+}
+body:has(> #cockpit) .fallback h1 {
+  font: 500 clamp(2.6rem, 7.6vw, 4.8rem)/.98 var(--orbit-serif);
+  color: var(--orbit-ivory);
+}
+body:has(> #cockpit) .fallback nav a {
+  background: linear-gradient(90deg, #15263a88, transparent);
+}
+body:has(> #cockpit) .fallback nav a:hover { background: #182b40; }
+
+@media (orientation: landscape) and (max-height: 599px) {
+  #cockpit .helm::before { background: linear-gradient(90deg, transparent, #081523); }
+}
+
+/* Preserve the plate previews and make the route read as a single contact sheet. */
+body:has(> main > .viewer) {
+  --orbit-observatory: #0c1524;
+  background: var(--orbit-ground);
+}
+body:has(> main > .viewer) .scene {
+  --bed: #0a111d;
+  border-block-end: 1px solid #a5bfdb37;
+}
+.scene .scene-info :is(h1,h2) {
+  font-family: var(--orbit-serif);
+  font-weight: 500;
+  letter-spacing: -.065em;
+}
+.scene .thought {
+  color: #e7edf5;
+  text-wrap: pretty;
+}
+.scene .domain {
+  font-weight: 700;
+  color: #ffe0ad;
+}
+.scene .domain span { box-shadow: 0 0 9px #ffc4666b; }
+.scene .read {
+  background: var(--orbit-metal);
+  border-radius: 4px;
+  color: #181410;
+  font-weight: 650;
+}
+.scene .inspect {
+  border-radius: 4px;
+  background: #0a1727eb;
+  color: #e0f8fd;
+}
+.scene .record a {
+  color: #d3edf5;
+  text-decoration-color: #abd5e68a;
+  text-underline-offset: .24em;
+}
+.viewer .controls {
+  background: linear-gradient(138deg, #14283c 0%, #101c2c 57%, #0c1624);
+  border: 0;
+  box-shadow: inset 0 -1px var(--orbit-line);
+}
+.viewer .route-label {
+  color: var(--orbit-gold);
+  font-weight: 700;
+}
+.viewer .stops a {
+  background: #080f1e75;
+  border: 1px solid #a9bedb35;
+  padding: 4px 4px 6px;
+  color: #d6e6f5;
+}
+.viewer .stops a[aria-current=step] {
+  border-color: #ffda9da8;
+  background: linear-gradient(#253246, #282830);
+  color: #ffebc9;
+}
+.viewer .stops a[aria-current=step] .node {
+  outline: none;
+  box-shadow: 0 0 0 1px #ffda9d80;
+}
+.viewer .stops a:hover { border-color: var(--orbit-ice); }
+.viewer .stops a:focus-visible { outline-offset: 2px; }
+.viewer .scale { color: #cad9e8; }
+body:has(> main > .viewer) .references { background: var(--orbit-ground); }
+
+#lens .lens-heading,
+#lens .lens-caption,
+#lens .lens-zoom {
+  background: var(--orbit-glass);
+  border-color: var(--orbit-line);
+}
+#lens .lens-heading h2 { color: var(--orbit-ivory); }
+#lens .lens-choices button { min-height: 44px; }
+#lens .lens-choices [aria-pressed="true"] {
+  background: var(--orbit-metal);
+  color: #161511;
+}
+@media (max-width: 759px) {
+  /* Centre the real Earth in the portrait crop and keep the horizon visible.
+     Inspection still opens the existing, untrimmed observation. */
+  .viewer .earth {
+    --earth-width: 164vw;
+    --earth-top: calc(var(--frame-height) - var(--earth-width) * .81 - 30px);
+  }
+  .viewer .earth .plate {
+    width: var(--earth-width);
+    left: calc(50% - var(--earth-width) * .56);
+  }
+  .viewer .earth .shade {
+    background: linear-gradient(0deg, var(--bed) 2%, #0a111dd1 10%, #0a111d50 19%, transparent 29%);
+  }
+  .scene .scene-info :is(h1,h2) { min-height: 0; line-height: 1.03; }
+  .scene .thought { min-height: 0; margin-block: .6em .75em; }
+  .scene .record { min-height: 48px; }
+  .viewer .stops a { line-height: 1.12; }
+}
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 759px) {
+  .viewer .earth .plate { width: 70%; inset: 0 0 0 auto; }
+  .viewer .earth .shade {
+    background: linear-gradient(90deg, var(--bed) 1% 28%, #080e18dc 42%, transparent 69%),
+      linear-gradient(0deg, var(--bed), #080e1850 13%, transparent 36%);
+  }
+}
+@media (min-width: 760px) {
+  .viewer .stops a { justify-content: start; padding-inline: 7px; }
+}
+
+/* Space Lab. A warm launch gives way to cool blue instrument surfaces. */
+body.nova-lab {
+  background: radial-gradient(ellipse 90% 1020px at 52% 650px, #142638, transparent), var(--orbit-ground);
+}
+.nova-lab .labtop .lumen-lab-copy h1 {
+  font-family: var(--orbit-serif);
+  line-height: 1;
+  --lumen-top: #fff5dc;
+  --lumen-base: #ffce8c;
+}
+.nova-lab .lumen-lab-cover {
+  border-block-end-color: #f1c2847a;
+  box-shadow: 0 14px 56px #f2982f15;
+}
+.nova-lab .lumen-lab-copy > small { color: var(--orbit-gold); }
+.nova-lab .lumen-lab-copy > p {
+  color: #f3f5f9;
+  margin-block: .5em 0;
+}
+.nova-lab .lumen-lab-actions .lumen-lab-launch {
+  background: var(--orbit-metal);
+  color: #1c140c;
+}
+.nova-lab .lumen-lab-actions .lumen-lab-launch:hover { background: #fff2d0; }
+.nova-lab .lumen-lab-actions .lumen-lab-index {
+  background: #142b40;
+  border-color: #bce2f1a0;
+}
+.nova-lab :is(.lumen-lab-paths,.lumen-lab-directory,#solstice-runs-title) {
+  font-family: var(--orbit-serif);
+  font-weight: 500;
+}
+.nova-lab .lc-opening :is(.stellar,.lc-start),
+.nova-lab .beacon-story {
+  border-radius: 5px;
+  border-color: var(--orbit-line);
+  box-shadow: inset 0 0 0 1px #aac5df38, 0 12px 34px #050a124b;
+}
+.nova-lab .lc-opening :is(.stellar,.lc-start):focus-visible { outline-offset: 3px; }
+.nova-lab .workbench .labtop #lab-menu {
+  background: linear-gradient(138deg, #142539, #0d1827 70%);
+  border: 1px solid var(--orbit-line);
+  border-radius: 6px;
+  padding: 0 clamp(10px, 1.8vw, 24px);
+}
+.nova-lab .workbench .labtop #lab-menu a { padding-inline: .25rem; }
+.nova-lab .workbench .labtop #lab-menu a:is(:hover,:focus-visible) {
+  color: var(--orbit-ivory);
+  background: #a4d5fd12;
+}
+.nova-lab .workbench :is(.experiment,.lc-lab,#detector-lab) h2 {
+  font-family: var(--orbit-serif);
+  font-weight: 500;
+}
+.nova-lab .workbench .lab-menu-link {
+  border-radius: 4px;
+  color: var(--orbit-ice);
+}
+.nova-lab .workbench :is(.desk,.transit-controls) .vary {
+  accent-color: var(--orbit-ice);
+}
+.nova-lab .workbench :is(.desk,.transit-controls) label > output {
+  color: var(--orbit-gold);
+  font-variant-numeric: tabular-nums;
+}
+.nova-lab .workbench .desk .readout {
+  border-color: #b0d2ec73;
+  border-radius: 4px;
+  background: var(--orbit-glass);
+}
+.nova-lab .workbench :is(.desk,.transit-controls) summary {
+  text-underline-offset: .27em;
+}
+.nova-lab .workbench :is(.desk,.transit-controls) summary:hover {
+  color: var(--orbit-ivory);
+  text-decoration: underline;
+}
+@media (max-width: 460px) {
+  .nova-lab .lumen-lab-cover {
+    padding-top: clamp(198px, 65vw, 295px);
+    padding-bottom: 25px;
+  }
+  .nova-lab .lumen-lab-copy h1 { font-size: clamp(2.85rem, 15.8vw, 4.65rem); }
+  .nova-lab .lumen-lab-art::after {
+    background: linear-gradient(0deg, #080b12 0%, #080b12dc 21%, #080b1239 43%, transparent 67%);
+  }
+}
+
+/* Ringfall. Keep the film gate, stills and measured traces independent. */
+body[data-screening^="ringfall-"] {
+  --orbit-line: #c5dbec52;
+}
+body[data-screening="ringfall-index"] {
+  background: radial-gradient(ellipse 105% 740px at 55% 90px, #162234 2%, #0a1220 62%, #080c14);
+}
+body[data-screening="ringfall-index"] .heading .eyebrow {
+  color: var(--orbit-gold);
+}
+body[data-screening="ringfall-index"] .heading h1 {
+  font-family: var(--orbit-serif);
+  font-weight: 500;
+  letter-spacing: -.059em;
+  line-height: .94;
+}
+body[data-screening="ringfall-index"] .heading #four {
+  border-color: #f5d2a291;
+  text-decoration-color: #f5d2a291;
+  text-underline-offset: .22em;
+}
+body[data-screening="ringfall-index"] .stage {
+  border-block: 1px solid #e9d4bc8a;
+  box-shadow: 0 10px 42px #030712a1;
+}
+body[data-screening="ringfall-index"] .stage > #start .play-icon {
+  color: #17140d;
+  background: var(--orbit-metal);
+  border-color: #fff2d3;
+  box-shadow: 0 0 0 4px #fff0cf3b, 0 0 28px #f9b96c4a;
+}
+body[data-screening="ringfall-index"] .stage > #start .play-icon svg { color: #17140d; }
+body[data-screening="ringfall-index"] .strip a {
+  font-family: var(--orbit-serif);
+  border-bottom: 1px solid var(--orbit-line);
+  padding-bottom: .35em;
+}
+body[data-screening="ringfall-index"] .strip a[aria-current] {
+  color: var(--orbit-gold);
+  border-bottom-color: var(--orbit-gold);
+}
+body[data-screening="ringfall-index"] .strip time { color: #bfcddd; }
+body[data-screening="ringfall-index"] .under .quality select {
+  color: var(--orbit-ivory);
+  background: #132537;
+  border-color: #bfdeee80;
+}
+body[data-screening="ringfall-index"] .film-links {
+  border-top: 1px solid var(--orbit-line);
+  margin-top: .28rem;
+}
+body[data-screening="ringfall-index"] .film-links a { color: #e3edf5; }
+@media (max-width: 460px) and (orientation: portrait) {
+  body[data-screening="ringfall-index"] .heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: .5rem;
+    padding-block: 16px 15px;
+  }
+  body[data-screening="ringfall-index"] .heading > div:first-child {
+    flex:1 0 min-content;
+    max-width:100%;
+  }
+  body[data-screening="ringfall-index"] .heading h1 {
+    white-space: nowrap; font-size: min(24vw,clamp(2.8rem,15.85vw,4.65rem));
+    line-height: 1.04;
+  }
+  body[data-screening="ringfall-index"] .heading .flight-entry {
+    align-items: end;
+    flex-direction: column;
+    gap: 0;
+    margin: 0 0 -.55rem;
+  }
+  body[data-screening="ringfall-index"] .heading .heading-note {
+    text-align: end;
+    font-size: clamp(.72rem, 3.15vw, .83rem);
+  }
+  body[data-screening="ringfall-index"] .strip {
+    margin-block-start: 10px;
+  }
+}
+body[data-screening="ringfall-index"] #film-link {
+  border-color: var(--orbit-line);
+  background: var(--orbit-glass);
+}
+
+body:is([data-screening="ringfall-index"],[data-screening="ringfall-dust"]) .alma-copy {
+  background: radial-gradient(ellipse at 20% 0, #3024197d, transparent 78%), #10131a;
+}
+body:is([data-screening="ringfall-index"],[data-screening="ringfall-dust"]) .alma-copy h2 {
+  font-family: var(--orbit-serif);
+  font-weight: 500;
+  color: var(--orbit-ivory);
+}
+body:is([data-screening="ringfall-index"],[data-screening="ringfall-dust"]) .observation figcaption {
+  color: #e3d7c8;
+}
+body:is([data-screening="ringfall-index"],[data-screening="ringfall-dust"]) .disc-actions :is(#open-disc,.revisit) {
+  background: var(--orbit-metal);
+  border-radius: 4px;
+}
+body[data-screening="ringfall-dust"] .alma-copy .band-path a { text-underline-offset: .27em; }
+body[data-screening="ringfall-dust"] .observation:has(.revisit:target) .clear-guide {
+  background: #10131ad6;
+  border: 1px solid #f5ded26a;
+  border-radius: 4px;
+  margin-top: 4px;
+}
+
+body[data-screening="ringfall-flight"] :is(.jump,#fit) { border-radius: 4px; }
+body[data-screening="ringfall-flight"] .jump {
+  background: var(--orbit-metal);
+  color: #191610;
+}
+body[data-screening="ringfall-flight"] .jump:hover { background: #fff0c9; }
+body[data-screening="ringfall-flight"] .caption h2 { color: var(--orbit-ivory); }
+body[data-screening="ringfall-flight"] .kicker { color: #ebf2f9; }
+body[data-screening="ringfall-flight"] .stops a { color: #dae4f1; }
+body[data-screening="ringfall-flight"] .stops a[aria-current] { color: var(--orbit-gold); }
+body[data-screening="ringfall-flight"] #fit {
+  color: var(--orbit-ice);
+  border: 1px solid var(--orbit-line);
+  background: #0c1928b0;
+  padding-inline: 10px;
+}
+body[data-screening="ringfall-flight"] #fit[aria-pressed=true] {
+  color: var(--orbit-gold);
+  border-color: #f4cd988a;
+}
+body[data-screening="ringfall-flight"].live nav {
+  background: linear-gradient(120deg, #142538, #0a1322 60%);
+  border-block-start: 1px solid var(--orbit-line);
+}
+@media (max-width: 450px) {
+  body[data-screening="ringfall-flight"] .stops {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+  body[data-screening="ringfall-flight"] .stops a {
+    font-size: clamp(.68rem,3vw,.81rem);
+    min-width: 0;
+  }
+  body[data-screening="ringfall-flight"] #fit { padding-inline: 0; }
+}
+
+/* Two perspectives on the score. The chart primitives retain their scales. */
+body:is([data-screening="ringfall-light"],[data-screening="ringfall-mix"]) {
+  background: radial-gradient(ellipse 100% 590px at 77% 18px, #17283b, transparent 83%), #0a111d;
+}
+body:is([data-screening="ringfall-light"],[data-screening="ringfall-mix"]) h1 {
+  font-family: var(--orbit-serif);
+}
+body:is([data-screening="ringfall-light"],[data-screening="ringfall-mix"]) main video {
+  outline: 1px solid var(--orbit-line);
+  outline-offset: -1px;
+}
+body[data-screening="ringfall-light"] .kicker { color: var(--orbit-gold); }
+body[data-screening="ringfall-light"] .actions #play {
+  color: #1a130d;
+  border-radius: 4px;
+  background: var(--orbit-metal);
+}
+body[data-screening="ringfall-light"] .actions button:not(#play) {
+  color: var(--orbit-ice);
+}
+body[data-screening="ringfall-light"] .player figure {
+  padding: .65rem clamp(.6rem,1.4vw,1rem);
+  border: 1px solid var(--orbit-line);
+  border-radius: 5px;
+  background: var(--orbit-glass);
+}
+body[data-screening="ringfall-light"] #notes h2,
+body[data-screening="ringfall-mix"] #story h2 {
+  color: var(--orbit-ivory);
+}
+body[data-screening="ringfall-light"] #notes li.current {
+  background: linear-gradient(90deg, #91c7ee17, transparent);
+}
+body[data-screening="ringfall-mix"] .take {
+  border-radius: 4px;
+  background: linear-gradient(132deg, #2a221d, #151a26 70%);
+  border-color: #e9c38f85;
+}
+body[data-screening="ringfall-mix"] .take[data-take="B"] {
+  background: linear-gradient(132deg, #193042, #101d2b 70%);
+  border-color: #a8d8f384;
+}
+body[data-screening="ringfall-mix"] .take:is([aria-pressed=true],:hover) { border-color: currentColor; }
+body[data-screening="ringfall-mix"] #reader {
+  background: var(--orbit-glass);
+  border: 1px solid var(--orbit-line);
+  border-radius: 4px;
+  padding: clamp(.55rem,2.1vw,1.25rem);
+}
+body[data-screening="ringfall-mix"] #reader .keys button {
+  background: #14283a;
+  min-height: 44px;
+  border-radius: 4px;
+}
+body[data-screening="ringfall-mix"] #reader .keys button[aria-pressed=true] {
+  background: var(--orbit-metal);
+  color: #1c160e;
+}
+body[data-screening="ringfall-mix"] #when { accent-color: var(--orbit-ice); }
+@media (max-width: 540px) {
+  body[data-screening="ringfall-light"] .player figure { margin-top: .72rem; }
+  body[data-screening="ringfall-mix"] .desk { gap: 9px; }
+  body[data-screening="ringfall-mix"] #state { margin-inline: .15rem; }
+}
+@media (forced-colors: active) {
+  #cockpit .actions .gold,
+  .scene .read,
+  .nova-lab .lumen-lab-actions .lumen-lab-launch,
+  body[data-screening="ringfall-flight"] :is(.jump,#fit),
+  body[data-screening="ringfall-light"] .actions #play {
+    border: 1px solid ButtonText;
+  }
+  .viewer .stops a[aria-current=step] { border-color: Highlight; }
+}
+
+/* Let the four chapter names reflow in pairs as the reader enlarges text. */
+@media (max-width:450px) {
+  body[data-screening="ringfall-flight"] nav { container-type:inline-size; }
+  body[data-screening="ringfall-flight"] .stops a { font-size:.79rem; }
+  @container (max-width: 17rem) {
+    body[data-screening="ringfall-flight"] .stops {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @supports not (container-type:inline-size) {
+    body[data-screening="ringfall-flight"] .stops {display:flex;flex-wrap:wrap}
+  }
+}
+@media (max-width:370px) {
+  body[data-screening="ringfall-index"] .heading .eyebrow {
+    letter-spacing:.105em;
+    text-wrap:balance;
+  }
+}

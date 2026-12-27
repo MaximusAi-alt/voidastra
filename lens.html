@@ -28,8 +28,10 @@
  .bar:has(#eu-return) #obs-trigger span{display:none}
  .bar:has(#eu-return) #obs-trigger i{width:21px;height:21px}
 }
-</style></head>
-<body>
+</style><link rel="stylesheet" href="nova/aurora-base.css">
+<link rel="stylesheet" href="nova/aurora-field.css">
+</head>
+<body class="aurora-field aurora-lens">
 <header class="bar">
 <a href="./" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
 <nav aria-label="Library"><a href="discover.html#picked-ngc-6505">Discover</a><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a></nav>
@@ -38,7 +40,7 @@
 <div class="opening">
 <div class="intro">
 <p class="kicker">Euclid &nbsp; / &nbsp; NGC 6505</p>
-<h1>Gravity bends light</h1>
+<h1>Gravity bends <span class="aurora-script">light</span></h1>
 <nav class="views" aria-label="View the Einstein ring">
 <a href="#detail" id="detail">Ring detail</a><a href="#original" id="original">Original</a><a href="#paths" id="paths">Light paths</a>
 </nav>

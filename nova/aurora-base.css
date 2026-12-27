@@ -1,0 +1,59 @@
+/* Shared type, keyboard and motion defaults for the immersive pages. */
+@font-face {
+ font-family: Spectral;
+ src: url(../atlas/assets/Spectral-Medium.woff) format("woff");
+ font-weight: 500;
+ font-display: swap;
+}
+:root {
+ --aurora-paper: #fffaf0;
+ --aurora-ice: #c5ecff;
+ --aurora-gold: #ffda9f;
+ --aurora-night: #090d18;
+ --aurora-hair: #bed5e33b;
+ --aurora-display: Spectral, Georgia, serif;
+}
+@media screen {
+ :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--aurora-ice);
+  outline-offset: 3px;
+ }
+ :where(a,button,summary,label,select) { -webkit-tap-highlight-color: #ffda9f36; }
+ :where(h1,h2,h3) { font-kerning: normal; }
+}
+@media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+ @supports ((background-clip:text) or (-webkit-background-clip:text)) {
+  .aurora-ink {
+    background-image: linear-gradient(172deg,#b5e0ff 3%,#fff 40%,#fff4e4 66%,#ffcf94 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 14px #e9bd7624);
+  }
+  .aurora-ink em { -webkit-text-fill-color: currentColor; }
+  .aurora-ink::selection { background: #cceeff; color:#090d18; -webkit-text-fill-color:currentColor; }
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ :root { scroll-behavior:auto; }
+ .aurora-ink { animation:none; }
+}
+@media (forced-colors:active) {
+ :focus-visible { outline-color:Highlight; }
+}
+
+/* Match the italic phrase on Library covers without changing the words. */
+@media screen and (forced-colors:none) {
+ body h1 .aurora-script {
+   color:var(--field-accent,var(--aurora-gold));
+   font-family:Baskerville,"Times New Roman",serif;
+   font-weight:400;
+   font-style:italic;
+   -webkit-text-fill-color:currentColor;
+   letter-spacing:-.05em;
+   text-shadow:0 2px 14px #d6995024;
+ }
+}
+@media (prefers-contrast:more),print {
+ body.aurora-field main h1 {background:none!important;color:inherit!important}
+}

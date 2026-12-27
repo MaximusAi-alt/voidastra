@@ -1,0 +1,397 @@
+/* Feature pages use the Library’s reading typography and measured control hierarchy. */
+body.aurora-field {
+  --field-black: #080d16;
+  --field-panel: #111d2c;
+  --field-paper: #fff4e6;
+  --field-copy: #e1e8ee;
+  --field-muted: #b7c7d5;
+  --field-ice: #b9e0ed;
+  --field-gold: #f3d2a2;
+  --field-warm: #efb583;
+  --field-accent: var(--field-gold);
+  --field-halo: #a6784d20;
+  --field-rule: #a6bcd640;
+  --field-serif: Spectral, Georgia, serif;
+  --field-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+body.aurora-field:is(.aurora-andromeda, .aurora-footprints, .aurora-lighttime, .aurora-wavelengths, .aurora-telescope) {
+  --field-accent: var(--field-ice);
+  --field-halo: #527f9f28;
+}
+
+body.aurora-field:is(.aurora-radio, .aurora-tauri, .aurora-gravity) {
+  --field-accent: #ffcc9e;
+  --field-halo: #a9503822;
+}
+
+.aurora-field :is(main, dialog, #obs-drawer) :is(h1, h2) {
+  font-family: var(--field-serif);
+  color: var(--field-paper);
+}
+
+.aurora-field main h1 {
+  font-weight: 500;
+  letter-spacing: -.043em;
+  text-wrap: balance;
+}
+
+.aurora-field :is(main, dialog, #obs-drawer) :is(h2, h3) {
+  text-wrap: balance;
+}
+
+.aurora-field main :is(.opening, .title-bar, .headline, .intro, .mast, .copy, .lead, .caption, .story) > :is(.kicker, .eyebrow, .label, .tag, .overline, .series),
+.aurora-compare #viewer .title .eyebrow,
+.aurora-observations article > .label,
+.aurora-worlds main > .lead > small,
+.aurora-planets #status {
+  font-family: var(--field-sans);
+  font-weight: 650;
+  color: var(--field-accent);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.aurora-field :is(.obs-top, .obs-sheet, .obs-choices) {
+  border-color: var(--field-rule);
+}
+
+.aurora-field .obs-hero {
+  background: radial-gradient(ellipse at 90% 0%, var(--field-halo), transparent 75%), var(--field-panel);
+}
+
+.aurora-field .obs-top h2 {
+  font-weight: 500;
+  letter-spacing: -.033em;
+}
+
+.aurora-field :is(.obs-primary, .obs-rights) {
+  text-underline-offset: .21em;
+}
+
+/* Keep dividers away from image pixels and the controls overlaid on them. */
+.aurora-field:is(.aurora-andromeda, .aurora-crab, .aurora-radio, .aurora-tauri, .aurora-footprints, .aurora-panorama, .aurora-worlds, .aurora-observations) :is(figure > figcaption, .plates figcaption) {
+  color: var(--field-muted);
+  text-decoration-color: var(--field-rule);
+}
+
+.aurora-field:is(.aurora-andromeda, .aurora-crab, .aurora-radio, .aurora-tauri, .aurora-footprints, .aurora-panorama, .aurora-lighttime) figcaption a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .19em;
+}
+
+.aurora-field :is(.evidence, .essay, .section, #profiles, .records) > div > h2 {
+  letter-spacing: -.045em;
+}
+
+.aurora-field :is(.evidence, .essay, .section, #profiles) > div > p:not([class]) {
+  text-wrap: pretty;
+}
+
+/* Selected controls stay legible against an ink plate, with their existing geometry. */
+.aurora-field :is(#modes, #switches fieldset, .modes, .views, .steps, .chapters) {
+  background-color: #111a2994;
+  box-shadow: inset 0 -1px var(--field-rule);
+}
+
+.aurora-field :is(.modes, .views, .steps, .chapters) a:is(:hover, :focus-visible, :target, [aria-current]) {
+  background-color: #b9dbff12;
+}
+
+.aurora-andromeda #modes button[aria-pressed=true],
+.aurora-crab #switches label:has(input:checked) > span,
+.aurora-telescope header nav button[aria-pressed=true],
+.aurora-planets #tour.gold,
+.aurora-radio .actions a:first-child,
+.aurora-tauri a.start,
+.aurora-galaxy #turn,
+.aurora-panorama #travel {
+  color: #21170f;
+  background: linear-gradient(115deg, #fff1d7, var(--field-gold) 72%, #eeb883);
+  box-shadow: 0 2px 14px #d5a36c21;
+}
+
+.aurora-andromeda #modes #infrared[aria-pressed=true] {
+  color: #081a24;
+  background: linear-gradient(115deg, #eaf8ff, #a6dbe8);
+}
+
+.aurora-field :is(.obs-open, .panorama-entry, #details, .about, .voyage-link):is(:hover, :focus-visible) {
+  color: var(--field-paper);
+}
+
+/* Andromeda keeps the optical/infrared palette in its editorial annotation. */
+.aurora-andromeda #experiment .panorama-entry {
+  margin-top: .65rem;
+  border-color: var(--field-rule);
+  color: var(--field-paper);
+}
+.aurora-andromeda .panorama-entry b { color: var(--field-gold); }
+.aurora-andromeda #frame { outline: 1px solid #acdbed54; outline-offset: -1px; }
+.aurora-andromeda #seam i { color: var(--field-ice); border-color: var(--field-ice); }
+.aurora-andromeda .intro .lead { color: var(--field-ice); }
+.aurora-andromeda .insight {
+  border-inline-start: 2px solid var(--field-ice);
+  padding: .8rem 1rem;
+  background: linear-gradient(115deg, #132738, #101926);
+}
+
+/* The plot labels use instrument colours. The surround frames them without filtering the graph. */
+.aurora-atmosphere .opening {
+  background: radial-gradient(ellipse at 92% 10%, #54446332, transparent 68%), #0a101b;
+}
+.aurora-atmosphere .measurement {
+  padding-block: .72rem .35rem;
+  background: linear-gradient(150deg, #182035, #0b1421 65%);
+  box-shadow: inset 0 1px var(--field-rule), inset 0 -1px var(--field-rule);
+}
+.aurora-atmosphere .measurement .axis { color: var(--field-paper); }
+.aurora-atmosphere .reading { color: var(--field-copy); }
+
+/* The aperture CTA retains its existing icon and position on the registered field. */
+.aurora-cliffs #follow .seal {
+  color: #22160f;
+  background: radial-gradient(circle at 30% 28%, #fff9e8, #ffda9c 72%);
+  box-shadow: 0 0 1.8rem #eab26c58;
+}
+.aurora-cliffs #follow > #invitation {
+  color: var(--field-paper);
+  border-bottom: 1px solid #ffdfb28c;
+  padding-bottom: .15em;
+}
+.aurora-cliffs .intro h1 {
+  text-shadow: 0 2px 19px #100804da, 0 2px 4px #06040aab;
+}
+.aurora-cliffs :is(.storybar, #context) {
+  background: radial-gradient(ellipse at 5% 0%, #604b3724, transparent 62%), var(--field-black);
+}
+
+/* Solar System tools share an ink panel, with the two worlds retaining their own accents. */
+.aurora-compare #viewer .tools {
+  background: linear-gradient(115deg, #201f2d7a, #14253989);
+  border-block-start: 1px solid var(--field-rule);
+}
+.aurora-compare #viewer .pair .number {
+  font-variant-numeric: tabular-nums;
+  color: var(--field-copy);
+}
+.aurora-compare #viewer :is(#prev, #next) {
+  color: var(--field-ice);
+  border-color: var(--field-rule);
+  background-color: #17233788;
+}
+.aurora-compare #viewer #fact { color: var(--field-copy); }
+
+.aurora-crab .opening .kicker { color: var(--field-gold); }
+.aurora-crab #caption {
+  border-block-start: 1px solid var(--field-rule);
+  padding-block-start: .65rem;
+}
+.aurora-crab #switches label span small { color: inherit; }
+.aurora-crab :is(#pulse-lesson, .spectrum) {
+  background-color: #111c2c;
+  border-color: var(--field-rule);
+}
+
+.aurora-footprints #field-stories > a {
+  background: radial-gradient(ellipse at top left, #45658033, transparent 76%), var(--field-panel);
+  border-color: var(--field-rule);
+}
+.aurora-footprints #field-stories > a :is(strong,b) { color: var(--field-paper); }
+.aurora-footprints .label { color: var(--field-ice); }
+.aurora-footprints .fractions strong { font-variant-numeric: tabular-nums; }
+
+.aurora-gravity :is(.act .workbench, .essay) > div > h2 { color: var(--field-paper); }
+.aurora-gravity .switches button[aria-pressed=true] {
+  border-color: var(--field-gold);
+  background-color: #342315;
+  color: var(--field-gold);
+}
+.aurora-gravity .workbench .next { color: var(--field-accent); }
+
+.aurora-lens .opening {
+  background: radial-gradient(ellipse at 86% 20%, #51607739, transparent 66%), var(--field-black);
+}
+.aurora-lens .reading :is(.detail-copy, .original-copy, .path-copy) {
+  border-inline-start: 2px solid #b3dfeb85;
+  padding-inline-start: clamp(.75rem, 2vw, 1rem);
+}
+.aurora-lens .evidence { border-color: var(--field-rule); }
+
+.aurora-lighttime .journeys article .duration {
+  color: var(--field-paper);
+  font-family: var(--field-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.aurora-lighttime .journeys article .story .eyebrow { color: var(--field-ice); }
+.aurora-lighttime .journeys .story {
+  background: linear-gradient(145deg, var(--field-halo), transparent 80%);
+}
+
+/* The original Earthrise and mirror photographs are unfiltered. */
+.aurora-looking-back .opening h1 { text-shadow: 0 2px 16px #000; }
+.aurora-looking-back .hero .opening { border-inline-start: 1px solid #f3d2a277; padding-inline-start: .83rem; }
+.aurora-looking-back .light-trip {
+  background: radial-gradient(ellipse at 85% 0%, #45658033, transparent 65%), var(--field-black);
+}
+.aurora-looking-back .records :is(summary, nav a) { color: var(--field-ice); }
+
+.aurora-observations main > article > p {
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  line-height: 1.63;
+  color: var(--field-copy);
+  max-width: 58ch;
+}
+.aurora-observations .pair .frame { outline: 1px solid #a6bcd655; outline-offset: -1px; }
+.aurora-observations .pair figcaption {
+  border-bottom: 1px solid var(--field-rule);
+  padding-block-end: .7rem;
+}
+.aurora-observations .pair figcaption small { color: var(--field-muted); }
+
+.aurora-panorama #voyage .story {
+  border-inline-start: 2px solid var(--field-gold);
+  padding-inline-start: clamp(.65rem, 2vw, 1rem);
+}
+.aurora-panorama #notes,
+.aurora-panorama #details {
+  border-color: var(--field-rule);
+}
+.aurora-panorama #details .prints > article {
+  background: linear-gradient(155deg, #192639, var(--field-black) 75%);
+}
+
+.aurora-radio .instrument { color: var(--field-muted); }
+.aurora-radio #scale .metric {
+  border-inline-start: 2px solid var(--field-warm);
+  padding-inline-start: .8em;
+}
+.aurora-radio .actions { border-color: var(--field-rule); }
+
+.aurora-tauri #disc > .title {
+  background: radial-gradient(ellipse at 3% 0%, #71382529, transparent 85%);
+}
+.aurora-tauri .reading { color: var(--field-copy); }
+.aurora-tauri .trace,
+.aurora-tauri #hear-glow {
+  border-color: #dfa7894c;
+}
+
+.aurora-telescope .caption h1 { text-shadow: 0 2px 14px #000c, 0 1px 4px #000; }
+.aurora-telescope .desk #target { border-color: #f3d2a280; }
+.aurora-telescope #notes {
+  background: radial-gradient(ellipse at 88% 0%, #344f6b55, transparent 65%), var(--field-black);
+}
+
+.aurora-wavelengths .story .jump {
+  color: var(--field-paper);
+  text-decoration-color: var(--field-gold);
+}
+.aurora-wavelengths .more a {
+  border-color: var(--field-rule);
+  background: linear-gradient(105deg, #17263886, transparent);
+}
+.aurora-wavelengths .more strong { font-family: var(--field-serif); }
+
+.aurora-galaxy #profiles {
+  background: radial-gradient(ellipse at 70% 0%, #45658033, transparent 70%), var(--field-black);
+}
+.aurora-galaxy .projection {
+  box-shadow: inset 0 0 0 1px var(--field-rule);
+}
+.aurora-galaxy .copy p:not(.kicker) { color: var(--field-copy); }
+
+.aurora-planets #target.lumen-title { color: var(--field-paper); }
+.aurora-planets #kind { color: var(--field-copy); }
+.aurora-planets #solar-controls {
+  border-color: var(--field-rule);
+  background-image: linear-gradient(#18273a55, #0a111c76);
+}
+.aurora-planets .voyage-reading h2 { color: var(--field-paper); }
+
+.aurora-worlds main > .lead > small { color: var(--field-gold); }
+.aurora-worlds .pick summary { color: var(--field-gold); }
+.aurora-worlds .pick {
+  border-color: var(--field-rule);
+  background: linear-gradient(100deg, #17263890, transparent);
+}
+.aurora-worlds .lead > p { color: var(--field-copy); }
+.aurora-worlds #loupe .lens-tools {
+  border-color: var(--field-rule);
+  background-color: var(--field-panel);
+}
+
+
+/* A display heading picks up the local instrument palette without spilling colour into the data. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (forced-colors: none) {
+    .aurora-field:is(.aurora-andromeda, .aurora-atmosphere, .aurora-crab, .aurora-footprints, .aurora-galaxy, .aurora-gravity, .aurora-lens, .aurora-lighttime, .aurora-observations, .aurora-radio, .aurora-tauri, .aurora-wavelengths, .aurora-worlds) main h1 {
+      background: linear-gradient(119deg, #fff7eb 8%, var(--field-paper) 41%, var(--field-accent) 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+  }
+}
+
+.aurora-field:is(.aurora-andromeda, .aurora-footprints, .aurora-radio, .aurora-worlds) :is(.intro, .lead, .opening) > h1 {
+  letter-spacing: -.052em;
+}
+
+.aurora-worlds main > .lead {
+  background: radial-gradient(ellipse at 55% 38%, #23395172, transparent 69%);
+}
+.aurora-worlds main > .lead > p { max-width: 36ch; }
+.aurora-worlds .pick {
+  border-inline-start: 2px solid #f3d2a274;
+  padding-inline: .75rem;
+}
+.aurora-worlds :is(.measure, main > section) { border-color: var(--field-rule); }
+
+.aurora-observations .pair figure:first-child figcaption { border-color: #b9e0ed72; }
+.aurora-observations .pair figure + figure figcaption { border-color: #f3d2a272; }
+.aurora-observations .pair figure + figure figcaption > a { color: var(--field-gold); }
+
+.aurora-wavelengths .story .jump {
+  background: linear-gradient(98deg, #263747ac, #1520314f);
+  padding-inline: .75em;
+  border-inline-start: 1px solid var(--field-accent);
+}
+
+@media (max-width: 520px) and (orientation: portrait) {
+  .aurora-field:is(.aurora-atmosphere, .aurora-lens, .aurora-wavelengths) .intro h1,
+  .aurora-lighttime .title-bar h1 {
+    font-size: clamp(2.06rem, 9.45vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .aurora-atmosphere .intro h1 {
+    max-width: 13ch;
+    margin-inline: 0;
+    text-wrap: wrap;
+  }
+
+  .aurora-lens .intro h1 {
+    font-size: clamp(1.98rem, 9.45vw, 3rem);
+  }
+
+  .aurora-cliffs .intro h1 {
+    font-size: min(15.4vw, 5rem);
+    text-wrap: nowrap;
+  }
+
+  .aurora-observations article > h1 {
+    font-size: clamp(2.55rem, 11vw, 3.65rem);
+    max-width: 12ch;
+  }
+
+  .aurora-galaxy .copy h1 {
+    font-size: clamp(2.08rem, 9.65vw, 3.15rem);
+    max-width: 19ch;
+  }
+
+  .aurora-footprints #field-stories > a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,212 @@
+/* From the Library to the front door. Keep the sky itself unobstructed. */
+@media screen {
+ [data-aurora] :is(.aurora-ink,.flare-lead,#sky-index) em {
+   font-family: Baskerville, "Times New Roman", serif;
+   font-weight:400;
+   color:var(--aurora-gold);
+   letter-spacing:-.065em;
+ }
+ [data-aurora] :is(a,button,summary,input,select):focus-visible {
+   outline:2px solid var(--aurora-ice); outline-offset:3px;
+ }
+ #eventide .launch .flare-lead em {
+   display:inline-block;
+   font-size:1.06em;
+   line-height:.92;
+   padding-right:.065em;
+   color:#ffda9f;
+   text-shadow:0 2px 18px #ffbd543d;
+ }
+ #top .bar #sky-open { border-color:#ffdfac92; color:#ffead1; background:linear-gradient(116deg,#3a2e24ab,#0d1b2b87); }
+ #top .bar #sky-open svg {color:#ffdc9c}
+ #sky-menu[open] {
+   color:var(--aurora-paper);
+   background:radial-gradient(ellipse at top left,#172940,transparent 46%),#070c16;
+ }
+ #sky-menu .sky-wrap {max-width:1330px;padding-inline:clamp(16px,4.4vw,68px)}
+ #sky-menu .sky-cap {padding-bottom:clamp(12px,2.1svh,30px)}
+ #sky-menu #sky-index {
+   font:500 clamp(1.75rem,5.2vw,4.5rem)/1.12 var(--aurora-display);
+   letter-spacing:-.057em;
+   text-transform:none;
+   color:#fffaf4;
+ }
+ #sky-menu .sky-cap button {padding-inline:1em;color:#daeefa;min-height:44px}
+ #sky-menu nav {
+   width:100%;
+   display:grid;
+   gap:clamp(4px,.78svh,14px);
+   grid-template-columns: minmax(0,1fr);
+ }
+ #sky-menu nav a {
+   position:relative;
+   isolation:isolate;
+   background:#101b2a;
+   border:1px solid #bed5e333;
+   border-radius:6px;
+   min-height:clamp(58px,10.85svh,110px);
+   padding:.28em .44em;
+   font:500 clamp(1.48rem,7.05vw,2.9rem)/1.02 var(--aurora-display);
+   color:var(--aurora-paper);
+   letter-spacing:-.049em;
+   overflow-wrap:anywhere;
+   gap:.43em;
+   text-shadow:0 2px 7px #030714;
+   text-decoration:none;
+ }
+ #sky-menu nav a::before {
+   content:""; position:absolute; inset:0; border-radius:inherit; z-index:-1;
+   background:linear-gradient(90deg,#0d192b 35%,#0d192beb 38%,#08132480 55%,#08101b09 80%,#070d1760),var(--vista) var(--vista-x,100%) var(--vista-y,50%) / var(--vista-scale,70%) auto no-repeat;
+ }
+ #sky-menu nav a:nth-child(1) { --vista:url(../cinema/solar-small.jpg); --vista-x:100%; --vista-y:53% }
+ #sky-menu nav a:nth-child(2) { --vista:url(folio-spiral-mobile.webp); --vista-scale:70%; --vista-x:108% }
+ #sky-menu nav a:nth-child(3) { --vista:url(../ringfall/scene-rings.jpg); --vista-x:100% }
+ #sky-menu nav a:nth-child(4) { --vista:url(folio-rift-mobile.webp); --vista-x:100% }
+ #sky-menu nav a:nth-child(5) { --vista:url(../cinema/dark.jpg); --vista-x:106%; --vista-scale:70% }
+ #sky-menu nav a:nth-child(6) { --vista:url(folio-cluster-mobile.webp); --vista-x:100%; --vista-y:38% }
+ #sky-menu nav span {color:#ffdcac;font-size:clamp(.65rem,1.6vw,.8rem);letter-spacing:.04em}
+ #sky-menu nav a:after {margin-left:auto;font-size:.62em;color:#fff3db;text-shadow:0 1px 3px #000}
+ #sky-menu nav a:is(:hover,:focus-visible) {border-color:var(--aurora-gold);color:var(--aurora-gold)}
+ #sky-menu .sky-links {padding-top:12px;gap:0 clamp(1em,4vw,3em);color:#cbeaff}
+ #sky-menu .sky-links a {font-weight:500}
+ #sky-menu .sky-links a:first-child {font:italic 500 1.24em/1.1 var(--aurora-display);color:var(--aurora-gold)}
+ #sky-launch em {color:var(--aurora-gold)}
+ #sky-orbits .world-flight a {border-color:var(--aurora-hair)}
+ #sky-orbits .world-flight a b {color:var(--aurora-paper)}
+ .nova-discover .discover-title h1.lumen-title {
+   --lumen-base:#ffd29e;--lumen-top:#bde5fc;--lumen-glow:#e6ac7138;
+ }
+ .nova-discover .sky-scene .object {
+   background:linear-gradient(118deg,#101d30ee,#081322eb);
+   border:1px solid #cbe2ff59;
+   box-shadow:0 6px 24px #02050e66;
+ }
+ .nova-discover .sky-row.object label:has(:checked) span {
+   background:linear-gradient(110deg,#fff0cf,#ffc589);
+   color:#120f0b;
+ }
+ .nova-discover #filters :is(input,select) {
+   border-color:#b4d3ec63;
+   background-color:#101d2f;
+ }
+ .nova-discover #filters :is(input,select):focus-visible {border-color:#ffddbc}
+ .nova-discover :is(#stories,#collections) h2 {text-wrap:balance}
+ .nova-discover #stories h2::before,.nova-discover #collections h2::before {
+   content:"";display:block;width:36px;height:1px;margin-bottom:.25em;
+   background:linear-gradient(90deg,#ffc886,#c0e5fc40);
+ }
+ /* Journal keeps its own cover and the red-light observing mode. */
+ .journal-edition:not(:has(#warm:checked)) :is(.intro .kicker,.headline .kicker,.layout>div small) {
+   color:#ffdda9; letter-spacing:.14em;
+ }
+ .nova-journal .selector .choices {
+   border:1px solid #b9d5e369;
+   background:#101e30;
+   border-radius:5px;
+ }
+ .nova-journal .selector .choices label {border-radius:4px}
+ .nova-journal .headline .start {
+   border-radius:5px;
+   box-shadow:0 5px 24px #eabc7521;
+ }
+ .nova-journal .chapters a {border-color:#a9c5dc4f}
+ .nova-journal .chapters a:is(:hover,:focus-visible) {color:var(--aurora-gold)}
+ .journal-rings .panel .label,.journal-pair:not(:has(#warm:checked)) .layout .switch {
+   color:var(--aurora-gold);
+ }
+ .journal-rings .panel input[type=range] {accent-color:var(--aurora-gold)}
+ .journal-rings .panel button,.journal-pair .switch label {min-height:44px}
+ .journal-pair:has(#warm:checked) :focus-visible {outline-color:#ff9969}
+ .journal-edition:not(:has(#warm:checked)) :is(.logbook,.log) {
+   border-top:1px solid #a6cde24d;
+ }
+ /* The Carina viewer uses the original canvas, divider and registration. */
+ [data-aurora="atlas-index"] .intro h1 {
+   letter-spacing:-.058em; line-height:1.04;
+   padding-right:.12em;
+ }
+ [data-aurora="atlas-index"] .intro h1 em {color:#ffdaab}
+ [data-aurora="atlas-index"] #dive {
+   background:linear-gradient(116deg,#fff1d5,#ffcc90);
+   color:#15120d;
+   box-shadow:0 4px 20px #f2af4f29;
+   border-radius:6px;
+ }
+ [data-aurora="atlas-index"] .zoom-set {background-color:#0a1325d9;border-color:#c7dcec5c}
+ [data-aurora="atlas-index"] .guide h2,[data-aurora="atlas-index"] .product h2 {text-wrap:balance;letter-spacing:-.05em}
+ [data-aurora^="atlas-"]:has(main.article) {
+   background:radial-gradient(ellipse at 58% 22rem,#121e32,transparent 47rem),var(--aurora-night);
+ }
+ [data-aurora] .article {
+   --aurora-letter:#ffda9f;
+   --aurora-art:url(folio-veil-mobile.webp);
+   position:relative;isolation:isolate;
+   padding-top:clamp(114px,30vw,212px);
+ }
+ [data-aurora="atlas-support"] .article {--aurora-art:url(folio-rift-mobile.webp)}
+ [data-aurora="atlas-sources"] .article {--aurora-art:url(folio-cluster-mobile.webp)}
+ [data-aurora] .article::before {
+   content:"";position:absolute;z-index:-1;
+   top:0;left:50%;transform:translateX(-50%);
+   width:min(100vw,1380px);height:clamp(250px,55vw,425px);
+   background:linear-gradient(0deg,#0a1020 0%,#070d1bab 42%,#060f2012 78%),var(--aurora-art) center 40%/cover;
+   mask-image:linear-gradient(#000 40%,transparent);
+   pointer-events:none;
+ }
+ [data-aurora] .article h1 {
+   font-size:clamp(2.7rem,10.95vw,6.2rem);line-height:1.08;
+   margin:.12em 0 .36em; letter-spacing:-.06em; text-wrap:balance;
+ }
+ [data-aurora] .article .standfirst {
+   font:500 clamp(1.25rem,2.4vw,1.7rem)/1.4 var(--aurora-display);
+   text-wrap:pretty;color:#f2f4ff;max-width:33em;
+ }
+ [data-aurora] .article :is(summary,h2,h3) {text-wrap:pretty}
+ [data-aurora] .article h2 {margin-top:1.25em;color:#d4edff}
+ [data-aurora] .article :is(details[open] summary,.eyebrow) {color:var(--aurora-gold)}
+ [data-aurora] .article :is(p,li) {color:#cfdae8}
+ [data-aurora] .article a {text-decoration-color:#ffd59daf;text-underline-offset:.21em}
+ [data-aurora="404"] h1 {font-size:clamp(2.45rem,9.15vw,6rem);line-height:1.07;letter-spacing:-.056em;text-wrap:balance}
+ [data-aurora="404"] section nav a:first-child {
+   border-radius:5px;
+   background:linear-gradient(110deg,#fff1d7,#ffcd92);
+   color:#130e0c;
+ }
+ [data-aurora="404"] header span {letter-spacing:.21em;color:var(--aurora-gold)}
+ [data-aurora="read-film"] section {
+   position:relative;isolation:isolate;
+ }
+ [data-aurora="read-film"] section::before {
+   content:""; position:absolute;inset:0 -5% auto;z-index:-1;height:clamp(250px,34svh,350px);
+   background:linear-gradient(180deg,#05091266 12%,#070b10b8 65%,#070b10),var(--still,url(../cinema/horizon.jpg)) center 44%/cover;
+ }
+ [data-aurora="read-film"] #ringfall {--still:url(../ringfall/flight-rings.jpg)}
+ [data-aurora="read-film"] h2 {
+   margin-top:clamp(50px,11svh,120px);
+   font-size:clamp(2.8rem,11vw,5.6rem);
+   letter-spacing:-.06em;
+   text-shadow:none;
+ }
+ [data-aurora="read-film"] .line {color:var(--aurora-paper);text-shadow:0 1px 4px #000}
+ [data-aurora="read-film"] .lead {max-width:49ch;line-height:1.5;text-wrap:pretty;color:#f1f4fc}
+ [data-aurora="read-film"] article:target {background:linear-gradient(180deg,#182437bd,transparent 84%)}
+ [data-aurora="read-film"] article h3 {text-wrap:balance}
+ [data-aurora="read-film"] nav a {border-radius:4px 4px 0 0}
+}
+@media screen and (min-width:661px) {
+ #sky-menu nav {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #sky-menu nav a {font-size:clamp(1.65rem,3.6vw,3.2rem);min-height:clamp(96px,19svh,225px);align-items:center}
+ #sky-menu nav small {display:none}
+ #sky-menu .sky-links {justify-content:space-between}
+}
+@media screen and (min-width:1024px) {
+ [data-aurora] .article::before {mask-image:linear-gradient(to right,transparent,#000 23%,#000 77%,transparent),linear-gradient(#000 35%,transparent);mask-composite:intersect}
+}
+@media screen and (max-height:510px) {
+ #sky-menu nav a {min-height:58px;font-size:1.6rem}
+ #sky-menu .sky-cap {padding-bottom:8px}
+ #sky-menu .sky-wrap {padding-top:10px}
+}
+@media (forced-colors:active),(prefers-contrast:more) {
+ #sky-menu nav a::before,[data-aurora] .article::before,[data-aurora="read-film"] section::before {display:none}
+}

@@ -369,7 +369,9 @@ body.measuring #parallax .ps-open{display:flex}
 #flux-walk :is(.flux-1,.flux-2,.flux-4){visibility:hidden}
 #fx-1:checked~* .flux-1,#fx-2:checked~* .flux-2,#fx-4:checked~* .flux-4{visibility:visible}
 @media(forced-colors:active){#flux-walk svg{forced-color-adjust:none;background:#080e1e}#flux-walk input:checked+label{border:4px double Highlight}}
-</style><link rel="stylesheet" href="nova/hub.css"><link rel="stylesheet" href="nova/lumen-lab.css"><link rel="stylesheet" href="nova/lumen-type.css"></head>
+</style><link rel="stylesheet" href="nova/hub.css"><link rel="stylesheet" href="nova/lumen-lab.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
+<link rel="stylesheet" href="nova/aurora-orbit.css">
+</head>
 <body class="nova-lab"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
 <div class="labtop">
 <section class="lumen-lab-cover" aria-labelledby="space-lab-title">
@@ -381,7 +383,7 @@ body.measuring #parallax .ps-open{display:flex}
   </figure>
   <div class="lumen-lab-copy">
     <small>Interactive astronomy</small>
-    <h1 class="lumen-title" id="space-lab-title">Space Lab</h1>
+    <h1 class="lumen-title" id="space-lab-title">Space <span class="aurora-script">Lab</span></h1>
     <p>Catch a hidden planet by measuring the light it blocks.</p>
     <div class="lumen-lab-actions">
       <a class="lumen-lab-launch" href="#transit">Try the transit <span aria-hidden="true">↓</span></a>
