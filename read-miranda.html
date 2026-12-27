@@ -62,6 +62,51 @@
  body.folio-reader .opener.miranda .intro>.actions{margin-top:11px}
  body.folio-reader .opener.miranda .intro>p{margin-top:10px}
 }
+</style><style>
+#voyager-view{
+ width:min(100%,900px);margin:clamp(24px,5vw,56px) auto;scroll-margin-block-start:12px;
+ background:linear-gradient(162deg,#101d30,transparent 42%),#030609;
+ border-block:1px solid #6179946e;padding:clamp(14px,4vw,36px) clamp(10px,3vw,34px);
+ color:#edf4ff;container:miranda-view / inline-size
+}
+#voyager-view small{font:700 .71rem/1.5 system-ui;letter-spacing:.13em;text-transform:uppercase;color:#b4dbff}
+#voyager-title{font:400 clamp(1.95rem,5.4vw,3.8rem)/1.03 var(--type);letter-spacing:-.045em;color:#fff6e6;margin:.18em 0 .42em;text-wrap:balance}
+#voyager-view fieldset{min-inline-size:0;margin:auto;width:min(100%,520px);position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 7px;border:0;padding:0}
+#voyager-view input{position:absolute;clip-path:inset(50%);top:0;left:0;width:1px;height:1px;margin:0}
+#voyager-view label{cursor:pointer;font:650 clamp(.82rem,3.85vw,1rem)/1.28 system-ui;color:#e1f2ff;display:grid;place-items:center;text-align:center;padding:6px 2px;min-height:46px;border-radius:7px;border:1px solid #6786a3}
+#voyager-view input:checked+label{background:linear-gradient(108deg,#dff7ff,#9dcfff);color:#081221;border-color:#c5edff}
+#voyager-view input:focus+label,#voyager-view a:focus-visible,#voyager-entry:focus-visible{outline:3px solid #ffd28b;outline-offset:3px}
+#voyager-view .voyager-frame{grid-column:1/-1;grid-row:1;overflow:hidden;width:100%;aspect-ratio:1581/1600;background:#000;border-radius:10px;box-shadow:0 0 0 1px #9fc5eb36}
+#voyager-view .voyager-frame img{display:block;width:100%;height:100%;transform-origin:0 0}
+#voyager-v:checked~.voyager-frame img{transform:translate(-133%,-64%) scale(3)}
+#voyager-pits:checked~.voyager-frame img{transform:translate(-51%,-84%) scale(3)}
+#voyager-view .voyager-reading{grid-column:1/-1;min-height:4.4em}
+#voyager-view p{font:400 1rem/1.45 system-ui;margin:0}
+#voyager-view .voyager-reading p{display:none}
+#voyager-disc:checked~.voyager-reading .view-disc,#voyager-v:checked~.voyager-reading .view-v,#voyager-pits:checked~.voyager-reading .view-pits{display:block}
+#voyager-view .voyager-notes{border-top:1px solid #a5caff38;padding-top:.8rem;margin-top:.5rem}
+#voyager-view .voyager-notes p{color:#c4d2e0;font-size:.86rem;margin:0 0 .4rem;max-width:58ch}
+#voyager-entry,#voyager-view a{display:flex;align-items:center;width:fit-content;min-height:44px;color:#acdafa;text-decoration:underline;text-underline-offset:.22em;font:550 .84rem/1.4 system-ui}
+#voyager-entry,#voyager-view .voyager-back{font-size:.95rem;color:#ffda9e;margin-top:.32rem}
+@media(prefers-reduced-motion:no-preference){#voyager-view img{transition:transform .62s cubic-bezier(.21,.7,.32,1)}}
+@media(min-width:760px){
+ #voyager-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 32px}
+ #voyager-view .voyager-intro{align-self:end}
+ #voyager-view fieldset{grid-column:2;grid-row:1/3}
+}
+@container miranda-view (max-width:14rem){
+ #voyager-view label{grid-column:1/-1}
+ #voyager-title{font-size:1.45rem}
+}
+@media(forced-colors:active){#voyager-view input:checked+label{outline:3px solid Highlight;outline-offset:-5px}}
+@media(min-width:510px) and (max-height:480px){
+ #voyager-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 16px;align-items:start;padding:12px}
+ #voyager-title{font-size:1.8rem}
+ #voyager-view fieldset{grid-column:2;grid-row:1/3;margin:0 auto;width:min(100%,clamp(224px,100svh - 92px,370px))}
+ #voyager-view label{font-size:.82rem}
+ #voyager-view .voyager-intro{align-self:start}
+ #voyager-view .voyager-notes{margin-top:0}
+}
 </style></head>
 <body class="folio-reader folio-object folio-gold folio-brief"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="opener miranda"><div class="art"><img class="atlas-globe" src="meridian/miranda.webp" alt="Illustration of Miranda with simulated sunlight" fetchpriority="high"></div><em class="folio-credit">Miranda · Illustration</em><div class="intro"><small>Miranda</small><h1 class="lumen-title">Could slow-moving ice reshape <span class="folio-stress">Miranda?</span></h1><p>Voyager 2 saw twisting ridges beside cratered plains.</p><div class="actions"><a class="pill" id="ice-entry" href="#ice-flow">Stretch the ice ↓</a><a href="planets.html#miranda">Fly to Miranda ↗</a><a href="compare.html?a=miranda">Compare size ↗</a></div></div></div>
 <section id="ice-flow" aria-labelledby="ice-title">
@@ -130,7 +175,34 @@
    <p class="ice-high"><strong>The marks move apart.</strong> Rising ice spreads sideways. The colder surface stretches and can fracture.</p>
   </div>
  </fieldset>
- <p class="ice-note">One possible explanation for Miranda’s ridges. Amber shows warmer ice. The diagram is not to scale.</p>
+ <p class="ice-note">One possible explanation for Miranda’s ridges. Amber shows warmer ice. The diagram is not to scale.<a id="voyager-entry" href="#voyager-view">See Voyager 2’s mosaic ↓</a></p>
+</section>
+<section id="voyager-view" aria-labelledby="voyager-title">
+ <div class="voyager-intro">
+  <small>Voyager 2 · 24 January 1986</small>
+  <h2 id="voyager-title">Find the chevron</h2>
+ </div>
+ <fieldset>
+  <legend class="sr">Choose a view of Miranda’s southern hemisphere</legend>
+  <input type="radio" id="voyager-disc" name="miranda-view" checked>
+  <label for="voyager-disc">Full disc</label>
+  <input type="radio" id="voyager-v" name="miranda-view">
+  <label for="voyager-v">Chevron</label>
+  <input type="radio" id="voyager-pits" name="miranda-view">
+  <label for="voyager-pits">Craters</label>
+  <div class="voyager-frame"><img src="meridian/PIA01490.jpg" width="1581" height="1600" loading="lazy" decoding="async" alt="Voyager 2 mosaic of Miranda. A wedge of bright bands lies above and right of centre. Craters pepper the darker plain to the left."></div>
+  <div class="voyager-reading" aria-live="polite" aria-atomic="true">
+   <p class="view-disc">Look just above and right of centre. Can you pick out a bright, sideways V?</p>
+   <p class="view-v">Follow the bright bands to the point of the V. Dark grooves run alongside them.</p>
+   <p class="view-pits">On the older plain to the left, look for round pits with a bright lip and a dark shadow.</p>
+  </div>
+ </fieldset>
+ <div class="voyager-notes">
+  <p>Nine frames make up this south polar mosaic. Some gaps at the rim use lower-resolution images. The terrain is visible here. Its origin is still an open question.</p>
+  <a class="voyager-credit" href="https://www.jpl.nasa.gov/images/pia01490-south-polar-view-of-miranda/">NASA/JPL/USGS · PIA01490 ↗</a>
+  <a href="https://www.jpl.nasa.gov/jpl-image-use-policy/">Image use ↗</a>
+  <a class="voyager-back" href="#ice-flow">↑ Return to the ice model</a>
+ </div>
 </section>
 <div class="copy"><small class="mission">Voyager 2 Imaging Science System</small><p>Over geological timescales, warm ice can flow while remaining solid. A patch heated from below can become buoyant, rise and spread sideways beneath a colder, brittle lid. The movement can stretch and fault that lid, leaving a patterned patch of terrain known as a corona. On Miranda, an earlier orbital resonance with another Uranian moon could have increased tidal flexing enough to warm the interior and help drive that slow circulation.</p><h2>How we know</h2><p>Voyager 2 photographed three large coronae on its 1986 flyby. Their ridges and grooves change direction around enclosed patches of terrain. Noah Hammond and Amy Barr tested whether slow convection in a tidally heated ice shell could reproduce the number and distribution of the known coronae, as well as the pattern of deformation. Their simulations showed that such circulation can generate patterns consistent with the photographed terrain.</p><aside><small>Still open</small><p>Voyager saw Miranda under southern illumination, leaving the north unmapped by the flyby. More complete mapping could reveal additional coronae and help distinguish slow convection from other proposed causes of local resurfacing, including the aftermath of large impacts.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://science.nasa.gov/uranus/moons/miranda/">NASA’s Miranda geology and Voyager encounter <b aria-hidden="true">↗</b></a><a href="https://noahphammond.wordpress.com/wp-content/uploads/2018/08/9311.pdf">Hammond and Barr’s Geology paper on ice convection <b aria-hidden="true">↗</b></a></section></div><p class="context"><a style="min-height:44px;margin-right:.65em" href="index.html?world=miranda&amp;light=46#sky-orbits" aria-label="Move the light on Miranda">Move the light ↗</a> <a href="worlds.html#miranda">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Miranda</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html#orbit">Change an orbit ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-ariel.html"><small>Ariel</small><span>Why is Ariel’s trailing side rich in carbon ice?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-io.html"><small>Io</small><span>Do Io’s volcanoes share a shallow sea of magma?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
