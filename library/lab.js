@@ -27,7 +27,10 @@ function orbit(){
  $('period').textContent=Number(p.toFixed(p<1?3:2));$('years').textContent=p===1?'Earth year':'Earth years';
  $('au').textContent=a+' AU';$('epochText').textContent=t+(t===1?' year':' years');
 }
-function stop(){cancelAnimationFrame(frame);frame=0;last=0;$('animate').textContent='Run orbits ▷'}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function stop(){cancelAnimationFrame(frame);frame=0;last=0;$('animate').textContent=reduced.matches?(num('epoch')>=4?'Start at zero':'Step forward'):'Run orbits ▷'}
+reduced.addEventListener('change',stop);
+stop();
 function tick(now){
  if(last){
    clock+=Math.min(100,now-last)/6000;const t=clock;
@@ -39,6 +42,14 @@ function tick(now){
 }
 $('animate').onclick=()=>{
  if(frame)return stop();
+ if(reduced.matches){
+   // At most a quarter turn of the faster planet, in whole slider ticks.
+   const ticks=Math.floor(25*Math.min(1,Math.pow(num('distance'),1.5)));
+   $('epoch').value=num('epoch')>=4?0:Math.min(4,num('epoch')+ticks/100);
+   stop();
+   orbit();
+   return;
+ }
  if(num('epoch')>=4)$('epoch').value=0;
  clock=num('epoch');$('animate').textContent='Pause orbits';frame=requestAnimationFrame(tick)
 };

@@ -119,3 +119,50 @@
   }
   function localOrWeb() { return /^https?:$/.test(location.protocol); }
 })();
+
+// In portrait the diagrams sit above the controls. Bring the moving part
+// into view on direct interaction, keeping the active control on screen.
+(() => {
+  const portrait = matchMedia('(max-width: 760px) and (orientation: portrait)');
+  const echo = document.querySelector('#echo .echo-play');
+  function placeReplay() {
+    if (!echo) return;
+    const target = document.querySelector(portrait.matches ? '#echo .readout' : '#echo-hint');
+    if (!target || echo.nextElementSibling === target) return;
+    const focused = document.activeElement;
+    target.before(echo);
+    if (echo.contains(focused)) focused.focus({preventScroll: true});
+  }
+  portrait.addEventListener('change', placeReplay);
+  placeReplay();
+
+  let frame;
+  function reveal(event) {
+    if (!event.isTrusted || !portrait.matches) return;
+    const control = event.target.closest('.vary input, .vary button, #echoReplay');
+    if (!control || (event.type === 'focusin' && !control.matches(':focus-visible'))) return;
+    const panel = event.currentTarget;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const view = window.visualViewport;
+      if (!portrait.matches || document.hidden || view?.scale > 1) return;
+      const top = (view?.offsetTop || 0) + 6;
+      const bottom = top + (view?.height || innerHeight) - 12;
+      const item = control.getBoundingClientRect();
+      if (item.bottom <= top || item.top >= bottom || !item.height) return;
+      const svg = panel.querySelector('svg[role="img"]').getBoundingClientRect();
+      const face = panel.querySelector('.diagram, .echo-figure').getBoundingClientRect();
+      const room = bottom - top;
+      // Prefer the complete instrument, then the plot. Keep enlarged text
+      // and the selected control visible if both cannot fit.
+      const start = item.bottom - face.top <= room ? face.top : svg.top;
+      const delta = Math.max(Math.min(0, start - top), item.bottom - bottom);
+      if (item.bottom > bottom + 1 || (delta < -1 && svg.bottom - delta > top)) {
+        window.scrollBy({top: delta, behavior: 'instant'});
+      }
+    });
+  }
+  for (const panel of document.querySelectorAll('#binary, #orbit, #echo')) {
+    for (const name of ['focusin', 'input', 'click']) panel.addEventListener(name, reveal);
+  }
+})();

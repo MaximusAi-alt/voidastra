@@ -20,3 +20,35 @@ body:has(.run-card[open]){overflow:hidden}
 .run-card label,.run-card [role=status]{font-size:.88rem;line-height:1.4}
 .run-card input{display:block;width:100%;height:44px;margin:6px 0 16px;border-radius:8px;background:#030813;border:1px solid #50637a;padding:0 10px}
 .run-card [role=status]{min-height:1.4em}
+
+/* Leave the orbital paths and rulers room on shorter phone displays. */
+@media (orientation: portrait) and (max-width: 760px) and (max-height: 740px) {
+  .workbench #binary .vary .presets {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 6px;
+  }
+  .workbench #binary .vary .presets button {
+    min-width: 0;
+    min-height: 50px;
+    padding: 6px 3px;
+    border: 1px solid #91abc649;
+    border-radius: 12px;
+    color: #e0edff;
+    background: #121f32;
+    font: 600 .91rem/1.25 system-ui;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .workbench #binary .vary #turnB {
+    color: #071c2d;
+    background: linear-gradient(110deg, #c8f3ff, #76bcf4);
+    border-color: transparent;
+  }
+  .workbench #binary .vary label,
+  .workbench #orbit .vary label { margin-top: 3px; }
+  .workbench #orbit .orbit-log { gap: .2rem; padding-top: .3rem; }
+  .workbench #orbit #orbit-scale { margin-block: .25rem .4rem; }
+  .workbench #orbit .orbit-instrument { padding-top: .4rem; }
+  .workbench #orbit { row-gap: .4rem; }
+}
