@@ -394,6 +394,42 @@ function marsLinkOnly(text){
 }
 // A single, completed outward journey. Keep mission, signal and flight
 // searches distinct, particularly the reverse leg or a different rover.
+// One historical flight per destination. The illustrated route only shares its endpoints.
+const voyageRecords={
+ moon:{
+  mission:'Apollo 11',world:'Moon',qualifier:'About',value:'76',unit:'hours',
+  dates:[['Launch','1969-07-16','16 Jul 1969'],['Orbit','1969-07-19','19 Jul 1969']],
+  note:'Apollo 11 reached lunar orbit the day before Eagle landed. Other flights can take longer.',
+  credit:'NASA · Apollo 11 overview',source:'https://www.nasa.gov/history/apollo-11-mission-overview/',
+  related:['fly-eagle-alarm','path-capstone-detour','moon']
+ },
+ jupiter:{
+  mission:'Juno',world:'Jupiter',qualifier:'Nearly',value:'5',unit:'years',
+  dates:[['Launch','2011-08','Aug 2011'],['Orbit','2016-07','Jul 2016']],
+  note:'Juno took the long way to Jupiter, swinging past Earth for a boost. Flight times vary.',
+  credit:'NASA JPL · Juno mission',source:'https://www.jpl.nasa.gov/missions/juno/',
+  related:['field-juno-long-orbit','field-juno-vault','sol-polar-pentagon']
+ }
+};
+function voyageDuration(words){
+ const text=words.replace(/\bthe moon\b/g,'moon').replace(/\bapollo11\b/g,'apollo 11');
+ const target=/\b(moon|jupiter)\b/.exec(text)?.[1];
+ if(!target)return null;
+ const entry=voyageRecords[target];
+ const phrase=text.replace(target,'@').replace(target==='moon'?'apollo 11':'juno','%');
+ // Match the direction as well as the destination. Keep landing and return times separate.
+ if(![
+  /^(?:flight|travel|journey|transit|cruise) (?:time|duration) (?:from earth to @|to @(?: from earth)?)$/,
+  /^(?:earth to )?@ (?:flight|travel|journey|transit|cruise) (?:time|duration)$/,
+  /^how (?:long|many (?:hours|days|months|years))(?: (?:does|would|will) it take)?(?: to (?:fly|get|travel|go))? (?:from earth to @|to @(?: from earth)?)$/,
+  /^how long (?:does it take |would it take )?to reach @(?: from earth)?$/,
+  /^how long (?:is|does|would|will) (?:a|the) (?:flight|trip|journey) (?:from earth )?to @(?: take)?$/,
+  /^how (?:long|many (?:hours|days|months|years)) did % take to (?:reach|get to|fly to|travel to) @(?: orbit)?$/,
+  /^how long did it take % to (?:reach|get to|fly to|travel to) @(?: orbit)?$/,
+  /^% (?:flight|travel|journey) time to @(?: orbit)?$/
+ ].some(pattern=>pattern.test(phrase)))return null;
+ return [entry.mission,'Start illustrated flight','planets.html?leg=earth.'+target+'#earth',null,'cruise',entry];
+}
 function marsCruise(words){
  if(!marsLinkOnly(words)||currentSignal(words))return null;
  const trip=/^(?:flight|travel|journey|transit|cruise) (?:time|duration) (?:from earth )?to mars(?: from earth)?$/.test(words)
@@ -405,16 +441,21 @@ function marsCruise(words){
  if(!trip&&!duration&&!named)return null;
  return ['Perseverance · Mars 2020','Start illustrated flight','planets.html?leg=earth.mars#earth',null,'cruise'];
 }
-function cruiseCard(slot,link){
- showFlight(link,['Earth','Mars']);
+function cruiseCard(slot,link,record){
+ showFlight(link,['Earth',record?.world||'Mars']);
  link.classList.add('cruise');
  link.removeAttribute('aria-label');
  const path=link.querySelector('.flight-path');
  const gap=path.querySelector('i');
  gap.removeAttribute('aria-hidden');
- gap.innerHTML='<b>203</b> days';
+ if(record){
+  link.dataset.destination=record.world;
+  const number=document.createElement('b');
+  number.textContent=record.value;
+  gap.replaceChildren(record.qualifier+' ',number,' '+record.unit);
+ }else gap.innerHTML='<b>203</b> days';
  const endpoints=path.querySelectorAll(':scope > div');
- const dates=[['Launch','2020-07-30','30 Jul 2020'],['Landing','2021-02-18','18 Feb 2021']];
+ const dates=record?.dates||[['Launch','2020-07-30','30 Jul 2020'],['Landing','2021-02-18','18 Feb 2021']];
  dates.forEach(([event,iso,caption],i)=>{
   const date=document.createElement('time');
   date.dateTime=iso;
@@ -426,12 +467,12 @@ function cruiseCard(slot,link){
  });
  const note=document.createElement('div');
  note.className='cruise-note';
- note.textContent='Just under seven months for this rover. Travel times vary by mission.';
+ note.textContent=record?.note||'Just under seven months for this rover. Travel times vary by mission.';
  link.insertBefore(note,link.lastChild);
  const source=document.createElement('a');
  source.className='cruise-source';
- source.href='https://www.jpl.nasa.gov/news/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/';
- source.textContent='NASA JPL · Landing report';
+ source.href=record?.source||'https://www.jpl.nasa.gov/news/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/';
+ source.textContent=record?.credit||'NASA JPL · Landing report';
  slot.replaceChildren(link,source);
 }
 function marsRadio(text,context){
@@ -955,7 +996,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='diameters')showDiameters(link,match[5]);
- if(match[4]==='cruise'){cruiseCard(slot,link);return}
+ if(match[4]==='cruise'){cruiseCard(slot,link,match[5]);return}
  if(match[4]==='leg')showFlight(link,match[5]);
  if(match[4]==='radio')drawRadio(link,match[5]);
  if(match[4]==='plot')drawLabPlot(link,match[5]);
@@ -1169,7 +1210,7 @@ function drawLabPlot(link,model){
 function contextualActivity(words,libraryQuery=''){
  const radio=marsRadio(words,libraryQuery);
  if(radio)return radio;
- const cruise=marsCruise(words);
+ const cruise=marsCruise(words)||voyageDuration(words);
  if(cruise)return cruise;
  if(mirandaViews.has(words)){
   const view=mirandaViews.get(words),path='read-miranda.html'+libraryQuery;
@@ -1276,7 +1317,7 @@ function search(){
  // Rank the voyage or its communications separately from stellar transits.
  if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
   const related=activity[4]==='cruise'
-   ?['path-quasar-navigation','fly-marco-flyby','field-moxie-output']
+   ?activity[5]?.related||['path-quasar-navigation','fly-marco-flyby','field-moxie-output']
    :['quest-mars-relay','fly-mars-hover','field-mars-command-pause'];
   matched=related.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
  }

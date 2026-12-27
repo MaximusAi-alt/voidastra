@@ -496,3 +496,15 @@
   #jump .cruise-note{max-width:50ch;margin-bottom:6px}
   #jump a.cruise span{padding-block:9px;min-height:44px}
 }
+
+#jump a.cruise[data-destination] {
+ background:radial-gradient(ellipse at 4% 28%,#19466ac9,transparent 43%),
+            radial-gradient(ellipse at 96% 30%,var(--arrival),transparent 45%),
+            url(../library/specks.svg) center/cover,#080e1a;
+}
+#jump [data-destination="Moon"]{--arrival:#485979b8;--orb:#8996a8}
+#jump [data-destination="Jupiter"]{--arrival:#834f35a3;--orb:#c07e54}
+#jump .cruise[data-destination] .flight-path > div:last-child > div:first-child{
+ background:radial-gradient(ellipse at 25% 25%,#fffcf4,var(--orb) 51%,#11131c 85%);
+}
+#jump .cruise[data-destination] .flight-path i{font-size:.83rem}
