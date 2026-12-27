@@ -955,6 +955,7 @@ function offerWorld(slot,world,url){
 // The search index folds plural names. Use the original text here so that
 // "the Moon" still flies to Earth’s Moon. The choices are our featured set.
 const hostOrder=[...new Set(Object.values(hosts))];
+const featuredMoons=host=>worlds.filter(name=>hosts[name.toLowerCase()]===host);
 function requestedFamily(){
  const text=q.value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[?!.]+$/,'');
  if(/^(?:(?:explore|fly around|show me) )?(?:(?:all (?:the )?|the )?(?:13 |thirteen |featured )?|solar system )moons(?: of the solar system)?$/.test(text))return 'Jupiter';
@@ -993,7 +994,7 @@ function showFamily(slot,host){
  panel.dataset.host=host;
  panel.querySelector('select').value=host;
  const list=panel.querySelector('.moon-list');
- const moons=worlds.filter(name=>hosts[name.toLowerCase()]===host);
+ const moons=featuredMoons(host);
  list.replaceChildren(...moons.map(name=>{
   const id=name.toLowerCase(),a=document.createElement('a');
   a.href='planets.html#'+id;
@@ -1643,6 +1644,12 @@ function search(){
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
+ }
+ // Put the readers for the displayed moons in the same order as their Flight links.
+ const host=$('#jump:not([hidden]) .moon-family')?.dataset.host;
+ if(host){
+  const guides=featuredMoons(host).map(name=>rows.find(row=>row.id===name.toLowerCase())).filter(Boolean);
+  matched=[...new Set([...guides,...matched])];
  }
  results.toggleAttribute('data-collection',readingNames.has(query));
  keepReading(reading?current.getAttribute("href"):returnHref);
