@@ -592,6 +592,63 @@ function offerWorld(slot,world,url){
  if(!still)phaseIcon(study,46);
  slot.replaceChildren(flight,study);
 }
+// The search index folds plural names. Use the original text here so that
+// "the Moon" still flies to Earth’s Moon. The choices are our featured set.
+const hostOrder=[...new Set(Object.values(hosts))];
+function requestedFamily(){
+ const text=q.value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[?!.]+$/,'');
+ if(/^(?:(?:explore|fly around|show me) )?(?:(?:all (?:the )?|the )?(?:13 |thirteen |featured )?|solar system )moons(?: of the solar system)?$/.test(text))return 'Jupiter';
+ return hostOrder.find(name=>{
+  const planet=name.toLowerCase();
+  return text==='moons of '+planet||text==='the moons of '+planet||text===planet+' moons'||
+   text===planet+"'s moons"||text===planet+"' moons";
+ });
+}
+function showFamily(slot,host){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ let panel=slot.querySelector('.moon-family');
+ if(!panel){
+  panel=document.createElement('section');
+  panel.className='moon-family';
+  panel.setAttribute('aria-label','Fly to a featured moon');
+  panel.innerHTML='<small>Fly to a moon · 13 featured</small>'+
+   '<div class="moon-picker"><button type="button" aria-label="Previous planet">‹</button>'+
+   '<label><select aria-label="Choose a planet"></select></label>'+
+   '<button type="button" aria-label="Next planet">›</button></div>'+
+   '<div class="moon-list" aria-live="polite" aria-atomic="true"></div>';
+  const picker=panel.querySelector('select');
+  for(const name of hostOrder)picker.add(new Option(name,name));
+  const choose=name=>{
+   q.value='Moons of '+name;
+   update();
+  };
+  picker.onchange=()=>choose(picker.value);
+  panel.querySelectorAll('button').forEach((button,i)=>{
+   button.onclick=()=>choose(hostOrder[(picker.selectedIndex+(i?1:-1)+hostOrder.length)%hostOrder.length]);
+  });
+  slot.replaceChildren(panel);
+ }
+ if(panel.dataset.host===host)return;
+ panel.dataset.host=host;
+ panel.querySelector('select').value=host;
+ const list=panel.querySelector('.moon-list');
+ const moons=worlds.filter(name=>hosts[name.toLowerCase()]===host);
+ list.replaceChildren(...moons.map(name=>{
+  const id=name.toLowerCase(),a=document.createElement('a');
+  a.href='planets.html#'+id;
+  a.setAttribute('aria-label','Fly to '+(id==='moon'?'the Moon':name)+' · '+host);
+  if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.src='compass/discs/'+id+'.webp';
+   a.append(img);
+  }
+  a.append(name);
+  return a;
+ }));
+}
 function jump(query,observation,namedPlanet){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
@@ -608,6 +665,8 @@ function jump(query,observation,namedPlanet){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
+ if(family){showFamily(slot,family);return}
  const same=match&&slot.firstChild?.getAttribute('href')===match[2];
  if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon')){
   slot.hidden=false;
@@ -929,7 +988,7 @@ function search(){
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,keys.length>0||!!exact);
- $('#jump').toggleAttribute('data-timing',!!activity||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];

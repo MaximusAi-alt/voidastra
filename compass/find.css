@@ -260,3 +260,53 @@
  }
  #jump.world-choice span{grid-column:1/-1}
 }
+
+/* The Flight collection. Portraits are illustrated and are not to scale. */
+#jump .moon-family{
+ max-width:690px;position:relative;isolation:isolate;margin:0 0 16px;overflow:hidden;
+ padding:12px 8px 7px;border:1px solid #90b5d85c;border-radius:18px;
+ background:
+  radial-gradient(ellipse at 50% 125%,#385e8566,transparent 62%),
+  linear-gradient(148deg,#0b1323 30%,#162b47 90%);
+}
+#jump .moon-family>small{display:block;color:#efcd98;letter-spacing:.14em;text-align:center;font:680 .69rem/1.4 system-ui;overflow-wrap:anywhere}
+.moon-picker{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin:2px auto 6px;max-width:365px}
+.moon-picker button{margin:0;padding:0;min-width:44px;min-height:44px;border-radius:50%;color:#bfe4ff;font:400 1.62rem/1 system-ui;position:relative}
+.moon-picker button:before{content:'';position:absolute;inset:4px;border:1px solid #92c8f64f;border-radius:50%}
+.moon-picker label{position:relative;display:grid;place-items:center;justify-self:center;max-width:100%;min-width:0}
+.moon-picker label:after{content:'';position:absolute;right:6px;width:7px;height:7px;transform:translateY(-2px) rotate(45deg);border:solid #9ad7ff;border-width:0 1.5px 1.5px 0;pointer-events:none}
+.moon-picker select{
+ -webkit-appearance:none;appearance:none;max-width:100%;min-width:0;min-height:44px;border:0;margin:0;
+ font:clamp(1.56rem,3.6vw,2.1rem)/1.16 var(--type);text-align:center;text-align-last:center;
+ color:var(--ink);padding:0 20px 0 4px;background:transparent;cursor:pointer;
+}
+.moon-picker option{font:1rem system-ui;background:#142138}
+.moon-list{display:flex;position:relative;flex-wrap:wrap;align-items:stretch;justify-content:center;isolation:isolate;gap:6px 0}
+.moon-list:has(img):before{content:'';position:absolute;z-index:-1;width:154%;left:-27%;top:32%;height:144%;border:1px solid #b3dcfd50;border-radius:50%;pointer-events:none}
+#jump .moon-list a{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ flex:1 1 4.08rem;min-height:46px;min-width:0;max-width:10rem;margin:0;
+ padding:2px 0 5px;border:none;border-radius:10px;background:transparent;
+ font:590 clamp(.75rem,1.6vw,.93rem)/1.4 system-ui;letter-spacing:-.015em;overflow-wrap:anywhere;
+}
+#jump .moon-list a:before,#jump .moon-list a:after{content:none}
+.moon-list img{width:clamp(50px,15vw,90px);max-width:87%;height:auto;filter:drop-shadow(0 2px 7px #03091994);pointer-events:none}
+#jump .moon-family :is(a,select,button):focus-visible{outline:3px solid #bcf0ff;outline-offset:-3px}
+@media(min-width:520px){#jump .moon-family{padding:15px 16px 12px}.moon-picker{margin-bottom:14px}}
+@media(hover:hover){#jump .moon-list a:hover,.moon-picker button:hover{background:#b4deff14;color:#ffe1ab}}
+@media(forced-colors:active){.moon-picker label:after{border-color:ButtonText}.moon-picker button:before{border-color:ButtonText}}
+#jump .moon-family{container-type:inline-size}
+#jump .moon-list a:not(:has(img)){
+ background:#99d5ff0e;color:#c7e6ff;border:1px solid #9cccee49;
+ font-weight:560;border-radius:12px;text-decoration:underline;text-underline-offset:.18em
+}
+#jump .moon-list:not(:has(img)){gap:3px}
+@container (max-width:16rem){
+ .moon-picker select{font-size:1.14rem}
+ .moon-picker button{font-size:1.2rem}
+ .moon-list:before{display:none}
+}
+@container (max-width:23rem){
+ #jump .moon-list:not(:has(img)):has(a:nth-child(4)){gap:6px}
+ #jump .moon-list:not(:has(img)):has(a:nth-child(4)) a{flex-basis:calc(50% - 3px)}
+}
