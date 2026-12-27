@@ -224,9 +224,14 @@
  const q=new URLSearchParams(location.search);
  const value=q.get('flight'),view=encounterView(value,'io');
  if(!view||q.getAll('flight').length!==1||q.getAll('study').length>1||
-    Array.from(q.keys()).some(key=>key!=='flight'&&key!=='study'))return;
+    Array.from(q.keys()).some(key=>key!=='flight'&&key!=='study'&&key!=='start'))return;
  const next=new URLSearchParams();
  if(view.voyage)next.set('voyage','moons');
+ if(q.has('start')){
+   const first=q.get('start');
+   if(!view.voyage||q.getAll('start').length!==1||!['io','europa','enceladus','titan'].includes(first))return;
+   next.set('start',first);
+ }
  if(view.crescent)next.set('view','crescent');
  if(q.has('study')){
    const study=q.get('study');

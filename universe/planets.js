@@ -110,6 +110,7 @@
    const flags=[+inCrescent,+(voyageStop>=0),speed,+fill].join('');
    const pose=mode==='orbit'?[camera.az%tau,camera.el,magnification].map(value=>Math.round(value*1e6)):[];
    const q=new URLSearchParams({flight:[v.id,flags,...pose].join('.')});
+   if(voyageStop>=0&&circuitStart)q.set('start',circuitStart);
    if(originStudy)q.set('study',new URLSearchParams(location.search).get('study'));
    a.href=mission==='radar'?'read-fly-titan-radar.html?'+q+'#echo-path':'read-'+v.id+'.html?'+q+'#'+mission;
  }
@@ -168,22 +169,35 @@
  let w=0,h=0,dpr,fov,focal,skyDraw,scene,lastSky=[],request=0,last=0;
  let fill=false,night=false;
  let active=5,speed=1,magnification=1,mode='orbit',leg=null,remaining=0,dwell=0,paused='';
- const voyage = ["io", "europa", "enceladus", "titan"].map(id=>worlds.findIndex(world=>world.id===id));
- let voyageStop=-1;
+ const routeNames=['io','europa','enceladus','titan'];
+ const moonSheet=$('voyage-art')?.content;
+ const stops=$('moonvoyage-stops');
+ let voyage=[],voyageTabs=[],circuitStart='',voyageStop=-1;
  const voyagePanel=$('moonvoyage'), voyageLaunch=$('moonvoyage-start');
  const voyageNext=$('moonvoyage-next'), voyageSkip=$('moonvoyage-skip');
  const voyageResume=$('moonvoyage-resume');
- const voyageTabs=voyage.map((index,stop)=>{
-   const tab=document.createElement('button');
-   tab.type='button';
-   tab.textContent=worlds[index].name;
-   tab.style.setProperty('--voyage-tone',tint[index]);
-   tab.onclick=()=>flyVoyage(stop);
-   return tab;
- });
- $('moonvoyage-stops').append(...voyageTabs);
+ function orderVoyage(first){
+   if(!routeNames.includes(first))first='';
+   if(circuitStart===first&&voyage.length)return;
+   circuitStart=first;
+   const i=Math.max(0,routeNames.indexOf(first));
+   const order=routeNames.slice(i).concat(routeNames.slice(0,i));
+   voyage=order.map(id=>worlds.findIndex(world=>world.id===id));
+   voyageTabs=voyage.map((index,stop)=>{
+     const tab=document.createElement('button');
+     tab.type='button';
+     tab.textContent=worlds[index].name;
+     tab.style.setProperty('--voyage-tone',tint[index]);
+     const icon=moonSheet?.querySelector('svg[data-body="'+worlds[index].id+'"]');
+     if(icon)tab.prepend(icon.cloneNode(true));
+     tab.onclick=()=>flyVoyage(stop);
+     return tab;
+   });
+   stops.replaceChildren(...voyageTabs);
+ }
  function showVoyage(stop){
    voyageStop=stop;
+   stops.setAttribute('aria-label','Voyage stops, '+(stop+1)+' of '+voyage.length);
    const index=voyage[stop], world=worlds[index];
    voyageTabs.forEach((tab,i)=>{
      if(i===stop)tab.setAttribute('aria-current','step');
@@ -202,7 +216,7 @@
  function flyVoyage(stop){
    showVoyage(stop);
    local=true;
-   depart(voyage[stop]);
+   depart(voyage[stop]);saveCircuitView();
  }
  function hideVoyage(){
    voyageStop=-1;
@@ -217,9 +231,9 @@
    else route();
    if(focus)voyageLaunch.focus({preventScroll:true});
  }
- voyageLaunch.onclick=()=>{flyVoyage(0);voyageNext.focus({preventScroll:true})};
+ voyageLaunch.onclick=()=>{orderVoyage('');flyVoyage(0);voyageNext.focus({preventScroll:true})};
  voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):endVoyage(true);
- voyageSkip.onclick=()=>{reset();voyageNext.focus({preventScroll:true})};
+ voyageSkip.onclick=()=>{reset();saveCircuitView();voyageNext.focus({preventScroll:true})};
  voyageResume.onclick=()=>{if(voyageStop>=0&&mode==='pause')fly()};
  $('moonvoyage-exit').onclick=()=>endVoyage(true);
  const voyageLinks=new Map();
@@ -493,6 +507,8 @@
    // Consume a replay snapshot only on arrival. Later world changes must not revive it.
    if(/^(?:io|europa|enceladus|titan)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
    if(voyageStop<0&&url.searchParams.get('voyage')==='moons')url.searchParams.delete('voyage');
+   if(voyageStop>=0&&circuitStart)url.searchParams.set('start',circuitStart);
+   else url.searchParams.delete('start');
    if(inCrescent)url.searchParams.set('view','crescent');
    else if(url.searchParams.get('view')==='crescent')url.searchParams.delete('view');
    url.hash=worlds[active].id;
@@ -502,12 +518,13 @@
    if(voyageWorld===undefined)delete state.voyageWorld;
    else state.voyageWorld=voyageWorld;
    delete state.fileOrbit;
-   if(url.href!==location.href||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit){
+   delete state.circuitView;
+   if(url.href!==location.href||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit||previous?.circuitView){
      try{history.replaceState(Object.keys(state).length?state:null,'',url)}catch{
        // Some file viewers accept a fragment and entry state but reject query changes.
        // Ending a voyage or rotating out of crescent light may leave the hash unchanged.
        if(location.protocol==='file:'&&url.search!==location.search){
-         state.fileOrbit={voyage:url.searchParams.get('voyage')==='moons',crescent:inCrescent};
+         state.fileOrbit={voyage:voyageStop>=0,start:url.searchParams.get('start')||'',crescent:inCrescent};
        }
        const next=Object.keys(state).length?state:null;
        try{
@@ -574,7 +591,7 @@
    mode=remaining>1?'hold':'orbit';dwell=2.85;
    if(mode==='orbit')remaining=0;
    scene.keep([...new Set([...views(active),...(mode==='hold'?views(nextStop()):[])])]);
-   $('announce').textContent='Arrived at '+v.name;update();
+   $('announce').textContent='Arrived at '+v.name;update();saveCircuitView();
  }
  function fly(){
    if(mode==='fly'||mode==='hold'){brake();return}
@@ -817,6 +834,7 @@
        pendingCrescent=false;
        reset(active,!inCrescent);
      }
+     saveCircuitView();
      $(open.id==='record'?'explore':'how').focus({preventScroll:true});
    }
  }
@@ -838,6 +856,8 @@
    const params=new URLSearchParams(location.search);
    const saved=location.protocol==='file:'?history.state?.fileOrbit:null;
    const linkedVoyage=saved?.voyage??(params.get('voyage')==='moons');
+   const first=params.getAll('start').length===1&&params.getAll('voyage').length===1?params.get('start'):'';
+   orderVoyage(linkedVoyage?(saved?saved.start:first):'');
    const hash=hashIndex();
    const i=linkedVoyage&&!voyage.includes(hash)?voyage[0]:hash;
    const stop=voyage.indexOf(i);
@@ -881,8 +901,34 @@
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
  $('cockpit').hidden=false;$('fallback').hidden=true;$('how').hidden=false;
  viewButton.hidden=false;
+ // This entry alone owns the last view. Changing stops still starts a fresh camera.
+ function saveCircuitView(){
+   if(!circuitStart||voyageStop<0||mode!=='orbit'||history.state?.voyageWorld!==worlds[active].id)return;
+   const link=voyageLinks.get(worlds[active].id);
+   if(!link||link.hidden)return;
+   encounterLink(worlds[active],link);
+   const value=new URL(link.href).searchParams.get('flight');
+   if(history.state?.circuitView?.value===value&&history.state.circuitView.first===circuitStart)return;
+   try{history.replaceState({...history.state,circuitView:{first:circuitStart,value}},'')}catch{}
+ }
+ // Save on the originating entry only. WebKit can expose the destination's
+ // history state during pagehide, and Chrome can snapshot reloads before it.
+ for(const id of ['plus','minus','speed','center','orbit'])$(id).addEventListener('click',saveCircuitView);
+ addEventListener('keyup',event=>{if(event.key.startsWith('Arrow')||['+','=','-'].includes(event.key))saveCircuitView()});
+ space.addEventListener('pointerup',()=>{if(!points.size)saveCircuitView()});
+ let wheelTimer;
+ space.addEventListener('wheel',()=>{
+   if(!circuitStart||voyageStop<0)return;
+   clearTimeout(wheelTimer);wheelTimer=setTimeout(saveCircuitView,150);
+ },{passive:true});
+
  const arrival=new URLSearchParams(location.search);
- size();restore();resumeEncounter(arrival);
+ const lastView=history.state?.circuitView;
+ size();restore();
+ if(circuitStart&&lastView?.first===circuitStart&&encounterView(lastView.value,worlds[active].id))
+   resumeEncounter(new URLSearchParams({orbit:lastView.value}));
+ else resumeEncounter(arrival);
+ saveCircuitView();
  if(window.ResizeObserver)new ResizeObserver(size).observe(space);else addEventListener('resize',size);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
    try{skyDraw=window.makeSky(sky,true);lastSky=[];wake()}catch{sky.hidden=true}

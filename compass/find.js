@@ -679,7 +679,7 @@ const departure=$('#moon-voyage');
 if(departure){
  for(const link of departure.querySelectorAll('a[data-moon]')){
   const name=link.querySelector('span').textContent;
-  link.href='planets.html?voyage=moons#'+link.dataset.moon;
+  link.href='planets.html?voyage=moons&start='+link.dataset.moon+'#'+link.dataset.moon;
   link.setAttribute('aria-label','Start Moon Voyage at '+name);
  }
  departure.querySelector('small').textContent='Flight · 4 stops';
