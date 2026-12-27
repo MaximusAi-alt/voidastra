@@ -1398,6 +1398,30 @@ function previewDeparture(link,stops){
  next.textContent='Then '+names[0]+', '+names[1]+' and '+names[2];
  link.append(trail,next);
 }
+// The static links lead to the same eight readers. Load portraits only near their shelf.
+{
+ const paint=group=>{
+  for(const link of group.querySelectorAll('[data-planet]')){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.addEventListener('error',()=>img.remove(),{once:true});
+   img.src='compass/discs/'+link.dataset.planet.toLowerCase()+'.webp';
+   link.querySelector('i').append(img);
+  }
+ };
+ const lazy=!navigator.connection?.saveData&&window.IntersectionObserver&&
+  new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    lazy.unobserve(entry.target);paint(entry.target);
+   }
+  },{rootMargin:'100px 0px'});
+ for(const group of all('.planet-ribbon')){
+  for(const link of group.querySelectorAll('[data-planet]')){
+   link.href='library.html?q='+encodeURIComponent(link.dataset.planet)+'#chapters';
+  }
+  if(lazy)lazy.observe(group);
+ }
+}
 const journeys=$('#time-journey');
 if(journeys){
  for(const a of journeys.querySelectorAll('a[data-time-query]')){
@@ -1739,25 +1763,25 @@ function update(event){
 const shelf=$('#model-reads');
 if(shelf){
  document.addEventListener('click',e=>{
-  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a,#moon-voyage a,#time-journey a');
+  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a,#moon-voyage a,#time-journey a,.planet-ribbon a');
   if(!a||e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const from=a.getAttribute('href');
-  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage,#time-journey')]},'')}catch{}
+  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage,#time-journey,.planet-ribbon')]},'')}catch{}
  });
  window.addEventListener('pageshow',e=>{
   const visit=history.state?.modelFrom;
   if(!Array.isArray(visit))return;
   try{const s={...history.state};delete s.modelFrom;history.replaceState(s,'')}catch{}
   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  const a=all(visit[2]?'.outer-thread a,#moon-voyage a,#time-journey a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
+  const a=all(visit[2]?'.outer-thread a,#moon-voyage a,#time-journey a,.planet-ribbon a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
   if(!a||q.value.trim())return;
   if(visit[2]){
    // The browser can restore #paths after pageshow, moving the anchor off screen.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(!a.offsetWidth||q.value.trim())return;
-    const active=document.activeElement,group=a.closest('.outer-thread,#moon-voyage,#time-journey');
+    const active=document.activeElement,group=a.closest('.outer-thread,#moon-voyage,#time-journey,.planet-ribbon');
     if(active!==document.body&&active!==a&&active!==group&&
-       !((group.id==='moon-voyage'||group.id==='time-journey')&&active.id&&location.hash==='#'+active.id))return;
+       !((group.id==='moon-voyage'||group.id==='time-journey'||group.classList.contains('planet-ribbon'))&&active.id&&location.hash==='#'+active.id))return;
     if(visit[1])a.focus({preventScroll:true});
     const slot=group.offsetHeight>innerHeight-8?a:group;
     const box=slot.getBoundingClientRect();

@@ -740,3 +740,38 @@
 @container (max-width:16rem){
  #jump.world-choice .world-flight>.world-outline{position:relative;grid-area:1/2;top:auto;right:auto;transform:none;width:100%}
 }
+
+/* Independent planet illustrations on the two Solar System shelves. */
+.planet-ribbon{container-type:inline-size;margin-top:13px;padding:0 0 9px;border-bottom:1px solid var(--shelf-border)}
+.ribbon-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 8px;margin-bottom:4px;font:500 .74rem/1.4 system-ui;color:#adc0d7}
+.ribbon-head strong{font:660 .71rem/1.25 system-ui;color:var(--topic);text-transform:uppercase;letter-spacing:.16em}
+.ribbon-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;isolation:isolate}
+.ribbon-row:before{content:'';position:absolute;top:44%;inset-inline:10%;height:1px;z-index:-1;background:linear-gradient(90deg,#c6e5ff24,#cbdeff63,#c6e5ff24)}
+.planet-ribbon a{
+ min-width:0;display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;text-align:center;
+ gap:2px;padding:3px 0 6px;min-height:44px;border-radius:10px;font:600 clamp(.77rem,2.6vw,1rem)/1.3 system-ui;
+ color:#f1f4ff;overflow-wrap:anywhere;text-decoration:none
+}
+.planet-ribbon a:focus-visible{outline:2px solid #b2ebff;outline-offset:-2px;background:#79baff16}
+.planet-ribbon i{
+ --hue:#b9aba1;display:grid;place-items:center;position:relative;width:min(90%,clamp(64px,16vw,108px));aspect-ratio:1
+}
+.planet-ribbon i:before,.planet-ribbon img{grid-area:1/1;width:74%;height:auto;aspect-ratio:1;border-radius:50%}
+.planet-ribbon i:before{content:'';background:radial-gradient(ellipse at 23% 22%,var(--hue),#101727 76%);box-shadow:0 0 13px #85bdeb36}
+.planet-ribbon img{position:relative;display:block}
+.planet-ribbon [data-planet=Venus] i{--hue:#efc888}
+.planet-ribbon [data-planet=Earth] i{--hue:#56a8fc}
+.planet-ribbon [data-planet=Mars] i{--hue:#df7953}
+.planet-ribbon [data-planet=Jupiter] i{--hue:#e4b582}
+.planet-ribbon [data-planet=Uranus] i{--hue:#88ddd9}
+.planet-ribbon [data-planet=Neptune] i{--hue:#688fcf}
+.planet-ribbon [data-planet=Saturn] i{--hue:#ebce9d}
+.planet-ribbon [data-planet=Saturn] img{width:50%}
+.planet-ribbon [data-planet=Saturn] i:before{width:50%}
+.planet-ribbon [data-planet=Saturn] i:after{content:'';position:absolute;inset:0;transform:rotate(-19deg) scaleY(.32);border-radius:50%;background:radial-gradient(circle closest-side,transparent 54%,#e2bf89 63%,#b69c74 75%,transparent 79%,#f6dcac 81%,#b59d73 89%,transparent 97%);clip-path:polygon(0 0,25% 0,25% 50%,75% 50%,75% 0,100% 0,100% 100%,0 100%)}
+@media(hover:hover){.planet-ribbon a:hover{background:#79baff16;color:#ffdaa2}}
+@container (max-width:16.5rem){
+ .ribbon-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ribbon-row:before{content:none}
+}
+@container (max-width:7.5rem){.ribbon-row{grid-template-columns:minmax(0,1fr)}}
