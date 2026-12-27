@@ -72,3 +72,37 @@
   border-color: #93d6be;
   background: #0a242b;
 }
+
+#mars-time-steps {margin:4px 0;overflow-wrap:anywhere}
+#mars-time-steps summary {cursor:pointer;min-height:44px;align-content:center;color:#ffe2b9;font-weight:600}
+#mars-time-steps .rt-card {
+  background:radial-gradient(ellipse at 0 24%,#1c436195,transparent 47%),radial-gradient(ellipse at 100% 26%,#78352876,transparent 46%),url(../library/specks.svg) center/cover,#080e1a;
+  padding:12px clamp(10px,2vw,17px) 0;margin:4px 0 12px;
+  border:1px solid #94b2ce55;border-radius:15px;container-type:inline-size;
+  color:#e5f0ff;font-variant-numeric:tabular-nums;
+}
+#mars-time-steps .rt-distance {font:500 .85rem/1.45 system-ui;text-align:center;color:#d3e0f0}
+#mars-time-steps .rt-distance b {color:white}
+#mars-time-steps .rt-path {
+ display:grid;grid-template-columns:1fr minmax(7rem,1.6fr) 1fr;gap:3%;align-items:center;
+ margin:10px auto 13px;max-width:460px;text-align:center;font:600 .8rem/1.36 system-ui;
+}
+#mars-time-steps i {display:block;width:min(100%,88px);aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 25% 30%,#8edbff,#3271a0 42%,#070e2c 81%);margin:0 auto 4px;box-shadow:0 0 18px #9cb3d32b}
+#mars-time-steps .rt-world:last-child i {background:radial-gradient(ellipse at 25% 30%,#ffcf9c,#a7452e 42%,#290d15 81%)}
+#mars-time-steps img {display:block;width:100%;height:100%;border-radius:50%}
+#mars-time-steps .rt-legs {color:#abebff}
+#mars-time-steps .rt-legs>div+div {color:#ffd6a0;margin-top:7px;padding-top:7px;border-top:1px solid #cfdaf546}
+#mars-time-steps .rt-legs strong {color:#fff;display:block;font:600 .95rem/1.35 system-ui}
+#mars-time-steps .rt-total {display:flex;justify-content:space-between;align-items:baseline;gap:4px 8px;flex-wrap:wrap;padding:9px 0;border-block:1px solid #96acc854;font-size:.91rem}
+#mars-time-steps .rt-total strong {color:#ffe2b7;font:600 1.35rem/1.15 var(--type,serif)}
+#mars-time-steps .rt-card p {color:#d2dfef;margin:9px 0;font:.9rem/1.43 system-ui}
+#mars-time-steps p[data-rounding] {color:#fff5e5;font-weight:500}
+#mars-time-steps a.rt-flight {display:block;border-top:1px solid #ffdeaf50;margin:13px 0 0;color:#ffdeaa;padding:12px 0;min-height:44px;font:600 1.1rem/1.3 var(--type,serif)}
+#mars-time-steps a small {display:block;color:#bcd7f8;font:600 .68rem/1.5 system-ui;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
+@container (max-width:15.6rem){
+ #mars-time-steps .rt-path{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 4px}
+ #mars-time-steps .rt-world:last-child{grid-area:1/2}
+ #mars-time-steps .rt-legs{grid-area:2/1/3/3}
+ #mars-time-steps i{max-width:60px}
+ #mars-time-steps .rt-total strong{font-size:1.05rem}
+}

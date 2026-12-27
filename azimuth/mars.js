@@ -7,6 +7,36 @@
   const feedback = document.querySelector('#mars-feedback');
   if (!range.oninput || !position.oninput) return;
 
+  // Use the same fixed separation as the radio model. Round only for display.
+  const timing=document.getElementById('mars-time-steps');
+  if(timing){
+    const field=name=>timing.querySelector('[data-'+name+']');
+    const clock=s=>Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s';
+    let separation;
+    function explain(){
+      const d=range.valueAsNumber;
+      if(d===separation||!Number.isFinite(d))return;
+      separation=d;
+      const one=d*1e6/299792.458;
+      const display=Math.round(one),total=Math.round(one*2);
+      field('gap').textContent=d+' million km';
+      field('leg').textContent=field('reply').textContent=one.toFixed(3)+' s';
+      field('total').textContent=(2*one).toFixed(3)+' s';
+      field('rounding').textContent=total===2*display
+        ?'Here, doubling '+clock(display)+' gives the same result, '+clock(total)+'.'
+        :'Doubling '+clock(display)+' gives '+clock(2*display)+'. Rounding at the end gives '+clock(total)+'.';
+    }
+    timing.querySelector('.rt-flight').href='library.html?q=flight%20time%20to%20Mars#chapters';
+    for(const pic of timing.querySelectorAll('img')){
+      if(!pic.complete)pic.addEventListener('error',()=>pic.remove(),{once:true});
+      else if(!pic.naturalWidth)pic.remove();
+    }
+    range.addEventListener('input',explain);
+    timing.addEventListener('toggle',explain);
+    window.addEventListener('pageshow',explain);
+    explain();
+  }
+
   const update = () => {
     if (!card.open) return;
     const parts = /^(\d+) min (\d+) s$/.exec(roundTrip.textContent);

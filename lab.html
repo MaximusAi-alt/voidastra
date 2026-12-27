@@ -26,7 +26,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 .sky-challenge button { min-height: 44px; margin-block: 0.15rem; padding-inline: 0.75rem; border: 1px solid #7d9fbf; border-radius: 0.35rem; background: #101724; color: #d9e9fb; font: inherit; cursor: pointer; }
 .sky-challenge .sky-challenge-result[data-met] { margin-top: 0.6rem; color: #c3ebc9; }
 </style>
-<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css?v=scope1"><script defer src="azimuth/mars.js?v=scope1"></script>
+<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css?v=clock1"><script defer src="azimuth/mars.js?v=clock1"></script>
 <style>
 #lunar-challenge{--lunar-ink:#f5efe2;--lunar-accent:#f3d58f;min-width:0;margin:1.1rem 0;padding:.15rem .85rem;border:1px solid #8199ba66;border-radius:12px;background:radial-gradient(ellipse at 80% 24%,#1e2a42,#101728 62%);color:var(--lunar-ink)}
 #lunar-challenge[open]{padding-bottom:.85rem}
@@ -718,6 +718,24 @@ body.measuring #parallax .ps-open{display:flex}
 <div class="presets"><button id="sendL">Send signal ▷</button><button id="arrivalL">At Mars</button><button id="backL">Reply received</button></div>
 </div>
 <p class="readout"><strong id="returnL">16 min 41 s</strong><span id="outL">Round trip · 8 min 20 s one way</span></p>
+<details id="mars-time-steps">
+ <summary>How the times add up</summary>
+ <div class="rt-card">
+  <div class="rt-distance"><b data-gap>150 million km</b> each way</div>
+  <div class="rt-path">
+   <div class="rt-world"><i><img alt="" loading="lazy" decoding="async" width="256" height="256" src="compass/discs/earth.webp"></i>Earth</div>
+   <div class="rt-legs">
+    <div>Command <span aria-hidden="true">→</span><strong data-leg>500.346 s</strong></div>
+    <div><span aria-hidden="true">←</span> Reply<strong data-reply>500.346 s</strong></div>
+   </div>
+   <div class="rt-world"><i><img alt="" loading="lazy" decoding="async" width="256" height="256" src="compass/discs/mars.webp"></i>Mars</div>
+  </div>
+  <div class="rt-total"><span>Round trip</span> <strong data-total>1000.692 s</strong></div>
+  <p>These times are shown to the nearest millisecond. The clock doubles the unrounded time for an instant reply.</p>
+  <p data-rounding>Doubling 8 min 20 s gives 16 min 40 s. Rounding at the end gives 16 min 41 s.</p>
+  <a href="https://www.jpl.nasa.gov/news/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/" class="rt-flight"><small>Mission record · 2020–21</small>Perseverance’s 203-day flight <span aria-hidden="true">↗</span></a>
+ </div>
+</details>
 <details><summary>Why can’t we drive a rover live?</summary><p>Radio travels at the speed of light in vacuum, about 299,792 km each second. Even an immediate reply has to cover the distance twice. Rover teams send instructions ahead and the rover can make some driving decisions locally.</p><p>The clock shows the ideal travel time at a fixed separation. The moving dot is accelerated. Curves separate the two directions for clarity. Processing, waiting for relays and planetary motion are omitted.</p><a href="https://science.nasa.gov/mars/mars-relay-network/">NASA · Mars Relay Network ↗</a> <a href="https://ssd.jpl.nasa.gov/astro_par.html">JPL · Speed of light ↗</a></details>
 <a href="read-quest-mars-relay.html">How orbiters relay data from Mars ↗</a></div></section>
 <section id="binary" class="experiment extra" aria-labelledby="binary-title">
