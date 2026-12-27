@@ -10,3 +10,32 @@
 #jump a.webb-view span{overflow-wrap:anywhere;text-wrap:balance}
 #jump a.webb-view:before{width:102px;height:102px;top:-34px;right:-30px;border:1px solid #f4dab43d;box-shadow:0 0 0 14px #f4dab412,0 0 0 32px #f4dab410,inset 0 0 30px #fabb732a;background:none}
 #jump a.webb-view:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* A projected light angle. The illustration opens only after selecting the study. */
+#jump a.light-study{
+ grid-template-columns:minmax(0,1fr) auto auto;
+ gap:.4rem .65rem;
+ padding:1.15rem 1.2rem;
+ border-color:#b9d8ec61;
+ background:radial-gradient(ellipse at 82% 100%,#39527670,transparent 56%),linear-gradient(109deg,#0b1220 16%,#172a46 80%,#0d182a);
+}
+#jump a.light-study:before{display:none}
+#jump a.light-study:after{grid-area:1/3/3/4;font-size:1.2rem}
+#jump a.light-study small{grid-area:1/1;color:#a9ddff;letter-spacing:.12em}
+#jump a.light-study span{grid-area:2/1;font:clamp(1.27rem,3vw,1.8rem)/1.13 var(--type);text-wrap:balance}
+#jump a.light-study svg{grid-area:1/2/3/3;width:clamp(58px,18vw,88px);height:auto;color:#ffebc6;filter:drop-shadow(0 0 9px #ffd9a157)}
+#jump a.light-study:focus-visible{outline:3px solid #afdeff;outline-offset:3px}
+@media(max-width:380px){
+ #jump a.light-study{padding:14px 12px;column-gap:7px}
+ #jump a.light-study small{letter-spacing:.075em}
+ #jump a.light-study svg{width:51px}
+ #jump a.light-study:after{font-size:1rem}
+}
+#jump a.light-study span{overflow-wrap:anywhere}
+#jump:has(.light-study){container-type:inline-size}
+@container (max-width:16rem){
+ #jump a.light-study small{overflow-wrap:anywhere}
+ #jump a.light-study svg{grid-area:1/2;width:46px}
+ #jump a.light-study:after{grid-area:1/3}
+ #jump a.light-study span{grid-area:2/1/3/-1}
+}
