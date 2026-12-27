@@ -305,7 +305,8 @@ const rankText=text=>meaning(text).replace(/\btails\b/g,'tail');
 function rankMatches(query,rows){
  const phrase=rankText(query),clean=[...new Set(phrase.split(' ').filter(w=>w&&!stop.has(w)))];
  const words=clean.length?clean:query.split(' ');
- const allowPrefix=!(words.at(-1)==='comet'&&words.includes('tail'));
+ // Io is a complete moon name. Ion and ionosphere remain ordinary prefix searches.
+ const allowPrefix=words.at(-1)!=='io'&&!(words.at(-1)==='comet'&&words.includes('tail'));
  const phrases=words.slice(1).map((w,i)=>words[i]+' '+w);
  const hits=[],frequency=words.map(()=>0);
  for(const r of rows){
@@ -673,6 +674,18 @@ function phaseIcon(link,phase){
  link.append(svg);
 }
 // Use the same phase geometry as search. Do not load a map or the article index here.
+// Each illustration is a direct science reading when 3D flight is unavailable.
+const departure=$('#moon-voyage');
+if(departure){
+ for(const link of departure.querySelectorAll('a[data-moon]')){
+  const name=link.querySelector('span').textContent;
+  link.href='planets.html?voyage=moons#'+link.dataset.moon;
+  link.setAttribute('aria-label','Start Moon Voyage at '+name);
+ }
+ departure.querySelector('small').textContent='Flight · 4 stops';
+ departure.querySelector('p').textContent='Choose your first moon';
+}
+
 const sampler=$('#light-choice');
 if(sampler){
  if(location.protocol==='file:'||navigator.connection?.saveData){
@@ -808,6 +821,12 @@ function search(){
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
+ // The catalogue is hidden while filtering. Open it in a fresh history entry
+ // so Back recovers the query, including in file viewers that block URL edits.
+ for(const link of all('.folio-entry a')){
+  const base=active?(location.search?'library.html':'library.html?browse=all'):'';
+  link.setAttribute('href',base+link.hash);
+ }
  const hasJump=!$('#jump').hidden;
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
@@ -863,24 +882,27 @@ function update(event){
 const shelf=$('#model-reads');
 if(shelf){
  document.addEventListener('click',e=>{
-  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a');
+  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a,#moon-voyage a');
   if(!a||e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const from=a.getAttribute('href');
-  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread')]},'')}catch{}
+  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage')]},'')}catch{}
  });
  window.addEventListener('pageshow',e=>{
   const visit=history.state?.modelFrom;
   if(!Array.isArray(visit))return;
   try{const s={...history.state};delete s.modelFrom;history.replaceState(s,'')}catch{}
   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  const a=all(visit[2]?'.outer-thread a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
+  const a=all(visit[2]?'.outer-thread a,#moon-voyage a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
   if(!a||q.value.trim())return;
   if(visit[2]){
    // The browser can restore #paths after pageshow, moving the anchor off screen.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    if(!a.offsetWidth||q.value.trim()||!([document.body,a].includes(document.activeElement)))return;
+    if(!a.offsetWidth||q.value.trim())return;
+    const active=document.activeElement,group=a.closest('.outer-thread,#moon-voyage');
+    if(active!==document.body&&active!==a&&active!==group&&
+       !(group.id==='moon-voyage'&&active.id&&location.hash==='#'+active.id))return;
     if(visit[1])a.focus({preventScroll:true});
-    const slot=a.closest('.outer-thread');
+    const slot=group.offsetHeight>innerHeight-8?a:group;
     const box=slot.getBoundingClientRect();
     if(box.top<4||box.bottom>innerHeight-4)slot.scrollIntoView({block:'center',behavior:'instant'});
    }));
