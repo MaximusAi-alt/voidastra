@@ -66,7 +66,19 @@
  }
  const homeOf=i=>worlds[i].host??i;
  let local=false,orbiting=false,track=planets,selection='',framing=0;
- let moonDrop=0;
+ let moonDrop=0,portraitDrop=0,portraitRadius=0;
+ const phaseJump=$('phase-jump');
+ function phaseState(){
+   if(!phaseJump)return;
+   phaseJump.disabled=mode!=='orbit';
+   phaseJump.setAttribute('aria-pressed',String(inCrescent));
+   phaseJump.title=inCrescent?'Return to daylight':'Show a simulated crescent';
+ }
+ if(phaseJump)phaseJump.onclick=()=>{
+   if(mode!=='orbit')return;
+   reset(active,!inCrescent);
+   if(!inCrescent)$('announce').textContent='Daylight view of '+worlds[active].name;
+ };
  let projected=[],originX=0,originY=0,tap=null,canReturn=false;
  function views(i){
    if(i>=8)return [i,homeOf(i)];
@@ -177,6 +189,24 @@
    return [r*sin(t),(rand()-.5)*(rand()*25+5),r*cos(t),rand()**4];
  });
  const wrap=x=>x-220*Math.floor(x/220+.5);
+ // A veil of camera bloom behind the sunlit edge. No extra texture, timer or draw loop.
+ function spill(b){
+   if(!b||b.r<26||b.fade<=0||b.r>Math.max(w,h)*1.2)return;
+   const [sx,sy]=b.sun;
+   const power=clamp(hypot(sx,sy)*1.5,0,1)*clamp((b.r-26)/48,0,1)*b.fade;
+   if(power<.02)return;
+   const r=b.r,angle=atan2(-sy,sx),color=tint[b.i];
+   g.save();g.translate(b.x,b.y);g.rotate(angle);
+   g.globalCompositeOperation='lighter';
+   const gradient=g.createRadialGradient(r*.34,0,r*.42,r*.34,0,r*1.57);
+   gradient.addColorStop(0,color);
+   gradient.addColorStop(.32,color+'70');
+   gradient.addColorStop(.61,color+'19');
+   gradient.addColorStop(1,color+'00');
+   g.fillStyle=gradient;g.globalAlpha=power*(b.i>=8?.28:.49);
+   g.fillRect(-r*1.24,-r*1.58,3.2*r,3.16*r);
+   g.restore();
+ }
  function draw(moved=0){
    if(!w||!h)return;
    const {p,az,el}=camera,front=forward(az,el),right=forward(az+PI/2,0),up=cross(front,right);
@@ -186,7 +216,7 @@
    }
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
    const shift=framing*clamp(2-magnification,0,1);
-   const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*.5+moonDrop*shift;
+   const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*.5+moonDrop*shift+portraitDrop*(1-framing);
    // A low-key hint only while facing the night side in a stationary orbit.
    const dark=mode==='orbit'&&dot(front,worlds[active].sun)>.23;
    if(night!==dark){night=dark;hint()}
@@ -202,6 +232,17 @@
      bodies.push({fill:fill&&planet.i===active,i:planet.i,x,y,r,body,sun:view(planet.sun),pole:view(planet.pole),zero:view(planet.zero),fade,orbit:planet.az-az});
    }
    bodies.sort((a,b)=>b.body[2]*radius[b.i]-a.body[2]*radius[a.i]);
+   // Fade distant scenery around the focal world. The compressed route
+   // otherwise places unrelated planets against its limb in portrait.
+   const focus=bodies.find(o=>o.i===active);
+   const isolate=!local&&active<8&&focus?
+     smooth(clamp((focus.r/Math.min(w,h)-.065)/.11,0,1))*
+     smooth(clamp(1-hypot(focus.x-midX,focus.y-midY)/Math.min(w,h)*1.7,0,1)):0;
+   for(const body of bodies){
+     if(isolate&&body.i!==active&&body.i<8&&body.body[2]*radius[body.i]>focus.body[2]*radius[active])
+       body.fade*=1-isolate;
+     if(body.fade>0)spill(body);
+   }
    projected=bodies;originX=midX;originY=midY;
    const host=bodies.find(b=>b.i===homeOf(active));
    const visible=active>=8&&mode==='orbit'&&!!host&&host.x>0&&host.x<w&&host.y>0&&host.y<h&&
@@ -244,6 +285,18 @@
    if(!w||!h)return;
    // Keep the 1× moon clear of the pilot controls. Measure on resize only.
    const pilotTop=$('pilot').offsetTop;
+   // Reserve room for the full title and pilot. Keep the moon/host composition separate.
+   portraitRadius=portraitDrop=0;
+   if(w<780&&matchMedia('(orientation:portrait)').matches){
+     if(!pilotTop)portraitRadius=Math.min(w*.433,h*.42);
+     else{
+       const head=parseFloat(getComputedStyle(document.querySelector('header')).paddingTop)||0;
+       const top=head+(innerHeight<=630?95:innerHeight<=710?127:159);
+       const usable=pilotTop-top;
+       portraitRadius=Math.max(48,Math.min(w*.414,usable*.452));
+       portraitDrop=clamp((top+pilotTop-h)*.5,0,h*.14);
+     }
+   }
    const preferred=h*(w<h?(h<510?.135:.143):.09);
    moonDrop=pilotTop?clamp(pilotTop-8-h*.5-discRadius(8),0,preferred):0;
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(w,h));
@@ -253,6 +306,13 @@
    wake();
  }
  function discRadius(i){
+   if(portraitRadius&&i<8){
+     if(i===5)return Math.min(w*.199,portraitRadius*.79);
+     if(i===6)return Math.min(w*.217,portraitRadius*.417);
+     return portraitRadius;
+   }
+   if(i<8&&i!==5&&i!==6&&w>h&&innerHeight<600&&portraitRadius===0)
+     return Math.min(w*.315,h*.285);
    const width=Math.min(w,h*(w<h?.73:.94));
    const frac=i>=8?(w<h?(h<510?.216:.238):.218):i===5?.199:i===6?(w<h?.168:.193):(w<h&&h<540?.305:.334);
    return width*frac;
@@ -300,7 +360,7 @@
  }
  function update(){
    if(mode!=='orbit')fill=false;
-   menu();displayOrbit();
+   menu();displayOrbit();phaseState();
    if(voyageStop>=0){
      const isPaused=mode==='pause',arriving=mode==='fly'||isPaused;
      const focused=document.activeElement;
@@ -366,7 +426,7 @@
  }
  function leaveCrescent(){
    if(!inCrescent)return;
-   inCrescent=false;route();hint();
+   inCrescent=false;phaseState();route();hint();
  }
  function reset(i=active,crescent=false){
    setTarget(i,crescent);mode='orbit';leg=null;remaining=0;dwell=0;

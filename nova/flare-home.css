@@ -1,0 +1,233 @@
+/* The Earth opening only. Film hash covers keep their original layouts. */
+#top:not(:has(:is(#first-light, #dark-star):target)) {
+  --flare-night: #030711;
+  --flare-ice: #b9ecf5;
+  --flare-gold: #ffe0a9;
+  --flare-line: #b9d7ef44;
+  background: var(--flare-night);
+}
+
+#eventide .launch .flare-lead {
+  margin: .16em 0 0;
+  color: #fff9f1;
+  font: 500 clamp(2.6rem, 4.4vw, 5.35rem)/1.02 Spectral, Georgia, serif;
+  letter-spacing: -.054em;
+  text-wrap: balance;
+}
+
+#eventide .launch .ev-line {
+  margin-top: .55em;
+  color: #d5e1ee;
+  font-size: clamp(.95rem, 1.2vw, 1.25rem);
+  max-width: 36ch;
+}
+
+#eventide .launch .ev-cta {
+  flex-direction: row;
+  gap: .62rem;
+  margin-top: 1.24rem;
+}
+
+#eventide .launch .ev-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .51em;
+  min-height: 49px;
+  max-width: 100%;
+  padding: .5em 1em;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  line-height: 1.24;
+  text-shadow: none;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#eventide .flare-flight {
+  color: #18150f;
+  background: linear-gradient(120deg, #fff2d4, #ffd69d);
+  box-shadow: inset 0 1px #fff9e8, 0 3px 21px #eca95d24;
+  font-weight: 680;
+}
+
+#eventide .launch .ev-cta .flare-universe {
+  color: #edfbff;
+  border-color: #b9ecf58f;
+  background: #07141fd6;
+  font-weight: 560;
+}
+
+#eventide .flare-universe svg { color: var(--flare-ice); }
+
+#eventide .launch .ev-cta svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#eventide .flare-film {
+  display: inline-flex;
+  min-height: 44px;
+  max-width: 100%;
+  align-items: center;
+  gap: .48em;
+  flex-wrap: wrap;
+  padding-inline: .18em;
+  color: #e8eef7;
+  font: 540 .88rem/1.25 system-ui, sans-serif;
+}
+
+#eventide .flare-film small { color: #d8c393; font-size: .75em; }
+#eventide .flare-film svg { width: 1.3em; height: 1.3em; fill: var(--flare-gold); stroke: none; }
+#eventide .flare-film:hover { color: var(--flare-gold); }
+#eventide .launch :is(a,button):focus-visible { outline: 2px solid #ffe1b3; outline-offset: 3px; }
+
+@media (orientation: portrait), (max-width: 899px) and (min-height: 550px) {
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide {
+    --flare-disc-top: clamp(74px, 13svh, 120px);
+    --flare-disc-height: 76svh;
+    --flare-disc-end: clamp(220px, 44svh, 435px);
+  }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide :is(.ev-image,.ap-field) {
+    top: var(--flare-disc-top);
+    height: var(--flare-disc-height);
+  }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .ev-image {
+    background-image: linear-gradient(transparent 12%, transparent 47%, #0307116e 60%, #030711 87%), url(../horizon/dawn-tall.webp);
+    background-size: 100% 100%, cover;
+    background-position: center, center 28%;
+    mask-image: linear-gradient(transparent, #000 22%, #000 60%, transparent 93%);
+  }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .ap-field {
+    mask-image: linear-gradient(transparent, #000 23%, #000 59%, transparent 90%);
+  }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .ap-field:after {
+    background: linear-gradient(transparent 46%, #0307115c 60%, var(--flare-night) 91%);
+  }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .sky-space {
+    position: absolute;
+    display: block;
+    inset: 0 0 auto;
+    height: calc(var(--flare-disc-top) + var(--flare-disc-height));
+    background: radial-gradient(ellipse 73% 37% at 79% 6%, #214d6c55, transparent 80%),
+      url(../aperture/stars.svg) 56% top / 570px auto;
+    mask-image: linear-gradient(#000, #0009 46%, transparent 74%);
+    z-index: -2;
+  }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .launch {
+    width: 100%;
+    display: grid;
+    grid-template-rows: minmax(var(--flare-disc-end),auto) auto auto auto auto auto;
+    justify-items: center;
+    align-items: center;
+    padding: 0 0 clamp(8px, 2svh, 20px);
+  }
+
+  #eventide .launch #ev-title {
+    grid-row: 1;
+    grid-column: 1;
+    width: min(63vw, 43svh, 420px);
+    align-self: start;
+    margin: clamp(7px, 1.7svh, 19px) auto 0;
+    z-index: 1;
+  }
+
+  #top #eventide .launch .ap-toolbar {
+    position: relative;
+    inset: auto;
+    grid-row: 1;
+    grid-column: 1;
+    align-self: end;
+    width: 100%;
+    min-height: 44px;
+    height: auto;
+    margin: 0 0 .42rem;
+  }
+
+  #top #eventide:not(:has(#dark-star:target)) #ap-drag {
+    inset: calc(var(--flare-disc-top) + 13svh) 0 auto;
+    height: 27svh;
+  }
+
+  #eventide .launch .flare-lead { font-size: clamp(2.7rem, 11.6vw, 4.75rem); }
+  #eventide .launch .ev-line { display: block; max-width: 30ch; }
+  #eventide .launch .ev-cta {
+    justify-self: stretch;
+    margin: .96rem 0 .12rem;
+  }
+  #eventide .launch .ev-cta a { font-size: .91rem; }
+  #eventide .launch .flare-film { justify-content: center; }
+  #eventide .launch #ev-resume { max-width: 100%; }
+  #eventide .launch a.ds-enter { display: none; }
+
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .ev-footer {
+    border-top: 1px solid var(--flare-line);
+    padding-top: 5px;
+  }
+}
+
+@media (orientation: portrait) and (max-width: 350px) {
+  #top:has(#sky-open[hidden]):not(:has(:is(#first-light, #dark-star):target)) #eventide {
+    --flare-disc-top: 96px;
+  }
+
+  #eventide .launch .ev-cta {
+    display: grid;
+    grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+    max-width: 19rem;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #eventide .launch .ev-cta a { padding-inline: .45em; }
+}
+
+@media (orientation: portrait) and (max-height: 620px) {
+  #eventide .launch .ev-line { font-size: .87rem; }
+}
+
+@media (min-width: 900px) and (min-height: 600px) and (orientation: landscape) {
+  #top:not(:has(:is(#first-light, #dark-star):target)) #eventide .launch {
+    padding-block: clamp(50px, 10svh, 148px) clamp(38px, 8svh, 100px);
+    justify-content: center;
+    min-height: 72svh;
+  }
+
+  #eventide .launch #ev-title { width: min(36vw, 66svh, 780px); }
+  #eventide .launch :is(.flare-lead,.flare-film) { margin-inline-start: .3vw; }
+  #eventide .launch .ev-cta { margin-top: 1.48rem; }
+  #eventide .launch .flare-film { margin-top: .15em; }
+  #top #eventide .launch .ap-toolbar { bottom: 11svh; }
+  #eventide .launch:not(:has(#ev-resume .bookmark:not([hidden]))) a.ds-enter { bottom: 22px; }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  #eventide .launch .flare-lead { font-size: clamp(2.15rem, 9svh, 3.3rem); }
+  #eventide .launch .ev-cta { margin-top: .65rem; }
+  #eventide .launch .ev-cta a { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #eventide .launch .ap-logo { animation-duration: .85s; }
+  #eventide .flare-film { transition: color .2s ease; }
+}
+
+@media (forced-colors: active) {
+  #eventide .launch .ev-cta a { border-color: LinkText; }
+}
+@media (max-width:350px) and (orientation:portrait) {
+ #eventide .launch .ev-cta a {font-size:.85rem;gap:.32em}
+ #eventide .launch .flare-universe svg {display:none}
+}

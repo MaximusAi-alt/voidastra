@@ -22,7 +22,7 @@ window.makeObjects = function (ctx,redraw) {
     const c=canvas(1280,640),g=c.getContext('2d'),im=g.createImageData(c.width,c.height),b=im.data;
     for(let j=0,k=0;j<640;j++)for(let i=0;i<1280;i++,k+=4){
       const x=(i-640)/151,y=(j-320)/151,r=sqrt(x*x+y*y);
-      const side=1-.53*x/(r+.6),ay=abs(y);
+      const side=1-.65*x/(r+.6),ay=abs(y);
       const line=y-.21/(1+.7*x*x),thick=.043+.036*abs(x);
       const ring=abs(r-1.012);
       const spread=r>1?exp(-ring*4.7):0;
@@ -33,7 +33,11 @@ window.makeObjects = function (ctx,redraw) {
       const disk=band*2.55+exp(-abs(line)/.014-abs(x)*.91)*1.6;
       const lens=(.25*exp(-ring*14)+spread*texture*(y<0?.76:.25)+1.84*exp(-ring*100)+.45*exp(-abs(r-1.048)*138));
       const edge=limit((4.13-abs(x))*1.4)*limit((2.07-ay)*2);
-      const light=side*(disk+lens*(.83+.17*sin(t*2))+.095*spread)*edge;
+      // The receding bands are broader near the outside of the arc.
+      const roll=abs(y+sqrt(Math.max(0,1.48-x*x*.69)));
+      const ripples=.55+.22*sin(roll*85+5*x)+.12*sin(roll*163+3*t)+.27*grain;
+      const arch=(y<0&&r>1&&abs(x)<1.46)?exp(-roll*5.4)*ripples*limit((1.46-abs(x))*3):0;
+      const light=side*(disk+lens*(.83+.17*sin(t*2))+.12*spread+.29*arch)*edge;
       const ink=limit((1.018-r)*90);
       const alpha=Math.max(ink,limit(light*3.7));
       if(alpha<=.001)continue;
@@ -118,17 +122,43 @@ window.makeObjects = function (ctx,redraw) {
     atlas.onerror=()=>{earth=planet();redraw()};
     atlas.src='horizon/globe.webp';
   }
-  return function draw(n,x,y,r,angle,fade) {
+  // Light from stylised streams travels across the near side, then over
+  // the projected upper arc. The strokes are illustrative, not observations.
+  function streams(radius,fade,time){
+    if(radius<26)return;
+    const f=fade*limit((radius-26)/34);
+    ctx.save();ctx.scale(radius,radius);
+    ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+    for(let lane=0;lane<18;lane++){
+      const a=1.17+lane*.091;
+      const start=lane*2.4+time*.79/(a*sqrt(a));
+      let lastX,lastY;
+      for(let k=0;k<=13;k++){
+        const t=start+k*.028,x=cos(t)*a,depth=sin(t);
+        const y=depth<0?depth*(1.08+lane*.018):depth*(.185+.003*lane);
+        if(k>0){
+          ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);
+          ctx.lineWidth=.003+.005*(1-k/16);
+          ctx.globalAlpha=f*(.08+.48*k/13)*(.67-.17*x);
+          ctx.strokeStyle=lane%3?'#f69455':'#ffe6bc';ctx.stroke();
+        }
+        lastX=x;lastY=y;
+      }
+    }
+    ctx.restore();
+  }
+  return function draw(n,x,y,r,angle,fade,time=0) {
     if(r<.45)return;
     ctx.save();ctx.translate(x,y);
     ctx.globalCompositeOperation='lighter';haze(0,0,r*2.9,colors[n],fade*.32);
     if(r<5){haze(0,0,9,colors[n],fade*.7);haze(0,0,3,'#ffffff',fade);ctx.restore();return}
     if(n===4){
-      dark??=disc();ctx.rotate(-.19+Math.sin(angle)*.08);
+      dark??=disc();ctx.rotate(-.246+Math.sin(angle)*.08);
       haze(-r*.9,0,1.9*r,'#ff631c',fade*.36);
       ctx.scale(1,.14);haze(0,0,r*5,'#ff7731',fade*.72);ctx.scale(1,1/.14);
       ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;
       ctx.drawImage(dark,-r*640/151,-r*320/151,r*1280/151,r*640/151);
+      streams(r,fade,time);
     }else if(n===0){
       earthDisc();haze(0,0,r*1.18,'#7cd8ff',fade);
       ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;if(earth)ctx.drawImage(earth,-r,-r,r*2,r*2);

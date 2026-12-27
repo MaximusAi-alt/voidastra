@@ -4,7 +4,7 @@
  const ctx=canvas.getContext('2d');
  if(!ctx||!window.makeObjects||!$('chart').showModal)return;
  const records=JSON.parse($('records').textContent);
- const layout=[[60,12,-112,11],[-75,9,33,12],[-32,50,170,16],[29,-57,206,15],[0,0,105,11],[118,14,116,19],[-70,-39,-82,11],[158,52,-43,12]];
+ const layout=[[60,12,-112,11],[-75,9,33,12],[-32,50,170,16],[29,-57,206,15],[0,0,105,14.5],[118,14,116,19],[-70,-39,-82,11],[158,52,-43,12]];
  const {sin,cos,hypot,atan2,PI}=Math, clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]];
@@ -49,7 +49,7 @@
    camera.pitch=a[1]+(b[1]-a[1])*t;
  }
  function announce(text){$('announcement').textContent=text}
- let viewBounds=null;
+ let viewBounds=null, emissionTime=0, sweep=0;
  function draw(travel=0) {
    const {p,yaw,pitch}=camera;
    const forward=direction(),right=[cos(yaw),0,-sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),-cos(yaw)*sin(pitch)];
@@ -68,7 +68,7 @@
      if(depth<=.4 || x<-4*r || y<-3*r || x>W+4*r || y>H+3*r)continue;
      const fade=clamp((depth/layout[i][3]-.5)*1.6,0,1);
      if(!fade)continue;
-     paintObject(i,x,y,r,o.angle,fade);
+     paintObject(i,x,y,r,o.angle,fade,motion.matches?0:emissionTime);
    }
    const streak=motion.matches?0:Math.min(travel,.95);
    const center=objects[selected],mask=center.depth>0&&selected===4;
@@ -80,7 +80,8 @@
      const m=focal/depth;
      const dx=(x*right[0]+z*right[2])*m,dy=-(x*up[0]+y*up[1]+z*up[2])*m;
      if(Math.abs(dx)>W*.52||Math.abs(dy)>H*.52)continue;
-     if(mask&&dx*dx+dy*dy<center.r*center.r*.95&&depth>center.depth)continue;
+     // Keep decorative points from shining through the illustrated shadow.
+     if(mask&&(W/2+dx-center.x)**2+(H/2+dy-center.y)**2<center.r*center.r*1.025)continue;
      const mag=stars[j+3],alpha=clamp((56-hypot(x,y,z))*.065,0,1)*(.26+.74*mag);
      if(alpha<=0)continue;
      const r=Math.min(2.1,(.43+mag)*(.54+9/depth));
@@ -154,6 +155,7 @@
    ui();wake();
  }
  function select(index){
+   sweep=0;
    selected=(index+records.length)%records.length;
    history.replaceState(null,'','#'+records[selected].id);
    aim();announce(records[selected].name+' selected');
@@ -161,7 +163,7 @@
  function start(remaining=0){
    const target=layout[selected],v=sub(target,camera.p);
    const d=hypot(...v),u=d>.01?v.map(x=>x/d):[0,0,1];
-   const endRadius=target[3]*focal/(Math.min(W,H)*(selected===4?.24:.32));
+   const endRadius=target[3]*focal/(Math.min(W,H)*(selected===4?.295:.32));
    const end=u.map((c,i)=>target[i]-c*endRadius);
    const theta=atan2(u[0],u[2]);
    const bend=Math.min(32,hypot(...sub(end,camera.p))*.18);
@@ -198,7 +200,7 @@
    ui();wake();
  }
  function brake(){
-   input.clear();turn=null;drag=null;
+   input.clear();turn=null;drag=null;sweep=0;
    if(mode==='flying'||mode==='dwell')mode='paused';
    if(mode==='cruise')mode='idle';
    ui();wake();
@@ -218,6 +220,7 @@
  }
  viewButton.onclick=()=>setClearView(viewButton.getAttribute('aria-expanded')==='true');
  function rotate(dx,dy){
+   sweep=0;
    if(mode!=='cruise'&&(mode!=='idle'||arrived)){stop();ui()}
    turn=null;
    camera.yaw+=dx;camera.pitch=clamp(camera.pitch+dy,-1.53,1.53);wake();
@@ -249,8 +252,16 @@
      const dx=Number(input.has('ArrowRight'))-Number(input.has('ArrowLeft')),dy=Number(input.has('ArrowUp'))-Number(input.has('ArrowDown'));
      rotate(dx*dt*1.2,dy*dt);
    }
+   if(!motion.matches&&!document.hidden){
+     if(mode==='flying'||mode==='cruise'||turn)emissionTime+=dt;
+     else if(mode==='idle'&&sweep>0&&selected===4){
+       emissionTime+=dt*Math.min(1,sweep/1.2);
+       sweep=Math.max(0,sweep-dt);
+     }
+   }
    draw(hypot(...sub(camera.p,before)));
-   if(turn||mode==='cruise'||mode==='flying'||mode==='dwell'||input.size)wake();else clock=0;
+   if(turn||mode==='cruise'||mode==='flying'||mode==='dwell'||input.size||
+      (mode==='idle'&&sweep>0&&selected===4&&!motion.matches))wake();else clock=0;
  }
  function home(){
    stop();Object.assign(camera,{p:[0,0,0],yaw:0,pitch:0});selected=4;speed=1;history.replaceState(null,'',location.pathname+location.search);
@@ -369,6 +380,7 @@
  window.addEventListener('hashchange',route);
  $('cockpit').hidden=false;$('how').hidden=false;$('fallback').hidden=true;
  route();resize();
+ if(selected===4&&!motion.matches)sweep=4.2;
  if(history.state?.flightPanel)window.dispatchEvent(new Event('popstate'));
  if(window.ResizeObserver)new ResizeObserver(resize).observe(space);else addEventListener('resize',resize);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{

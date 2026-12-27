@@ -1,0 +1,144 @@
+/* Planet flight. Keep the centre of the view free to steer. */
+body {--frost:#b2f2ed}
+#space {background:#02040b}
+#space #sky{opacity:.65;filter:saturate(.94)}
+#space::before{
+ background:linear-gradient(#020610de,transparent 29%,transparent 74%,#050916cf),
+ radial-gradient(ellipse 68% 52% at 50% 49%,transparent 68%,#00020766)
+}
+#space .heading #status{
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ text-transform:uppercase;font-size:10px;font-weight:650;letter-spacing:.225em;
+ color:rgb(var(--air));text-shadow:0 0 14px rgba(var(--air),.52)
+}
+#space .heading #status:before,#space .heading #status:after{
+ content:'';width:clamp(20px,8vw,52px);height:1px;
+ background:linear-gradient(90deg,transparent,rgba(var(--air),.8))
+}
+#space .heading #status:after{transform:scaleX(-1)}
+#cockpit #kind{color:#e2eafb;line-height:1.35;font-weight:450}
+#cockpit #target{font-weight:500;letter-spacing:-.047em;text-shadow:0 0 38px rgba(var(--air),.24),0 2px 8px #020512}
+#cockpit .panel#solar-controls{
+ background:radial-gradient(ellipse 70% 90% at 50% -10%,rgba(var(--air),.12),transparent),
+ linear-gradient(180deg,#0a1321,#040712 85%);
+ box-shadow:inset 0 1px rgba(var(--air),.18)
+}
+#cockpit .panel:before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent 6%,rgba(var(--air),.75),transparent 94%)}
+#cockpit .gold{background:linear-gradient(112deg,#ffcf81,#fff3d0 65%,#ffdd9e);box-shadow:0 3px 24px #fcc17d26,inset 0 1px #fff9e7}
+#cockpit #strip button {position:relative;color:#d0ddf0}
+#cockpit #strip button[aria-current]{color:rgb(var(--air));font-weight:700}
+#cockpit #strip button[aria-current]:before{background:radial-gradient(circle,transparent 48%,rgba(var(--air),.27));box-shadow:0 0 18px rgba(var(--air),.33)}
+#cockpit #strip button .icon i{box-shadow:inset -4px -2px 6px #000a,inset 1px .5px 1.5px #fff6,0 0 0 1px #020617,0 0 12px color-mix(in srgb,var(--tone) 30%,transparent)}
+#cockpit :is(.pilot .zoom,#orbit,#moons){
+ background:linear-gradient(146deg,#19263be6,#090e1bd6);
+ border-color:#b8d6fa4f;box-shadow:inset 0 1px 1px #d3eeff12
+}
+#cockpit #orbit[aria-pressed=true]{background:#2d231c;color:var(--gold);border-color:#f4c77d}
+#cockpit #hint{letter-spacing:.02em}
+#phase-jump{font-size:13px;color:#dbecfb;font-weight:550;padding-inline:10px}
+#phase-jump i{width:16px;height:16px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(110deg,#020b19 28%,#ad7d4f 36%,#ffe7aa 65%);transform:rotate(-28deg)}
+#phase-jump[aria-pressed=true]{color:var(--gold)}
+#phase-jump[aria-pressed=true] i{background:radial-gradient(ellipse 100% 95% at 21% 25%,transparent 65%,#ffe1b3 70%);box-shadow:0 0 11px #ffc98966}
+.moonvoyage-entry{align-items:center;gap:clamp(4px,2.2vw,24px)}
+.moonvoyage-entry:before{content:"";height:16px;width:1px;background:#aec9f34d}
+#phase-jump{order:-1}
+#cockpit #moonvoyage{background:linear-gradient(114deg,#122137,#080d19);border-color:rgba(var(--air),.34)}
+#record,#manual{background:radial-gradient(ellipse at top right,#142a40,transparent 49%),#080e1c}
+#record .guide h2{color:#fff5e2}
+#record .guide h3{color:var(--frost)}
+#phase-jump:focus-visible,#cockpit #strip button:focus-visible{outline:2px solid var(--frost);outline-offset:-2px}
+@media (min-width:780px) and (min-height:600px) {
+ #space .heading #status{justify-content:start}
+ #space .heading #status:after{display:none}
+}
+@media (orientation:portrait) and (max-width:779px){
+ body:not([data-solar-clear]) header:has(#clear-view){padding:calc(env(safe-area-inset-top) + 6px) max(14px,4vw) 5px;min-height:55px}
+ body:not([data-solar-clear]) #space .heading{top:calc(env(safe-area-inset-top) + 65px)}
+ body:not([data-solar-clear]) #space:not(.close-view) #target{font-size:clamp(43px,13vw,61px);margin:.065em 0 .12em}
+ body:not([data-solar-clear]) #space #kind{font-size:clamp(12px,3.28vw,15px);padding:0 14px}
+ #cockpit #strip{margin-bottom:7px}
+ #cockpit #strip button{padding-block:6px 8px;gap:2px}
+ #cockpit #strip button[aria-current]:before{top:10px}
+ #cockpit #strip:not(.local) button{font-size:clamp(9px,2.6vw,12px)}
+ #cockpit .controls{gap:6px}
+ #cockpit .controls button{font-size:clamp(11px,3.32vw,14px)}
+ #cockpit .note{margin:8px 0 0;color:#b8c5db}
+ #cockpit #hint{font-size:clamp(10px,2.9vw,12px)}
+}
+@media (orientation:portrait) and (max-height:710px){
+ body:not([data-solar-clear]) #space .heading{top:calc(55px + env(safe-area-inset-top))}
+ body:not([data-solar-clear]) #space:not(.close-view) #target{font-size:36px;margin:2px 0}
+ #cockpit #strip{margin-bottom:3px}
+ #cockpit #strip button{padding-block:3px 6px;gap:0}
+ #cockpit #strip button[aria-current]:before{top:7px}
+ #cockpit .note{margin-top:5px}
+}
+@media (max-width:365px){
+ body:not([data-solar-clear]) header:has(#clear-view){padding-inline:8px;gap:2px}
+ #cockpit .controls{gap:4px}
+ #cockpit :is(#moonvoyage-start,#phase-jump){font-size:12px;padding-inline:4px;gap:5px}
+}
+@media (orientation:portrait) and (max-height:630px){
+ body:not([data-solar-clear]) #space:not(.close-view) #target{font-size:31px}
+ #space .heading #status{font-size:9px}
+}
+@media (orientation:landscape) and (max-height:599px){
+ #moonvoyage-start small{display:none}
+ .moonvoyage-entry{gap:3px}
+ #cockpit :is(#moonvoyage-start,#phase-jump){font-size:12px;padding-inline:2px;gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #cockpit button:active:not(:disabled){filter:brightness(1.22)}
+ #strip button[aria-current]:before{animation:select-world .36s ease-out both}
+ @keyframes select-world{from{transform:scale(.68);opacity:.2}to{transform:none;opacity:1}}
+}
+@media(forced-colors:active){
+ #phase-jump[aria-pressed=true]{outline:2px solid Highlight}
+ #cockpit #strip button[aria-current]:before{border-color:Highlight}
+}
+@media (orientation:landscape) and (max-height:599px){
+ body:not([data-solar-clear]) header:has(#clear-view){padding-left:max(10px,env(safe-area-inset-left));gap:8px}
+ #space .heading #status{font-size:9px;letter-spacing:.15em;gap:6px}
+ #space .heading #status:before,#space .heading #status:after{width:18px}
+ body:not([data-solar-clear]) #cockpit:not(.moonvoyage-active) .heading{top:max(6px,2vh);right:env(safe-area-inset-right)}
+ body:not([data-solar-clear]) #cockpit:not(.moonvoyage-active) #target{font-size:clamp(22px,7.1vh,34px);margin:1px auto}
+ #cockpit .panel{width:calc(249px + env(safe-area-inset-right));padding-right:calc(9px + env(safe-area-inset-right))}
+ #cockpit:not(.moonvoyage-active) .panel{padding-top:55px;gap:3px}
+ #cockpit .controls button{padding-inline:3px}
+ #cockpit #strip button{min-height:44px;padding:0;gap:0}
+ #cockpit #strip button[aria-current]:before{top:0}
+ #cockpit #strip .icon{height:32px}
+ #cockpit .panel .note{line-height:1.22;margin:0}
+ #cockpit .controls button{min-height:44px}
+ #cockpit #strip:before{display:none}
+}
+@media (orientation:landscape) and (max-height:360px){
+ #cockpit:not(.moonvoyage-active) .panel{padding-top:46px;gap:1px}
+ #cockpit #strip button{font-size:9px}
+ #cockpit .panel .note{font-size:9px}
+}
+@media (orientation:portrait) and (max-width:779px){
+ #cockpit #strip:not(.local) button{padding-inline:0}
+ #cockpit #strip:not(.local) button span:last-child{letter-spacing:-.015em}
+}
+@media (orientation:landscape) and (max-height:599px) and (max-width:650px) {
+ body:not([data-solar-clear]) header:has(#clear-view){padding-top:4px;gap:2px}
+ body:not([data-solar-clear]) #exit{white-space:nowrap}
+ body:not([data-solar-clear]) header #exit span{display:none}
+}
+@media (orientation:landscape) and (min-width:700px) and (max-height:599px){
+ body:not([data-solar-clear]) header:has(#clear-view){width:calc(100% - 249px - env(safe-area-inset-right));padding:4px 10px 4px max(12px,env(safe-area-inset-left))}
+ body:not([data-solar-clear]) #cockpit .pilot{bottom:calc(24px + env(safe-area-inset-bottom) * .5)}
+ #cockpit #hint{bottom:max(4px,env(safe-area-inset-bottom) * .6)}
+ #cockpit #space .heading #status{gap:5px}
+}
+@media (orientation:portrait) and (max-width:779px){
+ body:not([data-solar-clear]) #cockpit.local .heading{
+  isolation:isolate;text-shadow:0 2px 5px #000,0 0 7px #000
+ }
+ body:not([data-solar-clear]) #cockpit.local .heading:before{
+  content:"";position:absolute;inset:-20px 0 -29px;z-index:-1;
+  background:linear-gradient(transparent,#0306148a 50%,#040715a3 77%,transparent)
+ }
+ body:not([data-solar-clear]) #cockpit.local #space:not(.close-view) #target{font-size:clamp(30px,10vw,43px)}
+}

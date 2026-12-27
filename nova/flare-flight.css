@@ -1,0 +1,46 @@
+/* Flight cockpit: a restrained instrument surface for the illustrated sky. */
+:root{--flight-ice:#bce9f1;--flight-gold:#f5d6a2;--flight-edge:rgba(178,219,231,.26)}
+header{background:linear-gradient(180deg,rgba(2,6,14,.93),rgba(3,8,18,.53) 63%,transparent);text-shadow:0 1px 8px #000}
+header .brand img{filter:drop-shadow(0 1px 6px #000)}
+header .orbit-link{color:#f7dcb1}
+#space{background:radial-gradient(ellipse at 50% 38%,#142a3b 0%,#081221 47%,#03060e 100%)}
+#space::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(1,5,13,.20),transparent 18%,transparent 70%,rgba(2,6,14,.34)),radial-gradient(ellipse at 50% 44%,transparent 43%,rgba(1,4,12,.18) 100%)}
+#hint{color:#dcecf3;letter-spacing:.055em;text-shadow:0 1px 5px #000,0 0 12px #000}
+.pin small{background:rgba(4,13,24,.82);border:1px solid rgba(186,225,238,.25);padding:3px 8px;box-shadow:0 3px 14px #0009}
+.pin i{border-color:#d3f6fa;box-shadow:0 0 0 3px #0b1c2c99,0 0 16px #b4f6ff99}
+#cockpit > #clear-view{border-color:var(--flight-edge);background:rgba(5,15,27,.82);box-shadow:0 6px 24px #0006;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.helm{background:linear-gradient(160deg,#101e2d 0%,#08121f 45%,#040912 100%);border-top:1px solid rgba(187,229,239,.22);box-shadow:0 -15px 44px #01040bb3;gap:7px}
+.helm:before{background:linear-gradient(transparent,rgba(4,9,18,.94))}
+.course{min-height:70px}
+.course button{border-color:rgba(183,221,234,.34);background:rgba(17,36,53,.55);color:#e7f8fc;transition:background .2s,border-color .2s}
+.course button:hover{background:#203c4e;border-color:#c9eced}
+#target{color:#f9f8f3;text-shadow:0 2px 18px #0009;font-weight:500}
+#status{color:#a7e6ee;letter-spacing:.19em}
+.actions button{min-height:50px;border-color:rgba(187,224,235,.36)}
+.actions .gold{background:linear-gradient(120deg,#f9e0b2,#f3cc8e);color:#21170e;box-shadow:0 4px 24px #e5b87222}
+.actions .gold:hover{background:#fff0d4}
+#observe{background:rgba(18,37,54,.62);color:#f3f9fa}
+#observe:hover{background:#1c3b4b}
+.tools{color:#d2e5ed}
+.tools button{border-radius:22px}
+.tools button:hover{background:#bdeaf51b}
+.tools svg,.tools span,#speed{color:var(--flight-gold)}
+#disclosure{color:#aabfcf;letter-spacing:.012em}
+#chart,#record,#manual{background:linear-gradient(155deg,#14283a,#0a1422 44%,#070d17);border-color:rgba(183,222,233,.34);box-shadow:0 24px 70px #000a}
+#chart .bar,#record .bar,#manual .bar{background:rgba(11,22,35,.96)}
+:focus-visible{outline-color:#b5f5ff;outline-offset:3px}
+@media(max-height:700px),(max-width:359px){.course{min-height:59px}.actions button{min-height:48px}}
+@media(orientation:landscape) and (max-height:599px){.helm:before{background:linear-gradient(90deg,transparent,#07111d)}.course{min-height:80px}}
+@media(prefers-reduced-motion:reduce){.course button{transition:none}}
+@media(max-height:700px),(max-width:359px){.helm{gap:3px}}
+
+/* Allow for the sensor housing when a phone turns sideways. */
+@media (orientation:landscape) and (min-width:700px) and (max-height:599px){
+ body:not([data-clear-view]) header{width:calc(100% - 254px - env(safe-area-inset-right));padding-right:14px}
+ body:not([data-clear-view]) #cockpit > #clear-view{right:calc(264px + env(safe-area-inset-right))}
+ #cockpit .helm{width:calc(254px + env(safe-area-inset-right));padding-right:calc(12px + env(safe-area-inset-right))}
+ #cockpit .course #status{letter-spacing:.11em;font-size:9px}
+ #cockpit .course #target{font-size:21px;text-wrap:balance}
+ #cockpit .actions button{font-size:12px;gap:4px}
+ #space #hint{bottom:max(8px,env(safe-area-inset-bottom))}
+}
