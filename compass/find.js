@@ -155,7 +155,7 @@ function restoreResultFocus(){
  if(!returnHref)return;
  requestAnimationFrame(()=>{
   if(!returnHref)return;
-  const found=[...document.querySelectorAll('#jump[data-timing] a,#results a')].find(a=>a.getAttribute('href')===returnHref);
+  const found=[...document.querySelectorAll('#light-choice a,#jump[data-timing] a,#results a')].find(a=>a.offsetWidth&&a.getAttribute('href')===returnHref);
   // Full-text results can arrive after pageshow or replace the initial list.
   if(status==='pending'&&!found?.closest('#jump'))return;
   returnHref=null;
@@ -547,6 +547,8 @@ function modeComparison(query){
 // Accept an explicit lighting or detail request for one world. Do not
 // reinterpret plain names, lunar phases or questions about observations.
 function lightStudy(words){
+ // Keep the multiplication sign local to the model shortcut. Article ranking uses the original query.
+ if(q.value.includes('×'))words=norm(q.value.replace(/\b2\s*×/g,'2x '));
  const tokens=words.split(' ');
  const names=worlds.filter(name=>tokens.includes(name.toLowerCase()));
  const general=/^(?:(?:solar system )?light study|move the light|play (?:one )?light cycle)$/.test(words);
@@ -559,12 +561,12 @@ function lightStudy(words){
   words.replace(/\bthe moon\b/,'moon').replace(new RegExp('\\b'+id+'\\b(?: s\\b)?'),'@');
  const still=location.protocol==='file:'||navigator.connection?.saveData;
  let phase=46,zoom=false,label='Move the light on '+name;
- if(/^(?:@ (?:thin )?crescent|(?:thin )?crescent (?:on |of )?@|@ as a crescent)$/.test(phrase)){
+ if(/^(?:@ (?:in )?(?:thin )?crescent|(?:thin )?crescent (?:on |of )?@|@ as a crescent)$/.test(phrase)){
   if(id==='moon')return; // The lunar phases experiment explains the Moon's changing shape.
   phase=145;label='See '+name+' as a crescent';
  }else if(boundary.test(phrase)||/^(?:@ (?:terminator|day night (?:line|boundary)|half lit)|(?:terminator|day night (?:line|boundary)) (?:on |of )?@|half lit @)$/.test(phrase)){
   phase=90;label='Trace the day–night line on '+name;
- }else if(/^(?:@ (?:close up|closeup|detail|2x)|(?:close up|closeup|detail|2x) (?:of )?@|zoom (?:in )?(?:on )?@)$/.test(phrase)
+ }else if(/^(?:@ (?:close up|closeup|detail|(?:at )?2x)|(?:close up|closeup|detail|2x) (?:of )?@|zoom (?:in )?(?:on )?@)$/.test(phrase)
   || (!['venus','jupiter','saturn','uranus','neptune'].includes(id)&&/^(?:@ surface|surface (?:of )?@)$/.test(phrase))
   || (['mimas','moon','mercury','callisto'].includes(id)&&/^(?:@ craters?|craters? (?:on |of )?@)$/.test(phrase))
   || (id==='europa'&&/^(?:@ (?:cracks|ice)|(?:cracks|ice) on @)$/.test(phrase))){
@@ -578,7 +580,9 @@ function lightStudy(words){
 // The same projected terminator as the study, drawn without loading a surface map.
 function lightBadge(link,phase){
  link.className='light-study';
- if(phase===null)return;
+ if(phase!==null)phaseIcon(link,phase);
+}
+function phaseIcon(link,phase){
  const r=Math.cos(phase*Math.PI/180);
  const edge=phase===90?'L12 22':'A'+(10*Math.abs(r)).toFixed(3)+' 10 0 0 '+(r>0?1:0)+' 12 22';
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
@@ -586,6 +590,24 @@ function lightBadge(link,phase){
  svg.innerHTML='<circle cx="12" cy="12" r="14" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width=".4" stroke-dasharray=".35 1.85"/><circle cx="12" cy="12" r="10" fill="#101928" stroke="#89bade" stroke-width=".25"/><path fill="currentColor"/>';
  svg.lastChild.setAttribute('d','M12 2'+edge+'A10 10 0 0 1 12 2Z');
  link.append(svg);
+}
+// Use the same phase geometry as search. Do not load a map or the article index here.
+const sampler=$('#light-choice');
+if(sampler){
+ if(location.protocol==='file:'||navigator.connection?.saveData){
+  const link=sampler.querySelector('a');
+  link.href=(location.protocol==='file:'?'index.html':'./')+'?world=europa#sky-orbits';
+  link.textContent='See Europa ↗';
+  link.removeAttribute('aria-label');
+  sampler.setAttribute('aria-label','Europa illustration');
+  sampler.querySelector('small').textContent='Illustration';
+  sampler.querySelector('strong').textContent='Fixed light';
+  sampler.querySelector('.light-stops').replaceChildren(link);
+  sampler.classList.add('fixed');
+ }else{
+  for(const a of sampler.querySelectorAll('a'))phaseIcon(a,Number(new URL(a.href).searchParams.get('light')));
+ }
+ sampler.hidden=false;
 }
 function contextualActivity(words,libraryQuery=''){
  if(/^(?:same orbit smaller shift|what if the star were farther away|compare parallax|compare two views six months apart|compare 4 and 10 parsecs)$/.test(words))
@@ -792,7 +814,7 @@ window.addEventListener('online',()=>{if(q.value.trim())getText()});
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
- const a=e.target.closest?.('#jump[data-timing] a,#results a');
+ const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
  if(!a||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
