@@ -197,3 +197,66 @@
 #jump a.ice-preview{background:radial-gradient(ellipse at 50% 110%,#4e2b31,transparent 66%),#0a1427}
 #jump a.ice-preview small{color:#ffda9a}
 #jump a.ice-preview svg{background:none;height:auto;max-width:412px;justify-self:center;border-radius:8px;overflow:hidden}
+
+/* One named world. Its portrait is part of the Flight link. */
+#jump.world-choice{
+ --edge:#a7c7ec52;
+ display:grid;position:relative;isolation:isolate;
+ border-radius:17px;border:1px solid var(--edge);margin:0 0 16px;
+ background:radial-gradient(ellipse at 90% 72%,#203e60 0%,#111e33 41%,#0b1220 85%);
+}
+#jump.world-choice[hidden]{display:none}
+#jump.world-choice a{
+ background:none;border:0;padding:0 16px;margin:0;min-width:0;
+ overflow-wrap:anywhere;color:#f9f6ec;
+}
+#jump.world-choice a:before{content:none}
+#jump.world-choice .world-flight{
+ border-radius:16px 16px 0 0;grid-template-columns:minmax(0,1fr) clamp(88px,25vw,142px);
+ grid-template-rows:auto auto;gap:5px 6px;padding:13px 8px 13px 16px;min-height:94px;
+}
+#jump.world-choice .world-flight:before{
+ content:'';width:56%;height:106%;border:1px solid #94c5f72b;border-radius:50%;background:none;
+ transform:rotate(-30deg);right:-5%;top:-2%;box-shadow:0 0 12px #8bbaff12;
+}
+#jump.world-choice small{grid-area:1/1;align-self:end;font:680 .69rem/1.36 system-ui;letter-spacing:.13em;color:#f2c88f}
+#jump.world-choice span{grid-area:2/1;align-self:start;font-size:clamp(1.28rem,3.2vw,1.92rem);text-wrap:balance}
+#jump.world-choice span:after{content:' ↗';font:500 .88em/1 system-ui;color:#f2c88f}
+#jump.world-choice .world-flight:after{content:none}
+#jump.world-choice img{
+ position:absolute;right:2%;top:50%;transform:translateY(-50%);
+ width:clamp(80px,23vw,112px);max-height:90%;object-fit:contain;height:auto;pointer-events:none;
+ filter:drop-shadow(0 0 12px #8bbcff48);
+}
+#jump.world-choice .saturn .art{
+ display:block;position:absolute;right:1%;top:50%;transform:translateY(-50%);
+ width:clamp(96px,28vw,145px);aspect-ratio:1;pointer-events:none;
+}
+#jump.world-choice .saturn .art img{width:49%;height:49%;right:25.5%}
+#jump.world-choice .world-detail{
+ display:flex;gap:8px;align-items:center;
+ border-block-start:1px solid #accdec35;border-radius:0 0 16px 16px;
+ min-height:46px;padding-block:7px;color:#bce3ff;font:600 .94rem/1.28 system-ui;background:#03091562;
+}
+#jump.world-choice .world-detail svg{order:-1;flex:none;width:25px;height:25px;color:#ffe6ba}
+#jump.world-choice .world-detail:after{margin-inline-start:auto;font-size:1.1rem;color:#bddfff}
+#jump.world-choice a:focus-visible{outline:3px solid #b1eeff;outline-offset:-3px}
+@media (hover:hover){#jump.world-choice a:hover{background-color:#83c4ff12}}
+@media (min-width:540px){
+ #jump.world-choice .world-flight{min-height:116px;padding-inline-start:22px}
+ #jump.world-choice .world-detail{padding-inline:22px}
+}
+@media (max-width:365px){
+ #jump.world-choice .world-flight{padding-inline-start:12px}
+ #jump.world-choice .world-detail{padding-inline:12px}
+}
+/* Give the name its own line at large reading sizes. */
+#jump.world-choice{container-type:inline-size}
+@container (max-width:16rem){
+ #jump.world-choice .world-flight{grid-template-columns:minmax(0,1fr) 74px;row-gap:9px;padding:12px}
+ #jump.world-choice small{align-self:center;letter-spacing:.06em}
+ #jump.world-choice .world-flight>img,#jump.world-choice .world-flight>.art{
+  position:relative;grid-area:1/2;top:auto;right:auto;transform:none;width:100%;max-height:none
+ }
+ #jump.world-choice span{grid-column:1/-1}
+}

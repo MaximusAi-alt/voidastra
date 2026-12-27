@@ -563,10 +563,41 @@ function experimentFor(words){
  if(ex?.[0]==='transit'&&/\b(?:supernova|variable star|transit time to)\b/.test(words))return null;
  return ex;
 }
+// An exact name has two destinations. The first always remains ordinary Flight.
+// The small globe is the same illustration used by the reader.
+const hosts={"moon":"Earth","phobos":"Mars","deimos":"Mars","io":"Jupiter","europa":"Jupiter","ganymede":"Jupiter","callisto":"Jupiter","titan":"Saturn","enceladus":"Saturn","mimas":"Saturn","miranda":"Uranus","ariel":"Uranus","triton":"Neptune"};
+function offerWorld(slot,world,url){
+ const id=world.toLowerCase(),name=id==='moon'?'the Moon':world;
+ const still=location.protocol==='file:'||navigator.connection?.saveData;
+ const flight=document.createElement('a'),tag=document.createElement('small'),title=document.createElement('span');
+ const art=document.createElement('img'),study=document.createElement('a');
+ slot.classList.add('world-choice');
+ flight.className='world-flight';flight.href=url;
+ tag.textContent=hosts[id]?'Moon of '+hosts[id]:'Planet flight';
+ title.textContent='Fly around '+name;
+ art.width=256;art.height=256;art.alt='';art.decoding='async';
+ const rings=id==='saturn'?document.createElement('i'):null;
+ if(rings){
+  flight.classList.add('saturn');
+  rings.className='art';rings.setAttribute('aria-hidden','true');
+  rings.append(art);
+ }
+ art.onerror=()=>(rings||art).remove();
+ art.src='compass/discs/'+id+'.webp';
+ flight.append(tag,title,rings||art);
+ study.className='world-detail';
+ study.href=(location.protocol==='file:'?'index.html':'./')+'?world='+id+(still?'':'&light=46&detail=2')+'#sky-orbits';
+ study.textContent=still?'Fixed-light illustration':'2× light study';
+ study.setAttribute('aria-label',still?'Fixed-light illustration of '+name:'2× light study · Look closer at '+name);
+ if(!still)phaseIcon(study,46);
+ slot.replaceChildren(flight,study);
+}
 function jump(query,observation,namedPlanet){
  const slot=$('#jump'),words=meaning(query);
+ const previousWorld=slot.classList.contains('world-choice');
  const ex=gravity.some(item=>item.terms.includes(query))?null:experimentFor(words);
  if((namedPlanet&&!observation)||(onShelf(query)&&observation?.[4]!=='signal')){
+  slot.classList.remove('world-choice');
   slot.hidden=true;slot.replaceChildren();return;
  }
  const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
@@ -576,8 +607,15 @@ function jump(query,observation,namedPlanet){
  const film=filmFor(query);
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
- const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?['Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
- if(match&&slot.firstChild?.getAttribute('href')===match[2]){
+ const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ const same=match&&slot.firstChild?.getAttribute('href')===match[2];
+ if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon')){
+  slot.hidden=false;
+  if(!previousWorld||!same)offerWorld(slot,world,match[2]);
+  return;
+ }
+ slot.classList.remove('world-choice');
+ if(same&&!previousWorld){
   // A new query can keep the destination while changing the invitation.
   if((match[2].startsWith('planets.html#')||match[2]==='journal-pair.html'||match[2]==='journal-rings.html')&&slot.firstChild.firstChild.textContent!==match[0]){
    slot.firstChild.firstChild.textContent=match[0];
@@ -680,7 +718,7 @@ function lightStudy(words){
  const boundary=/^(?:the )?(?:terminator|day night (?:line|boundary))$/;
  if(general)names.push('Jupiter');
  if(boundary.test(words))names.push('Moon');
- if(names.length!==1)return;
+ if(names.length!==1||/\bmoons\b/i.test(q.value))return;
  const id=names[0].toLowerCase(),name=id==='moon'?'the Moon':names[0];
  const phrase=general?'light study':boundary.test(words)?'terminator':
   words.replace(/\bthe moon\b/,'moon').replace(new RegExp('\\b'+id+'\\b(?: s\\b)?'),'@');
@@ -691,7 +729,7 @@ function lightStudy(words){
   phase=145;label='See '+name+' as a crescent';
  }else if(boundary.test(phrase)||/^(?:@ (?:terminator|day night (?:line|boundary)|half lit)|(?:terminator|day night (?:line|boundary)) (?:on |of )?@|half lit @)$/.test(phrase)){
   phase=90;label='Trace the day–night line on '+name;
- }else if(/^(?:@ (?:close up|closeup|detail|(?:at )?2x)|(?:close up|closeup|detail|2x) (?:of )?@|zoom (?:in )?(?:on )?@)$/.test(phrase)
+ }else if(/^(?:@ (?:close up|closeup|detail|(?:at )?2x)|(?:close up|closeup|detail|2x) (?:of )?@|zoom (?:into |in on |in |on )?@|look closer at @|2x light study (?:of |on |for )?@|@ 2x light study|(?:see |show me )?@ up close)$/.test(phrase)
   || (!['venus','jupiter','saturn','uranus','neptune'].includes(id)&&/^(?:@ surface|surface (?:of )?@)$/.test(phrase))
   || (['mimas','moon','mercury','callisto'].includes(id)&&/^(?:@ craters?|craters? (?:on |of )?@)$/.test(phrase))
   || (id==='europa'&&/^(?:@ (?:cracks|ice)|(?:cracks|ice) on @)$/.test(phrase))){
@@ -891,7 +929,7 @@ function search(){
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,keys.length>0||!!exact);
- $('#jump').toggleAttribute('data-timing',!!activity);
+ $('#jump').toggleAttribute('data-timing',!!activity||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
