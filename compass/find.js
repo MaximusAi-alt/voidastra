@@ -902,9 +902,10 @@ function experimentFor(words){
  if(ex?.[0]==='transit'&&/\b(?:supernova|variable star|transit time to)\b/.test(words))return null;
  return ex;
 }
-// An exact name has two destinations. The first always remains ordinary Flight.
+// Keep Flight first for exact names, followed by study, planner and size.
 // The small globe is the same illustration used by the reader.
 const hosts={"moon":"Earth","phobos":"Mars","deimos":"Mars","io":"Jupiter","europa":"Jupiter","ganymede":"Jupiter","callisto":"Jupiter","titan":"Saturn","enceladus":"Saturn","mimas":"Saturn","miranda":"Uranus","ariel":"Uranus","triton":"Neptune"};
+function diameterText(r){return (2*r).toLocaleString('en-GB',{maximumFractionDigits:r<50?1:0})+' km'}
 function offerWorld(slot,world,url){
  const id=world.toLowerCase(),name=id==='moon'?'the Moon':world;
  const still=location.protocol==='file:'||navigator.connection?.saveData;
@@ -921,9 +922,17 @@ function offerWorld(slot,world,url){
   rings.className='art';rings.setAttribute('aria-hidden','true');
   rings.append(art);
  }
- art.onerror=()=>(rings||art).remove();
- art.src='compass/discs/'+id+'.webp';
  flight.append(tag,title,rings||art);
+ // An untextured globe keeps the size and orbit cues without a network request.
+ const outline=()=>{
+  const frame=document.createElement('i');
+  frame.className='world-outline';
+  frame.setAttribute('aria-hidden','true');
+  frame.innerHTML='<svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><g transform="rotate(-18 50 50)"><circle cx="50" cy="50" r="43"/><g opacity=".55"><ellipse cx="50" cy="50" rx="22" ry="43"/><ellipse cx="50" cy="50" rx="43" ry="15"/><path d="M50 7V93M14 26Q50 43 86 26M14 74Q50 91 86 74"/></g><path stroke="#ffe1a6" stroke-width="1.6" d="M7 50H93M7 45V55M93 45V55"/></g></svg>';
+  (rings||art).replaceWith(frame);
+ };
+ if(navigator.connection?.saveData)outline();
+ else{art.onerror=outline;art.src='compass/discs/'+id+'.webp'}
  study.className='world-detail';
  study.href=(location.protocol==='file:'?'index.html':'./')+'?world='+id+(still?'':'&light=46&detail=2')+'#sky-orbits';
  study.textContent=still?'Fixed-light illustration':'2× light study';
@@ -934,7 +943,14 @@ function offerWorld(slot,world,url){
  plan.href='library.html?q='+encodeURIComponent('Fly from '+name)+'#chapters';
  plan.textContent='Plan a flight';
  plan.setAttribute('aria-label','Plan a flight from '+name);
- slot.replaceChildren(flight,study,plan);
+ const size=document.createElement('a'),caption=document.createElement('small'),value=document.createElement('b');
+ size.className='world-size';
+ size.href='library.html?q='+encodeURIComponent('How big is '+name+'?')+'#chapters';
+ caption.textContent='Mean diameter';
+ value.textContent=diameterText(meanRadius[id]);
+ size.setAttribute('aria-label','Mean diameter of '+name+', '+value.textContent+'. See the illustration and compare sizes');
+ size.append(caption,value);
+ slot.replaceChildren(flight,study,plan,size);
 }
 // The search index folds plural names. Use the original text here so that
 // "the Moon" still flies to Earth’s Moon. The choices are our featured set.
@@ -1128,7 +1144,7 @@ function showSingleDiameter(link,body){
  }
  art.append(disc);
  name.textContent=body==='Moon'?'The Moon':body;
- value.textContent=(2*r).toLocaleString('en-GB',{maximumFractionDigits:r<50?1:0})+' km';
+ value.textContent=diameterText(r);
  link.prepend(name);
  link.append(value,art,label);
 }
@@ -1175,7 +1191,7 @@ function showDiameters(link,pair){
    disc.append(img);
   }
   name.textContent=world;
-  measurement.textContent=(2*r).toLocaleString('en-GB',{maximumFractionDigits:r<50?1:0})+' km';
+  measurement.textContent=diameterText(r);
   cell.append(art,name,measurement);
   link.append(cell);
  });
