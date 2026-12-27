@@ -6,9 +6,21 @@
   const section=root.closest('section'), get=id=>root.querySelector('#db-'+id);
   const range=get('phase'),canvas=get('canvas'),still=get('still'),notice=get('notice');
   const buttons=Array.from(root.querySelectorAll('[data-pick]'));
-  const worlds=[["mercury","Mercury","4,879","solar.html#sun","Sun and Mercury","read-sol-mercury-day.html","Why does Mercury orbit twice between noons?"],["venus","Venus","12,104","solar.html#venus","Venus","read-world-venus-superrotation.html","How can clouds race around a slow-turning planet?"],["earth","Earth","12,742","solar.html#earth","Earth","read-world-earthshine-crescent.html","What lights the dark part of a crescent Moon?"],["mars","Mars","6,779","solar.html#mars","Mars","read-sol-marsquake-path.html","How can a distant marsquake probe the core?"],["jupiter","Jupiter","139,822","solar.html#jupiter","Jupiter","read-world-jupiter-xray-pulse.html","What made Jupiter’s X-ray aurora pulse in 2017?"],["saturn","Saturn","116,464","solar.html#saturn","Saturn","read-sol-saturn-hexagon.html","Why is there a hexagon at Saturn’s north pole?"],["uranus","Uranus","50,724","solar.html#uranus","Uranus","read-world-uranus-starlight-rings.html","How did a flickering star reveal Uranus’s rings?"],["neptune","Neptune","49,244","solar.html#neptune","Neptune","read-near-neptune-cloud-cycle.html","Why did many of Neptune’s bright clouds fade?"]];
-  const src=new URL('sun.js',document.currentScript.src);
-  let active=4,phase=46,renderer=null,started=false,loaded=false,waiting=false;
+  const worlds=[["mercury","Mercury","4,879","solar.html#sun","Sun and Mercury","read-sol-mercury-day.html","Why does Mercury orbit twice between noons?"],["venus","Venus","12,104","solar.html#venus","Venus","read-world-venus-superrotation.html","How can clouds race around a slow-turning planet?"],["earth","Earth","12,742","solar.html#earth","Earth","read-world-earthshine-crescent.html","What lights the dark part of a crescent Moon?"],["mars","Mars","6,779","solar.html#mars","Mars","read-sol-marsquake-path.html","How can a distant marsquake probe the core?"],["jupiter","Jupiter","139,822","solar.html#jupiter","Jupiter","read-world-jupiter-xray-pulse.html","What made Jupiter’s X-ray aurora pulse in 2017?"],["saturn","Saturn","116,464","solar.html#saturn","Saturn","read-sol-saturn-hexagon.html","Why is there a hexagon at Saturn’s north pole?"],["uranus","Uranus","50,724","solar.html#uranus","Uranus","read-world-uranus-starlight-rings.html","How did a flickering star reveal Uranus’s rings?"],["neptune","Neptune","49,244","solar.html#neptune","Neptune","read-near-neptune-cloud-cycle.html","Why did many of Neptune’s bright clouds fade?"],["moon","The Moon","3,475","earth","Illustrated map","read-moon.html","How did Apollo mirrors measure the Moon’s retreat?"],["phobos","Phobos","22.2","mars","Spacecraft mosaic","read-phobos.html","Could Mars’s tides help explain the grooves on Phobos?"],["deimos","Deimos","12.4","mars","Artist’s model","read-deimos.html","Could one collision have smoothed the surface of Deimos?"],["io","Io","3,643","jupiter","Spacecraft mosaic","read-io.html","How did Juno test for a shallow magma ocean?"],["europa","Europa","3,122","jupiter","Spacecraft mosaic","read-europa.html","How did Galileo sense salty water beneath Europa’s ice?"],["ganymede","Ganymede","5,262","jupiter","Spacecraft mosaic","read-ganymede.html","What might power Ganymede’s own magnetic field?"],["callisto","Callisto","4,821","jupiter","Spacecraft mosaic","read-callisto.html","How did one impact leave rings across Callisto?"],["titan","Titan","5,150","saturn","Artist’s model","read-titan.html","How did Cassini spot the aftermath of methane rain?"],["enceladus","Enceladus","504","saturn","Cassini mosaic","read-enceladus.html","What did Cassini find inside Enceladus’s icy plume?"],["mimas","Mimas","396","saturn","Cassini mosaic","read-mimas.html","Why does Mimas’s shifting orbit hint at an ocean?"],["miranda","Miranda","472","uranus","Artist’s model","read-miranda.html","Could slowly flowing ice explain Miranda’s ridges and grooves?"],["ariel","Ariel","1,158","uranus","Artist’s model","read-ariel.html","How did Webb spot carbon dioxide ice on Ariel?"],["triton","Triton","2,705","neptune","Voyager 2 mosaic","read-triton.html","Could faint sunlight help launch Triton’s icy plumes?"]];
+  const src=new URL('sun.js?v=selene1',document.currentScript.src);
+  const count=8, byId=id=>worlds.findIndex(w=>w[0]===id);
+  const palette=i=>buttons[i].style.getPropertyValue('--orb').trim();
+  const hosts=new Map();
+  const credits=Array.from(root.querySelectorAll('[data-credit]'));
+  const picker=root.querySelector('.db-picker');
+  const caption=root.querySelector('.db-caption label');
+  let active=4,phase=46,renderer=null,started=false,loaded=false;
+  let lastPlanet=4,lastMoon=byId('europa');
+  const lunar=()=>active>=count;
+  const relative=(i,delta)=>{
+    const start=i<count?0:count, length=i<count?count:worlds.length-count;
+    return start+((i-start+delta+length)%length);
+  };
   let frame=0,swipe=null,loadTimer=0,photoId=0,loadSequence=0;
   const play=get('cycle');
   let timer=0;
@@ -58,8 +70,15 @@
     url.hash='sky-orbits';
     try{history.replaceState(history.state,'',url)}catch{}
   }
+  // Project a sphere's terminator. This small cue shows the same angle as the illustration.
+  function phaseDisc(){
+    const r=Math.cos(phase*Math.PI/180);
+    const curve=Math.abs(r)<1e-5?'L12 22':'A'+(10*Math.abs(r)).toFixed(3)+' 10 0 0 '+(r>0?1:0)+' 12 22';
+    get('lit').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
+  }
   function setPhase(n,render=true){
     phase=Math.min(145,Math.max(0,Math.round(n)));
+    phaseDisc();
     range.value=String(phase);
     range.setAttribute('aria-valuetext',phase+' degrees'+(phase===0?', full disc':phase===90?', half lit':phase===145?', crescent':''));
     range.style.setProperty('--db-stop',phase/1.45+'%');
@@ -76,7 +95,7 @@
     root.classList.remove('db-ready');
     root.classList.add('db-static');
     get('value').hidden=true;
-    root.querySelector('.db-caption label').textContent='Still illustration · fixed light';
+    caption.textContent='Still illustration · fixed light';
     range.disabled=true;play.disabled=true;stopCycle();
     still.hidden=true;
     notice.hidden=false;
@@ -102,7 +121,7 @@
     notice.hidden=true;
     range.disabled=false;play.disabled=false;
     get('value').hidden=false;
-    root.querySelector('.db-caption label').textContent='Move the light';
+    caption.textContent='Move the light';
     root.classList.remove('db-static');
     root.classList.add('db-ready');
   }
@@ -114,29 +133,64 @@
     try{renderer.set(active,phase)}catch{useStill()}
   }
   function select(index,save=true){
-    const next=(index+worlds.length)%worlds.length;
+    const next=index;
     if(save&&next===active)return;
     stopCycle();play.disabled=true;
     active=next;
     const [id,name,diameter,scene,label,story,tease]=worlds[active];
+    const isMoon=lunar(),parent=isMoon?byId(scene):active;
+    if(isMoon){
+      lastMoon=active;
+      hosts.set(parent,active);
+      if(!save)lastPlanet=parent;
+    }else lastPlanet=active;
+    get('planets').setAttribute('aria-pressed',String(!isMoon));
+    get('moons').setAttribute('aria-pressed',String(isMoon));
+    get('prev').setAttribute('aria-label',isMoon?'Previous moon':'Previous planet');
+    get('next').setAttribute('aria-label',isMoon?'Next moon':'Next planet');
+    picker.hidden=isMoon;
+    get('moon-list').hidden=!isMoon;
+    root.classList.toggle('db-lunar',isMoon);
+    get('host').hidden=!isMoon;
+    const note=['europa','ganymede','callisto'].includes(id)?'Dark patches at the poles mark gaps in the map.':
+      id==='triton'?'Hatching marks gaps in the map of the north.':
+      ['phobos','deimos'].includes(id)?'The real moon has a more irregular shape than this model.':'';
+    get('note').textContent=note;
+    get('note').hidden=!note;
+    get('film').hidden=isMoon;
+    get('homeworld').hidden=!isMoon;
+    get('lunar-source').hidden=!isMoon;
+    if(isMoon){
+      const parentName=worlds[parent][1];
+      get('host').textContent='Moon of '+parentName;
+      get('homeworld').querySelector('span').textContent=parentName;
+      get('homeworld').setAttribute('aria-label','See '+parentName+' in the same light');
+      get('homeworld').style.setProperty('--host',palette(parent));
+      get('homeworld').dataset.planet=scene;
+      get('compare').setAttribute('aria-label','Compare '+name+' with '+parentName+'. Mean diameter '+diameter+' km');
+      credits.forEach(c=>{c.hidden=c.dataset.credit!==id});
+    }else get('compare').removeAttribute('aria-label');
     root.dataset.world=id;
-    const rgb=buttons[active].style.getPropertyValue('--orb').trim().slice(1).match(/../g).map(v=>parseInt(v,16));
+    const rgb=palette(active).slice(1).match(/../g).map(v=>parseInt(v,16));
     section.style.setProperty('--db-axis',rgb.join(','));
     buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===active)));
     get('name').textContent=name;
-    get('position').textContent='0'+(active+1)+' / 08';
+    get('position').textContent=String(1+active-(isMoon?count:0)).padStart(2,'0')+(isMoon?' / 13':' / 08');
+    get('name').classList.toggle('db-long',name.length>8);
     get('diameter').textContent=diameter+' km';
-    get('compare').href='compare.html?a='+id;
+    get('compare').href='compare.html?a='+id+(isMoon?'&b='+scene+'&from='+id:'');
     get('fly').href='planets.html#'+id;
-    get('fly').querySelector('span').textContent='Fly to '+name;
-    get('film').href=scene;
-    get('film').setAttribute('aria-label','Film scene, '+label+' in The Long Light');
+    get('fly').querySelector('span').textContent='Fly to '+(id==='moon'?'the Moon':name);
+    if(!isMoon){
+      get('film').href=scene;
+      get('film').setAttribute('aria-label','Film scene, '+label+' in The Long Light');
+    }
     get('story').href=story;
     get('story').querySelector('span').textContent=tease;
     get('atlas').href='worlds.html#'+id;
-    get('model').textContent=active>5?'Artist’s model':'Illustrated map';
+    get('model').textContent=isMoon?label:active>5?'Artist’s model':'Illustrated map';
     get('map-source').hidden=active>5;
-    get('drawn-source').hidden=active<=5;
+    get('drawn-source').hidden=isMoon||active<=5;
     root.classList.remove('db-ready');
     notice.hidden=false;
     notice.textContent='Lighting '+name+'…';
@@ -163,8 +217,24 @@
     loadTimer=setTimeout(useStill,9500);
     document.head.append(script);
   }
-  get('next').addEventListener('click',()=>select(active+1));
-  get('prev').addEventListener('click',()=>select(active-1));
+  function enterMoons(){
+    if(lunar())return;
+    const first=worlds.findIndex((w,i)=>i>=count&&w[3]===worlds[active][0]);
+    // A planet with no known moons opens the last lunar view.
+    const initial=active===4?byId('europa'):first;
+    select(hosts.get(active)??(initial<0?lastMoon:initial));
+  }
+  get('moons').addEventListener('click',enterMoons);
+  get('planets').addEventListener('click',()=>{if(lunar())select(lastPlanet)});
+  get('homeworld').addEventListener('click',()=>{
+    if(!lunar())return;
+    const focused=document.activeElement===get('homeworld');
+    select(byId(worlds[active][3]));
+    if(focused)get('moons').focus({preventScroll:true});
+    if(get('portrait').getBoundingClientRect().top < -22)section.scrollIntoView({block:'start',behavior:'instant'});
+  });
+  get('next').addEventListener('click',()=>select(relative(active,1)));
+  get('prev').addEventListener('click',()=>select(relative(active,-1)));
   buttons.forEach((button,i)=>{
     button.addEventListener('click',e=>{
       select(i);
@@ -174,9 +244,10 @@
       }
     });
     button.addEventListener('keydown',ev=>{
-      const next={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:worlds.length-1}[ev.key];
+      const next={ArrowRight:relative(i,1),ArrowLeft:relative(i,-1),Home:i<count?0:count,End:i<count?count-1:worlds.length-1}[ev.key];
       if(!Number.isInteger(next))return;
       ev.preventDefault();select(next);buttons[active].focus({preventScroll:true});
+      buttons[active].scrollIntoView({block:'nearest',behavior:'instant'});
     });
   });
   const portrait=get('portrait');
@@ -189,7 +260,7 @@
     if(!swipe||e.pointerId!==swipe.id)return;
     const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
     swipe=null;
-    if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.5)select(active+(dx>0?-1:1));
+    if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.5)select(relative(active,dx>0?-1:1));
   });
   range.addEventListener('pointerdown',()=>stopCycle(true));
   range.addEventListener('input',()=>{stopCycle();setPhase(range.valueAsNumber)});

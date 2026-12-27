@@ -220,8 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
-<link rel="stylesheet" href="nova/daybreak.css">
-<script src="nova/daybreak.js" defer></script>
+<link rel="stylesheet" href="nova/daybreak.css?v=selene1">
+<script src="nova/daybreak.js?v=selene1" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -404,7 +404,10 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <section id="sky-orbits" tabindex="-1" aria-labelledby="sky-launch">
  <div id="daybreak" data-world="jupiter" hidden>
   <header class="db-hat">
-   <p>Solar System <span aria-hidden="true"></span> <em>Light study</em></p>
+   <div class="db-switch" role="group" aria-label="Solar System light study">
+    <button type="button" id="db-planets" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M4.55 12Q-1 18.6 4 18.3Q12.4 17 21 9Q25 4 18 6"/></svg>Planets</button>
+    <button type="button" id="db-moons" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.3A9 9 0 1 0 20.4 15 9 9 0 0 1 15 3.3Z"/><path d="M19 3v5m-2.5-2.5h5"/></svg>Moons</button>
+   </div>
    <span id="db-position">05 / 08</span>
   </header>
   <div class="db-grid">
@@ -426,7 +429,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
       <button id="db-cycle" type="button" aria-label="Play one light cycle" disabled>
        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg><span>Play cycle</span>
       </button>
-      <output for="db-phase" id="db-value" aria-live="off">46°</output>
+      <span class="db-reading"><svg id="db-phase-disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path id="db-lit"/></svg>
+      <output for="db-phase" id="db-value" aria-live="off">46°</output></span>
      </div>
      <div class="db-scale">
       <button type="button" data-degrees="0" aria-label="Full disc, 0 degrees" title="Full disc">
@@ -440,14 +444,16 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
     </div>
    </div>
    <div class="db-text">
-    <div class="db-kicker"><i aria-hidden="true"></i> <span id="db-model">Illustrated map</span></div>
+    <div class="db-kicker"><i aria-hidden="true"></i> <span id="db-host" hidden></span><span id="db-model">Illustrated map</span></div>
     <h2 id="db-name" aria-live="polite" aria-atomic="true">Jupiter</h2>
     <a class="db-size" href="compare.html?a=jupiter" id="db-compare"><span>Mean diameter <b id="db-diameter">139,822 km</b></span><span>Compare <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="db-actions">
      <a href="planets.html#jupiter" id="db-fly"><span>Fly to Jupiter</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+     <button id="db-homeworld" type="button" hidden><i aria-hidden="true"></i><span>Jupiter</span></button>
      <a href="solar.html#jupiter" id="db-film"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="db-play"><path d="M7 5v14l12-7z"/></svg> Film scene</a>
     </div>
     <a id="db-story" href="read-world-jupiter-xray-pulse.html"><span>What made Jupiter’s X-ray aurora pulse in 2017?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    <p id="db-note" hidden></p>
    </div>
   </div>
   <div class="db-picker" role="group" aria-label="Choose a planet">
@@ -460,14 +466,26 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
     <button type="button" data-pick="uranus" style="--orb:#91e7f2" aria-pressed="false"><i aria-hidden="true"></i>Uranus</button>
     <button type="button" data-pick="neptune" style="--orb:#8db7ff" aria-pressed="false"><i aria-hidden="true"></i>Neptune</button>
   </div>
-  <div class="db-foot">
+  <div class="db-moon-list" id="db-moon-list" role="group" aria-label="Choose a moon" hidden>
+    <div class="db-family" data-parent="earth" role="group" aria-label="Moons of Earth"><span><i aria-hidden="true"></i>Earth</span><div><button type="button" data-pick="moon" style="--orb:#dcdad8" aria-pressed="false"><i aria-hidden="true"></i>The Moon</button></div></div>
+<div class="db-family" data-parent="mars" role="group" aria-label="Moons of Mars"><span><i aria-hidden="true"></i>Mars</span><div><button type="button" data-pick="phobos" style="--orb:#d4aa8a" aria-pressed="false"><i aria-hidden="true"></i>Phobos</button><button type="button" data-pick="deimos" style="--orb:#d1ac89" aria-pressed="false"><i aria-hidden="true"></i>Deimos</button></div></div>
+<div class="db-family" data-parent="jupiter" role="group" aria-label="Moons of Jupiter"><span><i aria-hidden="true"></i>Jupiter</span><div><button type="button" data-pick="io" style="--orb:#ffcd69" aria-pressed="false"><i aria-hidden="true"></i>Io</button><button type="button" data-pick="europa" style="--orb:#b7defd" aria-pressed="false"><i aria-hidden="true"></i>Europa</button><button type="button" data-pick="ganymede" style="--orb:#b1cada" aria-pressed="false"><i aria-hidden="true"></i>Ganymede</button><button type="button" data-pick="callisto" style="--orb:#c8a47a" aria-pressed="false"><i aria-hidden="true"></i>Callisto</button></div></div>
+<div class="db-family" data-parent="saturn" role="group" aria-label="Moons of Saturn"><span><i aria-hidden="true"></i>Saturn</span><div><button type="button" data-pick="titan" style="--orb:#ffae54" aria-pressed="false"><i aria-hidden="true"></i>Titan</button><button type="button" data-pick="enceladus" style="--orb:#c0edff" aria-pressed="false"><i aria-hidden="true"></i>Enceladus</button><button type="button" data-pick="mimas" style="--orb:#ccd3ec" aria-pressed="false"><i aria-hidden="true"></i>Mimas</button></div></div>
+<div class="db-family" data-parent="uranus" role="group" aria-label="Moons of Uranus"><span><i aria-hidden="true"></i>Uranus</span><div><button type="button" data-pick="miranda" style="--orb:#b2bce4" aria-pressed="false"><i aria-hidden="true"></i>Miranda</button><button type="button" data-pick="ariel" style="--orb:#abdbee" aria-pressed="false"><i aria-hidden="true"></i>Ariel</button></div></div>
+<div class="db-family" data-parent="neptune" role="group" aria-label="Moons of Neptune"><span><i aria-hidden="true"></i>Neptune</span><div><button type="button" data-pick="triton" style="--orb:#e4c8cc" aria-pressed="false"><i aria-hidden="true"></i>Triton</button></div></div>
+   </div>
+   <div class="db-foot">
    <details id="db-info">
     <summary>Model &amp; credits</summary>
     <div class="db-detail">
-     <p id="db-help">Imagine moving the Sun around a planet while you stay still. At 0° it’s behind you, so you see a full disc. At 90° you see half the disc in sunlight. Keep going for a crescent.</p>
-     <p>These are illustrative views from space. The planets are shown at different scales, with ring systems simplified or omitted. The angles are yours to choose and may be impossible to see from Earth.</p>
+     <p id="db-help">Imagine moving the Sun around a planet or moon while you stay still. At 0° it’s behind you, so you see a full disc. At 90° you see half the disc in sunlight. Keep going for a crescent.</p>
+     <p>These are illustrative views from space. The worlds are shown at different scales, with ring systems simplified or omitted. The angles are yours to choose and may be impossible to see from Earth.</p>
      <p id="db-map-source">Maps by <a href="https://www.solarsystemscope.com/textures/" rel="noreferrer">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. Adapted and lit by VOID.</p>
      <p id="db-drawn-source" hidden>Artist’s model by VOID. Individual cloud features are imagined.</p>
+     <div id="db-lunar-source" hidden>
+      <p>Simulated sunlight on a simplified shape. Choose Compare to see the moon and its planet at the same scale.</p>
+      <p hidden data-credit="moon"><a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted for a rotating globe.</p><p hidden data-credit="phobos"><a href="https://astrogeology.usgs.gov/search/map/phobos_viking_global_mosaic_5m">Viking · Phil Stooke, DLR control</a>. Illustrative colour added to a monochrome map.</p><p hidden data-credit="deimos">VOID · Procedural terrain and relief. Individual features are imagined.</p><p hidden data-credit="io"><a href="https://astrogeology.usgs.gov/search/map/io_galileo_ssi_global_color_merge_mosaic_1km">Galileo SSI · USGS Astrogeology Science Center</a>. Colour merge.</p><p hidden data-credit="europa"><a href="https://astrogeology.usgs.gov/search/map/europa_voyager_galileo_ssi_global_mosaic_500m">Voyager and Galileo SSI · Tammy Becker</a>. Illustrative colour added to a monochrome map. Dark polar areas mark missing data.</p><p hidden data-credit="ganymede"><a href="https://astrogeology.usgs.gov/search/map/ganymede_voyager_galileo_ssi_global_mosaic_1km">Voyager and Galileo SSI · USGS Astrogeology Science Center</a>. Illustrative colour added to a monochrome map. Dark polar areas mark missing data.</p><p hidden data-credit="callisto"><a href="https://astrogeology.usgs.gov/search/map/callisto_galileo_voyager_global_mosaic_1km">Voyager and Galileo SSI · USGS Astrogeology</a>. Illustrative colour added to a monochrome map. Dark polar areas mark missing data.</p><p hidden data-credit="titan">VOID · Procedural cloud bands and haze. Individual features are imagined.</p><p hidden data-credit="enceladus"><a href="https://science.nasa.gov/photojournal/color-maps-of-enceladus-2014/">NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute</a>. Enhanced colour, 2014.</p><p hidden data-credit="mimas"><a href="https://science.nasa.gov/resource/mimas-global-map-june-2017/">NASA/JPL-Caltech/Space Science Institute</a>. June 2017 map with a cool tint.</p><p hidden data-credit="miranda">VOID · Procedural terrain and relief. Individual features are imagined.</p><p hidden data-credit="ariel">VOID · Procedural terrain and relief. Individual features are imagined.</p><p hidden data-credit="triton"><a href="https://astrogeology.usgs.gov/search/map/triton_voyager_2_global_color_mosaic_600m">Dr Paul Schenk · Lunar and Planetary Institute · NASA/JPL</a>. Synthesised colour, seen from the south. Dark hatching marks gaps in northern coverage.</p>
+     </div>
      <a id="db-atlas" href="worlds.html#jupiter">Portrait and source ↗</a>
     </div>
    </details>
@@ -489,7 +507,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
   <a href="planets.html#uranus" class="uranus"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Uranus</b><small>A sideways world</small></a>
   <a href="planets.html#neptune" class="neptune"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Neptune</b><small>Supersonic winds</small></a>
  </nav>
- <div class="system-note"><span>Illustration · Sizes and spacing are compressed</span><a href="#vista-beyond">Beyond Neptune <span aria-hidden="true">↓</span></a></div>
+ <div class="system-note"><span>Illustration · Sizes and spacing are compressed</span><a href="worlds.html#moon">Explore the moons ↗</a><a href="#vista-beyond">Beyond Neptune <span aria-hidden="true">↓</span></a></div>
 </section>
 <div id="vistas" role="region" aria-label="A journey through space"><section class="ds-scene" id="vista-beyond" aria-labelledby="ds-title-0" tabindex="-1">
  <div class="ds-frame"><picture data-load-on-entry><source media="not all" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><script>

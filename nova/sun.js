@@ -12,7 +12,24 @@
     ['planets/jupiter.webp', .397, -.09, -.12, 1.069, 0, [.76, .68, .59], .21],
     ['planets/saturn.webp', .49, .64, .39, 1.108, 1, [.95, .76, .55], .22],
     ['planets/uranus.webp', .32, 1.36, .30, 1.023, 2, [.48, .89, .93], .34],
-    ['planets/neptune.webp', .47, -.27, .14, 1.018, 0, [.40, .64, 1], .38]
+    ['planets/neptune.webp', .47, -.27, .14, 1.018, 0, [.40, .64, 1], .38],
+
+    // The flight atlas supplies every map. Camera orientations are illustrative.
+    // Phobos and Deimos use its simplified oblate shapes. A warm rim suggests
+    // Titan's thick haze; tenuous atmospheres elsewhere have no visible halo here.
+    ['moons/moon.webp', .50, -.13, .08, 1, 0, [1, 1, 1], 0],
+    ['moons/phobos.webp', .36, -.39, .10, 1.32, 0, [1, 1, 1], 0],
+    ['moons/deimos.webp', .50, .42, -.14, 1.22, 0, [1, 1, 1], 0],
+    ['moons/io.webp', .84, -.12, -.06, 1, 0, [1, 1, 1], 0],
+    ['moons/europa.webp', .84, .18, -.16, 1, 0, [1, 1, 1], 0],
+    ['moons/ganymede.webp', .84, -.16, -.06, 1, 0, [1, 1, 1], 0],
+    ['moons/callisto.webp', .67, .14, .05, 1, 0, [1, 1, 1], 0],
+    ['moons/titan.webp', .50, .37, -.05, 1, 0, [1, .66, .28], .76],
+    ['moons/enceladus.webp', .15, -.105, -.28, 1, 0, [1, 1, 1], 0],
+    ['moons/mimas.webp', .285, -.16, .09, 1, 0, [1, 1, 1], 0],
+    ['moons/miranda.webp', .50, .15, -.14, 1, 0, [1, 1, 1], 0],
+    ['moons/ariel.webp', .50, -.24, -.05, 1, 0, [1, 1, 1], 0],
+    ['moons/triton.webp', .50, .17, -.98, 1, 0, [1, 1, 1], 0]
   ];
 
   const vertex = `
