@@ -85,7 +85,87 @@ section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
 .ice-next .next-step span{grid-area:3/1/4/-1}
 .ice-next .next-step b{grid-area:2/2}
 }
-</style><link rel="stylesheet" href="nova/reader.css"><link rel="stylesheet" href="nova/worlds.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/folio-reading.css"><link rel="stylesheet" href="nova/folio-cover.css"></head>
+</style><link rel="stylesheet" href="nova/reader.css"><link rel="stylesheet" href="nova/worlds.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/folio-reading.css"><link rel="stylesheet" href="nova/folio-cover.css"><style>
+#cassini{--blue:#a6ddff;--sand:#ffdb98;--line:#789ac457;scroll-margin-top:6px;isolation:isolate;color:#f3f6ff;padding:clamp(16px,4vw,60px) max(14px,var(--g));border-block:1px solid var(--line);background:radial-gradient(ellipse at 60% 32%,#132b47,transparent 60%),linear-gradient(150deg,#081324,#030815 78%);overflow-wrap:anywhere}
+#cassini *{box-sizing:border-box}
+#cassini:focus{outline:none}
+#cassini :is(input,button,a,summary):focus-visible,.pl-lead a[href="#cassini"]:focus-visible{outline:3px solid #b4e2ff;outline-offset:3px}
+#cassini .c-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.24fr);gap:1.4rem 5vw;max-width:1200px;margin:auto}
+#cassini .c-lead{align-self:end}
+#cassini .c-id,.c-times,#cassini .c-compare span{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+#cassini .c-id{font:650 .74rem/1.4 system-ui;color:var(--blue);letter-spacing:.1em;text-transform:uppercase}
+#cassini .c-id time{font-size:.94em;color:#c2d2e3}
+#cassini h2,#cassini h3{margin:0;font-family:var(--type);color:#fffaf2;font-weight:400;letter-spacing:-.038em;line-height:1.04;text-wrap:balance}
+#cassini h2{margin:.22em 0 .3em;font-size:clamp(2rem,5.2vw,4.8rem)}
+#cassini h2 em{display:inline;color:var(--sand);font-style:normal;font-size:inherit}
+#cassini h3{font-size:clamp(1.55rem,2.4vw,2.1rem);margin:1.2rem 0 .5rem}
+#cassini p{font:400 clamp(1rem,1.17vw,1.12rem)/1.5 system-ui;margin:0;color:#d4e1f0;text-wrap:pretty}
+#cassini strong{color:#fff5db;font-weight:630}
+#cassini .c-scope{grid-column:2;grid-row:1/3;align-self:center;min-width:0;container-type:inline-size;border-radius:22px;overflow:hidden;box-shadow:0 28px 55px #0004;border:1px solid #48627c;background:#09142a}
+#cassini .c-map{display:block;width:100%;height:auto}
+#cassini .c-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 10px;border-block:1px solid var(--line);background:#071020;padding:11px 4%;font:500 .77rem/1.4 system-ui;font-variant-numeric:tabular-nums;color:#c6d9ee}
+#cassini .c-numbers b{display:block;font-size:clamp(.88rem,4.25cqi,1.35rem);font-weight:620;color:#f9fcff;letter-spacing:-.023em;white-space:nowrap}
+#cassini #c-dist{color:var(--sand)}
+#cassini #c-range{color:var(--blue)}
+#cassini [hidden]{display:none}
+#cassini .c-scrub{padding:4px 5% 12px}
+#cassini #c-seek{display:block;width:100%;appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;height:44px;cursor:pointer;color:var(--sand);background:transparent;accent-color:var(--sand)}
+#cassini #c-seek::-webkit-slider-runnable-track{border-radius:3px;height:4px;background:linear-gradient(to right,var(--sand) var(--played),#587391 var(--played))}
+#cassini #c-seek::-moz-range-track{border-radius:3px;height:4px;background:#587391}
+#cassini #c-seek::-moz-range-progress{background:var(--sand)}
+#cassini #c-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;background:var(--sand);width:24px;height:24px;border-radius:50%;border:3px solid #091424;box-shadow:0 0 0 1px var(--sand);margin-top:-10px}
+#cassini .c-times{margin-top:-5px;color:#bccee6;font:500 .74rem/1.32 system-ui;font-variant-numeric:tabular-nums}
+#cassini .c-buttons{display:grid;grid-template-columns:1.24fr 1fr .85fr;gap:6px;padding:0 4%}
+#cassini button{display:block;border-radius:13px;border:1px solid #59789c;background:#122543;min-height:46px;font:630 .93rem/1.3 system-ui;padding:6px 2px;color:#e4f0ff;cursor:pointer}
+#cassini button:hover{border-color:#abdfff}
+#cassini button[aria-pressed=true]{background:#bde5ff;color:#09182b}
+#cassini #c-play{background:linear-gradient(110deg,#ffe8bf,#f0c684);color:#131d30;border:0}
+#cassini #c-state{font-size:.88rem;color:#ffe3ad;min-height:3.8em;padding:12px 4% 5px}
+#cassini .c-credit{border-top:1px solid #cee4ff21;padding:12px 4% 14px;background:#050e1e;color:#bbcee6;font-size:.8rem}
+#cassini .c-compare{margin-top:3px;display:grid;gap:7px;color:#d6e8ff;font:500 .88rem/1.36 system-ui;font-variant-numeric:tabular-nums}
+#cassini .c-compare i{height:5px;border-radius:3px;background:var(--sand)}
+#cassini .c-compare i:last-child{background:var(--blue);width:98.98%}
+#cassini .c-compare span:first-child{color:#ffe0a8}
+#cassini details{margin:16px 0 5px;border-block:1px solid var(--line)}
+#cassini summary,#cassini a{cursor:pointer;min-height:44px;font:600 .96rem/1.46 system-ui;color:var(--blue);padding:12px 0}
+#cassini details p{font-size:.94rem;margin-top:9px}
+#cassini .c-links{margin-top:4px}
+#cassini a{display:block;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ #cassini .c-grid{grid-template-columns:minmax(0,1fr);max-width:580px;gap:16px}
+ #cassini .c-scope{grid-column:auto;grid-row:auto}
+ #cassini h2{font-size:clamp(1.94rem,8.86vw,3.5rem)}
+ #cassini #c-state{min-height:4.1em}
+}
+@container (max-width:21rem){
+ #cassini .c-numbers{padding-inline:3.4%;column-gap:5px;font-size:.72rem}
+ #cassini .c-numbers b{font-size:.83rem}
+ #cassini button{font-size:.86rem}
+}
+@container (max-width:16rem){
+ #cassini .c-numbers{display:block}
+ #cassini .c-numbers div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}
+ #cassini .c-buttons{grid-template-columns:1fr}
+}
+@media(forced-colors:active){#cassini #c-seek{appearance:auto}#cassini button{border:1px solid ButtonText}}
+#cassini .c-lead strong{white-space:nowrap}
+@media (orientation:landscape) and (min-width:660px) and (max-height:550px){
+ #cassini{padding:12px max(16px,env(safe-area-inset-right),env(safe-area-inset-left))}
+ #cassini .c-grid{grid-template-columns:minmax(0,1fr);max-width:880px;gap:12px}
+ #cassini .c-lead{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:4px 20px}
+ #cassini h2{margin:0;font-size:clamp(1.8rem,4.3vw,2.5rem)}
+ #cassini .c-lead p{grid-column:2;grid-row:1/3;font-size:.97rem}
+ #cassini .c-scope{width:100%;display:grid;grid-column:1;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);background:#050e1e}
+ #cassini .c-map{align-self:center;grid-row:1/3}
+ #cassini .c-numbers{grid-column:2;align-self:start;padding:7px 4%;font-size:.73rem;border-top:none}
+ #cassini .c-numbers b{font-size:.92rem}
+ #cassini .c-interact{grid-column:2}
+ #cassini #c-state{font-size:.84rem;min-height:3.4em}
+ #cassini .c-credit{grid-column:1/-1;padding:8px 3%}
+ #cassini .c-scrub{padding-block:0 8px}
+ #cassini .c-story{max-width:600px;margin:auto;width:100%}
+}
+</style></head>
 <body class="aurora-worlds folio-reader folio-instrument folio-gold folio-normal"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="pl-open"><div class="intro"><small>Enceladus</small><h1 class="lumen-title">What does Enceladus vent from its <span class="folio-stress">ocean?</span></h1></div><div class="pl-panel"><fieldset id="plume-lab">
 <legend>Compare Cassini’s gas and dust samples with a possible origin</legend>
 <input type="radio" id="pl-gas" name="cassini" aria-describedby="pl-a" checked><label for="pl-gas">Plume gas</label>
@@ -198,6 +278,162 @@ section.ice-next a.next-step{grid-template-columns:minmax(0,1fr) auto}
   });
  });
 })();</script></div>
-<div class="pl-lead"><div class="pl-portrait"><div><img class="atlas-globe" src="meridian/enceladus.webp" alt="Illustration of Enceladus with simulated sunlight" fetchpriority="high"><span>Illustration</span></div><p>Cassini flew through an icy jet and picked up a gas that pointed much deeper, to where a dark ocean meets warm rock.</p></div><div class="actions"><a class="pill" href="planets.html#enceladus">Fly to Enceladus ↗</a><a href="compare.html?a=enceladus">Compare size ↗</a></div></div></div>
+<div class="pl-lead"><div class="pl-portrait"><div><img class="atlas-globe" src="meridian/enceladus.webp" alt="Illustration of Enceladus with simulated sunlight" fetchpriority="high"><span>Illustration</span></div><p>Cassini flew through an icy jet and picked up a gas that pointed much deeper, to where a dark ocean meets warm rock.</p></div><div class="actions"><a class="pill" href="#cassini">Replay the flyby ↓</a><a href="planets.html#enceladus">Fly to Enceladus ↗</a><a href="compare.html?a=enceladus">Compare size ↗</a></div></div></div>
+<section id="cassini" aria-labelledby="c-title" tabindex="-1">
+ <div class="c-grid">
+  <div class="c-lead">
+   <div class="c-id"><span>Cassini · E21</span><time datetime="2015-10-28">28 Oct 2015</time></div>
+   <h2 id="c-title">A moon in <em>a minute</em></h2>
+   <p>Cassini swept past Enceladus at 8.49 km/s. In one minute it covered <strong>509.4 km</strong>, just over one moon diameter.</p>
+  </div>
+  <div class="c-scope">
+   <svg class="c-map" viewBox="0 0 640 332" aria-hidden="true" focusable="false">
+    <defs>
+     <radialGradient id="c-sky" cx=".68" cy="1" r=".85"><stop stop-color="#244669"/><stop offset=".67" stop-color="#0a1d35"/><stop offset="1" stop-color="#040c1b"/></radialGradient>
+     <radialGradient id="c-limb"><stop offset=".68" stop-color="#90d6ff" stop-opacity="0"/><stop offset=".93" stop-color="#81cfff" stop-opacity=".1"/><stop offset="1" stop-color="#c0ebff" stop-opacity=".55"/></radialGradient>
+     <linearGradient id="c-shade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#06182a" stop-opacity="0"/><stop offset="1" stop-color="#020817" stop-opacity=".85"/></linearGradient>
+     <clipPath id="c-clip"><circle r="252.1"/></clipPath>
+    </defs>
+    <rect width="640" height="332" fill="url(#c-sky)"/>
+    <path d="M445 223h.2M259 248h.2M555 23h.2M473 116h.2M405 327h.2M392 171h.2M588 146h.2M596 103h.2M281 175h.2M346 318h.2M111 177h.2M416 59h.2M240 299h.2M6 29h.2M541 27h.2M456 93h.2M15 234h.2M494 291h.2M505 272h.2M466 259h.2M258 124h.2M553 72h.2M5 148h.2M31 204h.2M204 234h.2M255 102h.2M630 149h.2M617 273h.2M395 215h.2M386 213h.2M362 315h.2M316 188h.2M150 124h.2M156 188h.2M619 26h.2M465 288h.2M45 139h.2M407 310h.2M503 149h.2M424 286h.2M538 128h.2M62 59h.2M607 235h.2M305 192h.2M596 227h.2M158 218h.2M169 182h.2M550 236h.2M498 306h.2M12 293h.2M465 254h.2M220 68h.2M264 214h.2M13 233h.2M65 55h.2M29 11h.2M254 16h.2M370 197h.2M17 221h.2M444 162h.2M69 225h.2M155 20h.2M93 266h.2M509 138h.2M11 230h.2M16 17h.2M170 324h.2M516 57h.2M509 152h.2M60 140h.2M248 104h.2M552 58h.2M235 96h.2M597 201h.2M364 262h.2M205 212h.2M104 134h.2M492 302h.2M293 58h.2M310 86h.2M384 208h.2M626 15h.2M321 315h.2M470 200h.2M525 216h.2M571 140h.2M51 185h.2M51 239h.2M93 167h.2M48 280h.2M357 186h.2M306 91h.2M7 181h.2M200 10h.2M373 2h.2M424 167h.2M594 303h.2M575 94h.2" stroke="#d1eaff" opacity=".59" stroke-width="1.7" stroke-linecap="round"/>
+    <g id="c-frame" transform="translate(320 400)">
+     <circle r="252.1" fill="#24364d"/>
+     <image href="meridian/enceladus.webp" x="-256" y="-256" width="512" height="512" clip-path="url(#c-clip)"/>
+     <circle r="252.1" fill="url(#c-limb)" stroke="#c3efff" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+     <circle r="252.1" fill="url(#c-shade)"/>
+     <path id="c-path" d="M-1371.82 -296.99L-1286.93 -297.02L-1202.05 -297.05L-1117.16 -297.07L-1032.27 -297.1L-947.38 -297.13L-862.5 -297.16L-777.61 -297.19L-692.72 -297.21L-607.83 -297.24L-522.94 -297.27L-438.05 -297.29L-353.15 -297.32L-268.26 -297.34L-183.36 -297.35L-98.46 -297.37L-13.55 -297.37L71.35 -297.37L156.25 -297.36L241.15 -297.34L326.05 -297.33L410.95 -297.3L495.84 -297.28L580.73 -297.25L665.62 -297.23L750.51 -297.2L835.4 -297.17L920.28 -297.15L1005.17 -297.12L1090.06 -297.09L1174.94 -297.06" vector-effect="non-scaling-stroke" fill="none" stroke="#91bbd9" stroke-dasharray="3 4" stroke-width="1.25"/>
+     <path id="c-trail" d="M-251.28 -297.34L-242.79 -297.34L-234.3 -297.34L-225.81 -297.35L-217.32 -297.35L-208.83 -297.35L-200.34 -297.35L-191.85 -297.35L-183.36 -297.35L-174.87 -297.36L-166.38 -297.36L-157.89 -297.36L-149.4 -297.36L-140.91 -297.36L-132.42 -297.36L-123.93 -297.36L-115.44 -297.36L-106.95 -297.37L-98.46 -297.37L-89.97 -297.37L-81.48 -297.37L-72.99 -297.37L-64.5 -297.37L-56.01 -297.37L-47.51 -297.37L-39.02 -297.37L-30.53 -297.37L-22.04 -297.37L-13.55 -297.37L-5.06 -297.37L3.43 -297.37" fill="none" vector-effect="non-scaling-stroke" stroke="#ffda93" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="c-ship" transform="translate(323.43 102.63)">
+     <circle r="17" fill="#ffd27e" opacity=".12"/><circle r="6.5" stroke="#ffdc9e" stroke-width="2" fill="#fff6db"/>
+     <path d="M0 -11V-27" stroke="#e6d3ae" stroke-width="2"/>
+     <g transform="translate(0 -41) rotate(-22)">
+      <path d="M-46 1H21M2 -20V19M-4 -13L8 -5M-3 10L7 5" stroke="#ffdb9a" stroke-width="2.6" fill="none"/>
+      <path d="M-16 -6H10V7H-16Z" fill="#df9a46" stroke="#fff0ae" stroke-width="2"/>
+      <path d="M17 -20Q-6 0 17 20Z" fill="#f5fbff" stroke="#d7f4ff" stroke-width="2"/>
+      <path d="M17 -19L28 0L17 19" stroke="#bedfff" stroke-width="1.7" fill="none"/>
+      <path d="M-15 1H7M-10 -6V6M0 -6V6" stroke="#583623" stroke-width="1.5"/>
+     </g>
+    </g>
+    <g id="c-ruler" transform="translate(28 265)" fill="#e2f3ff" font-size="22" font-family="system-ui">
+     <rect x="-12" y="-18" width="124" height="60" rx="12" fill="#051529" opacity=".76"/><path d="M0 -6V6M0 0H100M100 -6V6" stroke="#d0eaff" stroke-width="2.3"/>
+     <text id="c-scale" y="30">100 km</text>
+    </g>
+   </svg>
+   <div class="c-numbers">
+    <div><span>Time · UTC</span><b id="c-clock">15:22:42</b></div>
+    <div><span>To centre</span><b id="c-range">297.4 km</b></div>
+    <div><span>Travelled</span><b id="c-dist">254.7 km</b></div>
+   </div>
+   <div class="c-interact" hidden>
+    <div class="c-scrub">
+     <input type="range" id="c-seek" aria-label="Time along Cassini’s path" min="132" max="192" step="1" value="162">
+     <div class="c-times" aria-hidden="true"><span id="c-start">15:22:12</span><span id="c-end">15:23:12</span></div>
+    </div>
+    <div class="c-buttons">
+     <button type="button" id="c-play">▶ Play 6×</button>
+     <button type="button" id="c-near">Closest</button>
+     <button type="button" id="c-wide" aria-pressed="false">5 min</button>
+    </div>
+    <p id="c-state" role="status">Closest sample · 297.4 km from the centre.</p>
+   </div>
+   <p class="c-credit">JPL Horizons · Reconstructed path. Moon artwork and spacecraft symbol are illustrative.</p>
+  </div>
+  <div class="c-story">
+   <div class="c-compare" aria-label="One minute of travel compared with Enceladus’s mean diameter">
+    <span>Cassini in 60 seconds <b>509.4 km</b></span><i></i>
+    <span>Mean diameter <b>504.2 km</b></span><i></i>
+   </div>
+   <h3>How close was that?</h3>
+   <p>NASA reports that Cassini passed about <strong>49 km above the surface</strong> near the south pole. The distance on the display runs all the way to the moon’s centre.</p>
+   <details><summary>Flight data and sources</summary>
+    <p>We used 301 positions, one per second from 15:20 to 15:25 UTC. The nearest sampled position was at 15:22:42. The gold line traces the journey from the start of the selected window, relative to Enceladus.</p>
+    <p>For the one-minute comparison we added the 60 straight segments between 15:22:12 and 15:23:12. The reference circle uses JPL’s mean radius of 252.1 km. The moon is slightly flattened, so this circle can’t give the local altitude.</p>
+    <p>The view projects the positions onto the plane of Cassini’s position and velocity at the closest sample. The drawing doesn’t locate the plume or show when the instruments took a sample.</p>
+    <div class="c-links">
+     <a href="https://ssd.jpl.nasa.gov/api/horizons.api?format=text&amp;COMMAND=%27-82%27&amp;EPHEM_TYPE=VECTORS&amp;CENTER=%27500%40602%27&amp;START_TIME=%272015-10-28%2015%3A20%3A00%27&amp;STOP_TIME=%272015-10-28%2015%3A25%3A00%27&amp;STEP_SIZE=300&amp;TIME_TYPE=UT&amp;OUT_UNITS=KM-S&amp;VEC_TABLE=3&amp;CSV_FORMAT=YES&amp;VEC_CORR=NONE&amp;REF_PLANE=FRAME&amp;OBJ_DATA=NO">JPL Horizons · Cassini vectors ↗</a>
+     <a href="https://www.jpl.nasa.gov/news/deepest-ever-dive-through-enceladus-plume-completed/">NASA/JPL · Encounter report ↗</a>
+     <a href="https://ssd.jpl.nasa.gov/sats/phys_par/">JPL · Satellite radii ↗</a>
+    </div>
+   </details>
+   <a class="c-back" href="#plume-lab">What was in the plume? ↑</a>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{
+ 'use strict';
+ // One sample per UTC second from 15:20:00. Projected x/y, centre range and cumulative distance in km.
+ const rows=[[-1371.82,-296.99,1403.6,0],[-1363.33,-296.99,1395.31,8.489],[-1354.85,-296.99,1387.01,16.978],[-1346.36,-297.0,1378.72,25.466],[-1337.87,-297.0,1370.44,33.955],[-1329.38,-297.0,1362.15,42.444],[-1320.89,-297.0,1353.87,50.933],[-1312.4,-297.01,1345.59,59.422],[-1303.91,-297.01,1337.31,67.91],[-1295.42,-297.01,1329.04,76.399],[-1286.93,-297.02,1320.76,84.888],[-1278.45,-297.02,1312.5,93.377],[-1269.96,-297.02,1304.23,101.865],[-1261.47,-297.03,1295.97,110.354],[-1252.98,-297.03,1287.7,118.843],[-1244.49,-297.03,1279.45,127.332],[-1236.0,-297.03,1271.19,135.821],[-1227.51,-297.04,1262.94,144.309],[-1219.02,-297.04,1254.69,152.798],[-1210.54,-297.04,1246.45,161.287],[-1202.05,-297.05,1238.21,169.776],[-1193.56,-297.05,1229.97,178.264],[-1185.07,-297.05,1221.73,186.753],[-1176.58,-297.05,1213.5,195.242],[-1168.09,-297.06,1205.27,203.731],[-1159.6,-297.06,1197.05,212.219],[-1151.11,-297.06,1188.83,220.708],[-1142.63,-297.07,1180.61,229.197],[-1134.14,-297.07,1172.4,237.686],[-1125.65,-297.07,1164.19,246.174],[-1117.16,-297.07,1155.98,254.663],[-1108.67,-297.08,1147.78,263.152],[-1100.18,-297.08,1139.59,271.641],[-1091.69,-297.08,1131.39,280.129],[-1083.2,-297.09,1123.21,288.618],[-1074.72,-297.09,1115.02,297.107],[-1066.23,-297.09,1106.84,305.595],[-1057.74,-297.09,1098.67,314.084],[-1049.25,-297.1,1090.5,322.573],[-1040.76,-297.1,1082.34,331.062],[-1032.27,-297.1,1074.18,339.55],[-1023.78,-297.11,1066.02,348.039],[-1015.29,-297.11,1057.87,356.528],[-1006.81,-297.11,1049.73,365.017],[-998.32,-297.11,1041.59,373.505],[-989.83,-297.12,1033.46,381.994],[-981.34,-297.12,1025.33,390.483],[-972.85,-297.12,1017.21,398.972],[-964.36,-297.13,1009.1,407.46],[-955.87,-297.13,1000.99,415.949],[-947.38,-297.13,992.89,424.438],[-938.9,-297.13,984.79,432.927],[-930.41,-297.14,976.7,441.415],[-921.92,-297.14,968.62,449.904],[-913.43,-297.14,960.55,458.393],[-904.94,-297.15,952.48,466.882],[-896.45,-297.15,944.42,475.371],[-887.96,-297.15,936.36,483.859],[-879.47,-297.15,928.32,492.348],[-870.99,-297.16,920.28,500.837],[-862.5,-297.16,912.25,509.326],[-854.01,-297.16,904.23,517.814],[-845.52,-297.16,896.22,526.303],[-837.03,-297.17,888.22,534.792],[-828.54,-297.17,880.22,543.281],[-820.05,-297.17,872.24,551.77],[-811.56,-297.18,864.26,560.258],[-803.08,-297.18,856.3,568.747],[-794.59,-297.18,848.34,577.236],[-786.1,-297.18,840.4,585.725],[-777.61,-297.19,832.46,594.214],[-769.12,-297.19,824.54,602.703],[-760.63,-297.19,816.63,611.191],[-752.14,-297.2,808.73,619.68],[-743.65,-297.2,800.84,628.169],[-735.16,-297.2,792.97,636.658],[-726.68,-297.2,785.1,645.147],[-718.19,-297.21,777.25,653.636],[-709.7,-297.21,769.42,662.125],[-701.21,-297.21,761.6,670.613],[-692.72,-297.21,753.79,679.102],[-684.23,-297.22,746.0,687.591],[-675.74,-297.22,738.22,696.08],[-667.25,-297.22,730.46,704.569],[-658.76,-297.23,722.71,713.058],[-650.28,-297.23,714.98,721.547],[-641.79,-297.23,707.27,730.036],[-633.3,-297.23,699.58,738.525],[-624.81,-297.24,691.91,747.014],[-616.32,-297.24,684.25,755.503],[-607.83,-297.24,676.62,763.992],[-599.34,-297.24,669.0,772.481],[-590.85,-297.25,661.41,780.97],[-582.36,-297.25,653.84,789.459],[-573.87,-297.25,646.29,797.948],[-565.39,-297.25,638.77,806.437],[-556.9,-297.26,631.27,814.926],[-548.41,-297.26,623.79,823.415],[-539.92,-297.26,616.34,831.904],[-531.43,-297.26,608.92,840.393],[-522.94,-297.27,601.53,848.882],[-514.45,-297.27,594.16,857.371],[-505.96,-297.27,586.83,865.861],[-497.47,-297.27,579.53,874.35],[-488.98,-297.28,572.26,882.839],[-480.49,-297.28,565.02,891.328],[-472.01,-297.28,557.82,899.817],[-463.52,-297.28,550.66,908.306],[-455.03,-297.29,543.53,916.796],[-446.54,-297.29,536.45,925.285],[-438.05,-297.29,529.4,933.774],[-429.56,-297.29,522.4,942.264],[-421.07,-297.3,515.45,950.753],[-412.58,-297.3,508.54,959.242],[-404.09,-297.3,501.68,967.732],[-395.6,-297.3,494.86,976.221],[-387.11,-297.31,488.11,984.71],[-378.62,-297.31,481.4,993.2],[-370.13,-297.31,474.76,1001.689],[-361.64,-297.31,468.17,1010.179],[-353.15,-297.32,461.64,1018.668],[-344.67,-297.32,455.18,1027.158],[-336.18,-297.32,448.79,1035.647],[-327.69,-297.32,442.47,1044.137],[-319.2,-297.32,436.22,1052.626],[-310.71,-297.33,430.05,1061.116],[-302.22,-297.33,423.96,1069.606],[-293.73,-297.33,417.95,1078.095],[-285.24,-297.33,412.03,1086.585],[-276.75,-297.33,406.2,1095.075],[-268.26,-297.34,400.46,1103.564],[-259.77,-297.34,394.83,1112.054],[-251.28,-297.34,389.3,1120.544],[-242.79,-297.34,383.87,1129.034],[-234.3,-297.34,378.56,1137.524],[-225.81,-297.35,373.37,1146.014],[-217.32,-297.35,368.3,1154.504],[-208.83,-297.35,363.35,1162.993],[-200.34,-297.35,358.54,1171.483],[-191.85,-297.35,353.87,1179.973],[-183.36,-297.35,349.34,1188.464],[-174.87,-297.36,344.96,1196.954],[-166.38,-297.36,340.74,1205.444],[-157.89,-297.36,336.68,1213.934],[-149.4,-297.36,332.78,1222.424],[-140.91,-297.36,329.06,1230.914],[-132.42,-297.36,325.51,1239.404],[-123.93,-297.36,322.15,1247.895],[-115.44,-297.36,318.99,1256.385],[-106.95,-297.37,316.01,1264.875],[-98.46,-297.37,313.24,1273.365],[-89.97,-297.37,310.68,1281.856],[-81.48,-297.37,308.33,1290.346],[-72.99,-297.37,306.2,1298.837],[-64.5,-297.37,304.28,1307.327],[-56.01,-297.37,302.6,1315.817],[-47.51,-297.37,301.14,1324.308],[-39.02,-297.37,299.92,1332.798],[-30.53,-297.37,298.94,1341.289],[-22.04,-297.37,298.19,1349.779],[-13.55,-297.37,297.68,1358.27],[-5.06,-297.37,297.42,1366.76],[3.43,-297.37,297.39,1375.25],[11.92,-297.37,297.61,1383.741],[20.41,-297.37,298.07,1392.231],[28.9,-297.37,298.77,1400.722],[37.39,-297.37,299.71,1409.212],[45.88,-297.37,300.89,1417.703],[54.37,-297.37,302.3,1426.193],[62.86,-297.37,303.94,1434.684],[71.35,-297.37,305.81,1443.174],[79.84,-297.37,307.9,1451.664],[88.33,-297.37,310.21,1460.155],[96.82,-297.37,312.73,1468.645],[105.31,-297.37,315.46,1477.135],[113.8,-297.37,318.4,1485.626],[122.29,-297.36,321.53,1494.116],[130.78,-297.36,324.85,1502.606],[139.27,-297.36,328.36,1511.096],[147.76,-297.36,332.05,1519.587],[156.25,-297.36,335.91,1528.077],[164.74,-297.36,339.95,1536.567],[173.23,-297.36,344.14,1545.057],[181.72,-297.36,348.49,1553.547],[190.21,-297.35,352.99,1562.037],[198.7,-297.35,357.63,1570.527],[207.19,-297.35,362.42,1579.017],[215.68,-297.35,367.34,1587.507],[224.17,-297.35,372.38,1595.997],[232.66,-297.35,377.55,1604.487],[241.15,-297.34,382.84,1612.977],[249.64,-297.34,388.25,1621.467],[258.13,-297.34,393.76,1629.956],[266.62,-297.34,399.37,1638.446],[275.11,-297.34,405.09,1646.936],[283.6,-297.34,410.9,1655.426],[292.09,-297.33,416.8,1663.915],[300.58,-297.33,422.8,1672.405],[309.07,-297.33,428.87,1680.895],[317.56,-297.33,435.03,1689.384],[326.05,-297.33,441.26,1697.874],[334.54,-297.32,447.57,1706.363],[343.03,-297.32,453.95,1714.853],[351.52,-297.32,460.4,1723.342],[360.01,-297.32,466.91,1731.832],[368.5,-297.31,473.48,1740.321],[376.99,-297.31,480.12,1748.811],[385.48,-297.31,486.81,1757.3],[393.97,-297.31,493.56,1765.79],[402.46,-297.31,500.36,1774.279],[410.95,-297.3,507.21,1782.768],[419.43,-297.3,514.11,1791.258],[427.92,-297.3,521.06,1799.747],[436.41,-297.3,528.05,1808.236],[444.9,-297.29,535.09,1816.725],[453.39,-297.29,542.17,1825.215],[461.88,-297.29,549.29,1833.704],[470.37,-297.29,556.44,1842.193],[478.86,-297.28,563.63,1850.682],[487.35,-297.28,570.86,1859.172],[495.84,-297.28,578.13,1867.661],[504.33,-297.28,585.42,1876.15],[512.82,-297.27,592.75,1884.639],[521.31,-297.27,600.11,1893.128],[529.79,-297.27,607.5,1901.617],[538.28,-297.27,614.91,1910.106],[546.77,-297.26,622.36,1918.595],[555.26,-297.26,629.83,1927.084],[563.75,-297.26,637.32,1935.573],[572.24,-297.26,644.84,1944.062],[580.73,-297.25,652.38,1952.552],[589.22,-297.25,659.95,1961.041],[597.71,-297.25,667.54,1969.53],[606.2,-297.25,675.15,1978.018],[614.68,-297.24,682.78,1986.507],[623.17,-297.24,690.43,1994.996],[631.66,-297.24,698.1,2003.485],[640.15,-297.24,705.79,2011.974],[648.64,-297.23,713.5,2020.463],[657.13,-297.23,721.22,2028.952],[665.62,-297.23,728.97,2037.441],[674.11,-297.23,736.72,2045.93],[682.6,-297.22,744.5,2054.419],[691.09,-297.22,752.29,2062.908],[699.57,-297.22,760.09,2071.397],[708.06,-297.21,767.91,2079.886],[716.55,-297.21,775.75,2088.374],[725.04,-297.21,783.59,2096.863],[733.53,-297.21,791.45,2105.352],[742.02,-297.2,799.33,2113.841],[750.51,-297.2,807.21,2122.33],[759.0,-297.2,815.11,2130.819],[767.48,-297.2,823.02,2139.307],[775.97,-297.19,830.94,2147.796],[784.46,-297.19,838.87,2156.285],[792.95,-297.19,846.81,2164.774],[801.44,-297.18,854.77,2173.263],[809.93,-297.18,862.73,2181.751],[818.42,-297.18,870.7,2190.24],[826.91,-297.18,878.69,2198.729],[835.4,-297.17,886.68,2207.218],[843.88,-297.17,894.68,2215.707],[852.37,-297.17,902.69,2224.195],[860.86,-297.17,910.71,2232.684],[869.35,-297.16,918.74,2241.173],[877.84,-297.16,926.77,2249.662],[886.33,-297.16,934.81,2258.15],[894.82,-297.15,942.87,2266.639],[903.31,-297.15,950.93,2275.128],[911.79,-297.15,958.99,2283.617],[920.28,-297.15,967.07,2292.105],[928.77,-297.14,975.15,2300.594],[937.26,-297.14,983.23,2309.083],[945.75,-297.14,991.33,2317.572],[954.24,-297.13,999.43,2326.06],[962.73,-297.13,1007.54,2334.549],[971.22,-297.13,1015.65,2343.038],[979.7,-297.13,1023.77,2351.526],[988.19,-297.12,1031.89,2360.015],[996.68,-297.12,1040.03,2368.504],[1005.17,-297.12,1048.16,2376.993],[1013.66,-297.12,1056.31,2385.481],[1022.15,-297.11,1064.45,2393.97],[1030.64,-297.11,1072.61,2402.459],[1039.12,-297.11,1080.76,2410.947],[1047.61,-297.1,1088.93,2419.436],[1056.1,-297.1,1097.1,2427.925],[1064.59,-297.1,1105.27,2436.414],[1073.08,-297.1,1113.45,2444.902],[1081.57,-297.09,1121.63,2453.391],[1090.06,-297.09,1129.82,2461.88],[1098.55,-297.09,1138.01,2470.368],[1107.03,-297.08,1146.2,2478.857],[1115.52,-297.08,1154.4,2487.346],[1124.01,-297.08,1162.61,2495.835],[1132.5,-297.08,1170.82,2504.323],[1140.99,-297.07,1179.03,2512.812],[1149.48,-297.07,1187.24,2521.301],[1157.97,-297.07,1195.46,2529.789],[1166.46,-297.06,1203.69,2538.278],[1174.94,-297.06,1211.92,2546.767]];
+ const root=document.getElementById('cassini'),get=k=>document.getElementById('c-'+k);
+ if(!root||!window.requestAnimationFrame)return;
+ const seek=get('seek'),play=get('play'),wide=get('wide'),near=get('near'),scope=root.querySelector('.c-scope');
+ const peak=162,clock=i=>new Date(Date.UTC(2015,9,28,15,20,i)).toISOString().slice(11,19);
+ let whole=false,lo=132,hi=192,index=peak,raf=0,from=0,then=0,fresh=true;
+ const line=(a,b)=>'M'+rows.slice(a,b+1).map(r=>r[0]+' '+r[1]).join('L');
+ const status=s=>{if(get('state').textContent!==s)get('state').textContent=s};
+ function paint(i){
+   index=i;
+   const [x,y,range,arc]=rows[i],km=(arc-rows[lo][3]).toFixed(1);
+   const px=whole?340+x*.2:320+x,py=whole?227+y*.2:400+y;
+   get('ship').setAttribute('transform','translate('+px.toFixed(2)+' '+py.toFixed(2)+')');
+   get('trail').setAttribute('d',line(lo,i));
+   get('clock').textContent=clock(i);
+   get('dist').textContent=km+' km';get('range').textContent=range.toFixed(1)+' km';
+   seek.value=i;
+   seek.style.setProperty('--played',100*(i-lo)/(hi-lo)+'%');
+   seek.setAttribute('aria-valuetext',clock(i)+' UTC, '+km+' kilometres travelled, '+range.toFixed(1)+' kilometres from the centre');
+ }
+ function label(){
+   play.textContent=raf?'Ⅱ Pause':'▶ Play '+(whole?20:6)+'×';
+   play.setAttribute('aria-label',raf?'Pause Cassini replay':'Play Cassini replay at '+(whole?20:6)+' times speed');
+ }
+ function stop(){
+   if(raf)cancelAnimationFrame(raf);
+   raf=0;label();
+ }
+ function pause(){
+   if(!raf)return;
+   stop();status('Paused at '+clock(index)+' UTC.');
+ }
+ function tick(now){
+   const i=Math.min(hi,from+Math.floor((now-then)*(whole?20:6)/1000));
+   if(i!==index)paint(i);
+   if(i===hi){
+     stop();status(whole?'Five minutes · 2,546.8 km travelled.':'60 seconds · 5.2 km farther than one mean diameter.');
+   }else raf=requestAnimationFrame(tick);
+ }
+ play.addEventListener('click',()=>{
+   if(raf){pause();return}
+   from=fresh||index===hi?lo:index;fresh=false;
+   paint(from);then=performance.now();raf=requestAnimationFrame(tick);label();
+   status('Playing the '+(whole?'five-minute pass.':'minute around closest approach.'));
+ });
+ function describe(){
+   status(index===peak?'Closest sample · 297.4 km from the centre.':index<peak?'Approaching Enceladus.':'Moving away from Enceladus.');
+ }
+ seek.addEventListener('pointerdown',pause);
+ seek.addEventListener('input',()=>{stop();fresh=false;paint(+seek.value);describe()});
+ near.addEventListener('click',()=>{stop();fresh=false;paint(peak);describe()});
+ wide.addEventListener('click',()=>{
+   stop();whole=!whole;fresh=true;
+   lo=whole?0:132;hi=whole?300:192;
+   seek.min=lo;seek.max=hi;
+   wide.setAttribute('aria-pressed',String(whole));label();
+   get('frame').setAttribute('transform',whole?'translate(340 227) scale(.2)':'translate(320 400)');
+   get('scale').textContent=whole?'500 km':'100 km';
+   get('start').textContent=clock(lo);get('end').textContent=clock(hi);
+   const reset=index<lo||index>hi;
+   paint(reset?peak:index);status((whole?'Five minutes. ':'One minute. ')+(reset?'Back at the closest sample.':'Time held at '+clock(index)+' UTC.'));
+ });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+ addEventListener('pagehide',pause);
+ if('IntersectionObserver' in window){
+   new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)pause()}).observe(scope);
+ }
+ paint(peak);label();
+ root.querySelector('.c-interact').hidden=false;
+})();
+</script>
 <div class="copy"><small class="mission">Cassini Ion and Neutral Mass Spectrometer</small><p>Warm water moving through reactive minerals in Enceladus’s core can release molecular hydrogen. If that water circulates into the ocean, some of the gas can escape with water vapour through fractures in the south polar ice. Hydrogen matters because organisms on Earth can gain energy by reacting it with dissolved carbon dioxide. An ocean that makes hydrogen could support similar chemistry even in the absence of sunlight, provided the right reactants meet.</p><h2>How we know</h2><p>On 28 October 2015, Cassini passed through the south polar plume about 49 kilometres above the surface. Its Ion and Neutral Mass Spectrometer detected molecular hydrogen. An earlier Cosmic Dust Analyzer study had identified tiny silica particles consistent with warm water reacting with rock. Together, the gas and grains supported the interpretation that hydrothermal reactions supply hydrogen to the buried ocean. Both measurements sampled material carried out into space.</p><aside><small>Still open</small><p>The plume gives a sample of what escapes through the ice. How the gas concentration varies across the ocean, how long water has circulated through the core and whether any organisms use the available chemical energy are open questions.</p></aside>
 <section class="references"><h2>Go to the evidence</h2><a href="https://pubmed.ncbi.nlm.nih.gov/28408597/">Waite et al. · Hydrogen in the plume, Science (2017) <b aria-hidden="true">↗</b></a><a href="https://pubmed.ncbi.nlm.nih.gov/25762281/">Hsu et al. · Silica grains, Nature (2015) <b aria-hidden="true">↗</b></a><a href="https://science.nasa.gov/missions/cassini/hydrothermal-activity/">NASA’s Cassini hydrothermal evidence <b aria-hidden="true">↗</b></a><a href="https://www.swri.org/newsroom/press-releases/swri-scientists-discover-evidence-habitable-region-within-saturn-s-moon-enceladus">Southwest Research Institute’s Cassini hydrogen findings <b aria-hidden="true">↗</b></a></section></div><p class="context"><a style="min-height:44px;margin-right:.65em" href="index.html?world=enceladus&amp;light=46#sky-orbits" aria-label="Move the light on Enceladus">Move the light ↗</a> <a href="worlds.html#enceladus">4K portrait and map credits ↗</a></p><p class="colophon">VOID Space Library · AI-assisted science writing · <a href="library.html#editorial">Editorial notes</a></p></article><div class="wrap more"><nav class="crumbs" aria-label="Breadcrumb"><a href="./">VOID</a><span aria-hidden="true">/</span><a href="library.html">Space Library</a><span aria-hidden="true">/</span><span aria-current="page">Enceladus</span></nav><p class="context"><a href="library.html#c1">← Moons</a> &nbsp; · &nbsp; <a href="lab.html#spectrum">Stretch the light ↗</a></p><section id="related"><h2>Keep exploring</h2><a class="row" href="read-near-enceladus-ocean-phosphate.html"><small>Phosphate in Enceladus’s ice grains</small><span>How did a grain of frozen seawater preserve a dissolved ingredient?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-mimas.html"><small>Mimas</small><span>How did Mimas hide an ocean under old craters?</span><b aria-hidden="true">↗</b></a><a class="row" href="read-triton.html"><small>Triton</small><span>Could weak sunlight power Triton’s geysers?</span><b aria-hidden="true">↗</b></a></section></div></main><footer><a href="library.html">Space Library</a><a href="discover.html">Discover</a><a href="./">Home</a><a href="#main">Back up ↑</a></footer></body></html>
