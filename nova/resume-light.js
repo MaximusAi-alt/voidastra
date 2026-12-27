@@ -28,6 +28,10 @@
  if(fly&&!fly.closest('[hidden]')){
    const snapshot=world+'.'+angle+(detail?'.'+centre.replace(',','.'):'');
    fly.setAttribute('href','planets.html?study='+snapshot+'#'+world);
+   // Compare strips the study from its share URL and keeps it for the flight back.
+   const pair='compare.html?a='+world;
+   const compare=document.querySelector('.actions > a[href="'+pair+'"]');
+   if(compare&&!compare.closest('[hidden]'))compare.setAttribute('href',pair+'#study='+snapshot);
  }
  const entry=document.querySelector('body > header > a:first-child');
  if(!entry)return;
