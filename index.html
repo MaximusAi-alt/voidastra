@@ -72,7 +72,7 @@ a.beacon-story:hover strong{text-decoration:underline;text-decoration-thickness:
 #picks a.beacon-story,.labtop a.beacon-story{border-radius:12px;margin:16px 0}
 main>a.beacon-story{padding-inline:var(--space,5vw)}
 @media(max-width:640px){a.beacon-story{padding:22px 16px;gap:6px}a.beacon-story img{width:82%;right:-16%;object-position:40% 40%}a.beacon-story:before{background:linear-gradient(90deg,#080e1c 32%,#080e1ca8 66%,#080e1c15)}a.beacon-story small{font-size:.65rem;letter-spacing:.12em}a.beacon-story strong{max-width:12ch;font-size:1.87rem}a.beacon-story em{display:block;font-size:.91rem;max-width:21ch}}
-</style><link rel="stylesheet" href="aperture/orbit.css?v=type1"><script defer src="aperture/orbit.js?v=static1"></script><link rel="stylesheet" href="descent/vistas.css"><script defer src="descent/vistas.js?v=entry2"></script><link rel="stylesheet" href="waypoints/chapters.css?v=key1"><script defer src="waypoints/chapters.js?v=key1"></script><link rel="stylesheet" href="lighttable/viewer.css?v=save1"><script defer src="lighttable/lens.js"></script><script defer src="lighttable/viewer.js?v=save2"></script><style>#library-journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:clamp(24px,3vw,52px) var(--space);background:linear-gradient(108deg,#151226,#0a0e19 48%,#09192c)}
+</style><link rel="stylesheet" href="aperture/orbit.css?v=type1"><script defer src="aperture/orbit.js?v=nova1"></script><link rel="stylesheet" href="descent/vistas.css"><script defer src="descent/vistas.js?v=entry2"></script><link rel="stylesheet" href="waypoints/chapters.css?v=key1"><script defer src="waypoints/chapters.js?v=key1"></script><link rel="stylesheet" href="lighttable/viewer.css?v=save1"><script defer src="lighttable/lens.js"></script><script defer src="lighttable/viewer.js?v=save2"></script><style>#library-journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:clamp(24px,3vw,52px) var(--space);background:linear-gradient(108deg,#151226,#0a0e19 48%,#09192c)}
 .g-intro{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3em 1em;padding-bottom:12px;color:#c5c8dd;font-size:.8rem;border-bottom:1px solid #c5dbff30}
 .g-intro span{font-weight:600;color:#ffdcaa;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
 .g-trail{--tone:#d9c9ff;display:grid;grid-template-rows:auto 1fr;align-content:start;min-width:0;padding:18px 2vw 0;outline-offset:3px}
@@ -216,7 +216,9 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
   #top:not(:has(:is(#first-light,#dark-star):target)) #eventide .ev-more .orb-arrow{grid-area:1/2/3/3}
  }
 }
-</style></head>
+</style><link rel="stylesheet" href="nova/sky.css">
+<script defer src="nova/sky.js"></script>
+</head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
@@ -228,10 +230,13 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <span id="first-light" tabindex="-1"></span>
 <div class="sunrise" role="img" aria-label="An illustrated sunrise above the blue rim of a dark planet."></div>
 <header><div class="bar"><a href="./" aria-label="VOID Astra home"><svg class="ap-crest" viewBox="0 0 54 48" aria-hidden="true"><circle cx="27" cy="24" r="15.5" stroke="#fffbf3" stroke-width="2.8"/><path d="M12 27C6 33-1 43 5 42C16 40 48 17 51 7C52 3 44 6 38 9" stroke="#ffce90" stroke-width="1.5"/><path d="M40 24H44M42 22V26" stroke-width="1.5"/></svg><picture class="astra-mark"><source media="(max-width: 960px)" srcset="brand/astra-stack.svg"><img src="brand/astra-wide.svg" width="188" height="22" alt="VOID Astra"></picture></a>
-<nav aria-label="Library"><a class="j-open" href="journal.html">Journal</a><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a></nav></div>
+<nav aria-label="Library"><a class="j-open" href="journal.html">Journal</a><a href="universe.html" class="to-universe">Universe</a><a class="light" href="wavelengths.html" aria-label="Light · explore wavelengths"><i aria-hidden="true"></i>Light</a><a class="time-link" href="lighttime.html" aria-label="Time · how far back are we looking?">Time</a><a class="phone-link" href="#iphone">On iPhone</a><a href="#notes" aria-label="Field notes"><b>Field </b>notes <span aria-hidden="true">↓</span></a><a href="discover.html">Discover</a><a class="sky-library" href="library.html">Space Library</a>
+<button id="sky-open" type="button" aria-haspopup="dialog" aria-controls="sky-menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M2 16h13"/></svg>Explore</button>
+</nav></div>
 </header>
 <div id="eventide">
- <div class="ev-image" role="img" aria-label="Illustrated Earth at sunrise, opening over the Mediterranean and the Nile"></div>
+ <div class="sky-space" aria-hidden="true"></div>
+<div class="ev-image" role="img" aria-label="Illustrated Earth at sunrise, opening over the Mediterranean and the Nile"></div>
  <div class="ap-field" aria-hidden="true"><canvas id="ap-earth"></canvas><div class="ap-stars"></div></div>
  <div id="ap-drag" aria-hidden="true" hidden></div>
  <div class="ev-main launch">
@@ -248,7 +253,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
   <button type="button" id="ap-right" aria-label="Turn towards the east"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg></button>
  </div>
   </div>
-  <h1 id="ev-title"><span class="ap-sr">VOID</span>
+  <div class="sky-heading" aria-hidden="true"><i></i>The interactive universe</div>
+<h1 id="ev-title"><span class="ap-sr">VOID</span>
    <svg class="ap-logo" viewBox="0 0 520 154" aria-hidden="true" focusable="false">
     <defs>
      <linearGradient id="ap-metal" x1="0%" y1="0%" x2="16%" y2="100%"><stop stop-color="#b6d7fc"/><stop offset=".35" stop-color="#fff"/><stop offset=".66" stop-color="#fff6e8"/><stop offset="1" stop-color="#f3c890"/></linearGradient>
@@ -265,12 +271,12 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
     </g>
    </svg>
   </h1>
-  <p class="ev-line">The interactive universe</p>
+  <p class="ev-line">Fly past Saturn’s rings. See stars being born through the eyes of Webb.</p>
   <div class="ev-cta">
    <a class="ev-play" data-film="Eventide" href="cinema/Eventide-4K.mp4" aria-label="Play Eventide in 4K with sound, 20 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg>Play Eventide <small>4K</small></a>
    <a class="ev-real" href="planets.html#earth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-6.2 18-3.5-8.3L3 9.2Z M11.3 12.7 21 3"/></svg>Take flight</a>
   </div>
-  <div id="ev-resume"></div><a class="ds-enter" href="#vista-beyond">Scroll to explore <svg class="ds-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  <div id="ev-resume"></div><a class="ds-enter" href="#sky-orbits">Scroll to explore <svg class="ds-arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
  </div>
  <div class="ev-main ev-dark" id="dark-star">
   <p class="ev-kicker">VOID Cinema &nbsp; / &nbsp; Illustrated flight</p>
@@ -282,7 +288,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
   </div>
  </div>
  <div class="ev-footer">
-  <nav class="ev-films" aria-label="More films">
+  <div class="sky-reel" id="sky-cinema"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M7 4v16M17 4v16M2 10h5m10 0h5M2 14h5m10 0h5"/></svg> Cinema</span><i></i><a href="discover.html#cinema">All films <span aria-hidden="true">↗</span></a></div>
+<nav id="sky-films" class="ev-films" aria-label="More films">
     <a class="new-flight" href="solar.html" aria-label="The Long Light, 4K, one minute"><img alt="" src="cinema/solar-small.jpg"><span>The Long Light<small>4K · 01:00</small></span></a>
     <a href="#first-light"><img alt="" decoding="async" fetchpriority="low" src="data:image/webp;base64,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"><span>First Light<small>00:40</small></span></a>
     <a href="ringfall/"><img alt="" src="ringfall/scene-rings.jpg"><span>Ringfall<small>00:16</small></span></a>
@@ -389,6 +396,23 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
   <a id="end-guide" href="#guide">Field Guide <span aria-hidden="true">↓</span></a>
  </div>
 </section></dialog>
+<section id="sky-orbits" tabindex="-1" aria-labelledby="sky-launch">
+ <div class="system-title">
+  <div><p>Solar System &nbsp; / &nbsp; Flight</p><h2 id="sky-launch">Choose your <em>world.</em></h2></div>
+  <a href="compare.html">Compare sizes <span aria-hidden="true">↗</span></a>
+ </div>
+ <nav class="world-flight" aria-label="Fly directly to a planet">
+  <a href="planets.html#mercury" class="mercury"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Mercury</b><small>A cratered world</small></a>
+  <a href="planets.html#venus" class="venus"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Venus</b><small>A backwards spin</small></a>
+  <a href="planets.html#earth" class="earth"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Earth</b><small>An ocean world</small></a>
+  <a href="planets.html#mars" class="mars"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Mars</b><small>Seasons on Mars</small></a>
+  <a href="planets.html#jupiter" class="jupiter"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Jupiter</b><small>A giant storm</small></a>
+  <a href="planets.html#saturn" class="saturn"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Saturn</b><small>Rings of ice</small></a>
+  <a href="planets.html#uranus" class="uranus"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Uranus</b><small>A sideways world</small></a>
+  <a href="planets.html#neptune" class="neptune"><span class="orbit" aria-hidden="true"><span class="globe"></span></span><b>Neptune</b><small>Supersonic winds</small></a>
+ </nav>
+ <div class="system-note"><span>Illustration · Sizes and spacing are compressed</span><a href="#vista-beyond">Beyond Neptune <span aria-hidden="true">↓</span></a></div>
+</section>
 <div id="vistas" role="region" aria-label="A journey through space"><section class="ds-scene" id="vista-beyond" aria-labelledby="ds-title-0" tabindex="-1">
  <div class="ds-frame"><picture data-load-on-entry><source media="not all" srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><script>
 (()=>{
@@ -772,4 +796,20 @@ document.addEventListener('DOMContentLoaded',function(){
   }));
  });
 })();
-</script></body></html>
+</script><dialog id="sky-menu" aria-labelledby="sky-index">
+ <div class="sky-wrap">
+  <div class="sky-cap"><h2 id="sky-index">Explore VOID</h2>
+   <form method="dialog"><button autofocus type="submit">Close<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form>
+  </div>
+  <nav aria-label="Destinations">
+   <a href="#sky-orbits"><span>01</span>Take flight<small>Planets &amp; moons</small></a>
+   <a href="universe.html"><span>02</span>Universe<small>Interactive atlas</small></a>
+   <a href="discover.html#cinema"><span>03</span>Cinema<small>Short films</small></a>
+   <a href="telescope.html"><span>04</span>Telescope<small>Compare the views</small></a>
+   <a href="lab.html"><span>05</span>Space Lab<small>Experiments</small></a>
+   <a href="library.html"><span>06</span>Space Library<small>800 questions</small></a>
+  </nav>
+  <div class="sky-links"><a href="journal.html">Journal</a><a href="discover.html">Discover</a><a href="wavelengths.html">Light</a><a href="lighttime.html">Time</a><a href="#notes">Field notes</a><a href="#iphone">On iPhone</a></div>
+ </div>
+</dialog>
+</body></html>

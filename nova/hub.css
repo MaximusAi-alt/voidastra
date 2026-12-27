@@ -1,0 +1,205 @@
+/* The library presents an observation; the lab presents instruments. */
+:is(.nova-library, .nova-lab) {
+  --nova-ground: #080916;
+  --nova-teal: #a3eee0;
+  --nova-amber: #ffd39b;
+  --nova-rule: #a3eee05c;
+  background: var(--nova-ground);
+  color: #fffaf1;
+}
+
+:is(.nova-library, .nova-lab) > header {
+  min-height: 64px;
+  padding-block: 8px;
+  border-bottom: 1px solid #d1efff2b;
+  background: #080916dc;
+}
+
+:is(.nova-library, .nova-lab) > header nav { column-gap: clamp(14px, 3vw, 42px); }
+:is(.nova-library, .nova-lab) > header nav a { color: #edf6ff; }
+:is(.nova-library, .nova-lab) > header nav a:hover { color: var(--nova-teal); }
+:is(.nova-library, .nova-lab) .nova-jump {
+  display: inline-flex;
+  gap: .75em;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  color: var(--nova-teal);
+  text-decoration: underline;
+  text-underline-offset: .31em;
+}
+:is(.nova-library, .nova-lab) .nova-jump:hover { color: #fff; }
+
+.nova-library .cover {
+  min-height: clamp(480px, 78svh, 860px);
+  gap: clamp(20px, 4vw, 62px);
+  padding: 120px var(--g) clamp(24px, 5vw, 78px);
+  border-bottom: 1px solid var(--nova-rule);
+}
+
+.nova-library .cover .sky { object-position: center 43%; }
+.nova-library .cover::after {
+  background:
+    linear-gradient(0deg, #080916 0%, #080916ae 20%, #08091622 65%, transparent),
+    linear-gradient(85deg, #080916bc, #08091629 63%, transparent 84%);
+}
+.nova-library .headline { width: min(66%, 820px); }
+.nova-library .headline h1 {
+  margin: .08em 0 .15em;
+  font-size: clamp(4rem, 9.7vw, 10rem);
+  line-height: .98;
+  letter-spacing: -.067em;
+  text-wrap: initial;
+  text-shadow: 0 2px 32px #09081396;
+}
+.nova-library .headline > small { color: var(--nova-teal); }
+.nova-library .headline form { max-width: 550px; }
+.nova-library .headline form input { background: #080916ec; border-color: #d4edff83; }
+.nova-library .headline form button { background: var(--nova-amber); }
+.nova-library .headline form button:hover { background: #fff4d8; }
+.nova-library .headline .nova-jump { margin-top: 8px; }
+.nova-library .cover .feature {
+  display: block;
+  flex: 0 1 290px;
+  min-width: 0;
+  padding: .65em 0;
+  border-top: 1px solid #ffdead94;
+  color: #fff9ee;
+  text-align: left;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px #080916;
+}
+.nova-library .cover .feature:hover { color: var(--nova-amber); }
+.nova-library .cover .feature small { color: var(--nova-amber); }
+.nova-library #picks { padding-top: clamp(16px, 2.5vw, 40px); }
+.nova-library .journal-invitation { border-color: var(--nova-rule); }
+.nova-library .topic-index-heading h2 { font-size: clamp(1.8rem, 4vw, 3.65rem); }
+.nova-library #filters a:hover { color: var(--nova-teal); }
+
+.nova-lab {
+  background:
+    radial-gradient(ellipse 56% 940px at 8% 180px, #0f2e3f9c, transparent),
+    radial-gradient(ellipse 55% 720px at 102% 460px, #4a263284, transparent),
+    var(--nova-ground);
+}
+
+.nova-lab .workbench { padding-top: clamp(94px, 10vw, 148px); }
+.nova-lab .nova-lab-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 32px;
+  border-bottom: 1px solid var(--nova-rule);
+  padding-bottom: clamp(8px, 2vw, 24px);
+}
+.nova-lab .nova-lab-title small { color: var(--nova-teal); }
+.nova-lab .nova-lab-title h1 {
+  margin: .08em 0 .04em;
+  font-size: clamp(4.2rem, 10vw, 10rem);
+  line-height: .94;
+  letter-spacing: -.063em;
+  text-wrap: initial;
+}
+.nova-lab .lc-opening {
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: clamp(12px, 2vw, 24px);
+  margin-block: clamp(18px, 3vw, 42px);
+}
+.nova-lab .lc-opening :is(.stellar, .lc-start) {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  gap: 0;
+  isolation: isolate;
+  min-height: clamp(270px, 25vw, 415px);
+  padding: clamp(18px, 3vw, 44px);
+  border: 1px solid var(--nova-rule);
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 43px, #b8f1ff0b 43px 44px),
+    repeating-linear-gradient(0deg, transparent 0 43px, #b8f1ff0b 43px 44px),
+    radial-gradient(ellipse at 78% 31%, #154459, transparent 64%),
+    #0a1121;
+  color: #fffaf1;
+}
+.nova-lab .lc-opening .lc-start {
+  border-color: #ffd39b60;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 43px, #ffdce409 43px 44px),
+    repeating-linear-gradient(0deg, transparent 0 43px, #ffdce409 43px 44px),
+    radial-gradient(ellipse at 80% 18%, #663b3e, transparent 68%),
+    #17111d;
+}
+.nova-lab .lc-opening :is(.stellar, .lc-start) > svg {
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: min(68%, 430px);
+  height: 86%;
+  z-index: -1;
+  transform: none;
+  opacity: .87;
+  pointer-events: none;
+}
+.nova-lab .lc-opening .lc-start > svg {
+  inset: 5% 4% auto auto;
+  width: min(64%, 350px);
+  height: 54%;
+}
+.nova-lab .lc-opening strong {
+  max-width: 100%;
+  font-size: clamp(2.45rem, 4.1vw, 4.3rem);
+  text-shadow: 0 2px 13px #080916;
+}
+.nova-lab .lc-opening span { display: block; max-width: 100%; }
+.nova-lab .lc-opening .stellar small,
+.nova-lab .lc-opening .stellar b { color: var(--nova-teal); }
+.nova-lab .lc-opening :is(.stellar, .lc-start):hover { border-color: currentColor; }
+.nova-lab .lc-opening :is(.stellar, .lc-start):hover b { text-decoration: underline; text-underline-offset: .25em; }
+.nova-lab .workbench #lab-menu a:hover { color: var(--nova-teal); }
+
+@media (max-width: 760px) {
+  .nova-library .cover {
+    min-height: 0;
+    padding: clamp(170px, 32svh, 320px) var(--g) 20px;
+    gap: 8px;
+  }
+  .nova-library .cover .sky { object-position: 62% top; }
+  .nova-library .cover::after {
+    background: linear-gradient(0deg, #080916 1%, #080916dc 38%, #08091656 66%, transparent 84%);
+  }
+  .nova-library .headline { width: 100%; }
+  .nova-library .headline h1 { font-size: clamp(3.125rem, 13vw, 6rem); }
+  .nova-library .cover .feature {
+    display: flex;
+    align-items: baseline;
+    flex: none;
+    width: 100%;
+    justify-content: start;
+    min-height: 44px;
+  }
+
+  .nova-lab .nova-lab-title { flex-wrap: wrap; }
+  .nova-lab .nova-lab-title h1 { font-size: clamp(3.55rem, 13vw, 7rem); }
+  .nova-lab .lc-opening { grid-template-columns: minmax(0, 1fr); }
+  .nova-lab .lc-opening :is(.stellar, .lc-start) {
+    min-height: 175px;
+    padding-right: clamp(20px, 5vw, 40px);
+  }
+  .nova-lab .lc-opening strong { font-size: clamp(1.9rem, 8vw, 3.8rem); }
+  .nova-lab .lc-opening :is(.stellar, .lc-start) > svg {
+    inset: 0 1% auto auto;
+    width: 53%;
+    height: 85%;
+    opacity: .59;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 761px) {
+  .nova-library .cover { min-height: 360px; padding-top: 100px; }
+}
+
+@media (forced-colors: active) {
+  .nova-lab .lc-opening :is(.stellar, .lc-start) { border-color: LinkText; }
+  .nova-lab .lc-opening :is(.stellar, .lc-start) > svg { opacity: .3; }
+}

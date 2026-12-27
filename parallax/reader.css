@@ -22,3 +22,62 @@
 .evidence figcaption{border-top:1px solid var(--line);padding-top:14px;color:#c1cee4;font-size:.93rem;line-height:1.52}
 .evidence figcaption a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
 .evidence svg{display:block;width:100%;max-width:480px;margin:0 auto 14px}
+
+/* NOVA2708 ARTICLE TREATMENT */
+/* Scoped to the Space Library article template. Artwork and image framing remain untouched. */
+body:has(> main > article > .opener) {
+  --article-ice: #a9e1df;
+  --article-amber: #f3cf96;
+  background: #060910;
+}
+body:has(> main > article > .opener) > header {
+  border-bottom: 1px solid #c4eff01c;
+  background: linear-gradient(180deg, #030711e8, #0307116b 76%, transparent);
+}
+body:has(> main > article > .opener) > header nav { gap: clamp(16px, 2.5vw, 38px); }
+body:has(> main > article > .opener) > header nav a { color: #e4efee; }
+body:has(> main > article > .opener) .intro > small,
+body:has(> main > article > .opener) .mission { color: var(--article-ice); }
+body:has(> main > article > .opener) .intro > small {
+  display: flex; align-items: center; gap: 10px; letter-spacing: .18em;
+}
+body:has(> main > article > .opener) .intro > small::before {
+  content: ''; width: 26px; height: 1px; flex: none; background: var(--article-amber);
+}
+body:has(> main > article > .opener) .intro h1 { text-wrap: balance; }
+body:has(> main > article > .opener) .intro p { color: #e3ebee; }
+body:has(> main > article > .opener) .actions .pill {
+  background: var(--article-amber); border: 1px solid #fbe0b4; color: #151515;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+body:has(> main > article > .opener) .actions .pill:hover { background: #fff0d6; }
+body:has(> main > article > .opener) .copy { padding-top: clamp(50px, 7vw, 100px); }
+body:has(> main > article > .opener) .copy > .mission {
+  padding-bottom: 17px; border-bottom: 1px solid #a5dedd49; margin-bottom: 24px;
+}
+body:has(> main > article > .opener) .copy > p,
+body:has(> main > article > .opener) .copy aside p { color: #e0e9ed; }
+body:has(> main > article > .opener) .copy h2 { color: #f8f4e9; letter-spacing: -.03em; }
+body:has(> main > article > .opener) .copy aside {
+  border-left: 2px solid var(--article-amber);
+  background: linear-gradient(100deg, #c8964a12, transparent 85%);
+  padding: 20px 22px; margin-top: 45px;
+}
+body:has(> main > article > .opener) .copy aside small { color: var(--article-amber); }
+body:has(> main > article > .opener) .references a {
+  border-color: #9acfcf36; color: #e6eeee; min-height: 54px; align-items: center;
+  transition: color .2s ease, padding .2s ease;
+}
+body:has(> main > article > .opener) .references a:hover { color: var(--article-amber); padding-left: 8px; }
+body:has(> main > article > .opener) .references a b { color: var(--article-ice); }
+body:has(> main > article > .opener) .credit { border-top: 1px solid #9acfcf36; }
+body:has(> main > article > .opener) .credit summary { color: var(--article-ice); min-height: 44px; }
+body:has(> main > article > .opener) .more { border-top: 1px solid #9acfcf36; margin-top: 48px; }
+body:has(> main > article > .opener) #related .row { border-color: #9acfcf36; }
+body:has(> main > article > .opener) #related .row:hover span { color: var(--article-ice); }
+body:has(> main > article > .opener) :is(a, button, summary, input):focus-visible {
+  outline: 3px solid #a9eee9; outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:has(> main > article > .opener) :is(.actions .pill, .references a) { transition: none; }
+}

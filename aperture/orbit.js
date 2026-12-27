@@ -50,13 +50,17 @@ void main(){
   vec3 L=normalize(vec3(lightDir*(1.-1.31*eclipse),-.98-.22*move));
   float lit=dot(n,L);
   float sun=sat(.5*(lit+sqrt(lit*lit+.009)))*smoothstep(-.27,.13,lit),dusk=smoothstep(-.22,.09,lit);
-  vec3 surface=textureLod(day,st,0.).rgb;
+  // Texels per pixel rise at the horizon. Keep the centre sharp and taper the limb.
+  float radiusPx=r*res.y/fit.y;
+  float density=float(textureSize(day,0).x)/(6.2831853*radiusPx);
+  float lod=max(0.,log2(density/max(.15,sqrt(z)))-.35);
+  vec3 surface=textureLod(day,st,lod).rgb;
   float sea=smoothstep(.08,.23,surface.b-surface.r)*(1.-smoothstep(.27,.63,surface.r));
   vec3 light=mix(vec3(1.,.46,.22),vec3(.99,.975,1.),smoothstep(-.06,.35,lit));
   vec3 albedo=surface*light*(1.12*pow(sun,.48)+.093*dusk);
   float shine=pow(sat(dot(n,normalize(L+vec3(0,0,1)))),78.);
   albedo+=vec3(1.,.74,.43)*shine*sea*.51;
-  float lamps=textureLod(night,st,0.).r;
+  float lamps=textureLod(night,st,lod).r;
   vec3 city=vec3(1.,.63,.27)*lamps*2.35*(1.-smoothstep(-.2,.07,lit));
   vec3 shade=vec3(.006,.015,.043)+surface*vec3(.052,.084,.15);
   vec3 haze=vec3(.048,.37,1.)*pow(sat(1.-z),2.58)*(.125+dusk*.98);
@@ -64,12 +68,17 @@ void main(){
   col+=eclipse*(shade*vec3(.1,.65,1.15)+city*.48);
  }
  col+=mix(1.,.32,eclipse)*vec3(.055,.32,.94)*exp(-abs(h)*166.)*(.78+dayArc*.52)+vec3(.018,.112,.38)*exp(-abs(h)*38.);
+ // Cool limb and warm forward glow around the illustrated sunrise.
+ float air=exp(-max(0.,h)*33.)*smoothstep(-.035,.008,h);
+ col+=vec3(.05,.23,.51)*air*(.28+dayArc*.86);
  vec3 unlit=col;
  col+=vec3(1.,.39,.12)*exp(-sd*11.)*(.48+.23*rise)+vec3(1.,.72,.39)*exp(-sd*50.)*1.55;
  col+=vec3(1.,.82,.68)*exp(-abs(dot(ray,lightDir))*395.-sd*8.)*.62;
  col+=vec3(1.,.65,.34)*exp(-abs(ray.y)*630.-sd*4.)*(.5+.26*rise);
  col+=vec3(1.,.95,.83)*(1.-smoothstep(.006,.009,sd))*2.;
  col+=vec3(.4,.63,1.)*exp(-abs(ray.x)*290.-sd*43.)*.3;
+ float streak=exp(-abs(ray.y)*640.-sd*3.4);
+ col+=vec3(.98,.53,.21)*streak*.34+vec3(1.,.36,.08)*exp(-sd*18.)*.16;
  col=mix(unlit,col,twilight*twilight*twilight);
  // Keep the film and flight controls readable over the unlit side.
  col*=1.-smoothstep(.37,.79,uv.y)*.7;
@@ -92,7 +101,9 @@ async function texture(name,i){
  if(failed)return;
  gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
- for(const f of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,f,gl.LINEAR);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
  gl.uniform1i(gl.getUniformLocation(program,name),i);
  if(gl.getError()!==gl.NO_ERROR)throw Error('Static cover');
@@ -210,7 +221,7 @@ canvas.addEventListener('webglcontextlost',fallback);
 reduce.addEventListener('change',()=>{if(reduce.matches&&requested)stop();sync()});
 // A returning visitor may already have a saved story in the first screen.
 new ResizeObserver(()=>{sized=false;sync()}).observe(canvas);
-new MutationObserver(sync).observe(id('ev-screen'),{attributes:true,attributeFilter:['open']});
+for(const modal of document.querySelectorAll('dialog'))new MutationObserver(sync).observe(modal,{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',sync);
 for(const e of ['hashchange','pageshow'])addEventListener(e,sync);
 addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;prev=0});
