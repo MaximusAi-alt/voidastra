@@ -95,23 +95,23 @@
  // A view, never an address. Units are microradians and millionths of zoom.
  function encounterView(value,id){
    if(typeof value!=='string'||value.length>46||!value.startsWith(id+'.'))return null;
-   const m=/^(?:io|europa|enceladus)\.([01])([01])([136])([01])(?:\.(-?\d{1,7})\.(-?\d{1,7})\.(\d{6,7}))?$/.exec(value);
+   const m=/^(?:io|europa|enceladus|titan)\.([01])([01])([136])([01])(?:\.(-?\d{1,7})\.(-?\d{1,7})\.(\d{6,7}))?$/.exec(value);
    if(!m)return null;
    const pose=m[5]!==undefined;
    if(pose&&(Math.abs(+m[5])>6283186||Math.abs(+m[6])>1450000||+m[7]<520000||+m[7]>2750000))return null;
    return {crescent:m[1]==='1',voyage:m[2]==='1',speed:+m[3],fill:m[4]==='1',pose,az:+m[5]/1e6,el:+m[6]/1e6,zoom:+m[7]/1e6};
  }
- const encounters=new Map([['io','juno'],['europa','galileo'],['enceladus','cassini']]);
+ const encounters=new Map([['io','juno'],['europa','galileo'],['enceladus','cassini'],['titan','radar']]);
  function encounterLink(v,a){
    const mission=encounters.get(v.id);
    if(!mission)return;
-   if(!a)a=$('visit-'+mission);
+   if(!a)a=mission==='radar'?$('record-radar'):$('visit-'+mission);
    if(!a)return;
    const flags=[+inCrescent,+(voyageStop>=0),speed,+fill].join('');
    const pose=mode==='orbit'?[camera.az%tau,camera.el,magnification].map(value=>Math.round(value*1e6)):[];
    const q=new URLSearchParams({flight:[v.id,flags,...pose].join('.')});
    if(originStudy)q.set('study',new URLSearchParams(location.search).get('study'));
-   a.href='read-'+v.id+'.html?'+q+'#'+mission;
+   a.href=mission==='radar'?'read-fly-titan-radar.html?'+q+'#echo-path':'read-'+v.id+'.html?'+q+'#'+mission;
  }
  function resumeEncounter(q){
    const id=worlds[active].id;
@@ -246,11 +246,7 @@
    if(!e.persisted)resumeEncounter(new URLSearchParams({orbit:saved.value}));
    if(saved.keyboard)link.focus({preventScroll:true});
  });
- // Preserve a keyboard reader's place without opening a new history entry.
- $('voyage-radar').addEventListener('click',e=>{
-   if(e.detail||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-   try{history.replaceState({...history.state,radarReturn:true},'')}catch{}
- });
+ // History created by the earlier Titan reader.
  addEventListener('pageshow',e=>{
    if(!history.state?.radarReturn)return;
    const state={...history.state};delete state.radarReturn;
@@ -495,7 +491,7 @@
  function route(){
    const url=new URL(location.href);
    // Consume a replay snapshot only on arrival. Later world changes must not revive it.
-   if(/^(?:io|europa|enceladus)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
+   if(/^(?:io|europa|enceladus|titan)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
    if(voyageStop<0&&url.searchParams.get('voyage')==='moons')url.searchParams.delete('voyage');
    if(inCrescent)url.searchParams.set('view','crescent');
    else if(url.searchParams.get('view')==='crescent')url.searchParams.delete('view');

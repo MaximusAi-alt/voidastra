@@ -81,7 +81,7 @@
 #jump a.flyby-record small{color:#ffda9a;letter-spacing:.12em;grid-area:1/1}
 #jump a.flyby-record span{grid-area:2/1;overflow-wrap:anywhere;text-wrap:balance}
 #jump a.flyby-record svg{grid-area:3/1/4/-1;display:block;width:100%;height:clamp(46px,11vw,72px);margin:4px 0;background:repeating-linear-gradient(#92c9ff21 0 1px,transparent 1px 50%);overflow:visible}
-#jump a.flyby-record path{fill:none;stroke:#a3deff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px #8bcfff77)}
+#jump a.flyby-record:not(.signal) path{fill:none;stroke:#a3deff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px #8bcfff77)}
 #jump a.flyby-record em{grid-area:4/1/5/-1;font:500 .87rem/1.42 system-ui;color:#c0d9ec}
 #jump a.flyby-record:focus-visible{outline:3px solid #b3e2ff;outline-offset:3px}
 #results a.exact-activity{padding-inline:12px;border-inline-start:2px solid #91d9ff;background:linear-gradient(105deg,#14263c,#0b162421)}
@@ -92,3 +92,12 @@
  #jump a.flyby-record:after{grid-area:1/2}
  #jump a.flyby-record span{grid-column:1/-1}
 }
+
+#jump a.signal{
+ background:radial-gradient(ellipse at 53% 80%,#6e311d88,transparent 65%),linear-gradient(130deg,#171120,#29151b 90%);
+ border-color:#ffca8866;
+}
+#jump a.signal-titan{background:radial-gradient(ellipse at 45% 74%,#933e1c75,transparent 52%),linear-gradient(120deg,#0d1a2a,#16182a)}
+#jump a.signal svg{background:none;overflow:hidden;height:clamp(76px,21vw,108px);margin:.3rem 0}
+#jump a.signal em{color:#efd5bf;text-wrap:pretty}
+#jump a.signal-titan em{color:#c6eaf4}

@@ -82,7 +82,7 @@ for(const item of ['field sheet','observing sheet','observation sheet','observin
  for(const words of ['saturn '+item,'print saturn '+item,'printable saturn '+item,'saturn printable '+item,'saturn '+item+' printable'])
   printGuides.set(words,'rings');
 }
-const titleOnly=query=>e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const titleOnly=query=>directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -128,6 +128,40 @@ for(const a of all('#model-reads .g-index a[href]')){
  if(!key||!row)continue;
  namedExercises.set(key,namedExercises.has(key)?null:{title,row,href});
 }
+}
+// Mission identifiers and prompts can open their diagrams without the full article index.
+const ioPrompts=['which io would flex more','test io s interior','test ios interior','io tidal response','io s tidal response','i57','i58','i 57','i 58','i57 i58','i57 and i58','juno i57','juno i58','io i57','io i58','i57 flyby','i58 flyby'];
+const radarPrompts=[...(experimentsByArticle.find(item=>item.experiment==='echo-path')?.terms||[]),'how did radar see through titan s haze','trace cassinis radar pulse','trace a radar echo','tilt the ground','titan s radar echo','titan radar pulse'];
+const directSignals=new Set([...ioPrompts,...radarPrompts]);
+const insideIo=new Set([...ioPrompts,'inside io','juno at io','io gravity','io magma ocean','io s magma ocean','io juno','juno io','juno gravity at io','juno io gravity','io flyby','juno flyby of io','juno io flyby','io s interior','io interior']);
+const titanRadar=new Set([...radarPrompts,'titan radar','titan s radar','cassini radar at titan','cassini titan radar','titan cassini radar','radar at titan','radar on titan','radar echo','cassini radar pulse','titan haze','titan s haze']);
+function drawSignal(link,world){
+ const io=world==='io';
+ link.className='flyby-record signal signal-'+world;
+ // The cutaways and ray paths are illustrations. No user text enters the SVG.
+ const art=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ art.setAttribute('viewBox','0 0 300 92');
+ art.setAttribute('aria-hidden','true');
+ art.setAttribute('focusable','false');
+ if(io){
+  art.innerHTML='<defs><radialGradient id="s-shell" cx=".28" cy=".26" r=".78"><stop stop-color="#fff5bc"/><stop offset=".4" stop-color="#f3ae49"/><stop offset=".7" stop-color="#a84b1e"/><stop offset="1" stop-color="#381820"/></radialGradient><radialGradient id="s-mantle"><stop stop-color="#ffdf88"/><stop offset=".26" stop-color="#db5f2b"/><stop offset=".28" stop-color="#4a2629"/><stop offset=".84" stop-color="#903f26"/><stop offset="1" stop-color="#e1a067"/></radialGradient></defs>'+
+   '<path d="M0 46H300" stroke="#ffc281" opacity=".32" stroke-dasharray="1 5"/>'+
+   [83,217].map((x,i)=>'<g transform="translate('+x+' 46)"><circle r="39" fill="url(#s-shell)" stroke="#ffcb75"/>'+
+   '<path d="M-27-22l8-7 11 4-3 6-11 1ZM-38 1l6-4 9 6-5 3ZM-18 16l7-2 8 7-5 11-10-6Z" fill="#913324" opacity=".67"/><circle cx="-17" cy="-7" r="3" fill="#56212a"/>'+
+   '<path d="M0-39A39 39 0 0 1 0 39Z" fill="url(#s-mantle)"/>'+
+   (i?'<path d="M0-33A33 33 0 0 1 0 33" stroke="#ff6023" stroke-width="6" fill="none"/><path d="M0-33A33 33 0 0 1 0 33" stroke="#fff18c" stroke-width="2" fill="none"/>':'')+
+   '<path d="M0-39V39" stroke="#ffd38e"/></g>').join('');
+ }else{
+  art.innerHTML='<defs><linearGradient id="s-ice" x2="0" y2="1"><stop stop-color="#ffc883"/><stop offset=".19" stop-color="#ae5024"/><stop offset="1" stop-color="#281821" stop-opacity="0"/></linearGradient></defs>'+
+   '<path d="M9 70Q150 32 291 70M2 66Q150 27 298 66" stroke="#e59749" fill="none" opacity=".34"/>'+
+   '<path d="M0 87L20 77 39 79 55 68 62 73 92 63 118 72H181L203 64 211 67 235 58 264 77 273 74 300 88V92H0Z" fill="url(#s-ice)"/>'+
+   '<g transform="translate(70 16) rotate(35)"><path d="M-24 0H24M0-11V5" stroke="#efbe6f" stroke-width="2"/><path d="M-15-6H15Q0 11-15-6" fill="#fff4cc"/><rect width="10" height="6" x="-5" y="2" fill="#ffba63"/></g>'+
+   '<path d="M77 21L150 72" stroke="#ffdfad" stroke-width="2"/><path d="M150 72L228 18" stroke="#93f1fc" stroke-dasharray="5 4" stroke-width="2"/>'+
+   '<path d="M115 42l1 8-9 1Z" fill="#ffdfad"/><path d="M219 17l10 0-4 9Z" fill="#93f1fc"/><circle cx="150" cy="72" r="4" fill="#fff8d6"/>';
+ }
+ const hint=document.createElement('em');
+ hint.textContent=io?'Choose a model, then check Juno’s measurement.':'Tilt the ground to send the pulse back to Cassini.';
+ link.append(art,hint);
 }
 const e21Names=new Set(["a moon in a minute", "moon in a minute", "cassini e21", "e21", "e 21", "enceladus e21", "cassini at enceladus", "cassini enceladus", "cassini enceladus flyby", "cassini s enceladus flyby", "enceladus flyby", "enceladus flyby replay", "cassini flight data", "cassini plume flyby"]);
 const replayOnly=new Set(['18 seconds apart','eighteen seconds apart','replay the flyby','replay galileo','orb26 eur ephio','orb26 eur ephio tab','e26','e 26']);
@@ -490,7 +524,7 @@ function experimentFor(words){
 function jump(query,observation,namedPlanet){
  const slot=$('#jump'),words=meaning(query);
  const ex=gravity.some(item=>item.terms.includes(query))?null:experimentFor(words);
- if((namedPlanet&&!observation)||onShelf(query)){
+ if((namedPlanet&&!observation)||(onShelf(query)&&observation?.[4]!=='signal')){
   slot.hidden=true;slot.replaceChildren();return;
  }
  const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
@@ -516,6 +550,7 @@ function jump(query,observation,namedPlanet){
  else if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
  if(match[4]==='study')lightBadge(link,match[5]);
+ if(match[4]==='signal')drawSignal(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
  if(outerTitle(query)){
   link.className='outer-entry';
@@ -656,6 +691,10 @@ if(sampler){
  sampler.hidden=false;
 }
 function contextualActivity(words,libraryQuery=''){
+ if(insideIo.has(words))
+  return ['Io · Juno gravity','Which Io would flex more?','read-io.html'+libraryQuery+'#juno',null,'signal','io'];
+ if(titanRadar.has(words))
+  return ['Titan · Cassini radar','Trace a radar echo','read-fly-titan-radar.html'+libraryQuery+'#echo-path',null,'signal','titan'];
  if(e21Names.has(words))
   return ['Cassini · 28 Oct 2015','A moon in a minute','read-enceladus.html'+libraryQuery+'#cassini',null,'flyby','E21'];
  if(flybyNames.has(words))
@@ -748,6 +787,13 @@ function search(){
  const comparison=modeComparison(query);
  const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
+ if(activity?.[4]==='signal'){
+  const page=activity[2].split(/[?#]/)[0];
+  const moon=' '+activity[5]+' ';
+  // A name such as Io should not turn up an article about ions.
+  matched=matched.filter(row=>row.el.getAttribute('href')!==page&&
+    [row.name,row.title,row.body].some(field=>(' '+field+' ').includes(moon)));
+ }
  if(activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
@@ -772,7 +818,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
@@ -789,7 +835,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...flybyNames,...e21Names,...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
