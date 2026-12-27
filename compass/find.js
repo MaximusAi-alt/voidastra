@@ -649,6 +649,60 @@ function showFamily(slot,host){
   return a;
  }));
 }
+// Mean radii in km from the comparison viewer. Match the whole request
+// before search stemming turns "moons" into "moon" or changes "bigger".
+const meanRadius={"mercury":2439.4,"venus":6051.8,"earth":6371.0084,"mars":3389.5,"jupiter":69911,"saturn":58232,"uranus":25362,"neptune":24622,"moon":1737.4,"phobos":11.08,"deimos":6.2,"io":1821.49,"europa":1560.8,"ganymede":2631.2,"callisto":2410.3,"titan":2574.76,"enceladus":252.1,"mimas":198.2,"miranda":235.8,"ariel":578.9,"triton":1352.6};
+function worldComparison(raw){
+ const pair=[];
+ const text=queryLimit(raw).toLowerCase().trim().replace(/\bvs\.(?=\s)/g,'vs').replace(/[?.!]$/,'').replace(/[,:\s]+/g,' ').trim().replace(/\bthe moon\b/g,'moon');
+ if(!/^[a-z ]+$/.test(text))return null;
+ const shape=text.split(' ').map(word=>{
+  const world=worlds.find(name=>name.toLowerCase()===word);
+  if(!world)return word;
+  pair.push(world);return '@';
+ }).join(' ');
+ if(pair.length!==2||pair[0]===pair[1])return null;
+ if(![
+  /^(?:(?:compare |(?:the )?(?:sizes?|diameters?) of )?@ (?:vs|versus) @)(?: (?:size|diameter)(?: comparison)?)?$/,
+  /^compare (?:(?:the )?(?:sizes?|diameters?) of )?@ (?:with|and|to) @$/,
+  /^(?:(?:sizes?|diameters?) of @ and @|@ and @ (?:sizes?|diameters?)(?: comparison)?)$/,
+  /^(?:(?:size|diameter) of |how (?:big|large) is )?@ compared (?:to|with) @$/,
+  /^(?:which is (?:bigger|larger|smaller) @ or @|is @ (?:bigger|larger|smaller) than @)$/
+ ].some(re=>re.test(shape)))return null;
+ const [a,b]=pair.map(w=>w.toLowerCase());
+ return ['Mean diameter','Compare sizes','compare.html?a='+a+'&b='+b,null,'diameters',pair];
+}
+function showDiameters(link,pair){
+ link.className='diameter-pair';
+ const radii=pair.map(w=>meanRadius[w.toLowerCase()]);
+ const largest=Math.max(...radii);
+ pair.forEach((world,i)=>{
+  const r=radii[i],ratio=r/largest;
+  const cell=document.createElement('div'),art=document.createElement('div'),disc=document.createElement('i');
+  const name=document.createElement('strong'),measurement=document.createElement('div');
+  cell.className='pair-world';art.className='pair-sky';
+  disc.style.setProperty('--diameter',ratio);
+  art.append(disc);
+  if(ratio<.01){
+   const note=document.createElement('em');
+   note.textContent='Under 1 px';
+   art.append(note);
+  }else if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.src='compass/discs/'+world.toLowerCase()+'.webp';
+   disc.append(img);
+  }
+  name.textContent=world;
+  measurement.textContent=(2*r).toLocaleString('en-GB',{maximumFractionDigits:r<50?1:0})+' km';
+  cell.append(art,name,measurement);
+  link.append(cell);
+ });
+ const key=document.createElement('div');
+ key.className='pair-key';key.textContent='Illustrated to scale';
+ link.append(key,link.querySelector('span'));
+}
 function jump(query,observation,namedPlanet){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
@@ -690,6 +744,7 @@ function jump(query,observation,namedPlanet){
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
+ if(match[4]==='diameters')showDiameters(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
  if(match[4]==='miranda')previewMiranda(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
@@ -975,7 +1030,7 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query);
+ const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
@@ -1015,7 +1070,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
