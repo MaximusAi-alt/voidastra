@@ -444,3 +444,55 @@
   #jump .lab-preview .lab-question{grid-area:2/1;margin:0;max-width:27ch;font-size:clamp(1rem,1.7vw,1.32rem);line-height:1.36;text-wrap:pretty}
   #jump .lab-preview span{grid-area:3/1;align-self:start;margin:0;padding-block:10px 5px;width:fit-content;font-size:clamp(1.15rem,2vw,1.65rem)}
 }
+
+/* The portraits identify the two endpoints, with no distance or time scale. */
+#jump a.cruise {
+  border-radius:16px 16px 0 0; margin-bottom:0;
+  border-color:#acc3e94a;
+  padding:14px 9px 0;
+  background:radial-gradient(ellipse at 4% 28%,#19466ac9,transparent 43%),
+             radial-gradient(ellipse at 96% 30%,#713624a1,transparent 45%),
+             url(../library/specks.svg) center/cover,#080e1a;
+}
+#jump .cruise small{display:block;font-size:.7rem;letter-spacing:.13em;color:#ffdaa6}
+#jump .cruise .flight-path{
+  --globe:clamp(60px,21vw,110px);
+  grid-template-columns:minmax(0,1fr) 29% minmax(0,1fr);
+  max-width:514px;
+  margin:15px auto 9px;
+}
+#jump .cruise .flight-path i {
+  flex-direction:column;
+  color:#e4ecff;
+  font:550 .92rem/1.1 system-ui;
+  text-transform:none;
+}
+#jump .cruise .flight-path i b{color:#fff4dd;font:600 clamp(2.1rem,7vw,3.4rem)/1.05 var(--type);letter-spacing:-.03em}
+#jump .cruise .flight-path i:before,#jump .cruise .flight-path i:after{content:none}
+#jump .cruise .flight-path > div:last-child > div:first-child { background:radial-gradient(ellipse at 25% 25%,#ffd5ad,#a64b37 52%,#230e12 82%); }
+#jump .cruise .flight-path > div > .cruise-event {
+  background:none; box-shadow:none; border-radius:0; width:auto; margin:3px 0 0;
+  overflow:visible; aspect-ratio:auto; color:#cedaf0;
+  font:400 .78rem/1.4 system-ui;
+}
+#jump .cruise time{display:block;font-size:.84rem;color:white;font-variant-numeric:tabular-nums}
+#jump .cruise-note{max-width:35ch;margin:0 auto 11px;font-size:.9rem;color:#dce5f4;line-height:1.4;text-wrap:balance}
+#jump a.cruise-source{display:flex;align-items:center;justify-content:center;background:#0c1422;
+  border:1px solid #acc3e94a;border-top:0;border-radius:0 0 16px 16px;min-height:44px;
+  padding:9px 8px;color:#c6e2ff;font:500 .88rem/1.3 system-ui;text-align:center;overflow-wrap:anywhere}
+#jump .cruise-source:before{content:none}
+#jump .cruise-source:after{font-size:1.05rem;color:inherit}
+#jump a.cruise-source:focus-visible{outline:3px solid #afdeff;outline-offset:3px}
+@container (max-width: 15rem) {
+ #jump .cruise .flight-path{align-items:stretch;gap:8px}
+ #jump .cruise .flight-path>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 10px}
+ #jump .cruise .flight-path>div>div:first-child{grid-row:1/3}
+ #jump .cruise .flight-path i{transform:none;flex-direction:row;align-items:baseline;gap:.3em;width:auto;height:auto;align-self:center}
+}
+@media (orientation:landscape) and (max-height:500px) {
+  #jump a.cruise{padding-top:7px}
+  #jump .cruise .flight-path{--globe:clamp(52px,18svh,78px);margin:6px auto}
+  #jump .cruise .flight-path i b{font-size:2.15rem}
+  #jump .cruise-note{max-width:50ch;margin-bottom:6px}
+  #jump a.cruise span{padding-block:9px;min-height:44px}
+}

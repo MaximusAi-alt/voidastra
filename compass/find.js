@@ -392,6 +392,48 @@ function marsLinkOnly(text){
  const tokens=text.split(' ');
  return !worlds.some(w=>w!=='Mars'&&w!=='Earth'&&tokens.includes(w.toLowerCase()));
 }
+// A single, completed outward journey. Keep mission, signal and flight
+// searches distinct, particularly the reverse leg or a different rover.
+function marsCruise(words){
+ if(!marsLinkOnly(words)||currentSignal(words))return null;
+ const trip=/^(?:flight|travel|journey|transit|cruise) (?:time|duration) (?:from earth )?to mars(?: from earth)?$/.test(words)
+  ||/^(?:earth to mars|mars) (?:flight|travel|journey|transit|cruise) (?:time|duration)$/.test(words);
+ const duration=/^how (?:long|many (?:days|months))(?: (?:does|would|will) it take)?(?: to (?:fly|travel|get|go))? (?:from earth )?to mars(?: from earth)?$/.test(words)
+  ||/^how (?:long|many (?:days|months)) (?:is|does) (?:a|the) (?:flight|trip|journey) (?:from earth )?to mars(?: take)?$/.test(words)
+  ||/^how long does it take to reach mars(?: from earth)?$/.test(words);
+ const named=/^(?:how (?:long|many days) did (?:the )?(?:perseverance(?: rover)?|mars 2020) take to (?:reach|get to|fly to|travel to) mars|(?:how long was )?(?:the )?(?:perseverance|mars 2020) (?:cruise|flight time|journey to mars|travel time))$/.test(words);
+ if(!trip&&!duration&&!named)return null;
+ return ['Perseverance · Mars 2020','Start illustrated flight','planets.html?leg=earth.mars#earth',null,'cruise'];
+}
+function cruiseCard(slot,link){
+ showFlight(link,['Earth','Mars']);
+ link.classList.add('cruise');
+ link.removeAttribute('aria-label');
+ const path=link.querySelector('.flight-path');
+ const gap=path.querySelector('i');
+ gap.removeAttribute('aria-hidden');
+ gap.innerHTML='<b>203</b> days';
+ const endpoints=path.querySelectorAll(':scope > div');
+ const dates=[['Launch','2020-07-30','30 Jul 2020'],['Landing','2021-02-18','18 Feb 2021']];
+ dates.forEach(([event,iso,caption],i)=>{
+  const date=document.createElement('time');
+  date.dateTime=iso;
+  date.textContent=caption;
+  const detail=document.createElement('div');
+  detail.className='cruise-event';
+  detail.append(event+' ',date);
+  endpoints[i].append(detail);
+ });
+ const note=document.createElement('div');
+ note.className='cruise-note';
+ note.textContent='Just under seven months for this rover. Travel times vary by mission.';
+ link.insertBefore(note,link.lastChild);
+ const source=document.createElement('a');
+ source.className='cruise-source';
+ source.href='https://www.jpl.nasa.gov/news/touchdown-nasas-mars-perseverance-rover-safely-lands-on-red-planet/';
+ source.textContent='NASA JPL · Landing report';
+ slot.replaceChildren(link,source);
+}
 function marsRadio(text,context){
  if(!marsLinkOnly(text))return null;
  if(currentSignal(text)){
@@ -401,8 +443,9 @@ function marsRadio(text,context){
  }
  const reply=/^(?:(?:send |follow |receive )?(?:a |the )?(?:radio )?(?:signal|message|transmission|reply) from mars to earth|mars to earth (?:radio )?(?:signal|message|reply)|reply from mars)$/.test(text);
  const command=/^(?:(?:(?:can i |how (?:do|can) i )?send )?(?:a |the )?(?:radio )?(?:message|signal|transmission|command) (?:from )?earth to mars|(?:(?:can i |how (?:do|can) i )?send )?(?:a |the )?(?:radio )?(?:message|transmission|command) to mars|earth to mars (?:radio )?(?:signal|message|command)|(?:talk|speak) to mars|communicat(?:e|ing|ions?) with mars|(?:mars|earth mars) (?:radio|latency)|light travel time (?:from earth )?to mars|earth to mars light time)$/.test(text);
- if(!reply&&!command)return null;
- return ['Space Lab · Simulation',reply?'Follow the reply to Earth':'Send a signal to Mars','lab.html?run=signal,150,'+(reply?150:0)+'#signal',null,'radio',reply];
+ const lightTime=/^(?:(?:light|signal|radio|radio signal) (?:travel )?time (?:from earth )?to mars|how long (?:does|would) (?:light|a (?:radio )?signal) take to (?:reach|get to|travel to) mars(?: from earth)?|transit time to mars for radio)$/.test(text);
+ if(!reply&&!command&&!lightTime)return null;
+ return ['Space Lab · Simulation',reply?'Follow the reply to Earth':'Send a signal to Mars','lab.html?run=signal,150,'+(reply?150:0)+'#signal',null,'radio',reply,lightTime];
 }
 function drawRadio(link,reply){
  link.className='mars-radio';
@@ -888,7 +931,7 @@ function jump(query,observation,namedPlanet){
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
- const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
+ const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('cruise')===(match[4]==='cruise')&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
  if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon')){
   slot.hidden=false;
   if(!previousWorld||!same)offerWorld(slot,world,match[2]);
@@ -912,6 +955,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='diameters')showDiameters(link,match[5]);
+ if(match[4]==='cruise'){cruiseCard(slot,link);return}
  if(match[4]==='leg')showFlight(link,match[5]);
  if(match[4]==='radio')drawRadio(link,match[5]);
  if(match[4]==='plot')drawLabPlot(link,match[5]);
@@ -1125,6 +1169,8 @@ function drawLabPlot(link,model){
 function contextualActivity(words,libraryQuery=''){
  const radio=marsRadio(words,libraryQuery);
  if(radio)return radio;
+ const cruise=marsCruise(words);
+ if(cruise)return cruise;
  if(mirandaViews.has(words)){
   const view=mirandaViews.get(words),path='read-miranda.html'+libraryQuery;
   if(view==='ice')return ['Miranda · Ice shell model','Stretch the ice',path+'#ice-flow',null,'miranda',view];
@@ -1227,6 +1273,13 @@ function search(){
  const comparison=modeComparison(query);
  const activity=libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
+ // Rank the voyage or its communications separately from stellar transits.
+ if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
+  const related=activity[4]==='cruise'
+   ?['path-quasar-navigation','fly-marco-flyby','field-moxie-output']
+   :['quest-mars-relay','fly-mars-hover','field-mars-command-pause'];
+  matched=related.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+ }
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
   const moon=' '+activity[5]+' ';
@@ -1265,7 +1318,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
