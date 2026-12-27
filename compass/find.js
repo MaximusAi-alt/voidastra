@@ -430,6 +430,96 @@ function voyageDuration(words){
  ].some(pattern=>pattern.test(phrase)))return null;
  return [entry.mission,'Start illustrated flight','planets.html?leg=earth.'+target+'#earth',null,'cruise',entry];
 }
+// Limit the timing illustration to explicit Earth–Moon questions.
+function lunarTiming(words,context){
+ if(!/\b(?:moon|moonlight|lunar)\b/.test(words))return null;
+ const text=words.replace(/\bthe moon\b/g,'moon').replace(/\bthe earth\b/g,'earth');
+ if(!/\b(?:light|moonlight|signal|message|radio|laser|distance)\b/.test(text))return null;
+ const path=text
+  .replace(/^how long (?:does|would) (?:it take (?:for |to send )?)?(?:a )?(?:light|radio signal|signal|message|laser pulse)(?: take)? (?:to (?:travel |get |go ))?/,'')
+  .replace(/^(?:radio signal|radio|signal|light|laser) (?:travel )?(?:time|delay) /,'')
+  .replace(/^to reach /,'to ');
+ let mode;
+ if(/^(?:laser round trip time to moon|how long does it take a laser to reach moon and back|lunar laser ranging|how do we measure the distance to moon|earth moon laser ranging|how long does it take (?:light|a laser pulse) to get to moon and back|how long does it take (?:light|a laser) to travel to moon and back)$/.test(text))mode='bounce';
+ else if(/^(?:to moon(?: from earth)?|from earth to moon)$/.test(path)&&path!==text)mode='outbound';
+ else if((/^(?:to earth from moon|from moon to earth)$/.test(path)&&path!==text)||/^(?:moonlight travel time to earth|how long ago did moonlight leave moon|how long does moonlight take to reach earth)$/.test(text))mode='inbound';
+ else return null;
+ const radio=/\b(?:radio|signal|message)\b/.test(text);
+ return ['Lunar ranging','How lasers track the Moon','read-moon.html'+context,null,'beam',mode,radio];
+}
+function lunarBeam(slot,match){
+ const [,title,href,,,mode,radio]=match;
+ const returning=mode==='bounce',inbound=mode==='inbound';
+ const key=mode+(radio?'-radio':'');
+ slot.classList.remove('world-choice');slot.hidden=false;
+ if(slot.firstChild?.dataset?.beam===key&&slot.querySelector('.beam-story')?.getAttribute('href')===href)return;
+ const panel=document.createElement('section');
+ panel.className='lunar-beam';
+ panel.dataset.beam=key;
+ const element=(parent,tag,cls,content)=>{
+  const n=document.createElement(tag);n.className=cls;
+  if(content)n.textContent=content;
+  parent.append(n);return n;
+ };
+ const tag=returning?'Laser ranging':radio?'Radio signal':'Light travel time';
+ element(panel,'small','beam-caption',tag+' · Illustration');
+ const chart=element(panel,'div','radio-path');
+ const world=(id,label)=>{
+  const disc=element(chart,'div','beam-end');
+  const face=element(disc,'i','radio-'+id);
+  if(!navigator.connection?.saveData){
+   const img=element(face,'img','');
+   img.alt='';img.width=256;img.height=256;img.onerror=()=>img.remove();
+   img.src='compass/discs/'+id+'.webp';
+  }
+  disc.append(label);
+ };
+ world('earth','Earth');
+ const lane=element(chart,'div','beam-lane');
+ lane.setAttribute('aria-hidden','true');
+ const pulse=element(lane,'div','beam-pulse');
+ world('moon','Moon');
+ const direction=returning?'Earth to the Moon and back':inbound?'Moon to Earth':'Earth to the Moon';
+ element(panel,'div','beam-time',returning?'About 2.5 seconds':'About 1.3 seconds');
+ element(panel,'div','beam-direction',direction);
+ const note=returning?'Astronomers time the pulse as it travels to a lunar reflector and back.':
+  radio?'One way, before anyone replies. The delay changes as the Moon moves in its orbit.':
+  inbound?'Moonlight shows you the Moon as it was just over a second ago.':
+  'Light takes longer when the Moon is farther from Earth.';
+ element(panel,'div','beam-note',note);
+ const btn=element(panel,'button','beam-start');
+ btn.type='button';
+ const status=element(btn,'b','beam-status',returning?'Bounce a laser pulse':radio?'Send a radio signal':'Send a flash');
+ status.setAttribute('aria-live','polite');
+ const start=status.textContent;
+ btn.addEventListener('click',()=>{
+  if(btn.hasAttribute('aria-disabled'))return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const done=()=>{
+   btn.removeAttribute('aria-disabled');
+   status.textContent=(returning?'Returned to Earth':inbound?'Reached Earth':'Reached the Moon')+(reduce||!pulse.animate?' · Reset':' · Replay');
+  };
+  btn.setAttribute('aria-disabled','true');
+  if(reduce||!pulse.animate){
+   const showing=panel.classList.toggle('beam-finished');
+   if(showing)done();
+   else{btn.removeAttribute('aria-disabled');status.textContent=start}
+   return;
+  }
+  panel.classList.remove('beam-finished');
+  const point=pos=>({left:pos+'%'});
+  const frames=returning?[point(0),point(100),point(0)]:inbound?[point(100),point(0)]:[point(0),point(100)];
+  status.textContent=returning?'Timing the round trip…':'In transit…';
+  const trip=pulse.animate(frames,{duration:returning?2500:1300,easing:'linear'});
+  trip.onfinish=()=>{panel.classList.add('beam-finished');done()};
+  trip.oncancel=done;
+ });
+ const link=element(panel,'a','beam-story',title);
+ link.href=href;
+ const source=element(panel,'a','beam-source',returning?'NASA · Laser ranging':radio?'NASA · Radio delay (PDF)':'NASA · Light travel time');
+ source.href=returning?'https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/':radio?'https://ntrs.nasa.gov/api/citations/20240007214/downloads/NDE%20Needs%20to%20Enable%20Deep%20Space%20Exploration.pdf#page=28':'https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/';
+ slot.replaceChildren(panel);
+}
 function marsCruise(words){
  if(!marsLinkOnly(words)||currentSignal(words))return null;
  const trip=/^(?:flight|travel|journey|transit|cruise) (?:time|duration) (?:from earth )?to mars(?: from earth)?$/.test(words)
@@ -969,6 +1059,7 @@ function jump(query,observation,namedPlanet){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ if(match?.[4]==='beam'){lunarBeam(slot,match);return}
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
@@ -1208,6 +1299,8 @@ function drawLabPlot(link,model){
  link.insertBefore(prompt,link.lastChild);
 }
 function contextualActivity(words,libraryQuery=''){
+ const timing=lunarTiming(words,libraryQuery);
+ if(timing)return timing;
  const radio=marsRadio(words,libraryQuery);
  if(radio)return radio;
  const cruise=marsCruise(words)||voyageDuration(words);
@@ -1321,6 +1414,10 @@ function search(){
    :['quest-mars-relay','fly-mars-hover','field-mars-command-pause'];
   matched=related.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
  }
+ if(activity?.[4]==='beam'){
+  const more=activity[6]?['field-lunar-crosslink','field-queqiao-high-route']:['world-earthshine-crescent','field-lunar-crosslink'];
+  matched=more.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+ }
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
   const moon=' '+activity[5]+' ';
@@ -1359,7 +1456,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});

@@ -508,3 +508,43 @@
  background:radial-gradient(ellipse at 25% 25%,#fffcf4,var(--orb) 51%,#11131c 85%);
 }
 #jump .cruise[data-destination] .flight-path i{font-size:.83rem}
+
+#jump .lunar-beam{
+ --light:#9ee6ff;
+ text-align:center;overflow-wrap:anywhere;
+ border:1px solid #acc3e94a;border-radius:16px;padding:13px 11px 0;margin-bottom:20px;
+ background:radial-gradient(ellipse at 4% 25%,#19466ac9,transparent 42%),
+            radial-gradient(ellipse at 96% 25%,#45457291,transparent 46%),
+            url(../library/specks.svg) center/cover,#080e1a;
+}
+#jump .beam-caption{display:block;font-size:.68rem;letter-spacing:.13em}
+.lunar-beam .radio-path{max-width:380px;--end:clamp(62px,19vw,92px);grid-template-columns:var(--end) minmax(35px,1fr) var(--end)}
+.radio-moon{background:radial-gradient(ellipse at 25% 25%,#fffcf4,#8590a4 51%,#11131c 85%)}
+.beam-lane{position:relative;margin-top:calc(var(--end) / 2);height:1px;background:linear-gradient(90deg,#7adcff6e,#adf2ff,#b6cdff7a);box-shadow:0 0 7px #80d4ff}
+.beam-lane:after,.beam-lane:before{content:"";position:absolute;top:-3px;right:25%;width:7px;height:7px;transform:rotate(45deg);border:solid var(--light);border-width:2px 2px 0 0}
+.beam-lane:before{right:auto;left:25%;transform:rotate(225deg)}
+[data-beam^="inbound"] .beam-lane:after,[data-beam^="outbound"] .beam-lane:before{display:none}
+.beam-pulse{position:absolute;z-index:1;left:0;top:50%;width:10px;height:10px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 6px 3px var(--light),0 0 20px 6px var(--light)}
+[data-beam^="inbound"]:not(.beam-finished) .beam-pulse,[data-beam^="outbound"].beam-finished .beam-pulse{left:100%}
+.beam-finished .beam-pulse{--light:#ffc96d}
+.beam-time{color:#fff2dd;font:600 clamp(1.6rem,5vw,2.9rem)/1.12 var(--type);letter-spacing:-.03em}
+.beam-direction{font-size:.85rem;color:var(--light);margin:5px auto 0}
+.beam-note{max-width:37ch;text-wrap:balance;margin:8px auto 11px;font:.9rem/1.42 system-ui;color:#e1eafa}
+#jump .beam-start{display:block;cursor:pointer;min-height:44px;border:1px solid #7fd6f580;background:#123554;color:#edf9ff;border-radius:24px;margin:auto auto 10px;font:500 .92rem/1.3 system-ui;padding:8px 17px;max-width:100%}
+#jump .beam-start[aria-disabled]{cursor:progress}
+#jump .lunar-beam a{display:flex;justify-content:center;min-height:44px;margin:0;padding:9px 3px;border:none;border-radius:0;border-top:1px solid #b7cef136;background:none;color:var(--gold);font:500 1rem/1.3 var(--type)}
+#jump .lunar-beam .beam-source{color:#bfddff;font:500 .86rem/1.35 system-ui}
+#jump .lunar-beam a:before{display:none}
+#jump .lunar-beam a:after{font-size:1rem;color:inherit}
+#jump .lunar-beam :focus-visible{outline:3px solid #afe6ff;outline-offset:2px}
+.lunar-beam .radio-path{--end:clamp(max(62px,3.4em),19vw,92px)}
+@media (orientation:landscape) and (min-width:560px) and (max-height:440px){
+ #jump .lunar-beam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:14px;padding-top:8px}
+ .lunar-beam .radio-path{grid-area:2/1;--end:max(52px,3.4em);width:100%}
+ .beam-caption{grid-area:1/1/2/-1}
+ .beam-time{grid-area:3/1;font-size:1.5rem}
+ .beam-direction{grid-area:4/1}
+ .beam-note{grid-area:2/2;margin:6px auto}
+ #jump .beam-start{grid-area:3/2/5/3;margin:4px auto}
+ #jump .lunar-beam a{grid-row:5;margin-top:9px}
+}
