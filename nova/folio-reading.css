@@ -1,0 +1,261 @@
+/* Folio reading treatment for the article template. */
+body.folio-reader {
+  --folio-ink: #fff5e6;
+  --folio-text: #e1e8ee;
+  --folio-muted: #b5c6d5;
+  --folio-ice: #b3dfeb;
+  --folio-gold: #f3d2a2;
+  --folio-signal: var(--folio-accent, var(--folio-gold));
+  --folio-rule: #a9cdda3d;
+  --folio-serif: Spectral, Georgia, serif;
+  --folio-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --folio-edge: clamp(21px, 6vw, 44px);
+  --folio-measure: 744px;
+  --folio-copy-edge: 24px;
+}
+
+body.folio-reader > main > article > .copy {
+  padding-block: clamp(2.5rem, 5.6vw, 5.75rem) 1rem;
+  color: var(--folio-text);
+}
+
+body.folio-reader > main > article > .copy > .mission {
+  display: flex;
+  align-items: start;
+  gap: .85em;
+  margin: 0 0 1.35rem;
+  padding-block: 1rem 0;
+  border: 0;
+  border-block-start: 1px solid var(--folio-rule);
+  color: var(--folio-signal);
+  font: 650 .78rem/1.5 var(--folio-sans);
+  letter-spacing: .16em;
+  text-wrap: pretty;
+}
+
+body.folio-reader > main > article > .copy > .mission::before {
+  content: "";
+  flex: 0 0 1.8em;
+  align-self: start;
+  height: 1px;
+  margin-block-start: .7em;
+  background: currentColor;
+}
+
+body.folio-reader > main > article > .copy > p:where(:not([class])),
+body.folio-reader > main > article > .copy > aside > p {
+  color: var(--folio-text);
+  font: 400 clamp(1.12rem, .99rem + .53vw, 1.36rem)/1.7 Georgia, serif;
+  text-wrap: pretty;
+}
+
+body.folio-reader > main > article > .copy > p:where(:not([class])) + p:where(:not([class])) {
+  margin-block-start: .85em;
+}
+
+body.folio-reader:not(.folio-plain) > main > article > .copy > .mission + p:where(:not([class]))::first-letter {
+  float: left;
+  margin: .045em .11em -.06em 0;
+  color: var(--folio-signal);
+  font: 500 3.28em/.83 var(--folio-serif);
+}
+
+body.folio-reader > main > article > .copy > h2,
+body.folio-reader > main > article > .copy > .references > h2,
+body.folio-reader > main > .more > #related > h2 {
+  color: var(--folio-ink);
+  font: 500 clamp(1.9rem, 1.32rem + 2.1vw, 3.2rem)/1.08 var(--folio-serif);
+  letter-spacing: -.047em;
+  text-wrap: balance;
+}
+
+body.folio-reader > main > article > .copy > h2 {
+  margin: 1.15em 0 .38em;
+}
+
+body.folio-reader > main > article > .copy > aside {
+  margin: clamp(1.8rem, 4.5vw, 3.2rem) 0 0;
+  padding: clamp(1rem, 3.3vw, 1.65rem);
+  border: 1px solid var(--folio-rule);
+  border-inline-start: 2px solid var(--folio-gold);
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(105deg, #1b202a, #111a28 67%, #0c1421);
+}
+
+body.folio-reader > main > article > .copy > aside > small {
+  color: var(--folio-gold);
+  margin: 0 0 .6rem;
+  font: 650 .75rem/1.45 var(--folio-sans);
+  letter-spacing: .16em;
+}
+
+body.folio-reader > main > article > .copy > aside > p {
+  font-size: clamp(1.05rem, .97rem + .43vw, 1.24rem);
+  line-height: 1.62;
+}
+
+body.folio-reader > main > article > .copy > .references {
+  margin: clamp(2.6rem, 6vw, 4.8rem) 0 0;
+}
+
+body.folio-reader > main > article > .copy > .references > h2 {
+  display: block;
+  margin: 0 0 .55em;
+  font-size: clamp(1.75rem, 1.37rem + 1.45vw, 2.62rem);
+}
+
+body.folio-reader > main > article > .copy > .references > h2::before {
+  content: none;
+}
+
+body.folio-reader > main > article > .copy > .references > a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .85em;
+  min-height: 48px;
+  padding: .8em 0;
+  border-color: var(--folio-rule);
+  color: var(--folio-text);
+  font: 500 1rem/1.48 var(--folio-sans);
+  text-decoration: underline;
+  text-decoration-color: #b3dfeb80;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  overflow-wrap: anywhere;
+  transition: none;
+}
+
+body.folio-reader > main > article > .copy > .references > a::before {
+  content: none;
+}
+
+body.folio-reader > main > article > .copy > .references > a > b {
+  flex: none;
+  color: var(--folio-signal);
+}
+
+body.folio-reader > main > article > .copy > .references > a:is(:hover, :focus-visible) {
+  padding-inline: 0;
+  background: #192435;
+  color: var(--folio-ink);
+  text-decoration-color: currentColor;
+}
+
+body.folio-reader > main > article > .copy > details.credit {
+  color: var(--folio-muted);
+  font: .94rem/1.62 var(--folio-sans);
+  border-color: var(--folio-rule);
+}
+
+body.folio-reader > main > article > .copy > details.credit > summary {
+  color: var(--folio-ice);
+  min-height: 44px;
+}
+
+body.folio-reader > main > article > .copy > details.credit a,
+body.folio-reader > main > article > .copy > .context a,
+body.folio-reader > main > article > .colophon a,
+body.folio-reader > main > .more > :is(.crumbs, .context) a {
+  color: var(--folio-ice);
+  text-decoration: underline;
+  text-decoration-color: #b3dfeb9c;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+body.folio-reader > main > article > .colophon {
+  max-width: var(--folio-measure);
+  padding: .65rem var(--folio-copy-edge) 0;
+  color: var(--folio-muted);
+  font: .88rem/1.6 var(--folio-sans);
+}
+
+body.folio-reader > main > .more {
+  max-width: calc(var(--folio-measure) + 8rem);
+  margin: clamp(1.9rem, 4.8vw, 4.2rem) auto 0;
+  padding: 0 var(--folio-edge);
+  border: 0;
+}
+
+body.folio-reader > main > .more > .crumbs {
+  padding-block-start: .65rem;
+  border-block-start: 1px solid var(--folio-rule);
+  color: var(--folio-muted);
+}
+
+body.folio-reader > main > .more > #related {
+  margin: clamp(1.6rem, 3vw, 2.7rem) 0 0;
+  padding: clamp(1rem, 4vw, 2.4rem);
+  background: radial-gradient(ellipse at 95% 0%, #142c3c, transparent 72%), #0d1422;
+  border: 1px solid var(--folio-rule);
+  border-radius: 4px;
+}
+
+body.folio-reader > main > .more > #related > h2 {
+  margin: 0 0 .64em;
+}
+
+body.folio-reader > main > .more > #related > .row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .28rem 1rem;
+  align-items: start;
+  padding: .95rem 0;
+  border-color: var(--folio-rule);
+  min-height: 48px;
+}
+
+body.folio-reader > main > .more > #related > .row:last-child {
+  padding-block-end: .1rem;
+}
+
+body.folio-reader > main > .more > #related > .row > small {
+  grid-column: 1;
+  color: var(--folio-signal);
+  font: 650 .73rem/1.55 var(--folio-sans);
+  letter-spacing: .125em;
+}
+
+body.folio-reader > main > .more > #related > .row > span {
+  grid-column: 1;
+  color: var(--folio-ink);
+  font: 500 clamp(1.24rem, .98rem + 1vw, 1.95rem)/1.18 var(--folio-serif);
+  letter-spacing: -.03em;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+body.folio-reader > main > .more > #related > .row > b {
+  align-self: center;
+  grid-area: 1 / 2 / span 2;
+  color: var(--folio-signal);
+  font-size: 1.22rem;
+}
+
+body.folio-reader > main > .more > #related > .row:is(:hover, :focus-visible) > span {
+  text-decoration: underline;
+  text-decoration-color: var(--folio-signal);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+
+body.folio-reader > main > article > .copy > .references > a:focus-visible,
+body.folio-reader > main > article > .copy > details.credit :is(a, summary):focus-visible,
+body.folio-reader > main > article > .colophon a:focus-visible,
+body.folio-reader > main > .more > :is(.crumbs, .context, #related) a:focus-visible {
+  outline: 3px solid var(--folio-ice);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  body.folio-reader { --folio-copy-edge: var(--g); }
+}
+
+@media (forced-colors: active) {
+  body.folio-reader > main > article > .copy > .references > a:focus-visible,
+  body.folio-reader > main > article > .copy > details.credit :is(a, summary):focus-visible,
+  body.folio-reader > main > article > .colophon a:focus-visible,
+  body.folio-reader > main > .more > :is(.crumbs, .context, #related) a:focus-visible {
+    outline-color: Highlight;
+  }
+}

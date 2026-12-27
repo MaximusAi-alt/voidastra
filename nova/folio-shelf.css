@@ -1,0 +1,180 @@
+.nova-library {
+  --nova-ground: #090d18;
+  --folio-line: #b8c7df38;
+  --folio-blue: #c2e6f5;
+  --folio-gold: #f7d7a5;
+  background:
+    radial-gradient(ellipse at 15% 700px, #151b2c 0, transparent 1000px),
+    var(--nova-ground);
+}
+
+.nova-library > header {
+  background: linear-gradient(90deg, #090d18ed, #0c1523e0);
+  border-color: var(--folio-line);
+}
+.nova-library .cover {
+  min-height: clamp(535px, 75svh, 810px);
+  padding: 116px var(--g) clamp(30px, 4.1vw, 66px);
+  border-color: var(--folio-line);
+}
+.nova-library .cover .sky { object-position: center 49%; }
+.nova-library .cover::after {
+  background:
+    linear-gradient(0deg, #090d18 0%, #090d18ad 20%, #090d1800 57%),
+    linear-gradient(88deg, #090d18e8 1%, #090d1878 37%, #090d1800 73%);
+}
+.nova-library .headline { width: min(71%, 880px); }
+.nova-library .headline h1 {
+  --lumen-top: #c5eaff;
+  --lumen-base: #ffc88b;
+  --lumen-glow: #9ed2ff35;
+  margin: .08em 0 .24em;
+  width: fit-content;
+  max-width: 100%;
+  font-size: clamp(4.2rem, 8.7vw, 9.8rem);
+  line-height: 1.04;
+  letter-spacing: -.058em;
+}
+.nova-library .headline .folio-index {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .72em;
+  color: #ffe0b6;
+  letter-spacing: .145em;
+}
+.folio-index::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+}
+.nova-library .headline form {
+  max-width: 35rem;
+}
+.nova-library .headline form input {
+  border: 1px solid #b3c9de85;
+  border-radius: 8px;
+  background: #111d2ffa;
+  padding-inline-start: 19px;
+}
+.nova-library .headline form input::placeholder { color: #d8e4f0; }
+.nova-library .headline form button {
+  border-radius: 5px;
+  background: linear-gradient(115deg, #fff0cc, #fbd09c);
+}
+.nova-library .headline form button:hover {
+  background: #fff5dc;
+}
+.nova-library .folio-entry {
+  display: flex;
+  gap: 0 clamp(15px, 3vw, 34px);
+  margin-top: 6px;
+}
+.nova-library .folio-entry .nova-jump {
+  margin: 0;
+  color: var(--folio-blue);
+  text-decoration-color: #b8d6ed80;
+  font-size: .88rem;
+  font-weight: 600;
+}
+.nova-library .folio-entry .nova-jump:hover { color: #fff; }
+.nova-library .folio-entry .nova-jump span { color: var(--folio-gold); }
+
+.nova-library .cover .feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  flex: 0 1 310px;
+  padding-block: .6em;
+  font-size: clamp(1.2rem, 2.3vw, 2.4rem);
+  border-top-color: #f2d2a497;
+}
+.nova-library .cover .feature small {
+  color: var(--folio-gold);
+  font-size: .68rem;
+  margin: 0 0 .45em;
+  letter-spacing: .12em;
+  white-space: normal;
+}
+.nova-library .cover .feature b, .folio-entry span { font-family: system-ui, sans-serif; }
+.nova-library .cover .feature b { font-size: 1.2rem; }
+.nova-library .cover .feature:hover .folio-feature-text > span {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+
+.nova-library #picks { padding-top: 0; }
+.nova-library .journal-invitation {
+  margin-top: clamp(22px, 4vw, 48px);
+  padding: 13px 14px;
+  border: 1px solid var(--folio-line);
+  border-inline-start: 2px solid #e7bf8a;
+  background: linear-gradient(105deg, #262130, #101825 73%);
+}
+.nova-library .journal-invitation:hover { background: linear-gradient(105deg, #322839, #152031); }
+.nova-library .journal-edition { border-color: var(--folio-line); }
+.nova-library .topic-index-heading h2,
+.nova-library .folio-section-title,
+.nova-library #count {
+  color: #fdf2e5;
+  font-size: clamp(2rem, 4.1vw, 3.75rem);
+  letter-spacing: -.05em;
+}
+.nova-library #filters {
+  gap: 0 24px;
+  border-block: 1px solid var(--folio-line);
+  margin-block: 16px 26px;
+}
+.nova-library #filters :is(a,button) { border: 0; color: var(--folio-blue); }
+.nova-library #filters a:hover { text-decoration: underline; text-underline-offset: .21em; }
+.nova-library #shelves .chapter summary:hover,
+.nova-library #shelves .row:hover { background-color: #94b6df0d; }
+.nova-library #shelves .chapter[open] summary { color: var(--folio-gold); }
+
+@media (max-width: 760px) {
+  .nova-library > header { min-height: 60px; padding-block: 7px; }
+  .nova-library .cover {
+    min-height: 0;
+    padding: clamp(210px, 35svh, 330px) var(--g) 6px;
+    gap: 0;
+  }
+  .nova-library .cover .sky { object-position: 55% 30%; }
+  .nova-library .cover::after {
+    background: linear-gradient(0deg, #090d18 2%, #090d18f2 23%, #090d18bf 43%, #090d184a 62%, #090d1800 80%);
+  }
+  .nova-library .headline { width: 100%; }
+  .nova-library .headline h1 {
+    font-size: clamp(2.78rem, 12.4vw, 5.8rem);
+    margin-bottom: .24em;
+  }
+  .folio-index::before { width: 16px; }
+  .nova-library .headline .folio-index { font-size: .68rem; }
+  .nova-library .headline form input { padding-inline-start: 14px; }
+  .nova-library .cover .feature {
+    flex: none;
+    font-size: clamp(1.15rem, 5vw, 2rem);
+    margin: 4px 0 1px;
+    padding-block: 10px;
+  }
+  .nova-library .cover .feature small::after { content: none; }
+  .nova-library #filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 0 12px;
+  }
+  .nova-library #filters a:nth-of-type(n+3) { border-top: 1px solid var(--folio-line); }
+  .nova-library #filters button { justify-self: start; grid-column: 1 / -1; }
+  .nova-library .journal-invitation { margin-top: 18px; padding-inline: 10px; }
+}
+
+@media (max-height: 540px) and (max-width: 760px) {
+  .nova-library .cover { padding-top: clamp(130px, 35svh, 190px); }
+}
+
+@media (forced-colors: active) {
+  .nova-library .headline form button { border: 1px solid ButtonText; }
+}
+.nova-library > header nav a { min-width: 44px; justify-content: center; }
