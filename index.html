@@ -220,6 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
+<link rel="stylesheet" href="nova/daybreak.css">
+<script src="nova/daybreak.js" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -400,6 +402,79 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
  </div>
 </section></dialog>
 <section id="sky-orbits" tabindex="-1" aria-labelledby="sky-launch">
+ <div id="daybreak" data-world="jupiter" hidden>
+  <header class="db-hat">
+   <p>Solar System <span aria-hidden="true"></span> <em>Light study</em></p>
+   <span id="db-position">05 / 08</span>
+  </header>
+  <div class="db-grid">
+   <div class="db-scope">
+    <div class="db-portrait" id="db-portrait">
+     <div class="db-orbit" aria-hidden="true"></div>
+     <span class="db-pole" aria-hidden="true"></span>
+     <div class="db-art">
+      <canvas id="db-canvas" aria-hidden="true"></canvas>
+      <img id="db-still" alt="" decoding="async" hidden>
+     </div>
+     <button class="db-turn" id="db-prev" aria-label="Previous planet" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+     <button class="db-turn" id="db-next" aria-label="Next planet" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+     <span class="db-notice" id="db-notice" role="status">Preparing the light…</span>
+    </div>
+    <div class="db-controls">
+     <div class="db-caption">
+      <label for="db-phase">Move the light</label>
+      <button id="db-cycle" type="button" aria-label="Play one light cycle" disabled>
+       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg><span>Play cycle</span>
+      </button>
+      <output for="db-phase" id="db-value" aria-live="off">46°</output>
+     </div>
+     <div class="db-scale">
+      <button type="button" data-degrees="0" aria-label="Full disc, 0 degrees" title="Full disc">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></svg>
+      </button>
+      <input type="range" min="0" max="145" value="46" step="1" id="db-phase" aria-describedby="db-help">
+      <button type="button" data-degrees="145" aria-label="Crescent, 145 degrees" title="Crescent">
+       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2a10 10 0 1 0 5 17.6A10 10 0 0 1 14 2Z" fill="currentColor" stroke="none"/></svg>
+      </button>
+     </div>
+    </div>
+   </div>
+   <div class="db-text">
+    <div class="db-kicker"><i aria-hidden="true"></i> <span id="db-model">Illustrated map</span></div>
+    <h2 id="db-name" aria-live="polite" aria-atomic="true">Jupiter</h2>
+    <a class="db-size" href="compare.html?a=jupiter" id="db-compare"><span>Mean diameter <b id="db-diameter">139,822 km</b></span><span>Compare <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
+    <div class="db-actions">
+     <a href="planets.html#jupiter" id="db-fly"><span>Fly to Jupiter</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+     <a href="solar.html#jupiter" id="db-film"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="db-play"><path d="M7 5v14l12-7z"/></svg> Film scene</a>
+    </div>
+    <a id="db-story" href="read-world-jupiter-xray-pulse.html"><span>What made Jupiter’s X-ray aurora pulse in 2017?</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+   </div>
+  </div>
+  <div class="db-picker" role="group" aria-label="Choose a planet">
+    <button type="button" data-pick="mercury" style="--orb:#c4bfb9" aria-pressed="false"><i aria-hidden="true"></i>Mercury</button>
+    <button type="button" data-pick="venus" style="--orb:#ffbf64" aria-pressed="false"><i aria-hidden="true"></i>Venus</button>
+    <button type="button" data-pick="earth" style="--orb:#71bcff" aria-pressed="false"><i aria-hidden="true"></i>Earth</button>
+    <button type="button" data-pick="mars" style="--orb:#ff8953" aria-pressed="false"><i aria-hidden="true"></i>Mars</button>
+    <button type="button" data-pick="jupiter" style="--orb:#ffbc7b" aria-pressed="true"><i aria-hidden="true"></i>Jupiter</button>
+    <button type="button" data-pick="saturn" style="--orb:#f2daab" aria-pressed="false"><i aria-hidden="true"></i>Saturn</button>
+    <button type="button" data-pick="uranus" style="--orb:#91e7f2" aria-pressed="false"><i aria-hidden="true"></i>Uranus</button>
+    <button type="button" data-pick="neptune" style="--orb:#8db7ff" aria-pressed="false"><i aria-hidden="true"></i>Neptune</button>
+  </div>
+  <div class="db-foot">
+   <details id="db-info">
+    <summary>Model &amp; credits</summary>
+    <div class="db-detail">
+     <p id="db-help">Imagine moving the Sun around a planet while you stay still. At 0° it’s behind you, so you see a full disc. At 90° you see half the disc in sunlight. Keep going for a crescent.</p>
+     <p>These are illustrative views from space. The planets are shown at different scales, with ring systems simplified or omitted. The angles are yours to choose and may be impossible to see from Earth.</p>
+     <p id="db-map-source">Maps by <a href="https://www.solarsystemscope.com/textures/" rel="noreferrer">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. Adapted and lit by VOID.</p>
+     <p id="db-drawn-source" hidden>Artist’s model by VOID. Individual cloud features are imagined.</p>
+     <a id="db-atlas" href="worlds.html#jupiter">Portrait and source ↗</a>
+    </div>
+   </details>
+   <a href="#vista-beyond">Beyond Neptune <span aria-hidden="true">↓</span></a>
+  </div>
+ </div>
+
  <div class="system-title">
   <div><p>Solar System &nbsp; / &nbsp; Flight</p><h2 id="sky-launch">Choose your <em>world.</em></h2></div>
   <a href="compare.html">Compare sizes <span aria-hidden="true">↗</span></a>

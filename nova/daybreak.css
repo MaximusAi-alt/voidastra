@@ -1,0 +1,227 @@
+/* An interactive solar portrait. All selectors are restricted to this homepage plate. */
+#sky-orbits.db-active {
+  --db-ice:#bedff5; --db-gold:#ffdaa3; --db-rule:#c3def33b;
+  --db-axis:255,187,120; --db-pad:max(env(safe-area-inset-left),env(safe-area-inset-right),clamp(18px,5vw,84px));
+  padding:0 var(--db-pad);
+  overflow:clip;
+  color:#fff8ef;
+  background:
+   radial-gradient(ellipse at 35% 52%,#0a192ad1,transparent 72%),
+   linear-gradient(#040814,#070e1c 68%,#060a14);
+  border-block:1px solid #b8c8e92e;
+}
+#sky-orbits.db-active::before {
+  opacity:.78;
+  background:url(../aperture/stars.svg) center 25% / 736px 360px repeat;
+  mask-image:linear-gradient(transparent,#000 29%,#000 56%,transparent 89%);
+}
+#sky-orbits.db-active > :is(.system-title,.world-flight,.system-note),
+#daybreak [hidden],#daybreak[hidden] { display:none!important; }
+#daybreak {
+  margin:auto; max-width:1410px;
+  padding-block:clamp(20px,4svh,50px) clamp(14px,2.6svh,30px);
+  font:500 1rem/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:0;
+  overflow-wrap:anywhere;
+  --db-art-height:clamp(232px, min(38svh,72vw),425px);
+}
+#daybreak :is(button,input,summary) {cursor:pointer}
+#daybreak :is(button,a,summary) {touch-action:manipulation;-webkit-tap-highlight-color:#aacfef20}
+#daybreak :is(button,a,summary):focus-visible,#daybreak input:focus-visible {
+  outline:2px solid #ffdeaa;outline-offset:3px;
+}
+#daybreak button {appearance:none;border:none;background:transparent;color:inherit;padding:0;font:inherit;outline-offset:3px}
+#daybreak a {text-decoration:none;color:inherit}
+#daybreak svg {display:block;width:20px;height:20px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55;flex-shrink:0}
+#daybreak .db-hat,#daybreak .db-caption,#daybreak .db-foot,#daybreak .db-size,#daybreak #db-story {
+  display:flex;justify-content:space-between;align-items:center;gap:.45rem 1rem;
+}
+#daybreak .db-hat {
+  position:relative;inset:auto;min-height:0;width:auto;z-index:1;
+  padding:0 0 clamp(.65rem,1.4svh,1.35rem);
+  background:none;box-shadow:none;border:0;border-bottom:1px solid var(--db-rule);
+  font:600 clamp(.68rem,1.09vw,.84rem)/1.4 system-ui,sans-serif;
+  letter-spacing:.18em;text-transform:uppercase;
+}
+#daybreak .db-hat p {display:flex;align-items:center;gap:.85em;flex-wrap:wrap;line-height:1.5;margin:0;color:var(--db-gold)}
+.db-hat em {font-style:normal;color:var(--db-ice)}
+.db-hat p span {width:clamp(16px,4vw,50px);height:1px;background:#c8daec82}
+#db-position {font-weight:480;letter-spacing:.13em;color:#e4f4ff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.db-grid {display:grid;grid-template-columns:minmax(0,1fr);align-items:center}
+.db-scope,.db-text {min-width:0}
+#db-portrait {position:relative;height:var(--db-art-height);isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+#db-portrait::before {
+  position:absolute;content:"";pointer-events:none;
+  inset:-14% -15%;z-index:-2;
+  background:radial-gradient(ellipse closest-side,rgba(var(--db-axis),.19),rgba(var(--db-axis),.044) 61%,transparent 94%);
+}
+.db-art {position:absolute;inset:0 -5.5%;display:grid;place-items:center;pointer-events:none;opacity:0}
+#db-canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+#db-still {height:86%;width:auto;max-width:87%;aspect-ratio:1;object-fit:contain;position:absolute;filter:drop-shadow(0 0 25px rgba(var(--db-axis),.13))}
+#daybreak:is(.db-ready,.db-static) .db-art {opacity:1}
+#daybreak.db-static #db-canvas {visibility:hidden}
+.db-notice {
+  position:absolute;inset:41% 13% auto;text-align:center;font-size:.9rem;
+  line-height:1.35;color:var(--db-ice);padding:4px;
+}
+#daybreak .db-turn {
+  width:44px;height:44px;display:grid;place-items:center;
+  position:absolute;z-index:2;top:50%;transform:translateY(-50%);
+  border:1px solid #c6dcef60;border-radius:50%;background:#050c19b8;
+  color:#fff8ed;
+}
+#db-prev {left:-5px}
+#db-prev svg {transform:rotate(180deg)}
+#db-next {right:-5px}
+.db-orbit {
+  width:131%;height:49%;position:absolute;top:50%;left:50%;z-index:-1;
+  transform:translate(-50%,-50%) rotate(-18deg);border-radius:50%;
+  border:1px solid rgba(var(--db-axis),.23);pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent 4%,black 29%,black 71%,transparent 94%);
+}
+.db-orbit::before,.db-orbit::after {
+  content:"";position:absolute;top:9%;right:20.5%;width:4px;height:4px;border-radius:100%;
+  background:var(--db-gold); box-shadow:0 0 6px 2px rgba(var(--db-axis),.62);
+}
+.db-orbit::after {inset:auto auto 9% 20.5%;background:#d4e8ff;box-shadow:0 0 6px 2px #83bfff7a}
+.db-pole {position:absolute;left:50%;top:0;bottom:0;width:1px;z-index:-1;background:linear-gradient(#d4ddf735,transparent 18%,transparent 82%,#d4ddf735)}
+.db-controls {position:relative;margin-inline:auto;width:min(100%,25rem)}
+.db-caption {font-size:.83rem;color:#eaf2f7;line-height:1.3}
+#db-value {font:500 .83rem/1.2 ui-monospace,monospace;color:var(--db-gold);font-variant-numeric:tabular-nums}
+.db-scale {display:flex;align-items:center;margin:0 -10px}
+#daybreak .db-scale button {width:44px;height:44px;flex:none;display:grid;place-items:center;color:var(--db-gold)}
+#daybreak .db-scale button:last-child {color:var(--db-ice)}
+#db-phase {
+  --db-stop:31.72%;-webkit-appearance:none;appearance:none;min-width:0;
+  margin:0;display:block;width:100%;height:44px;padding:0;flex:1;border:0;
+  background:linear-gradient(90deg,#ffe6b5 var(--db-stop),#455975 var(--db-stop)) center/100% 3px no-repeat;
+  accent-color:#ffdb9e;touch-action:pan-y;
+}
+#db-phase::-webkit-slider-thumb {
+  -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+  background:#ffedc6;border:3px solid #18212d;box-shadow:0 0 0 1px #fecd85,0 0 14px #ffbf6857;
+}
+#db-phase::-moz-range-thumb {width:15px;height:15px;border-radius:50%;background:#ffedc6;border:3px solid #18212d;box-shadow:0 0 0 1px #fecd85}
+#daybreak.db-static .db-scale {display:none}
+#daybreak.db-static .db-caption {justify-content:center;text-align:center;color:var(--db-ice);font-size:.82rem;margin-block:6px 12px}
+#daybreak .db-text {padding-top:clamp(.7rem,1.7svh,1.5rem)}
+.db-kicker {display:flex;gap:10px;align-items:center;color:var(--db-gold);font:600 .655rem/1.4 system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.db-kicker i {height:1px;width:24px;background:currentColor}
+#db-name {
+  margin:.055em 0 0;letter-spacing:-.065em;
+  font:500 min(17.8vw,5.45rem)/1.08 Spectral,Georgia,serif;
+  color:#fffaf3;width:fit-content;max-width:100%;padding-right:.08em;
+  text-shadow:0 3px 34px rgba(var(--db-axis),.2)
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)) {
+ @media screen and (forced-colors:none) and (prefers-contrast:no-preference){
+  #db-name {
+    background:linear-gradient(170deg,#c4e7ff 3%,#fff 37%,#fff7ec 54%,rgb(var(--db-axis)) 94%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+ }
+}
+#daybreak .db-size {min-height:44px;flex-wrap:wrap;gap:0 12px;font-size:.845rem;color:#c2d1df}
+#daybreak .db-size b {color:#f2f6ff;font-weight:550;white-space:nowrap}
+#daybreak .db-size span:last-child {display:inline-flex;align-items:center;gap:4px;color:var(--db-ice)}
+#daybreak .db-size svg {width:16px;height:16px}
+.db-actions {display:flex;gap:10px;flex-wrap:wrap;padding-top:5px}
+#daybreak .db-actions a {
+  display:flex;align-items:center;justify-content:center;min-height:50px;
+  gap:.52em;padding:.65em .85em;border-radius:5px;font:570 .955rem/1.32 system-ui,sans-serif;
+  border:1px solid #9bc0d772;flex:1 1 auto;min-width:0;
+}
+#daybreak #db-fly {color:#100f0d;background:linear-gradient(110deg,#fff1d5,#ffce90);border-color:transparent;box-shadow:0 4px 24px #ffc57617;font-weight:660}
+#daybreak #db-film {color:#e8f8ff;background:#101b2c99}
+#daybreak .db-play {fill:var(--aurora-gold);stroke:none;width:17px}
+#daybreak #db-story {
+  font:italic 500 clamp(1.13rem,1.84vw,1.55rem)/1.27 Spectral,Georgia,serif;
+  letter-spacing:-.018em;color:#ffdfb3;
+  min-height:60px;padding-block:.73em .65em;
+}
+#daybreak #db-story span {text-wrap:pretty}
+#daybreak .db-picker {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  border-block:1px solid var(--db-rule);padding:4px 0;
+}
+#daybreak .db-picker button {
+  display:flex;gap:6px;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;min-height:54px;font-size:clamp(.8rem,2.85vw,.95rem);
+  font-weight:500;border-radius:5px;color:#d7e4f0;
+}
+#daybreak .db-picker [aria-pressed=true] {color:#ffe8be;background:#eec48612;box-shadow:inset 0 -2px #ffdcab}
+.db-picker i {width:10px;height:10px;flex:none;display:block;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fffa,var(--orb) 33%,#071022);box-shadow:0 0 7px color-mix(in srgb,var(--orb) 38%,transparent)}
+.db-picker [aria-pressed=true] i {outline:1px solid var(--db-gold);outline-offset:3px}
+#daybreak .db-foot {align-items:start;font-size:.83rem;line-height:1.42;color:#c9deed;flex-wrap:wrap;padding-top:6px}
+#daybreak .db-foot > a,#daybreak summary {display:flex;align-items:center;min-height:44px}
+#daybreak .db-foot > a {color:var(--db-gold)}
+#daybreak summary {gap:.6em;list-style:none;width:fit-content}
+#daybreak summary::-webkit-details-marker {display:none}
+#daybreak summary::before {content:"+";font-size:1.32em;color:var(--db-gold)}
+#daybreak details[open] {flex-basis:100%}
+#daybreak details[open] summary::before {content:"−"}
+.db-detail {max-width:63ch;line-height:1.6;font-size:1rem}
+#daybreak .db-detail a {text-decoration:underline;text-underline-offset:.24em;color:var(--db-gold)}
+.db-detail p {margin:0 0 .9em}
+@media (hover:hover) {
+ #daybreak .db-turn:hover,#daybreak #db-film:hover,#daybreak .db-picker button:hover {background:#274365;color:#fff}
+ #daybreak #db-fly:hover {background:#fff5dd}
+ #daybreak :is(#db-story,.db-size):hover {color:#fff}
+}
+@media(min-width:820px) {
+ #daybreak {--db-art-height:clamp(310px,min(37vw,62svh),645px)}
+ #daybreak .db-grid {grid-template-columns:minmax(0,1.55fr) minmax(19rem,1fr);gap:clamp(30px,5vw,100px);padding:clamp(12px,3svh,47px) 0 clamp(23px,4svh,58px)}
+ #daybreak .db-picker {grid-template-columns:repeat(8,minmax(0,1fr))}
+ #daybreak .db-picker button {min-height:68px;gap:10px}
+ #daybreak .db-text {padding-top:0}
+ #daybreak .db-size {margin-bottom:1rem;justify-content:flex-start;gap:1em}
+ #daybreak .db-actions a {flex-grow:0;padding-inline:clamp(1em,1.55vw,2em)}
+ #daybreak #db-story {justify-content:flex-start;max-width:32ch;margin-top:.7em;border-top:1px solid var(--db-rule)}
+ #db-name {font-size:min(7.7vw,7.2rem)}
+ #daybreak .db-kicker {font-size:.77rem}
+}
+@media(max-width:355px){
+ #daybreak {--db-art-height:clamp(196px,36svh,238px)}
+ #daybreak .db-actions a {font-size:.855rem;min-height:46px;padding:.5rem;gap:4px}
+ #daybreak .db-size,#daybreak .db-foot {font-size:.77rem}
+ #daybreak .db-hat {letter-spacing:.115em;font-size:.61rem}
+}
+@container (max-width:17rem) {
+ #daybreak .db-picker {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #daybreak .db-hat {flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:no-preference) {
+ #daybreak.db-ready .db-art {animation:db-arrive .43s ease-out both}
+ @keyframes db-arrive {from {opacity:.08;transform:scale(.966)}to{opacity:1;transform:scale(1)}}
+}
+@media(forced-colors:active) {
+ #daybreak button,#daybreak .db-actions a {border:1px solid ButtonText}
+ #daybreak button[aria-pressed=true] {outline:2px solid Highlight}
+ #db-phase {appearance:auto}
+}
+#daybreak .db-foot > a {gap:.5em}
+#daybreak .db-caption {flex-wrap:wrap;gap:0 .65rem}
+#daybreak .db-caption label {margin-right:auto}
+#daybreak #db-cycle {
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;gap:6px;min-width:6rem;font-size:.84rem;color:var(--db-gold);
+}
+#db-cycle:disabled {opacity:.46}
+#daybreak #db-cycle svg {width:14px;height:14px;stroke:none;fill:currentColor}
+#db-value {min-width:4ch;text-align:right}
+#daybreak.db-static #db-cycle {display:none}
+#daybreak.db-static label {margin:0}
+#daybreak .db-controls {margin-top:-5px}
+#daybreak .db-scale {margin-top:-6px}
+#daybreak .db-text {padding-top:.48rem}
+@media (max-width:450px) {
+  #daybreak {padding-block:clamp(16px,2.6svh,28px) 12px}
+}
+@media (min-width:820px) and (max-height:510px){
+ #daybreak {--db-art-height:220px}
+ #daybreak .db-hat {padding-bottom:5px}
+ #daybreak .db-text {padding-top:0}
+ #daybreak .db-grid {padding-top:4px;gap:22px}
+ #db-name {font-size:3.65rem}
+ #daybreak .db-size {margin-bottom:0}
+}
