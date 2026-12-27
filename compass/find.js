@@ -888,7 +888,7 @@ function jump(query,observation,namedPlanet){
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
- const same=match&&slot.firstChild?.getAttribute('href')===match[2];
+ const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
  if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon')){
   slot.hidden=false;
   if(!previousWorld||!same)offerWorld(slot,world,match[2]);
@@ -914,6 +914,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='diameters')showDiameters(link,match[5]);
  if(match[4]==='leg')showFlight(link,match[5]);
  if(match[4]==='radio')drawRadio(link,match[5]);
+ if(match[4]==='plot')drawLabPlot(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
  if(match[4]==='miranda')previewMiranda(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
@@ -1098,6 +1099,29 @@ if(sampler){
  }
  sampler.hidden=false;
 }
+// Match compact requests for the two models without claiming real systems.
+function libraryModel(words){
+ const transit=/^(?:catch a hidden planet|catch a planet in silhouette|(?:an? |the )?(?:exo)?planet (?:blocks?|blocking|dims?|dimming) (?:the )?(?:starlight|star s light|light from (?:a|its) star)|doubl(?:e|ing) (?:the |a )?(?:exo)?planet(?: s)? radius|(?:planet|exoplanet) transit (?:challenge|model|simulator)|transit (?:challenge|simulator))$/.test(words);
+ const pulse=/^(?:time a pulsar|how fast does a pulsar pulse|(?:measure|find|calculate|time) (?:a |the )?pulsar(?: s)? (?:period|pulse rate|pulse period)|(?:align|match|line up) (?:the )?pulsar (?:peaks|pulses|markers)|(?:pulsar timing|pulse spacing|pulsar period) (?:challenge|model|simulator))$/.test(words);
+ if(transit)return ['Space Lab · Simulation','Catch a hidden planet','lab.html?run=transit,10,0#transit',null,'plot','transit'];
+ if(pulse)return ['Space Lab · Simulation','Time a pulsar','lab.html?run=pulsar,1#pulsar',null,'plot','pulsar'];
+ if(/^(?:exoplanet transit|transit depth|transit light curve)$/.test(words))
+  return ['Space Lab · Simulation','Catch a hidden planet','lab.html#transit',null,'plot','transit'];
+}
+function drawLabPlot(link,model){
+ const isPulse=model==='pulsar';
+ link.className='lab-preview '+model+'-preview';
+ const art=document.createElement('div');
+ art.className='lab-art';
+ art.setAttribute('aria-hidden','true');
+ // Static SVG excerpts from Space Lab. No search text enters the markup.
+ art.innerHTML=isPulse?"<svg viewBox=\"10 35 200 133\" focusable=\"false\"><defs><linearGradient id=\"card-signal\" x2=\"0\" y2=\"1\"><stop stop-color=\"#a9caff\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#778bff\" stop-opacity=\".02\"/></linearGradient></defs><path d=\"M30 45H203M30 69H203M30 93H203M30 117H203M30 141H203M30 45V145M70 45V145M110 45V145M150 45V145M190 45V145\" stroke=\"#afcfff\" opacity=\".22\" stroke-width=\".7\" fill=\"none\"/><path d=\"M30 62 C34 62 35 138 41 138 L49 135 55 139 61 137 C66 137 66 73 70 73 S76 139 83 139 L88 136 94 138 100 135 C106 135 106 54 110 54 S116 136 121 136 L127 137 133 134 140 139 C146 139 146 66 150 66 S156 138 163 138 L169 136 175 139 181 135 C186 135 186 74 190 74 S197 137 203 137 V145H30Z\" fill=\"url(#card-signal)\"/><path d=\"M30 62 C34 62 35 138 41 138 L49 135 55 139 61 137 C66 137 66 73 70 73 S76 139 83 139 L88 136 94 138 100 135 C106 135 106 54 110 54 S116 136 121 136 L127 137 133 134 140 139 C146 139 146 66 150 66 S156 138 163 138 L169 136 175 139 181 135 C186 135 186 74 190 74 S197 137 203 137\" fill=\"none\" stroke=\"#9dc2ff\" stroke-width=\"6\" opacity=\".15\"/><path d=\"M30 62 C34 62 35 138 41 138 L49 135 55 139 61 137 C66 137 66 73 70 73 S76 139 83 139 L88 136 94 138 100 135 C106 135 106 54 110 54 S116 136 121 136 L127 137 133 134 140 139 C146 139 146 66 150 66 S156 138 163 138 L169 136 175 139 181 135 C186 135 186 74 190 74 S197 137 203 137\" fill=\"none\" stroke=\"#dbeaff\" stroke-width=\"1.6\"/><circle cx=\"30\" cy=\"62\" r=\"3\" stroke=\"#46301f\" stroke-width=\".7\" fill=\"#ffda9b\"/><circle cx=\"70\" cy=\"73\" r=\"3\" stroke=\"#46301f\" stroke-width=\".7\" fill=\"#ffda9b\"/><circle cx=\"110\" cy=\"54\" r=\"3\" stroke=\"#46301f\" stroke-width=\".7\" fill=\"#ffda9b\"/><circle cx=\"150\" cy=\"66\" r=\"3\" stroke=\"#46301f\" stroke-width=\".7\" fill=\"#ffda9b\"/><circle cx=\"190\" cy=\"74\" r=\"3\" stroke=\"#46301f\" stroke-width=\".7\" fill=\"#ffda9b\"/><g font-size=\"11\" font-family=\"system-ui\" text-anchor=\"middle\" fill=\"#d7e5ff\"><text x=\"30\" y=\"158\">0 s</text><text x=\"110\" y=\"158\">1 s</text><text x=\"190\" y=\"158\">2 s</text></g></svg>":"<svg viewBox=\"0 0 400 307\" focusable=\"false\"><defs>\n<radialGradient id=\"card-halo\"><stop stop-color=\"#fff7a2\"/><stop offset=\".43\" stop-color=\"#ff9046\"/><stop offset=\".5\" stop-color=\"#f8661f\" stop-opacity=\".55\"/><stop offset=\".73\" stop-color=\"#c43c21\" stop-opacity=\".14\"/><stop offset=\"1\" stop-color=\"#d24500\" stop-opacity=\"0\"/></radialGradient>\n<radialGradient id=\"card-fire\"><stop stop-color=\"#ffffcc\"/><stop offset=\".78\" stop-color=\"#ffce70\"/><stop offset=\".97\" stop-color=\"#fa8028\"/><stop offset=\"1\" stop-color=\"#fff1ab\"/></radialGradient>\n<pattern id=\"card-surface\" width=\"200\" height=\"200\" patternUnits=\"userSpaceOnUse\"><rect width=\"200\" height=\"200\" filter=\"url(#card-texture)\"/></pattern>\n<filter id=\"card-texture\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".18\" numOctaves=\"4\" seed=\"27\"/></filter>\n</defs>\n<circle cx=\"200\" cy=\"137\" r=\"207\" fill=\"url(#card-halo)\"/><circle cx=\"200\" cy=\"137\" r=\"98\" fill=\"url(#card-fire)\"/>\n<circle cx=\"200\" cy=\"137\" r=\"97\" fill=\"url(#card-surface)\" opacity=\".43\" style=\"mix-blend-mode:multiply\"/>\n<path d=\"M24 137H376\" stroke=\"#fff\" stroke-opacity=\".45\" stroke-dasharray=\"3 6\"/>\n<circle id=\"card-silhouette\" cx=\"200\" cy=\"137\" r=\"9.8\" fill=\"#070912\" stroke=\"#ffdb9c\" stroke-width=\".6\"/>\n\n<path d=\"M24 280H376 M24 340H376\" stroke=\"#fff3\" stroke-dasharray=\"3 4\"/>\n<path id=\"card-curve\" d=\"M24 280H79Q90 280 101 283.75H299Q310 280 321 280H376\" stroke=\"#ffcc85\" stroke-width=\"2\" fill=\"none\"/>\n<circle cx=\"200\" cy=\"283.75\" r=\"4.5\" id=\"card-dot\" fill=\"#ffedcc\"/>\n</svg>";
+ const prompt=document.createElement('div');
+ prompt.className='lab-question';
+ prompt.textContent=isPulse?'Five peaks span two seconds. How long is each gap?':'Double the planet’s radius. How much starlight disappears?';
+ link.insertBefore(art,link.lastChild);
+ link.insertBefore(prompt,link.lastChild);
+}
 function contextualActivity(words,libraryQuery=''){
  const radio=marsRadio(words,libraryQuery);
  if(radio)return radio;
@@ -1171,7 +1195,7 @@ function contextualActivity(words,libraryQuery=''){
  if(/^(?:crab (?:nebula )?pulsar|(?:time |count )?five pulses)$/.test(words))
   return ['Crab story · Simulation','Time five pulses','crab.html#pulse-lesson','crab'];
  if(/^(?:pulse timing|pulsar timing|pulse spacing|pulsar period|pulse period|time a pulsar)$/.test(words))
-  return ['Space Lab · Simulation','Align the timing markers','lab.html#pulsar',null];
+  return ['Space Lab · Simulation','Align the timing markers','lab.html#pulsar',null,'plot','pulsar'];
 }
 function search(){
  const current=document.activeElement;
@@ -1201,7 +1225,7 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
+ const activity=libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
@@ -1241,7 +1265,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
