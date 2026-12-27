@@ -143,3 +143,27 @@
  #moon-voyage .mv-way{margin:0}
 }
 @media(forced-colors:active){#moon-voyage a{outline:1px solid LinkText}#moon-voyage a:focus-visible{outline:3px solid Highlight}}
+
+/* The illustrated flight strip follows the selected order. */
+#jump a.voyage-start{
+ background:radial-gradient(ellipse at 17% 60%,#57322577,transparent 48%),radial-gradient(ellipse at 85% 74%,#203e63a1,transparent 64%),#0a1321;
+ border-color:#7ba0c368;padding:clamp(14px,3.5vw,26px);gap:5px 12px;
+}
+#jump a.voyage-start:before{display:none}
+#jump .voyage-start small{grid-area:1/1;overflow-wrap:anywhere;letter-spacing:.12em}
+#jump .voyage-start span{grid-area:2/1}
+#jump .route-moons{
+ grid-column:1/-1;position:relative;isolation:isolate;display:grid;
+ max-width:560px;width:100%;justify-self:center;align-items:center;
+ grid-template-columns:repeat(4,minmax(0,1fr));margin-block:.22rem
+}
+#jump .route-moons:before{content:"";position:absolute;z-index:-1;inset:50% 12.5% auto;border-top:1px dashed #e5cf9b88}
+#jump .route-moons svg{display:block;width:88%;height:auto;justify-self:center;overflow:visible}
+#jump .route-moons svg:first-child{width:108%;filter:drop-shadow(0 0 7px #ffdfa34a)}
+#jump .voyage-start p{grid-column:1/-1;margin:0;color:#cce1f5;font:500 .91rem/1.45 system-ui;overflow-wrap:anywhere;text-wrap:balance}
+#jump .voyage-start:focus-visible{outline:3px solid #abdeff;outline-offset:3px}
+#jump a.voyage-start{scroll-margin-block:12px}
+@media (max-height:460px) and (min-width:500px){
+ #jump a.voyage-start{padding-block:14px}
+ #jump .route-moons{max-width:406px}
+}

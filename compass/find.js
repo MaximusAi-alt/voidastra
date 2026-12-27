@@ -130,8 +130,8 @@ for(const a of all('#model-reads .g-index a[href]')){
 }
 }
 // Mission identifiers and prompts can open their diagrams without the full article index.
-const ioPrompts=['which io would flex more','test io s interior','test ios interior','io tidal response','io s tidal response','i57','i58','i 57','i 58','i57 i58','i57 and i58','juno i57','juno i58','io i57','io i58','i57 flyby','i58 flyby'];
-const radarPrompts=[...(experimentsByArticle.find(item=>item.experiment==='echo-path')?.terms||[]),'how did radar see through titan s haze','trace cassinis radar pulse','trace a radar echo','tilt the ground','titan s radar echo','titan radar pulse'];
+const ioPrompts=['test what s inside io','test whats inside io','test what is inside io','which io would flex more','test io s interior','test ios interior','io tidal response','io s tidal response','i57','i58','i 57','i 58','i57 i58','i57 and i58','juno i57','juno i58','io i57','io i58','i57 flyby','i58 flyby'];
+const radarPrompts=['trace a pulse','trace cassini s radar pulse',...(experimentsByArticle.find(item=>item.experiment==='echo-path')?.terms||[]),'how did radar see through titan s haze','trace cassinis radar pulse','trace a radar echo','tilt the ground','titan s radar echo','titan radar pulse'];
 const directSignals=new Set([...ioPrompts,...radarPrompts]);
 const insideIo=new Set([...ioPrompts,'inside io','juno at io','io gravity','io magma ocean','io s magma ocean','io juno','juno io','juno gravity at io','juno io gravity','io flyby','juno flyby of io','juno io flyby','io s interior','io interior']);
 const titanRadar=new Set([...radarPrompts,'titan radar','titan s radar','cassini radar at titan','cassini titan radar','titan cassini radar','radar at titan','radar on titan','radar echo','cassini radar pulse','titan haze','titan s haze']);
@@ -163,8 +163,8 @@ function drawSignal(link,world){
  hint.textContent=io?'Choose a model, then check Juno’s measurement.':'Tilt the ground to send the pulse back to Cassini.';
  link.append(art,hint);
 }
-const e21Names=new Set(["a moon in a minute", "moon in a minute", "cassini e21", "e21", "e 21", "enceladus e21", "cassini at enceladus", "cassini enceladus", "cassini enceladus flyby", "cassini s enceladus flyby", "enceladus flyby", "enceladus flyby replay", "cassini flight data", "cassini plume flyby"]);
-const replayOnly=new Set(['18 seconds apart','eighteen seconds apart','replay the flyby','replay galileo','orb26 eur ephio','orb26 eur ephio tab','e26','e 26']);
+const e21Names=new Set(['track a minute of flight','replay cassini s flyby','replay cassinis flyby',"a moon in a minute", "moon in a minute", "cassini e21", "e21", "e 21", "enceladus e21", "cassini at enceladus", "cassini enceladus", "cassini enceladus flyby", "cassini s enceladus flyby", "enceladus flyby", "enceladus flyby replay", "cassini flight data", "cassini plume flyby"]);
+const replayOnly=new Set(['replay galileo s flyby','replay galileos flyby','18 seconds apart','eighteen seconds apart','replay the flyby','replay galileo','orb26 eur ephio','orb26 eur ephio tab','e26','e 26']);
 const flybyNames=new Set([...replayOnly,
  'galileo at europa',
  'galileo flyby','galileo europa','galileo europa flyby','galileo s europa flyby','galileo flyby of europa',
@@ -550,6 +550,7 @@ function jump(query,observation,namedPlanet){
  if(webb||observation)link.className=match[3]==='sun'?'webb-view solar-link':'webb-view';
  else if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
+ if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
@@ -675,12 +676,43 @@ function phaseIcon(link,phase){
 }
 // Use the same phase geometry as search. Do not load a map or the article index here.
 // Each illustration is a direct science reading when 3D flight is unavailable.
+// Match a specific departure only. A bare moon name still opens ordinary flight.
+const voyageStarts=new Map();
+function previewDeparture(link,stops){
+ link.classList.add('voyage-start');
+ const trail=document.createElement('div');
+ trail.className='route-moons';
+ trail.setAttribute('aria-hidden','true');
+ for(const stop of stops){
+  const art=stop.querySelector('svg').cloneNode(true);
+  // The original strip can reappear after clearing the search. Isolate paint IDs.
+  for(const node of art.querySelectorAll('[id]'))node.id='result-'+node.id;
+  for(const node of art.querySelectorAll('[clip-path],[stroke],[fill]')){
+   for(const key of ['clip-path','stroke','fill']){
+    const paint=node.getAttribute(key);
+    if(paint?.startsWith('url(#'))node.setAttribute(key,paint.replace('url(#','url(#result-'));
+   }
+  }
+  trail.append(art);
+ }
+ const names=stops.slice(1).map(stop=>stop.querySelector('span').textContent);
+ const next=document.createElement('p');
+ next.textContent='Then '+names[0]+', '+names[1]+' and '+names[2];
+ link.append(trail,next);
+}
 const departure=$('#moon-voyage');
 if(departure){
- for(const link of departure.querySelectorAll('a[data-moon]')){
+ const ports=Array.from(departure.querySelectorAll('a[data-moon]'));
+ for(const [i,link] of ports.entries()){
   const name=link.querySelector('span').textContent;
   link.href='planets.html?voyage=moons&start='+link.dataset.moon+'#'+link.dataset.moon;
   link.setAttribute('aria-label','Start Moon Voyage at '+name);
+  const stops=ports.slice(i).concat(ports.slice(0,i));
+  for(const prefix of ['moon voyage ','moon voyage at ','moon voyage from ','start moon voyage at ','start moon voyage from ']){
+   const term=norm(prefix+name);
+   moonVoyageQueries.add(term);
+   voyageStarts.set(term,['Moon Voyage · 4 stops','Start at '+name,link.getAttribute('href'),null,'departure',stops]);
+  }
  }
  departure.querySelector('small').textContent='Flight · 4 stops';
  departure.querySelector('p').textContent='Choose your first moon';
@@ -747,6 +779,7 @@ function contextualActivity(words,libraryQuery=''){
   const label=pattern==='plough'?'Find the Plough and Polaris':'Find the Summer Triangle';
   return ['Night sky · Star patterns',label,'read-field-planisphere-window.html?pattern='+pattern+'#night-window'];
  }
+ if(voyageStarts.has(words))return voyageStarts.get(words);
  if(moonVoyageQueries.has(words))
   return ['Solar System flight · 4 stops','Start Moon Voyage','planets.html?voyage=moons'];
  if(outerTitle(words))
