@@ -16,7 +16,68 @@
  radial-gradient(circle closest-side,#ff9412,#ff8a00 72%,#f16500 96%,#ffc64a)}
 .solar-wait::after{content:"";position:absolute;left:68%;top:13%;width:8%;height:19%;border:1px solid #ff8b2199;border-bottom-color:transparent;border-radius:50%;transform:rotate(39deg);box-shadow:0 -2px 7px #ff630040}
 </style>
-<link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/folio-reading.css"><link rel="stylesheet" href="nova/folio-cover.css"></head><body class="folio-reader folio-object folio-ember folio-long"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener daystar"><div class="art"><img class="star-picture" src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"><script>
+<link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/folio-reading.css"><link rel="stylesheet" href="nova/folio-cover.css"><style>
+article a.resume-sunlight{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;padding:16px;margin:22px 0 0;border-radius:16px;border:1px solid #ffcb7c6b;color:#ffdf9f;text-decoration:none;background:radial-gradient(ellipse at left,#7b3b1759,transparent 75%),#0b1426;font:500 1rem/1.25 system-ui;overflow-wrap:anywhere}
+.resume-sunlight strong{font:600 1.12rem/1.25 var(--type,serif)}
+.resume-sunlight b{font:600 .98rem/1.2 system-ui;color:#fff1cf}
+.resume-sunlight i{grid-column:1/-1;position:relative;height:3px;margin:5px 4px;background:linear-gradient(90deg,#ffb457,#fff1b2 var(--stop),#e1efff4a var(--stop))}
+.resume-sunlight i:after{content:'';position:absolute;top:50%;left:var(--stop);transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;background:white;box-shadow:0 0 9px 3px #ffb64a}
+.resume-sunlight span{font-size:.83rem;color:#d5e6ff}
+.resume-sunlight span:last-child,.resume-sunlight b{text-align:right}
+.resume-sunlight:focus-visible{outline:3px solid #b8e3ff;outline-offset:3px}
+article a.resume-sunlight{container-type:inline-size}
+@container (max-width:14em){
+ .resume-sunlight strong,.resume-sunlight b{grid-column:1/-1;text-align:left}
+}
+</style>
+<script>
+(()=>{
+// Tenths of a minute. An unambiguous question and a single decimal travel together.
+function linkedSunTime(question){
+ const args=new URLSearchParams(location.search);
+ const values=args.getAll('sunMin');
+ if(args.getAll('q').length!==1||!question||question.length>100||args.get('q')!==question||values.length!==1)return null;
+ const value=values[0];
+ if(!/^(?:0|[1-9][0-9]?)\.[0-9]$/.test(value))return null;
+ const ticks=Number(value.replace('.',''));
+ return ticks<=432?ticks:null;
+}
+function sunlightTime(words,context){
+ if(!/\b(?:sunlight|sun)\b/.test(words))return null;
+ const text=words.replace(/\bthe (sun|earth)\b/g,'$1');
+ const target=/\bjupiter\b/.test(text)?'jupiter':'earth';
+ const route=text.replace(target,'@');
+ const direct=[
+  /^how (?:long|many minutes) does (?:sunlight|light from sun) take to (?:reach|get to|travel to) @$/,
+  /^how (?:long|many minutes) does (?:it take (?:for )?light|light take) to (?:get|travel|go) from sun to @$/,
+  /^(?:sunlight (?:travel )?time to|light (?:travel )?time from sun to|speed of light from sun to|time for light from sun to reach) @$/,
+  /^how long does light take (?:from sun to @|to reach @ from sun)$/,
+  /^how long does it take (?:for )?sunlight to (?:reach|get to|travel to) @$/
+ ].some(re=>re.test(route));
+ if(!direct&&!/^(?:how old is (?:the )?sunlight we see|sunlight travel time|how far away is sun in light minutes|why do we see sun (?:eight|8) minutes ago|how long does sunlight take to reach us|how long does it take sunlight to reach us)$/.test(text))return null;
+ return ['Sunlight','Inside the Sun','read-near-solar-photon-walk.html'+context,null,'sunray',target,text.startsWith('speed of light ')];
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const question=new URLSearchParams(location.search).get('q');
+ const ticks=linkedSunTime(question);
+ if(ticks===null||!sunlightTime(question.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,' ').trim(),''))return;
+ const elapsed=(ticks/10).toFixed(1);
+ const link='library.html?q='+encodeURIComponent(question)+'&sunMin='+elapsed+'#chapters';
+ const back=document.getElementById('back');
+ back.href=link;
+ back.setAttribute('aria-label','Return to the Library sunlight timeline at '+elapsed+' minutes');
+ const dial=document.createElement('a');
+ dial.className='resume-sunlight';
+ dial.href=link;
+ dial.setAttribute('aria-label','Return to sunlight at '+elapsed+' minutes');
+ dial.style.setProperty('--stop',100*ticks/432+'%');
+ dial.innerHTML='<strong>← Back to sunlight</strong><b></b><i aria-hidden="true"></i><span aria-hidden="true">Sun</span><span aria-hidden="true">Jupiter</span>';
+ dial.querySelector('b').textContent=elapsed+' min';
+ document.querySelector('article .references').after(dial);
+},{once:true});
+})();
+</script>
+</head><body class="folio-reader folio-object folio-ember folio-long"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener daystar"><div class="art"><img class="star-picture" src="parallax/daystar.webp" alt="The Sun with a mottled surface and dark sunspots, illustrated" fetchpriority="high"><script>
 (()=>{
  const img=document.currentScript.previousElementSibling;
  const frame=img.parentElement;

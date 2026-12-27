@@ -536,10 +536,20 @@ function sunlightTime(words,context){
  if(!direct&&!/^(?:how old is (?:the )?sunlight we see|sunlight travel time|how far away is sun in light minutes|why do we see sun (?:eight|8) minutes ago|how long does sunlight take to reach us|how long does it take sunlight to reach us)$/.test(text))return null;
  return ['Sunlight','Inside the Sun','read-near-solar-photon-walk.html'+context,null,'sunray',target,text.startsWith('speed of light ')];
 }
+// Tenths of a minute. An unambiguous question and a single decimal travel together.
+function linkedSunTime(question){
+ const args=new URLSearchParams(location.search);
+ const values=args.getAll('sunMin');
+ if(args.getAll('q').length!==1||!question||question.length>100||args.get('q')!==question||values.length!==1)return null;
+ const value=values[0];
+ if(!/^(?:0|[1-9][0-9]?)\.[0-9]$/.test(value))return null;
+ const ticks=Number(value.replace('.',''));
+ return ticks<=432?ticks:null;
+}
 function solarDial(slot,match){
  const href=match[2],jupiter=match[5]==='jupiter';
  slot.classList.remove('world-choice');slot.hidden=false;
- if(slot.querySelector('.solar-story')?.getAttribute('href')===href)return;
+ if(slot.querySelector('.solar-dial')?.dataset.question===queryLimit(q.value))return;
  const panel=document.createElement('section');
  panel.className='solar-dial';
  panel.setAttribute('aria-label','Sunlight travel time');
@@ -562,7 +572,7 @@ function solarDial(slot,match){
   '<a class="solar-ref" href="https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/">NASA · Travel times</a>';
  const range=panel.querySelector('input'),now=panel.querySelector('.solar-now');
  const stops=[...panel.querySelectorAll('.solar-stop')],buttons=[...panel.querySelectorAll('button')];
- panel.querySelector('.solar-story').href=href;
+ panel.dataset.question=queryLimit(q.value);
  if(match[6])panel.querySelector('.solar-detail').textContent='Light travels about 300,000 km/s. Drag the light to compare travel times. Sizes are illustrative.';
  stops.forEach((stop,i)=>{
   if(!navigator.connection?.saveData){
@@ -575,11 +585,16 @@ function solarDial(slot,match){
   stop.addEventListener('click',()=>buttons[i].click());
  });
  const saved=history.state?.sunTime;
- range.value=saved?.href===href&&Number.isInteger(saved.at)&&saved.at>=0&&saved.at<=432?saved.at:jupiter?432:83;
+ const previous=saved?.href===href&&Number.isInteger(saved.at)&&saved.at>=0&&saved.at<=432?saved.at:null;
+ const fromURL=linkedSunTime(panel.dataset.question);
+ const at=location.protocol==='file:'?previous??fromURL:fromURL??previous;
+ range.value=at??(jupiter?432:83);
+ if(at!==null)panel.dataset.selected='true';
  function show(){
   const at=Number(range.value);
   const event=at===0?'Leaving the Sun':at<83?'On the way to Earth':at===83?'Reaches Earth':at<432?'Beyond Earth':'Reaches Jupiter';
   const elapsed=(at/10).toFixed(1);
+  panel.querySelector('.solar-story').href=href+(panel.dataset.selected?'&sunMin='+elapsed:'');
   now.textContent=elapsed+' min · '+event;
   range.setAttribute('aria-valuetext',elapsed+' minutes, '+event);
   range.parentElement.style.setProperty('--elapsed',100*at/432+'%');
@@ -588,11 +603,30 @@ function solarDial(slot,match){
    stops[i].classList.toggle('lit',Number(btn.value)<=at);
   });
  }
+ let writeTimer=0,lastWrite=-Infinity;
  function remember(){
-  try{history.replaceState({...history.state,sunTime:{href,at:Number(range.value)}},'')}catch{}
+  clearTimeout(writeTimer);writeTimer=0;
+  if(!panel.isConnected||panel.dataset.question!==queryLimit(q.value))return;
+  lastWrite=performance.now();
+  const state={...history.state,sunTime:{href,at:Number(range.value)}};
+  try{history.replaceState(state,'',searchPath(true))}
+  catch{
+   try{history.replaceState({...state,libraryQuery:queryLimit(q.value)},'')}catch{}
+  }
  }
- range.addEventListener('input',show);range.addEventListener('change',remember);
- buttons.forEach(btn=>btn.addEventListener('click',()=>{range.value=btn.value;show();remember()}));
+ function change(){
+  panel.dataset.selected='true';show();searchCopy?.reset();
+ }
+ function commit(){
+  clearTimeout(writeTimer);
+  const remaining=360-(performance.now()-lastWrite);
+  if(remaining>0)writeTimer=setTimeout(remember,remaining);
+  else remember();
+ }
+ panel.addEventListener('click',e=>{if(writeTimer&&e.target.closest('a'))remember()});
+ range.addEventListener('input',change);
+ range.addEventListener('change',commit);
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{range.value=btn.value;change();commit()}));
  show();
  slot.replaceChildren(panel);
 }
@@ -1563,7 +1597,9 @@ for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...mirand
 // A submitted search opens at its results. Editing the query leaves scroll alone.
 function searchPath(submitted){
  const value=queryLimit(q.value);
- return location.pathname+(value?'?q='+encodeURIComponent(value):'')+(submitted&&value.trim()?'#chapters':'');
+ const dial=$('#jump:not([hidden]) .solar-dial[data-selected]');
+ const time=dial?.dataset.question===value?'&sunMin='+(Number(dial.querySelector('input').value)/10).toFixed(1):'';
+ return location.pathname+(value?'?q='+encodeURIComponent(value)+time:'')+(submitted&&value.trim()?'#chapters':'');
 }
 const searchCopy=prepareSearchCopy();
 function prepareSearchCopy(){
