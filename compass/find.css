@@ -391,3 +391,20 @@
  .plan-stops b{font-size:.98rem}
  .plan-stops button{transform:rotate(90deg);font-size:24px}
 }
+/* A fixed-distance example from the Mars radio lab. */
+#jump a.mars-radio{display:block;padding:12px 10px 0;text-align:center;border-color:#b7c9ef4d;overflow-wrap:anywhere;background:radial-gradient(ellipse at 8% 40%,#143454a1,transparent 55%),radial-gradient(ellipse at 95% 40%,#70402f80,transparent 46%),#080e1c}
+#jump a.mars-radio:before,#jump a.mars-radio:after{content:none}
+#jump .mars-radio small{display:block;font-size:.7rem;letter-spacing:.14em}
+#jump a.mars-radio:focus-visible{outline:3px solid #b4e8ff;outline-offset:3px}
+.radio-path{--end:clamp(56px,18vw,86px);display:grid;grid-template-columns:minmax(var(--end),1fr) minmax(48px,1.65fr) minmax(var(--end),1fr);align-items:start;max-width:440px;margin:9px auto 6px;color:#e4eeff;font-size:.83rem;font-weight:600}
+.radio-path i{display:block;width:var(--end);aspect-ratio:1;margin:0 auto 4px;border-radius:50%;overflow:hidden;box-shadow:0 0 18px #b0daff24}
+.radio-earth{background:radial-gradient(ellipse at 28% 29%,#a9dcff,#2e72a9 42%,#0a1638 80%)}
+.radio-mars{background:radial-gradient(ellipse at 28% 29%,#ffe1ad,#ba5c31 42%,#411912 80%)}
+.radio-path img{display:block;width:100%;height:100%}
+.radio-link{display:grid;align-items:center;height:var(--end);color:#a9e1ff}
+.radio-link.returning{transform:scaleX(-1);color:#ffcf89}
+.radio-link svg{width:100%;display:block}
+.radio-reading{color:#d0dbed;font-size:.84rem;line-height:1.5}
+.radio-reading strong{color:#fff5df;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#jump .mars-radio span{display:block;margin-top:8px;border-top:1px solid #b6dfff3d;color:var(--gold);font-size:1.13rem;line-height:1.22;padding-block:11px}
+#jump .mars-radio span:after{content:' ↗';font:1rem system-ui}

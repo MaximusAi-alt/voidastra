@@ -381,11 +381,65 @@ const presets=[
  ['brightness,4,16','Equally bright stars',/\b(?:equally bright star|star (?:look|appear|seem) (?:equally|as) bright|star (?:look|appear|seem) (?:the same brightness|to be equally bright)|(?:two )?star (?:at|from) different distances (?:look|appear|seem) equally bright|star (?:of|have) the same (?:apparent )?brightness)\b/],
  ['resonance,50','Trace the rhythm of Jupiter’s moons',/^(?:(?:jupiter(?: s)?|galilean moon) (?:orbital )?resonance|laplace resonance|resonance of (?:the )?(?:galilean moon|jupiter s moon)|conduct jupiter s moon)$|\b(?:jupiter s moon|galilean moon)\b.*\b(?:resonance|orbit in (?:a )?(?:lockstep|rhythm|sync)|orbit (?:in )?step|stay in (?:sync|step))\b|\b(?:rhythm|resonance) of jupiter s moon\b|\bio\b.*\beuropa\b.*\bganymede\b.*\b(?:resonance|sync|4 2 1)\b/]
 ];
+// The radio lab uses a fixed separation. Never present that value as a live
+// light time or route a request for another world into the Mars experiment.
+function currentSignal(text){
+ return /\b(?:today|now|currently|real time|realtime|current|live|actual|latest|tonight|at present|at the moment)\b/.test(text);
+}
+function marsLinkOnly(text){
+ if(!/\b(?:mars|martian rover)\b/.test(text))return false;
+ if(/\b(?:sun|solar|pluto|ceres|voyager|pulsar|alien|exoplanet|galaxy|star|satellite tv|andromeda|jovian|lunar|venusian|martian moon|deep space probe)\b/.test(text))return false;
+ const tokens=text.split(' ');
+ return !worlds.some(w=>w!=='Mars'&&w!=='Earth'&&tokens.includes(w.toLowerCase()));
+}
+function marsRadio(text,context){
+ if(!marsLinkOnly(text))return null;
+ if(currentSignal(text)){
+  if(/\b(?:radio|signals?|commands?|latency|communications?|messages?|light (?:travel )?time)\b/.test(text))
+   return ['No live reading · Mars','How rover relays work','read-quest-mars-relay.html'+context,null,'relay'];
+  return null;
+ }
+ const reply=/^(?:(?:send |follow |receive )?(?:a |the )?(?:radio )?(?:signal|message|transmission|reply) from mars to earth|mars to earth (?:radio )?(?:signal|message|reply)|reply from mars)$/.test(text);
+ const command=/^(?:(?:(?:can i |how (?:do|can) i )?send )?(?:a |the )?(?:radio )?(?:message|signal|transmission|command) (?:from )?earth to mars|(?:(?:can i |how (?:do|can) i )?send )?(?:a |the )?(?:radio )?(?:message|transmission|command) to mars|earth to mars (?:radio )?(?:signal|message|command)|(?:talk|speak) to mars|communicat(?:e|ing|ions?) with mars|(?:mars|earth mars) (?:radio|latency)|light travel time (?:from earth )?to mars|earth to mars light time)$/.test(text);
+ if(!reply&&!command)return null;
+ return ['Space Lab · Simulation',reply?'Follow the reply to Earth':'Send a signal to Mars','lab.html?run=signal,150,'+(reply?150:0)+'#signal',null,'radio',reply];
+}
+function drawRadio(link,reply){
+ link.className='mars-radio';
+ const chart=document.createElement('div');
+ chart.className='radio-path';
+ chart.setAttribute('aria-hidden','true');
+ const disc=id=>{
+  const end=document.createElement('div'),face=document.createElement('i');
+  face.className='radio-'+id;
+  if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.src='compass/discs/'+id+'.webp';
+   face.append(img);
+  }
+  end.append(face,id==='earth'?'Earth':'Mars');
+  return end;
+ };
+ const beam=document.createElement('div');
+ beam.className='radio-link'+(reply?' returning':'');
+ beam.innerHTML='<svg viewBox="0 0 152 60" aria-hidden="true" focusable="false" fill="none">'+
+  '<path d="M2 41Q76 0 150 41" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 4"/>'+
+  '<path d="M139 28L150 41L133 42" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'+
+  '<circle cx="76" cy="20.5" r="10" fill="currentColor" opacity=".2"/><circle cx="76" cy="20.5" r="4" fill="currentColor"/></svg>';
+ chart.append(disc('earth'),beam,disc('mars'));
+ const reading=document.createElement('div');
+ reading.className='radio-reading';
+ reading.innerHTML='<strong>8 min 20 s</strong> one way at 150 million km';
+ link.insertBefore(chart,link.lastChild);
+ link.insertBefore(reading,link.lastChild);
+}
 function asksMarsSignalTiming(words){
- const target=/\b(?:mars|martian rover)\b/.test(words);
+ const target=marsLinkOnly(words);
  const communication=/\b(?:radio (?:delay|latency|lag)|signals?|messages?|communications?|commands?|uplink|downlink|repl(?:y|ies)|transmissions?)\b/.test(words);
  const timing=/\b(?:delay|latency|lag|how (?:long|many (?:seconds|minutes))|light (?:travel )?time|(?:travel|take|transit) time|one way|round trip)\b/.test(words);
- const current=/\b(?:today|right now|currently|real time|current|live)\b/.test(words);
+ const current=currentSignal(words);
  return target&&communication&&timing&&!current;
 }
 function asksTwoHalfMoons(words){
@@ -560,6 +614,7 @@ function transmissionView(query){
 function experimentFor(words){
  if(/\b(?:micro ?lensing|binary lens|point lens|gravitational lensing)\b/.test(words))return null;
  const ex=experiments.find(([,title,re])=>re.test(words));
+ if(ex?.[0]==='signal'&&(currentSignal(words)||(!marsLinkOnly(words)&&! /^(?:light|radio) delay$/.test(words))))return null;
  if(ex?.[0]==='transit'&&/\b(?:supernova|variable star|transit time to)\b/.test(words))return null;
  return ex;
 }
@@ -858,6 +913,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='diameters')showDiameters(link,match[5]);
  if(match[4]==='leg')showFlight(link,match[5]);
+ if(match[4]==='radio')drawRadio(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
  if(match[4]==='miranda')previewMiranda(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
@@ -1043,6 +1099,8 @@ if(sampler){
  sampler.hidden=false;
 }
 function contextualActivity(words,libraryQuery=''){
+ const radio=marsRadio(words,libraryQuery);
+ if(radio)return radio;
  if(mirandaViews.has(words)){
   const view=mirandaViews.get(words),path='read-miranda.html'+libraryQuery;
   if(view==='ice')return ['Miranda · Ice shell model','Stretch the ice',path+'#ice-flow',null,'miranda',view];
@@ -1183,7 +1241,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});

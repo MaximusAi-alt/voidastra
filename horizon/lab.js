@@ -53,7 +53,9 @@ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{[$('ratioE').val
 function span(seconds){
  const s=Math.round(seconds);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'
 }
+let signalIdle=()=>{};
 function signal(){
+ signalIdle();
  const km=num('rangeL'),light=km*1e6/299792.458,t=num('legL')/100,x=t<=1?t:2-t;
  for(const k of ['pulseL','coreL']){
   attr(k,'cx',69+262*x);attr(k,'cy',t<=1?128-228*x*(1-x):142+228*x*(1-x));
@@ -73,12 +75,16 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let stop=()=>{};
 function run(id,range,update,step,ms){
  const btn=$(id),slider=$(range),label=btn.textContent,max=+slider.max;
- const idle=()=>{btn.textContent=reduced.matches?'Step forward':label};
+ const idle=()=>{
+  const reply=id==='sendL'&&num(range)>=100&&num(range)<max;
+  btn.textContent=reduced.matches?'Step forward':reply?'Follow reply ▷':label;
+ };
  function set(v){slider.value=v;update()}
  let running=false,frame=0,fresh=true;
+ if(id==='sendL')signalIdle=()=>{if(!running)idle()};
  btn.onclick=()=>{
   const was=running;stop();if(was)return;
-  if(num(range)>=max||(!reduced.matches&&fresh&&id==='sendL'))set(0);
+  if(num(range)>=max||(!reduced.matches&&fresh&&id==='sendL'&&num(range)<100))set(0);
   fresh=false;
   if(reduced.matches){set(Math.min(max,num(range)+step));return}
   let start=performance.now(),base=num(range);
