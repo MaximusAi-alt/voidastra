@@ -548,3 +548,66 @@
  #jump .beam-start{grid-area:3/2/5/3;margin:4px auto}
  #jump .lunar-beam a{grid-row:5;margin-top:9px}
 }
+
+#jump .solar-dial{
+ position:relative;isolation:isolate;overflow-wrap:anywhere;container-type:inline-size;
+ text-align:center;color:#e9f3ff;padding:13px 11px 0;margin-bottom:20px;
+ border:1px solid #d3a56362;border-radius:16px;
+ background:radial-gradient(ellipse at -5% 26%,#ff6b123d,transparent 52%),radial-gradient(ellipse at 100% 16%,#354b83a3,transparent 53%),url(../library/specks.svg) center/cover,#090e1c;
+}
+#jump .solar-dial small{font-size:.69rem;letter-spacing:.15em;display:block;color:#ffd998}
+.solar-sky{position:relative;margin:3px auto 0;height:122px;max-width:550px;--sun:clamp(64px,17cqi,84px)}
+.solar-face{
+ position:absolute;left:2px;bottom:3px;
+ width:var(--sun);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 64% 38%,#fff38e,transparent 32%),radial-gradient(circle at 35% 40%,#ffae26,#fe750c 52%,#ed3810 72%);
+ box-shadow:inset -3px 1px 6px #fffe93,0 0 4px #fff392,0 0 15px 3px #fe8b1a,0 0 32px 8px #ff590073;
+}
+.solar-face:before,.solar-face:after{content:"";position:absolute;inset:-5px;border:1px dotted #ffe3a5b8;border-radius:50%}
+.solar-face:after{inset:-11px;opacity:.34}
+.solar-track{position:absolute;bottom:0;height:44px;left:calc(var(--sun) - 4px);right:clamp(33px,8cqi,43px)}
+.solar-track:before{
+ content:"";position:absolute;top:50%;left:0;right:0;height:3px;transform:translateY(-50%);
+ background:linear-gradient(90deg,#fff5bd,#ffcf63 var(--elapsed),#a5b3cc66 var(--elapsed));border-radius:4px
+}
+.solar-stop{position:absolute;cursor:pointer;bottom:48px;border-radius:50%;transform:translateX(-50%);width:clamp(46px,13cqi,61px);aspect-ratio:1;box-shadow:0 0 14px #a4c7ff42}
+.solar-stop:after{content:"";position:absolute;left:50%;top:calc(100% + 3px);height:21px;width:1px;background:#d0dfff8c}
+.solar-stop img{display:block;width:100%;height:100%;border-radius:50%}
+.solar-earth{left:19.21296%;background:radial-gradient(circle at 25% 29%,#a9dcff,#2e72a9 42%,#0a1638 80%)}
+.solar-jupiter{left:100%;width:clamp(58px,15cqi,70px);background:radial-gradient(circle at 25% 26%,#ffe1ad,#b97b51 42%,#411912 80%)}
+.solar-stop.lit{box-shadow:0 0 0 1px #ffdb98,0 0 16px #ffbc5877}
+.solar-stop.lit:after{background:#ffda7b}
+#jump .solar-track input{appearance:none;-webkit-appearance:none;position:absolute;inset:0 -12px;width:calc(100% + 24px);height:44px;margin:0;background:transparent;cursor:ew-resize;border:none;padding:0}
+.solar-track input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:24px;height:24px;border-radius:50%;border:5px solid #ffd68b;background:white;box-shadow:0 0 13px #ffbb45}
+.solar-track input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:5px solid #ffd68b;background:white;box-shadow:0 0 13px #ffbb45}
+.solar-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:432px;margin:3px auto 8px}
+#jump .solar-choices button{cursor:pointer;min-height:44px;border:1px solid #afc9ff50;border-radius:13px;background:#0b172c;color:#dfebff;font:500 .84rem/1.25 system-ui;padding:6px 4px}
+#jump .solar-choices button[aria-pressed=true]{color:#ffdf9b;border-color:#ffce78;background:#422a18}
+#jump .solar-choices b{display:block;color:#fff7e9;font:600 1.18rem/1.23 var(--type)}
+.solar-now{font:600 clamp(1.05rem,4cqi,1.35rem)/1.27 var(--type);font-variant-numeric:tabular-nums;color:#fff3d5}
+.solar-detail{margin:6px auto 11px;font-size:.86rem;line-height:1.35;max-width:43ch;color:#d1dff4;text-wrap:balance}
+#jump .solar-dial a{display:flex;justify-content:center;min-height:44px;margin:0;padding:8px 2px;border:none;border-radius:0;border-top:1px solid #b7cef136;background:none;color:var(--gold);font:500 1rem/1.25 var(--type)}
+#jump .solar-dial .solar-ref{color:#bfddff;font:500 .86rem/1.35 system-ui}
+#jump .solar-dial a:before{display:none}
+#jump .solar-dial a:after{font-size:1rem;color:inherit}
+#jump .solar-dial :focus-visible{outline:3px solid #afe6ff;outline-offset:2px}
+@container (max-width:16rem){
+ #jump .solar-choices{grid-template-columns:minmax(0,1fr)}
+ #jump .solar-choices button{display:flex;align-items:center;justify-content:space-evenly;gap:3px;flex-wrap:wrap}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:440px){
+ #jump .solar-dial{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:14px;padding-top:9px}
+ #jump .solar-dial small{grid-area:1/1/2/-1}
+ .solar-sky{grid-area:2/1/5/2;--sun:64px;width:100%}
+ .solar-stop{width:46px}
+ .solar-jupiter{width:58px}
+ .solar-track{right:32px}
+ .solar-choices{grid-area:2/2;margin:8px 0 6px}
+ .solar-now{grid-area:3/2;font-size:1.05rem}
+ .solar-detail{grid-area:4/2;font-size:.83rem}
+ #jump .solar-dial a{grid-row:5}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-width:640px) and (max-height:440px){
+ .solar-sky{--sun:54px}
+ .solar-track{left:calc(var(--sun) + 2px)}
+}

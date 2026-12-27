@@ -520,6 +520,82 @@ function lunarBeam(slot,match){
  source.href=returning?'https://www.nasa.gov/missions/laser-beams-reflected-between-earth-and-moon-boost-science/':radio?'https://ntrs.nasa.gov/api/citations/20240007214/downloads/NDE%20Needs%20to%20Enable%20Deep%20Space%20Exploration.pdf#page=28':'https://science.nasa.gov/mission/webb/science-overview/science-explainers/how-does-webb-see-back-in-time/';
  slot.replaceChildren(panel);
 }
+// Time since sunlight left the visible surface. These are rounded examples.
+function sunlightTime(words,context){
+ if(!/\b(?:sunlight|sun)\b/.test(words))return null;
+ const text=words.replace(/\bthe (sun|earth)\b/g,'$1');
+ const target=/\bjupiter\b/.test(text)?'jupiter':'earth';
+ const route=text.replace(target,'@');
+ const direct=[
+  /^how (?:long|many minutes) does (?:sunlight|light from sun) take to (?:reach|get to|travel to) @$/,
+  /^how (?:long|many minutes) does (?:it take (?:for )?light|light take) to (?:get|travel|go) from sun to @$/,
+  /^(?:sunlight (?:travel )?time to|light (?:travel )?time from sun to|speed of light from sun to|time for light from sun to reach) @$/,
+  /^how long does light take (?:from sun to @|to reach @ from sun)$/,
+  /^how long does it take (?:for )?sunlight to (?:reach|get to|travel to) @$/
+ ].some(re=>re.test(route));
+ if(!direct&&!/^(?:how old is (?:the )?sunlight we see|sunlight travel time|how far away is sun in light minutes|why do we see sun (?:eight|8) minutes ago|how long does sunlight take to reach us|how long does it take sunlight to reach us)$/.test(text))return null;
+ return ['Sunlight','Inside the Sun','read-near-solar-photon-walk.html'+context,null,'sunray',target,text.startsWith('speed of light ')];
+}
+function solarDial(slot,match){
+ const href=match[2],jupiter=match[5]==='jupiter';
+ slot.classList.remove('world-choice');slot.hidden=false;
+ if(slot.querySelector('.solar-story')?.getAttribute('href')===href)return;
+ const panel=document.createElement('section');
+ panel.className='solar-dial';
+ panel.setAttribute('aria-label','Sunlight travel time');
+ panel.innerHTML='<small>Sunlight · Time scale</small>'+
+  '<div class="solar-sky">'+
+   '<div class="solar-face" aria-hidden="true"></div>'+
+   '<div class="solar-track">'+
+    '<div aria-hidden="true" class="solar-stop solar-earth"></div>'+
+    '<div aria-hidden="true" class="solar-stop solar-jupiter"></div>'+
+    '<input type="range" min="0" max="432" step="1" aria-label="Minutes since light left the Sun’s surface">'+
+   '</div>'+
+  '</div>'+
+  '<div class="solar-choices">'+
+   '<button type="button" value="83">Earth<b>8.3 min</b></button>'+
+   '<button type="button" value="432">Jupiter<b>43.2 min</b></button>'+
+  '</div>'+
+  '<div class="solar-now" aria-live="polite"></div>'+
+  '<div class="solar-detail">Drag the light or tap a planet. Times are approximate. Sizes are illustrative.</div>'+
+  '<a class="solar-story">Energy inside the Sun</a>'+
+  '<a class="solar-ref" href="https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/">NASA · Travel times</a>';
+ const range=panel.querySelector('input'),now=panel.querySelector('.solar-now');
+ const stops=[...panel.querySelectorAll('.solar-stop')],buttons=[...panel.querySelectorAll('button')];
+ panel.querySelector('.solar-story').href=href;
+ if(match[6])panel.querySelector('.solar-detail').textContent='Light travels about 300,000 km/s. Drag the light to compare travel times. Sizes are illustrative.';
+ stops.forEach((stop,i)=>{
+  if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.src='compass/discs/'+(i?'jupiter':'earth')+'.webp';
+   stop.append(img);
+  }
+  stop.addEventListener('click',()=>buttons[i].click());
+ });
+ const saved=history.state?.sunTime;
+ range.value=saved?.href===href&&Number.isInteger(saved.at)&&saved.at>=0&&saved.at<=432?saved.at:jupiter?432:83;
+ function show(){
+  const at=Number(range.value);
+  const event=at===0?'Leaving the Sun':at<83?'On the way to Earth':at===83?'Reaches Earth':at<432?'Beyond Earth':'Reaches Jupiter';
+  const elapsed=(at/10).toFixed(1);
+  now.textContent=elapsed+' min · '+event;
+  range.setAttribute('aria-valuetext',elapsed+' minutes, '+event);
+  range.parentElement.style.setProperty('--elapsed',100*at/432+'%');
+  buttons.forEach((btn,i)=>{
+   btn.setAttribute('aria-pressed',String(btn.value===range.value));
+   stops[i].classList.toggle('lit',Number(btn.value)<=at);
+  });
+ }
+ function remember(){
+  try{history.replaceState({...history.state,sunTime:{href,at:Number(range.value)}},'')}catch{}
+ }
+ range.addEventListener('input',show);range.addEventListener('change',remember);
+ buttons.forEach(btn=>btn.addEventListener('click',()=>{range.value=btn.value;show();remember()}));
+ show();
+ slot.replaceChildren(panel);
+}
 function marsCruise(words){
  if(!marsLinkOnly(words)||currentSignal(words))return null;
  const trip=/^(?:flight|travel|journey|transit|cruise) (?:time|duration) (?:from earth )?to mars(?: from earth)?$/.test(words)
@@ -1059,6 +1135,7 @@ function jump(query,observation,namedPlanet){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ if(match?.[4]==='sunray'){solarDial(slot,match);return}
  if(match?.[4]==='beam'){lunarBeam(slot,match);return}
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
@@ -1299,6 +1376,8 @@ function drawLabPlot(link,model){
  link.insertBefore(prompt,link.lastChild);
 }
 function contextualActivity(words,libraryQuery=''){
+ const sun=sunlightTime(words,libraryQuery);
+ if(sun)return sun;
  const timing=lunarTiming(words,libraryQuery);
  if(timing)return timing;
  const radio=marsRadio(words,libraryQuery);
@@ -1414,6 +1493,9 @@ function search(){
    :['quest-mars-relay','fly-mars-hover','field-mars-command-pause'];
   matched=related.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
  }
+ if(activity?.[4]==='sunray'){
+  matched=['sun','near-solar-limb-shade','world-earthshine-crescent'].map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+ }
  if(activity?.[4]==='beam'){
   const more=activity[6]?['field-lunar-crosslink','field-queqiao-high-route']:['world-earthshine-crescent','field-lunar-crosslink'];
   matched=more.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
@@ -1456,7 +1538,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
