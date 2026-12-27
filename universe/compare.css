@@ -111,3 +111,22 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
 .disc:active,#locator:active{cursor:grabbing}
 .tag{pointer-events:none}
+
+/* Same linear scale for both bars, including subpixel widths. */
+#about #method{font-size:clamp(1.35rem,5vw,1.7rem);margin-bottom:14px}
+#about .eyebrow{margin:0 0 .45rem;color:var(--blue)}
+#diameter-math{clear:both;font-variant-numeric:tabular-nums}
+#diameter-math .dm-world{--tone:var(--gold);margin-bottom:12px}
+#diameter-math .dm-world+.dm-world{--tone:var(--blue)}
+#diameter-math .dm-line{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+#diameter-math .dm-world b{color:var(--tone);font-weight:600}
+#diameter-math .dm-track{height:8px;margin-top:4px;background:#9db0c31f;border-radius:2px}
+#diameter-math [data-bar]{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,transparent,#fff3),var(--tone);box-shadow:0 0 14px #94c2ef2e}
+#diameter-math .dm-result{border-top:1px solid var(--line);padding-top:9px;color:#dadfeb}
+#dm-gap{font:500 1.55rem/1.15 Spectral,serif;color:#fff6e6}
+#about #dm-note{margin:6px 0 0;font-size:.94rem;line-height:1.4}
+#about #maps{margin:.8rem 0 1rem}
+@media(orientation:landscape) and (max-height:420px){
+ #about #method{margin-bottom:10px}
+ #diameter-math .dm-world{margin-bottom:7px}
+}

@@ -116,6 +116,32 @@
    return u;
  }
  function sync(){try{history.replaceState(null,'',url())}catch{}}
+ // Use the same volume-equivalent radii as the discs, in the selected order.
+ function measurements(first,second){
+   const block=$('diameter-math');
+   if(!block)return;
+   const max=Math.max(first.r,second.r);
+   const gap=2*Math.abs(first.r-second.r);
+   const precision=gap<50?1:0;
+   const label=fmt(gap,precision)+' km';
+   const detail=fmt(gap,2)+' km';
+   block.querySelectorAll('.dm-world').forEach((row,i)=>{
+     const w=i?second:first;
+     row.querySelector('[data-name]').textContent=w.name;
+     row.querySelector('[data-value]').textContent=fmt(2*w.r,2)+' km';
+     row.querySelector('[data-bar]').style.width=(w.r/max*100)+'%';
+   });
+   $('dm-gap').textContent=label;
+   // An intermediate two-decimal label can land on a half-kilometre boundary.
+   const hundredths=Math.round(gap*100)/100;
+   const crossed=fmt(hundredths,precision)+' km'!==label;
+   const tiny=Math.min(first.r,second.r)/max<.004;
+   $('dm-note').textContent=tiny?'Both bars use one scale. The shorter bar may be less than a pixel wide.':
+     crossed?'Using the full radii, the difference is just '+(gap<hundredths?'under ':'over ')+detail+'.':
+     detail===label?'We subtract before rounding. The main view rounds each diameter separately.':
+     'We subtract before rounding. Here, '+detail+' rounds to '+label+'.';
+   block.hidden=false;
+ }
  function show(a,b,t=0){
    cancelAnimationFrame(animation);drag=null;
    if(!worlds.has(a))a='ganymede';
@@ -144,6 +170,7 @@
      $('fly'+k).setAttribute('aria-label','Fly to '+w.name);
      renderDisc(discs[i],w);
    }
+   measurements(pair[0],pair[1]);
    $('back').href='planets.html#'+(origin||a);
    layout();sync();
  }
@@ -173,6 +200,16 @@
      if(!$('about').open)$('about').showModal();
      $(key).focus({preventScroll:true});
      $(key).scrollIntoView({block:'nearest'});
+     // History restoration can reset the sheet scroll after it reopens.
+     const target=$(key),dialog=$('about');
+     const reveal=()=>{
+       if(!dialog.open||document.activeElement!==target)return;
+       const box=dialog.getBoundingClientRect(),r=target.getBoundingClientRect();
+       if(r.top<box.top+4||r.bottom>box.bottom-4)
+         target.scrollIntoView({block:'center',behavior:'instant'});
+     };
+     requestAnimationFrame(()=>requestAnimationFrame(reveal));
+     document.fonts.ready.then(()=>requestAnimationFrame(reveal));
    }
  }
  for(const k of ['a','b'])$(k).onchange=()=>{
