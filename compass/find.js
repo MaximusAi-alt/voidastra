@@ -1208,7 +1208,11 @@ function jump(query,observation,namedPlanet){
   slot.classList.remove('world-choice');
   slot.hidden=true;slot.replaceChildren();return;
  }
- const targets=worlds.filter(n=>(' '+words+' ').includes(' '+n.toLowerCase()+' '));
+ // Plural search terms also match articles about a moon. Only offer
+ // Earth's Moon as a Flight destination when it is a singular target.
+ const earthMoon=/^\s*(?:earth['’]s\s+moon|(?:the\s+)?moon\s+of\s+earth)[?!.]*\s*$/i.test(q.value);
+ const pluralOnly=/\bmoons\b/i.test(q.value)&&!/\bmoon\b/i.test(q.value);
+ const targets=earthMoon?["Moon"]:worlds.filter(n=>(n!=='Moon'||!pluralOnly)&&(' '+words+' ').includes(' '+n.toLowerCase()+' '));
  const world=/\btransit time to\b/.test(words)?null:targets.find(n=>n!=='Moon'&&worlds.indexOf(n)>8)||targets[0];
  const lunar=/\b(lunar eclipse|eclipse of the moon|moon eclipse|eclipse of moon)\b/.test(words);
  const voidStory=/\b(voids?|bootes|great nothing|cosmic web)\b/.test(words);
@@ -1222,7 +1226,7 @@ function jump(query,observation,namedPlanet){
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
  const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('single-size')===(match[4]==='single-size')&&slot.firstChild.classList.contains('cruise')===(match[4]==='cruise')&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
- if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon')){
+ if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon'||earthMoon)){
   slot.hidden=false;
   if(!previousWorld||!same)offerWorld(slot,world,match[2]);
   return;
