@@ -53,7 +53,15 @@
     }
     timer=requestAnimationFrame(step);
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCycle()});
+  // Snapshot the exact angle before a visitor follows a story, comparison or flight.
+  root.addEventListener('click',event=>{
+    if(event.target.closest('a[href]'))pauseInPlace();
+  },true);
+  function pauseInPlace(){
+    // Keep an automatically paused view shareable without redirecting a different chapter.
+    stopCycle(!location.hash||location.hash==='#sky-orbits');
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseInPlace()});
   const settings=()=>{
     const q=new URLSearchParams(location.search);
     const chosen=worlds.findIndex(w=>w[0]===q.get('world'));
@@ -95,13 +103,14 @@
     root.classList.remove('db-ready');
     root.classList.add('db-static');
     get('value').hidden=true;
-    caption.textContent='Still illustration · fixed light';
+    caption.textContent='';
     range.disabled=true;play.disabled=true;stopCycle();
     still.hidden=true;
     notice.hidden=false;
     notice.textContent='Loading portrait…';
     still.onload=()=>{
       if(photoId!==ticket)return;
+      caption.textContent='Still illustration · fixed light';
       still.hidden=false;
       notice.hidden=true;
     };
@@ -191,7 +200,10 @@
     get('model').textContent=isMoon?label:active>5?'Artist’s model':'Illustrated map';
     get('map-source').hidden=active>5;
     get('drawn-source').hidden=isMoon||active<=5;
-    root.classList.remove('db-ready');
+    root.classList.remove('db-ready','db-static');
+    caption.textContent='Move the light';
+    get('value').hidden=false;
+    range.disabled=false;
     notice.hidden=false;
     notice.textContent='Lighting '+name+'…';
     ++photoId;
@@ -276,7 +288,7 @@
   setPhase(phase,false);
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(records=>{
-      if(records.some(e=>e.isIntersecting))begin();else stopCycle()
+      if(records.some(e=>e.isIntersecting))begin();else pauseInPlace()
     },{threshold:.01});
     observer.observe(portrait);
   }else begin();
