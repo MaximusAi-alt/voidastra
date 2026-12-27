@@ -1351,6 +1351,16 @@ function previewDeparture(link,stops){
  next.textContent='Then '+names[0]+', '+names[1]+' and '+names[2];
  link.append(trail,next);
 }
+const journeys=$('#time-journey');
+if(journeys){
+ for(const a of journeys.querySelectorAll('a[data-time-query]')){
+  a.href='library.html?q='+encodeURIComponent(a.dataset.timeQuery)+'#chapters';
+ }
+ for(const pic of journeys.querySelectorAll('img')){
+  if(!pic.complete)pic.addEventListener('error',()=>pic.remove(),{once:true});
+  else if(!pic.naturalWidth)pic.remove();
+ }
+}
 const departure=$('#moon-voyage');
 if(departure){
  const ports=Array.from(departure.querySelectorAll('a[data-moon]'));
@@ -1677,25 +1687,25 @@ function update(event){
 const shelf=$('#model-reads');
 if(shelf){
  document.addEventListener('click',e=>{
-  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a,#moon-voyage a');
+  const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a,#moon-voyage a,#time-journey a');
   if(!a||e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
   const from=a.getAttribute('href');
-  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage')]},'')}catch{}
+  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage,#time-journey')]},'')}catch{}
  });
  window.addEventListener('pageshow',e=>{
   const visit=history.state?.modelFrom;
   if(!Array.isArray(visit))return;
   try{const s={...history.state};delete s.modelFrom;history.replaceState(s,'')}catch{}
   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  const a=all(visit[2]?'.outer-thread a,#moon-voyage a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
+  const a=all(visit[2]?'.outer-thread a,#moon-voyage a,#time-journey a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
   if(!a||q.value.trim())return;
   if(visit[2]){
    // The browser can restore #paths after pageshow, moving the anchor off screen.
    requestAnimationFrame(()=>requestAnimationFrame(()=>{
     if(!a.offsetWidth||q.value.trim())return;
-    const active=document.activeElement,group=a.closest('.outer-thread,#moon-voyage');
+    const active=document.activeElement,group=a.closest('.outer-thread,#moon-voyage,#time-journey');
     if(active!==document.body&&active!==a&&active!==group&&
-       !(group.id==='moon-voyage'&&active.id&&location.hash==='#'+active.id))return;
+       !((group.id==='moon-voyage'||group.id==='time-journey')&&active.id&&location.hash==='#'+active.id))return;
     if(visit[1])a.focus({preventScroll:true});
     const slot=group.offsetHeight>innerHeight-8?a:group;
     const box=slot.getBoundingClientRect();

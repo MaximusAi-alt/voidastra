@@ -611,3 +611,70 @@
  .solar-sky{--sun:54px}
  .solar-track{left:calc(var(--sun) + 2px)}
 }
+
+/* An illustrated set of independent time examples, with direct reading links without script. */
+#time-journey{
+ display:block;container-type:inline-size;position:relative;scroll-margin-top:16px;
+ margin:clamp(20px,3vw,38px) 0;overflow-wrap:anywhere;
+}
+#time-journey .tj-intro small{
+ display:block;color:#f3cf9e;font:600 .68rem/1.45 system-ui;letter-spacing:.11em;text-transform:uppercase
+}
+#time-journey h2{font:500 clamp(1.65rem,6.4cqi,2.55rem)/1.09 var(--type);letter-spacing:-.035em;margin:4px 0 15px;color:#fff5e5}
+#time-journey .tj-paths{
+ display:grid;width:100%;gap:1px;isolation:isolate;
+ background:#334359;border:1px solid #3f4f65;border-radius:16px;overflow:hidden
+}
+#time-journey a{
+ --glow:#87c7eb;--haze:#22446b;
+ position:relative;display:flex;flex-direction:column;justify-content:center;
+ isolation:isolate;min-height:94px;overflow:hidden;min-width:0;
+ padding:13px clamp(103px,39%,188px) 14px 15px;color:#eef6ff;text-decoration:none;
+ background:linear-gradient(90deg,#04101ec2,transparent 75%),radial-gradient(ellipse at right,var(--haze),transparent 76%),url(../library/specks.svg) 64%/cover,#070e1d;
+}
+#time-journey strong{font:600 clamp(1.5rem,6cqi,2.2rem)/1.1 var(--type);color:#fff4df;letter-spacing:-.02em}
+#time-journey span{display:block;font:500 .86rem/1.35 system-ui;margin-top:4px;text-wrap:balance;color:#e4eefe}
+#time-journey b{position:absolute;top:6px;right:9px;font:500 1rem/1 system-ui;color:#fffbe6;text-shadow:0 1px 5px black}
+#time-journey i{
+ position:absolute;z-index:-1;width:clamp(72px,26cqi,128px);aspect-ratio:1;border-radius:50%;
+ right:1%;top:52%;transform:translateY(-38%);box-shadow:0 0 18px #a7ddff40;
+ background:radial-gradient(circle at 22% 34%,#ddd,#667186 42%,#0d1627 78%)
+}
+#time-journey i img{display:block;width:100%;height:100%;border-radius:50%}
+#time-journey i:before,#time-journey i:after{content:"";position:absolute;pointer-events:none}
+#time-journey .tj-echo i:before{
+ right:92%;top:45%;width:42%;height:8%;border:solid var(--glow);border-width:1px 0;opacity:.85
+}
+#time-journey .tj-echo i:after{
+ width:5px;height:5px;top:43%;left:3%;border-radius:50%;background:white;box-shadow:0 0 6px 3px #7fd5ff
+}
+#time-journey .tj-sun{--haze:#703a19;--glow:#ffcf82}
+#time-journey .tj-sun i{right:-1%;background:radial-gradient(circle at 37% 36%,#fff7a6,#ffaf31 39%,#ff5f0f 68%,#8a2100);box-shadow:inset 2px 0 7px #fff497,0 0 10px #fd861b,0 0 30px #f2591880}
+#time-journey .tj-sun i:before,#time-journey .tj-sun i:after{inset:-6px;border:1px dotted #ffdd9e87;border-radius:50%}
+#time-journey .tj-sun i:after{inset:-13px;opacity:.5}
+#time-journey .tj-orbit{--haze:#184278}
+#time-journey .tj-orbit i{transform:translateY(-36%);background:radial-gradient(circle at 25% 25%,#c3eaff,#336894 44%,#07182e 77%)}
+#time-journey .tj-orbit i:before{width:37%;height:35%;left:-13%;top:24%;border-top:1px dashed #eef8ff9c;border-radius:50%;transform:rotate(43deg)}
+#time-journey .tj-orbit i:after{width:29%;height:29%;top:50%;left:-25%;background:radial-gradient(circle at 25% 25%,#e1e4ec,#8999ac 45%,#161a28 85%);box-shadow:0 0 8px #faffff55;border-radius:50%}
+#time-journey a:focus-visible{outline:3px solid #ffe1a9;outline-offset:-5px;border-radius:11px}
+#time-journey a:is(:hover,:focus-visible,:active) strong{color:var(--glow)}
+@media(prefers-reduced-motion:no-preference){
+ #time-journey i{transition:scale .32s}
+ #time-journey a:is(:hover,:focus-visible) i{scale:1.07}
+}
+@container (min-width:47rem){
+ #time-journey .tj-paths{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #time-journey a{min-height:156px;padding:86px 18px 17px;justify-content:flex-end}
+ #time-journey i{top:6%;width:108px;right:12%}
+ #time-journey .tj-sun i{right:12%}
+ #time-journey strong{font-size:1.73rem}
+ #time-journey a{justify-content:flex-start}
+ #time-journey b{top:15px;right:15px}
+}
+@container (max-width:15rem){
+ #time-journey a{padding:14px 12px;background:#0c1a2e}
+ #time-journey strong{font-size:1.2rem}
+ #time-journey i,#time-journey b{display:none}
+}
+#time-journey:focus-visible{border-radius:14px;outline:2px solid #e2bd85;outline-offset:7px}
+@media(forced-colors:active){#time-journey:focus-visible{outline-color:Highlight}}
