@@ -141,7 +141,16 @@
     inspect(true,px,py);
   }
   [active,phase]=settings();readCamera();
+  // The cockpit has its own lighting. Carry only the values needed for the return trip.
+  function flightLink(){
+    const id=worlds[active][0];
+    const dynamic=location.protocol!=='file:'&&!root.classList.contains('db-static');
+    const state=dynamic?'?study='+id+'.'+phase+(detail?'.'+cx+'.'+cy:''):'';
+    const href='planets.html'+state+'#'+id;
+    if(get('fly').getAttribute('href')!==href)get('fly').setAttribute('href',href);
+  }
   function remember(){
+    flightLink();
     // Keep the current stop shareable without adding a browser history entry per degree.
     if(location.protocol==='file:')return;
     const url=new URL(location.href);
@@ -164,7 +173,7 @@
   }
   function setPhase(n,render=true){
     phase=Math.min(145,Math.max(0,Math.round(n)));
-    phaseDisc();
+    phaseDisc();flightLink();
     range.value=String(phase);
     range.setAttribute('aria-valuetext',phase+' degrees'+(phase===0?', full disc':phase===90?', half lit':phase===145?', crescent':''));
     range.style.setProperty('--db-stop',phase/1.45+'%');
@@ -179,7 +188,7 @@
     const ticket=++photoId,[id,name]=worlds[active];
     clearTimeout(loadTimer);
     root.classList.remove('db-ready');
-    root.classList.add('db-static');cameraUI();
+    root.classList.add('db-static');cameraUI();flightLink();
     get('value').hidden=true;
     caption.textContent='';
     range.disabled=true;play.disabled=true;stopCycle();
@@ -210,7 +219,7 @@
     get('value').hidden=false;
     caption.textContent='Move the light';
     root.classList.remove('db-static');
-    root.classList.add('db-ready');cameraUI();
+    root.classList.add('db-ready');cameraUI();flightLink();
   }
   function draw(){
     if(!started)return;
@@ -267,7 +276,7 @@
     get('name').classList.toggle('db-long',name.length>8);
     get('diameter').textContent=diameter+' km';
     get('compare').href='compare.html?a='+id+(isMoon?'&b='+scene+'&from='+id:'');
-    get('fly').href='planets.html#'+id;
+    flightLink();
     get('fly').querySelector('span').textContent='Fly to '+(id==='moon'?'the Moon':name);
     if(!isMoon){
       get('film').href=scene;

@@ -64,6 +64,41 @@
    worlds.push({...m,i,r:radius[i],host:host.i,az,el,position,pole,zero,sun:host.sun});
    host.children.push(i);
  }
+ // Read a fixed-format study snapshot, never a caller-supplied destination.
+ const studyHome=location.protocol==='file:'?'index.html':'./';
+ const originStudy=(()=>{
+   const args=new URLSearchParams(location.search).getAll('study');
+   if(args.length!==1)return null;
+   const m=/^([a-z]{2,12})\.(\d{1,3})(?:\.(-?\d{1,2})\.(-?\d{1,2}))?$/.exec(args[0]);
+   if(!m||Number(m[2])>145)return null;
+   const body=data.find(r=>r.id===m[1]);
+   const close=m[3]!==undefined,light=Number(m[2]);
+   if(!body||close&&Math.hypot(+m[3],+m[4])>85)return null;
+   const params=new URLSearchParams({world:body.id,light:String(light)});
+   if(close){
+     params.set('detail','2');
+     params.set('centre',Number(m[3])+','+Number(m[4]));
+   }
+   return {body,light,close,href:studyHome+'?'+params+'#sky-orbits'};
+ })();
+ if(originStudy){
+   const a=$('study-return'),{body,light,close,href}=originStudy;
+   a.href=href;
+   a.setAttribute('aria-label','Return to light study for '+body.name+' at '+light+' degrees'+(close?', 2× close-up':''));
+   a.querySelector('small').textContent=body.name+' · '+light+'°';
+   const cos=Math.cos(light*PI/180);
+   const curve=light===90?'L12 22':'A'+Math.abs(10*cos).toFixed(3)+' 10 0 0 '+(cos>0?1:0)+' 12 22';
+   a.querySelector('path').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
+   a.hidden=false;
+   a.parentElement.classList.add('with-study');
+ }
+ function lightLink(v){
+   const a=$('study-current'),same=originStudy?.body.id===v.id;
+   a.href=same?originStudy.href:studyHome+'?world='+v.id+'&light=46#sky-orbits';
+   a.textContent=same?'Return to light study · '+originStudy.light+'°'+(originStudy.close?' · 2×':'')+' ↗':'Move the light ↗';
+   a.setAttribute('aria-label',same?$('study-return').getAttribute('aria-label'):'Move the light on '+v.name);
+   a.hidden=false;
+ }
  const homeOf=i=>worlds[i].host??i;
  let local=false,orbiting=false,track=planets,selection='',framing=0;
  let moonDrop=0,portraitDrop=0,portraitRadius=0;
@@ -669,6 +704,7 @@
      $('duration').textContent=moon?'One orbit, approx.':'One orbit';
      $('au').textContent=moon?host.name:v.au+' AU';
      $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
+     lightLink(v);
      $('atlas').href='worlds.html#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
      $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
      $('film').hidden=$('filmCredit').hidden=moon;

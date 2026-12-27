@@ -142,3 +142,37 @@ body {--frost:#b2f2ed}
  }
  body:not([data-solar-clear]) #cockpit.local #space:not(.close-view) #target{font-size:clamp(30px,10vw,43px)}
 }
+
+/* The original framing stays in reach even after changing the flight target. */
+#record #study-current {display:inline-flex;align-items:center;min-height:44px;margin-left:16px;color:#ffdda8}
+#record #study-current[hidden],#study-return[hidden] {display:none}
+#cockpit .moonvoyage-entry.with-study {flex-wrap:wrap;margin-bottom:-3px;gap:clamp(5px,1.8vw,22px);align-items:center}
+#study-return {display:inline-flex;align-items:center;justify-content:center;order:-2;min-height:44px;gap:8px;color:#ffdfa8;
+ border-radius:10px;padding:3px 11px;box-shadow:inset 0 0 0 1px #edc3845e;background:linear-gradient(108deg,#644b243d,#1f355938);text-align:left}
+#study-return svg {width:20px;height:20px;flex:none;transform:rotate(33deg);filter:drop-shadow(0 0 5px #f4c47d40)}
+#study-return b,#study-return small {display:block;font:650 12px/1.35 system-ui,sans-serif}
+#study-return small {font-size:11px;color:#c5d8ef;font-weight:500;font-variant-numeric:tabular-nums}
+#study-return:hover {background:#2a3848}
+#study-return:focus-visible {outline:2px solid #ffe2b6;outline-offset:1px}
+@media (max-width:535px),(orientation:landscape) and (max-height:599px) {
+ #cockpit .moonvoyage-entry.with-study {gap:5px}
+ .with-study #moonvoyage-start small,.with-study:before {display:none}
+ #cockpit .with-study :is(#moonvoyage-start,#phase-jump) {font-size:12px;gap:4px;padding-inline:3px}
+ #study-return {padding:3px 8px;gap:5px}
+ #study-return svg {width:16px;height:16px}
+}
+@media (max-width:369px),(orientation:landscape) and (max-height:599px){
+ #cockpit .moonvoyage-entry.with-study {gap:3px}
+ #cockpit .with-study :is(#moonvoyage-start,#phase-jump){font-size:11.5px;gap:3px;padding-inline:2px}
+ #study-return {padding:3px 6px;gap:4px}
+ #study-return svg {display:none}
+ #study-return b {font-size:11.5px}
+ #study-return small {font-size:10.5px}
+}
+@media (orientation:landscape) and (max-height:599px){
+ #cockpit .moonvoyage-entry.with-study {margin-bottom:0}
+ #cockpit .with-study #moonvoyage-start>span,#cockpit .with-study #phase-jump i {display:none}
+ #study-return {padding:2px 4px}
+ #cockpit .with-study #moonvoyage-start {max-width:53px;line-height:1.2;white-space:normal}
+}
+@media(forced-colors:active){#study-return {border:1px solid LinkText}}
