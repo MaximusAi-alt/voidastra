@@ -314,6 +314,16 @@
    const link=$('voyage-radar');
    if(!link.hidden&&!voyagePanel.hidden&&!document.querySelector('dialog[open]'))link.focus();
  });
+ // The two-world route is an invitation, consumed by the first departure.
+ // A hash alone, another tour or a saved study always keeps its own controls.
+ let boarding=null;
+ function directRoute(params,from){
+   if(from<0||!params.has('leg')||[...params].length!==1)return null;
+   const parts=params.get('leg').split('.');
+   if(parts.length!==2||parts[0]!==worlds[from].id)return null;
+   const to=worlds.findIndex(w=>w.id===parts[1]);
+   return to<0||to===from?null:{from,to};
+ }
  const hashIndex=()=>worlds.findIndex(v=>'#'+v.id===location.hash);
  const tiles=worlds.map((v,i)=>{
    const a=document.createElement('button');a.dataset.id=v.id;
@@ -528,6 +538,12 @@
    $('moons').lastElementChild.textContent=local?'Planets':'Moons';
    $('moons').setAttribute('aria-label',local?'Return to '+home.name+' and the planet list':'Explore moons of '+home.name);
    $('startLabel').textContent=mode==='pause'?'Resume':moving?'Pause':motion.matches?(local?'Next stop':'Next planet'):local?'Moon tour':'Tour all eight';
+   $('play').hidden=!!boarding&&mode==='orbit';
+   if(boarding&&mode==='orbit'){
+     const target=worlds[boarding.to],name=target.id==='moon'?'the Moon':target.name;
+     $('startLabel').textContent='To '+name;
+     $('tour').setAttribute('aria-label','To '+name+' from '+(v.id==='moon'?'the Moon':v.name));
+   }else $('tour').removeAttribute('aria-label');
    $('play').textContent=moving?'Ⅱ':'▶';
    $('cruise').lastElementChild.textContent=mode==='cruise'?'Stop':motion.matches?'Step':'Cruise';
    $('cruise').setAttribute('aria-pressed',mode==='cruise');
@@ -549,6 +565,8 @@
  }
  function route(){
    const url=new URL(location.href);
+   if(boarding&&(active!==boarding.from||inCrescent||voyageStop>=0))boarding=null;
+   if(!boarding&&url.searchParams.has('leg'))url.searchParams.delete('leg');
    // Consume a replay snapshot only on arrival. Later world changes must not revive it.
    if(/^(?:io|europa|enceladus|titan)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
    if(voyageStop<0&&url.searchParams.get('voyage')==='moons')url.searchParams.delete('voyage');
@@ -641,6 +659,11 @@
  function fly(){
    if(mode==='fly'||mode==='hold'){brake();return}
    if(mode==='pause'){mode=paused;last=0;update();return}
+   if(boarding&&mode==='orbit'){
+     const i=boarding.to;
+     boarding=null;local=i>=8;
+     depart(i);return;
+   }
    if(motion.matches){reset(nextStop());return}
    depart(track[0],track.length);scene.prepareTour(track);
  }
@@ -685,6 +708,7 @@
    camera.p=p;
  }
  function cruise(){
+   if(boarding){boarding=null;route()}
    leaveCrescent();
    orbiting=false;
    if(mode==='cruise'){brake();return}
@@ -915,6 +939,7 @@
    const first=params.getAll('start').length===1&&params.getAll('voyage').length===1?params.get('start'):'';
    orderVoyage(linkedVoyage?(saved?saved.start:first):'');
    const hash=hashIndex();
+   boarding=directRoute(params,hash);
    const i=linkedVoyage&&!voyage.includes(hash)?voyage[0]:hash;
    const stop=voyage.indexOf(i);
    // A linked voyage opts in explicitly. A plain moon URL needs this entry's saved stop.

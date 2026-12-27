@@ -652,6 +652,43 @@ function showFamily(slot,host){
 // Mean radii in km from the comparison viewer. Match the whole request
 // before search stemming turns "moons" into "moon" or changes "bigger".
 const meanRadius={"mercury":2439.4,"venus":6051.8,"earth":6371.0084,"mars":3389.5,"jupiter":69911,"saturn":58232,"uranus":25362,"neptune":24622,"moon":1737.4,"phobos":11.08,"deimos":6.2,"io":1821.49,"europa":1560.8,"ganymede":2631.2,"callisto":2410.3,"titan":2574.76,"enceladus":252.1,"mimas":198.2,"miranda":235.8,"ariel":578.9,"triton":1352.6};
+// Only complete flight commands. Distances, messages and multi-stop
+// requests keep their own search results.
+function flightFromSearch(raw){
+ const text=queryLimit(raw).trim().toLowerCase().replace(/[.!?]$/,'').replace(/\s+/g,' ').replace(/\bthe moon\b/g,'moon');
+ const forward=/^(?:fly|travel|flight) (?:from )?([a-z]+) to ([a-z]+)$/.exec(text);
+ const back=!forward&&/^(?:fly|travel|flight) to ([a-z]+) from ([a-z]+)$/.exec(text);
+ if(!forward&&!back)return null;
+ const [a,b]=forward?forward.slice(1):back.slice(1).reverse();
+ if(a===b)return null;
+ const pair=[a,b].map(id=>worlds.find(w=>w.toLowerCase()===id));
+ if(!pair[0]||!pair[1])return null;
+ return ['Illustrated flight','Start at '+(a==='moon'?'the Moon':pair[0]),'planets.html?leg='+a+'.'+b+'#'+a,null,'leg',pair];
+}
+function showFlight(link,pair){
+ link.className='flight-pair';
+ const route=document.createElement('div');
+ route.className='flight-path';
+ pair.forEach((name,i)=>{
+  if(i){
+   const arrow=document.createElement('i');
+   arrow.textContent='→';arrow.setAttribute('aria-hidden','true');route.append(arrow);
+  }
+  const end=document.createElement('div'),disc=document.createElement('div'),label=document.createElement('strong');
+  if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.src='compass/discs/'+name.toLowerCase()+'.webp';
+   disc.append(img);
+  }
+  label.textContent=name;
+  end.append(disc,label);route.append(end);
+ });
+ const action=link.querySelector('span');
+ link.insertBefore(route,action);
+ link.setAttribute('aria-label',action.textContent+' and fly to '+(pair[1]==='Moon'?'the Moon':pair[1])+' · Illustrated flight');
+}
 function worldComparison(raw){
  const pair=[];
  const text=queryLimit(raw).toLowerCase().trim().replace(/\bvs\.(?=\s)/g,'vs').replace(/[?.!]$/,'').replace(/[,:\s]+/g,' ').trim().replace(/\bthe moon\b/g,'moon');
@@ -745,6 +782,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='diameters')showDiameters(link,match[5]);
+ if(match[4]==='leg')showFlight(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
  if(match[4]==='miranda')previewMiranda(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
@@ -1030,7 +1068,7 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value);
+ const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
@@ -1070,7 +1108,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
