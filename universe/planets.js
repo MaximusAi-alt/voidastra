@@ -84,7 +84,11 @@
    params.delete('world');
    return {body,light,close,href,reader:'?'+params};
  })();
+ // Only forward the validated light study, never the rest of a Flight URL.
+ const studyFragment=originStudy?'#study='+new URLSearchParams(location.search).get('study'):'';
  if(originStudy){
+   for(const card of document.querySelectorAll('.moon-visit[href^="compare.html?"]'))
+     card.setAttribute('href',card.getAttribute('href')+studyFragment);
    const a=$('study-return'),{body,light,close,href}=originStudy;
    a.href=href;
    a.setAttribute('aria-label','Return to light study for '+body.name+' at '+light+' degrees'+(close?', 2× close-up':''));
@@ -557,7 +561,7 @@
  }
  function setTarget(i,crescent=false){
    fill=false;active=i;magnification=1;orbiting=false;
-   $('compare').href='compare.html?a='+worlds[i].id;
+   $('compare').href='compare.html?a='+worlds[i].id+studyFragment;
    $('compare').setAttribute('aria-label','Compare the size of '+worlds[i].name);
    space.dataset.surface='loading';
    inCrescent=crescent;

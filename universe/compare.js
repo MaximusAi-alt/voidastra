@@ -115,7 +115,21 @@
    if(origin)u.searchParams.set('from',origin);
    return u;
  }
- function sync(){try{history.replaceState(null,'',url())}catch{}}
+ // Accept only a known light study. Keep it on this history entry, out of shared links.
+ let study='';
+ function readStudy(){
+   const value=location.hash?location.hash.slice(1):history.state?.lightStudy;
+   if(typeof value!=='string')return '';
+   const m=/^study=([a-z]{2,12})\.(\d{1,3})(?:\.(-?\d{1,2})\.(-?\d{1,2}))?$/.exec(value);
+   if(!m||!worlds.has(m[1])||+m[2]>145)return '';
+   if(m[3]!==undefined&&Math.hypot(+m[3],+m[4])>85)return '';
+   return value;
+ }
+ function sync(state=null){
+   if(study)state={...state,lightStudy:study};
+   try{history.replaceState(state,'',url())}catch{}
+ }
+ function flight(id){return 'planets.html'+(study?'?'+study:'')+'#'+id}
  // Use the same volume-equivalent radii as the discs, in the selected order.
  function measurements(first,second){
    const block=$('diameter-math');
@@ -166,12 +180,12 @@
      map.querySelector('b').textContent=w.name+' ↗';
      map.querySelector('small').textContent=w.mapKind;
      map.setAttribute('aria-label',w.name+' · '+w.mapKind+'. Open 4K portrait and map credits');
-     $('fly'+k).href='planets.html#'+w.id;
+     $('fly'+k).href=flight(w.id);
      $('fly'+k).setAttribute('aria-label','Fly to '+w.name);
      renderDisc(discs[i],w);
    }
    measurements(pair[0],pair[1]);
-   $('back').href='planets.html#'+(origin||a);
+   $('back').href=flight(origin||a);
    layout();sync();
  }
  function step(delta){
@@ -189,6 +203,7 @@
    animation=requestAnimationFrame(advance);
  }
  function read(){
+   study=readStudy();
    const restore=history.state?.atlasReturn;
    const q=new URLSearchParams(location.search);
    const entry=q.get('from')||(!q.has('b')&&q.get('a'));
@@ -253,7 +268,7 @@
    };
  }
  $('align').oninput=e=>{cancelAnimationFrame(animation);align=e.target.valueAsNumber;layout()};
- $('align').onchange=sync;
+ $('align').onchange=()=>sync();
  $('apart').onclick=()=>slide(0);$('together').onclick=()=>slide(100);
  const sheet=$('about');
  $('info').onclick=()=>{sheet.showModal();sheet.scrollTop=0};
@@ -261,7 +276,7 @@
  $('maps').onclick=e=>{
    const link=e.target.closest('a');
    if(!link||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
-   try{history.replaceState({atlasReturn:link.hash.slice(1)},'',url())}catch{}
+   sync({atlasReturn:link.hash.slice(1)});
  };
  $('share').onclick=async()=>{
    const href=url().href,title='VOID · '+pair.map(w=>w.name).join(' & ');
