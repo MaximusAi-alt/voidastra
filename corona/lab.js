@@ -124,22 +124,29 @@
 // into view on direct interaction, keeping the active control on screen.
 (() => {
   const portrait = matchMedia('(max-width: 760px) and (orientation: portrait)');
-  const echo = document.querySelector('#echo .echo-play');
-  function placeReplay() {
-    if (!echo) return;
-    const target = document.querySelector(portrait.matches ? '#echo .readout' : '#echo-hint');
-    if (!target || echo.nextElementSibling === target) return;
+  function before(node, target) {
+    if (!node || !target || node.nextElementSibling === target) return;
     const focused = document.activeElement;
-    target.before(echo);
-    if (echo.contains(focused)) focused.focus({preventScroll: true});
+    target.before(node);
+    if (node.contains(focused)) focused.focus({preventScroll: true});
   }
-  portrait.addEventListener('change', placeReplay);
-  placeReplay();
+  function placePlayback() {
+    const mobile = portrait.matches;
+    before(document.querySelector('#echo .echo-play'),
+      document.querySelector(mobile ? '#echo .readout' : '#echo-hint'));
+    // Keep the sweep next in the tab order after the spacing control.
+    const play = document.querySelector('#pulsar .pulsar-play');
+    const share = document.querySelector('#pulsar .run-row');
+    if (mobile) before(play, share);
+    else before(share, play);
+  }
+  portrait.addEventListener('change', placePlayback);
+  placePlayback();
 
   let frame;
   function reveal(event) {
     if (!event.isTrusted || !portrait.matches) return;
-    const control = event.target.closest('.vary input, .vary button, #echoReplay');
+    const control = event.target.closest('.vary input, .vary button, #echoReplay, #pulsarPlay');
     if (!control || (event.type === 'focusin' && !control.matches(':focus-visible'))) return;
     const panel = event.currentTarget;
     cancelAnimationFrame(frame);
@@ -151,7 +158,7 @@
       const item = control.getBoundingClientRect();
       if (item.bottom <= top || item.top >= bottom || !item.height) return;
       const svg = panel.querySelector('svg[role="img"]').getBoundingClientRect();
-      const face = panel.querySelector('.diagram, .echo-figure').getBoundingClientRect();
+      const face = panel.querySelector('.diagram, .echo-figure, .pulsar-figure').getBoundingClientRect();
       const room = bottom - top;
       // Prefer the complete instrument, then the plot. Keep enlarged text
       // and the selected control visible if both cannot fit.
@@ -162,7 +169,7 @@
       }
     });
   }
-  for (const panel of document.querySelectorAll('#binary, #orbit, #echo')) {
+  for (const panel of document.querySelectorAll('#binary, #orbit, #echo, #transit, #pulsar')) {
     for (const name of ['focusin', 'input', 'click']) panel.addEventListener(name, reveal);
   }
 })();

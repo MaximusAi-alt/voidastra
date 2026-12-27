@@ -82,3 +82,43 @@
   #transit .transit-plate svg { width: min(100%, max(240px, 38svh)); margin-inline: auto; }
   #transit .transit-comparison { padding-block: .45rem; }
 }
+
+#transit .transit-stops { display: none; }
+@media (max-width: 760px) and (orientation: portrait) {
+  #transit .transit-stops {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));
+    gap: 6px;
+  }
+  #transit .transit-stops button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 3px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 4px 1px;
+    border-radius: 11px;
+    border: 1px solid #bbcae24a;
+    background: #121e30;
+    color: #e4edff;
+    text-align: center;
+    font: 600 .87rem/1.2 system-ui;
+    overflow-wrap: anywhere;
+  }
+  #transit .transit-stops button::before {
+    content: "";
+    width: 22px;
+    height: 15px;
+    background:
+      radial-gradient(circle at var(--planet-x,50%) 50%, #121622 2.5px, #ffcf92 2.9px, transparent 3.6px),
+      radial-gradient(circle, #ffe4a8 2px, #f7994d 6px, transparent 7px);
+  }
+  #transit .transit-stops button:first-child { --planet-x: 20%; }
+  #transit .transit-stops button:last-child { --planet-x: 80%; }
+  #transit .transit-stops button[aria-pressed="true"] {
+    color: #fff3d8;
+    border-color: #ffd596;
+    background: linear-gradient(110deg, #603925, #34252a);
+  }
+}
