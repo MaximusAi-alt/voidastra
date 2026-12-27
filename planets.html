@@ -111,6 +111,26 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
  #record .visit-links .outer-visit:not([hidden]){grid-template-columns:minmax(0,1fr) auto}
  #record .visit-links .outer-visit svg{height:60px;justify-self:start;width:86px}
 }
+#record .visit-links .moon-visit:not([hidden]){
+ grid-template-columns:clamp(82px,24vw,100px) minmax(0,1fr) auto;gap:9px;padding:9px;
+ background:linear-gradient(110deg,#09121ecc,#152b45e0),url(library/specks.svg) center/cover
+}
+#record .visit-links .moon-visit small{color:#ffdb9e;letter-spacing:.058em}
+#record .visit-links .moon-visit:is(:hover,:focus-visible){background-color:#326090}
+#record .moon-scale{
+ display:flex;align-items:center;justify-content:center;gap:7%;
+ height:58px;width:100%;position:relative;isolation:isolate
+}
+#record .moon-scale i{
+ flex:none;width:var(--size);aspect-ratio:1;border-radius:50%;
+ background:var(--disc) center/contain no-repeat,radial-gradient(circle at 29% 33%,#becfe5,#77859e 44%,#0c1426 74%);
+ box-shadow:0 0 0 1px #ffcf807a,0 0 13px #e9a14c25
+}
+#record .moon-scale i+i{box-shadow:0 0 0 1px #89d2ff80,0 0 13px #73b5ff33}
+@container mission (max-width:15.9rem){
+ #record .visit-links .moon-visit:not([hidden]){grid-template-columns:minmax(0,1fr) auto}
+ #record .moon-scale,#record .visit-links .moon-visit svg{grid-column:1/-1;width:108px;justify-self:start;height:60px}
+}
 #record .bar{background:#0a111d}#record #class{overflow-wrap:anywhere}#record .close{flex-shrink:0}</style><link rel="stylesheet" href="nova/transit.css"><link rel="stylesheet" href="nova/flare-solar.css?v=return1"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
 <style>
@@ -427,6 +447,43 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
  <path d="M69 43H106L99 37M106 43L99 49" fill="none" stroke="#ffebb8" stroke-width="2.6"/>
 </svg>
  <span><small>Plume hypothesis</small>Look beneath the ice</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter moon-visit" id="visit-phobos" data-planet="phobos" hidden href="compare.html?a=phobos&amp;b=deimos&amp;from=phobos">
+ <span class="moon-scale" aria-hidden="true"><i style="--size:45.000000%;--disc:url(compass/discs/phobos.webp)"></i><i style="--size:25.180505%;--disc:url(compass/discs/deimos.webp)"></i></span>
+ <span><small>Mean diameters</small>Compare with Deimos</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter moon-visit" id="visit-deimos" data-planet="deimos" hidden href="compare.html?a=deimos&amp;b=phobos&amp;from=deimos">
+ <span class="moon-scale" aria-hidden="true"><i style="--size:25.180505%;--disc:url(compass/discs/deimos.webp)"></i><i style="--size:45.000000%;--disc:url(compass/discs/phobos.webp)"></i></span>
+ <span><small>Mean diameters</small>Compare with Phobos</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter moon-visit" id="visit-ganymede" data-planet="ganymede" hidden href="compare.html?a=ganymede&amp;b=callisto&amp;from=ganymede">
+ <span class="moon-scale" aria-hidden="true"><i style="--size:45.000000%;--disc:url(compass/discs/ganymede.webp)"></i><i style="--size:41.222066%;--disc:url(compass/discs/callisto.webp)"></i></span>
+ <span><small>Mean diameters</small>Compare with Callisto</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter moon-visit" id="visit-callisto" data-planet="callisto" hidden href="compare.html?a=callisto&amp;b=ganymede&amp;from=callisto">
+ <span class="moon-scale" aria-hidden="true"><i style="--size:41.222066%;--disc:url(compass/discs/callisto.webp)"></i><i style="--size:45.000000%;--disc:url(compass/discs/ganymede.webp)"></i></span>
+ <span><small>Mean diameters</small>Compare with Ganymede</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter moon-visit" id="visit-ariel" data-planet="ariel" hidden href="compare.html?a=ariel&amp;b=miranda&amp;from=ariel">
+ <span class="moon-scale" aria-hidden="true"><i style="--size:45.000000%;--disc:url(compass/discs/ariel.webp)"></i><i style="--size:18.329591%;--disc:url(compass/discs/miranda.webp)"></i></span>
+ <span><small>Mean diameters</small>Compare with Miranda</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter moon-visit" id="visit-mimas" data-planet="mimas" hidden href="read-mimas.html#mimas-motion">
+ <svg viewBox="0 0 120 78" aria-hidden="true">
+ <defs>
+  <radialGradient id="mg-crust" cx=".3" cy=".27" r=".76"><stop stop-color="#fff"/><stop offset=".69" stop-color="#b6d9f4"/><stop offset="1" stop-color="#426086"/></radialGradient>
+  <radialGradient id="mg-core" cx=".3" cy=".3" r=".69"><stop stop-color="#e7ba8c"/><stop offset="1" stop-color="#845552"/></radialGradient>
+ </defs>
+ <circle cx="60" cy="39" r="35" fill="url(#mg-crust)"/>
+ <path d="M60 9a30 30 0 0 1 0 60Z" fill="#1c5ea6" stroke="#67f2ff" stroke-width="2"/>
+ <path d="M60 17a22 22 0 0 1 0 44Z" fill="url(#mg-core)"/>
+ <g fill="#5980ab" stroke="#f0faff" stroke-width="1.3">
+  <circle cx="44" cy="29" r="9"/><circle cx="49" cy="57" r="4"/>
+  <circle cx="35" cy="47" r="3"/>
+ </g>
+ <path d="M60 4v70" stroke="#ffe3ad" stroke-width="2"/>
+</svg>
+ <span><small>Interior models</small>What lies under the ice?</span><b aria-hidden="true">↗</b>
 </a>
 </div><div class="mission-options"><a id="reading" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px" href="library.html">Space Library ↗</a>
   <a id="lab-link" hidden></a>
