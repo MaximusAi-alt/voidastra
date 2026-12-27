@@ -132,7 +132,48 @@ for(const a of all('#model-reads .g-index a[href]')){
 // Mission identifiers and prompts can open their diagrams without the full article index.
 const ioPrompts=['test what s inside io','test whats inside io','test what is inside io','which io would flex more','test io s interior','test ios interior','io tidal response','io s tidal response','i57','i58','i 57','i 58','i57 i58','i57 and i58','juno i57','juno i58','io i57','io i58','i57 flyby','i58 flyby'];
 const radarPrompts=['trace a pulse','trace cassini s radar pulse',...(experimentsByArticle.find(item=>item.experiment==='echo-path')?.terms||[]),'how did radar see through titan s haze','trace cassinis radar pulse','trace a radar echo','tilt the ground','titan s radar echo','titan radar pulse'];
-const directSignals=new Set([...ioPrompts,...radarPrompts]);
+// The photograph and the ice model answer different questions. Accept only
+// these complete normalized phrases, even with the article index loaded.
+const mirandaViews=new Map();
+for(const phrase of ['pia01490','pia 01490','miranda pia01490','pia01490 miranda','voyager 2 miranda','miranda voyager 2','miranda mosaic','miranda voyager 2 mosaic','voyager 2 s mosaic of miranda','miranda photo','miranda chevron','miranda s chevron','chevron on miranda','find the chevron','miranda grooves'])
+ mirandaViews.set(phrase,'chevron');
+for(const phrase of ['miranda craters','miranda s craters','craters on miranda','miranda cratered plains'])
+ mirandaViews.set(phrase,'craters');
+for(const phrase of ['stretch the ice','can solid ice stretch','miranda ice model','miranda ice shell model','miranda ice flow','miranda s ice shell','miranda ice shell','miranda convection','ice convection on miranda'])
+ mirandaViews.set(phrase,'ice');
+function previewMiranda(link,view){
+ const model=view==='ice';
+ link.className='flyby-record miranda-preview '+(model?'ice-preview':'voyager-preview');
+ const hint=document.createElement('em');
+ if(model){
+  // A schematic of warm solid ice rising between the two reference marks.
+  const cross=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  cross.setAttribute('viewBox','0 0 340 112');
+  cross.setAttribute('aria-hidden','true');
+  cross.setAttribute('focusable','false');
+  cross.innerHTML='<defs><linearGradient id="miranda-frost" x2="0" y2="1"><stop stop-color="#def3ff"/><stop offset=".14" stop-color="#568eb2"/><stop offset=".47" stop-color="#233958"/><stop offset="1" stop-color="#201a30"/></linearGradient><radialGradient id="miranda-rise" cy=".85" r=".85"><stop stop-color="#ffcd7d"/><stop offset=".55" stop-color="#de743d"/><stop offset="1" stop-color="#b34853" stop-opacity=".04"/></radialGradient></defs>'+
+   '<path fill="url(#miranda-frost)" d="M0 39Q40 43 75 33T134 29L154 22L170 26L187 21L228 30Q279 32 340 41V112H0Z"/>'+
+   '<path fill="url(#miranda-rise)" d="M10 112Q104 105 116 70C134 14 207 14 224 70Q236 105 330 112Z"/>'+
+   '<path d="M0 39Q40 43 75 33T134 29L154 22L170 26L187 21L228 30Q279 32 340 41" fill="none" stroke="#e4faff" stroke-width="2"/>'+
+   '<g fill="#ffcf7b" stroke="#1e1c31" stroke-width="2"><circle cx="118" cy="28" r="6"/><circle cx="222" cy="29" r="6"/></g>';
+  link.append(cross);
+  hint.textContent='Raise the warmer ice and watch the gold markers move apart.';
+ }else{
+  const strip=document.createElement('div');
+  strip.className='miranda-pair '+view;
+  strip.setAttribute('aria-hidden','true');
+  for(let i=0;i<2;i++){
+   const frame=document.createElement('div'),image=new Image(1581,1600);
+   image.alt='';image.decoding='sync';
+   image.src='meridian/PIA01490.jpg';
+   frame.append(image);strip.append(frame);
+  }
+  link.append(strip);
+  hint.textContent='NASA/JPL/USGS · PIA01490';
+ }
+ link.append(hint);
+}
+const directSignals=new Set([...mirandaViews.keys(),...ioPrompts,...radarPrompts]);
 const insideIo=new Set([...ioPrompts,'inside io','juno at io','io gravity','io magma ocean','io s magma ocean','io juno','juno io','juno gravity at io','juno io gravity','io flyby','juno flyby of io','juno io flyby','io s interior','io interior']);
 const titanRadar=new Set([...radarPrompts,'titan radar','titan s radar','cassini radar at titan','cassini titan radar','titan cassini radar','radar at titan','radar on titan','radar echo','cassini radar pulse','titan haze','titan s haze']);
 function drawSignal(link,world){
@@ -553,6 +594,7 @@ function jump(query,observation,namedPlanet){
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
+ if(match[4]==='miranda')previewMiranda(link,match[5]);
  if(match[4]==='flyby')drawFlyby(link,match[5]);
  if(outerTitle(query)){
   link.className='outer-entry';
@@ -736,6 +778,11 @@ if(sampler){
  sampler.hidden=false;
 }
 function contextualActivity(words,libraryQuery=''){
+ if(mirandaViews.has(words)){
+  const view=mirandaViews.get(words),path='read-miranda.html'+libraryQuery;
+  if(view==='ice')return ['Miranda · Ice shell model','Stretch the ice',path+'#ice-flow',null,'miranda',view];
+  return ['Miranda · Voyager 2',view==='craters'?'Inspect the cratered plain':'Find the chevron',path+'#voyager-view',null,'miranda',view];
+ }
  if(insideIo.has(words))
   return ['Io · Juno gravity','Which Io would flex more?','read-io.html'+libraryQuery+'#juno',null,'signal','io'];
  if(titanRadar.has(words))
@@ -888,7 +935,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());

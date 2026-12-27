@@ -81,7 +81,7 @@
 #jump a.flyby-record small{color:#ffda9a;letter-spacing:.12em;grid-area:1/1}
 #jump a.flyby-record span{grid-area:2/1;overflow-wrap:anywhere;text-wrap:balance}
 #jump a.flyby-record svg{grid-area:3/1/4/-1;display:block;width:100%;height:clamp(46px,11vw,72px);margin:4px 0;background:repeating-linear-gradient(#92c9ff21 0 1px,transparent 1px 50%);overflow:visible}
-#jump a.flyby-record:not(.signal) path{fill:none;stroke:#a3deff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px #8bcfff77)}
+#jump a.flyby-record:not(.signal,.ice-preview) path{fill:none;stroke:#a3deff;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 4px #8bcfff77)}
 #jump a.flyby-record em{grid-area:4/1/5/-1;font:500 .87rem/1.42 system-ui;color:#c0d9ec}
 #jump a.flyby-record:focus-visible{outline:3px solid #b3e2ff;outline-offset:3px}
 #results a.exact-activity{padding-inline:12px;border-inline-start:2px solid #91d9ff;background:linear-gradient(105deg,#14263c,#0b162421)}
@@ -184,3 +184,16 @@
 #copy-search:focus-visible,#search-address:focus-visible{outline:2px solid #bbdeff;outline-offset:2px}
 #search-manual:not([hidden]){display:block;width:100%;min-width:0;margin-block:8px 18px;color:#cde3fd}
 #search-address{display:block;width:100%;padding-inline:12px;height:48px;margin-top:6px;border-radius:8px;font-size:1rem;user-select:text;-webkit-user-select:text}
+
+/* The left panel preserves the whole mosaic. The right is a detail of that frame. */
+#jump a.miranda-preview{background:linear-gradient(137deg,#142840,#060b14 76%);border-color:#84add16b;scroll-margin-block:14px}
+#jump .miranda-preview small,#jump .miranda-preview em{overflow-wrap:anywhere}
+#jump .miranda-preview small{letter-spacing:.095em;color:#b4dcff}
+#jump .miranda-pair{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:8px;overflow:hidden;max-width:412px;width:100%;margin:5px 0;justify-self:center;background:#2c3e50;border:1px solid #a0cef740}
+#jump .miranda-pair div{min-width:0;overflow:hidden;aspect-ratio:1581/1600;background:#000}
+#jump .miranda-pair img{display:block;width:100%;height:100%;transform-origin:0 0}
+#jump .miranda-pair.chevron div+div img{transform:translate(-133%,-64%) scale(3)}
+#jump .miranda-pair.craters div+div img{transform:translate(-51%,-84%) scale(3)}
+#jump a.ice-preview{background:radial-gradient(ellipse at 50% 110%,#4e2b31,transparent 66%),#0a1427}
+#jump a.ice-preview small{color:#ffda9a}
+#jump a.ice-preview svg{background:none;height:auto;max-width:412px;justify-self:center;border-radius:8px;overflow:hidden}
