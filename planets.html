@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="universe/planets.css?v=clear-view1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=shade1"></script>
-<script defer src="universe/planets.js?v=circuit1"></script>
+<script defer src="universe/planets.js?v=recap1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -92,6 +92,63 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
 #moonvoyage-stops button:focus-visible{outline:2px solid #c6edff;outline-offset:-2px}
 @container journey (max-width:8.45rem){#moonvoyage-stops button:has(svg){gap:10px;justify-content:flex-start;padding-inline:8px}}
 @media(forced-colors:active){#moonvoyage-stops [aria-current] svg{outline:2px solid Highlight}}
+</style><style>
+#voyage-recap{
+ min-height:44px;padding:0 10px;gap:5px;font-size:13px;font-weight:650;color:#ffddaa;
+ background:linear-gradient(140deg,#573a21a1,#17243c);border:1px solid #ebb87780;border-radius:24px;
+}
+#voyage-recap svg{width:17px;height:17px}
+#cockpit .moonvoyage-entry:has(#voyage-recap:not([hidden])){flex-wrap:wrap;gap:3px 7px;max-width:100%;min-width:0}
+#cockpit .moonvoyage-entry:has(#voyage-recap:not([hidden]))::before{display:none}
+#cockpit .moonvoyage-entry:has(#voyage-recap:not([hidden])) #moonvoyage-start small{display:none}
+#voyage-recap:focus-visible,#recap :is(a,button):focus-visible{outline:2px solid #b5edff;outline-offset:-2px}
+@media(max-width:480px),(max-height:530px){
+ #voyage-recap{font-size:12px;padding-inline:8px;gap:3px}
+ #cockpit .moonvoyage-entry:has(#voyage-recap:not([hidden])){column-gap:4px}
+ #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) :is(#moonvoyage-start>span,#phase-jump span,#voyage-recap svg){display:none}
+ #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) #phase-jump i{display:inline-block}
+ #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) #moonvoyage-start{max-width:60px;white-space:normal;line-height:1.2}
+}
+@media(max-width:355px){
+ #cockpit .moonvoyage-entry:has(#voyage-recap:not([hidden])) #moonvoyage-start>span{display:none}
+}
+#recap{
+ container-type:inline-size;width:min(94vw,460px);max-height:min(93dvh,800px);border-color:#bcd1ef55;
+ background:linear-gradient(145deg,#14233b,#080f20 46%,#0d182a);overflow:auto;overflow-wrap:anywhere;
+}
+#recap .bar{padding:14px 5%;background:linear-gradient(105deg,#1a2b45,#0c1628 84%);border-bottom:1px solid #abccef38}
+#recap .close{flex-shrink:0;background:#0a1425}
+#recap h2{margin:3px 0 0;font:400 clamp(1.7rem,8.8cqw,2.5rem)/1.03 var(--field-serif,Georgia,serif);letter-spacing:-.054em}
+#recap small{display:block;color:#fad5a3;text-transform:uppercase;font:650 .67rem/1.35 system-ui;letter-spacing:.133em}
+#recap-route{--disc:clamp(66px,23cqw,103px);display:grid;position:relative;isolation:isolate;background:radial-gradient(ellipse at 12% 48%,#27558455,transparent 63%)}
+#recap-route::before{content:"";position:absolute;top:11%;bottom:11%;left:calc(3% + var(--disc)*.5);border-left:1px dashed #a2c6ee8c;z-index:-1}
+#recap-route a{
+ display:grid;grid-template-columns:var(--disc) minmax(0,1fr) auto;align-items:center;
+ padding:4px 5% 4px 3%;column-gap:clamp(8px,3cqw,14px);position:relative;min-height:76px;
+ color:#faf3e6;text-decoration:none;scroll-margin-block:8px;
+}
+#recap-route a:not(:last-child)::after{content:"";position:absolute;right:5%;bottom:0;left:calc(6% + var(--disc));border-bottom:1px solid #adc9eb30}
+#recap-route a[data-moon="titan"],#recap-route a[data-moon="io"]{--accent:#ffce87}
+#recap-route small{color:var(--accent,#a6e4ff);font-size:.66rem;letter-spacing:.095em}
+#recap-route strong{display:block;font:500 clamp(1.12rem,5.7cqw,1.55rem)/1.13 var(--field-serif,Georgia,serif);letter-spacing:-.026em;margin-top:.16em;text-wrap:balance}
+#recap-route b{font:500 1.05rem system-ui;color:var(--accent,#a6e4ff)}
+#recap-route svg{width:100%;height:auto;display:block;overflow:visible;pointer-events:none}
+#recap-route a:is(:hover,:focus-visible){background:#86cfff12}
+#recap-library{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 5%;min-height:53px;border-top:1px solid #a9c8e447;font:600 .95rem/1.4 system-ui;color:#ffddac}
+#recap-library span{font-size:1.2em}
+#recap-library:is(:hover,:focus-visible){background:#ffdfab0f}
+@media(prefers-reduced-motion:no-preference){
+ #recap-route a svg{transition:transform .24s ease-out}
+ #recap-route a:is(:hover,:focus-visible) svg{transform:scale(1.06)}
+}
+@container (max-width:15rem){
+ #recap .bar{position:static}
+ #recap-route a{grid-template-columns:52px minmax(0,1fr);padding-block:10px}
+ #recap-route b,#recap-route::before{display:none}
+ #recap-route a svg{align-self:start}
+}
+@media(max-height:540px){#recap .bar{position:static}}
+@media(forced-colors:active){#voyage-recap,#recap a{border:1px solid LinkText}#recap :focus-visible{outline-color:Highlight}}
 </style></head>
 <body class="aurora-field aurora-planets">
 <header>
@@ -128,6 +185,7 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
     <a id="study-return" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25344b" stroke="#c6d8eb"/><path fill="#ffdfad"/></svg><span><b>↩ Light study</b><small></small></span></a>
     <button type="button" id="phase-jump" aria-label="Crescent view" aria-pressed="false"><i aria-hidden="true"></i><span>Crescent</span></button>
     <button id="moonvoyage-start" type="button"><span aria-hidden="true">☾</span> Moon voyage <small>4 stops</small></button>
+    <button type="button" id="voyage-recap" hidden aria-haspopup="dialog" aria-label="Open Moon Voyage recap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 6h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="6" r="2.6" fill="currentColor"/><circle cx="19" cy="18" r="2.6" fill="currentColor"/></svg>Recap</button>
    </div>
    <section id="moonvoyage" aria-label="Moon voyage" hidden>
     <div class="voyage-top">
@@ -200,6 +258,19 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
   <a id="film" class="watch">Watch the film scene ↗</a>
   <p class="credit" id="filmCredit">The Long Light · AI illustration</p>
  </div>
+</dialog>
+<dialog id="recap" aria-labelledby="recap-title">
+ <div class="bar">
+  <div><small>Flight recap</small><h2 id="recap-title">Moon Voyage</h2></div>
+  <button type="button" aria-label="Close voyage recap" class="close">×</button>
+ </div>
+ <nav id="recap-route" aria-label="Science along this route">
+  <a id="recap-io" data-moon="io" href="read-io.html#juno"><span><small>Io · Juno</small><strong>Test what’s inside Io</strong></span><b aria-hidden="true">↗</b></a>
+  <a id="recap-europa" data-moon="europa" href="read-europa.html#galileo"><span><small>Europa · Galileo</small><strong>Replay the flyby</strong></span><b aria-hidden="true">↗</b></a>
+  <a id="recap-enceladus" data-moon="enceladus" href="read-enceladus.html#cassini"><span><small>Enceladus · Cassini</small><strong>Track a minute of flight</strong></span><b aria-hidden="true">↗</b></a>
+  <a id="recap-titan" data-moon="titan" href="read-fly-titan-radar.html#echo-path"><span><small>Titan · Cassini</small><strong>Trace a radar echo</strong></span><b aria-hidden="true">↗</b></a>
+ </nav>
+ <a id="recap-library" href="library.html#moon-voyage">Back to the Space Library <span aria-hidden="true">→</span></a>
 </dialog>
 <dialog id="manual" aria-labelledby="helpTitle">
  <div class="bar"><h2 id="helpTitle">How to fly</h2><button class="close" aria-label="Close instructions">×</button></div>

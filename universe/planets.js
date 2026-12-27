@@ -195,7 +195,49 @@
    });
    stops.replaceChildren(...voyageTabs);
  }
+ // The route is an itinerary, never a claim that every stop was visited.
+ const recapButton=$('voyage-recap'),recap=$('recap'),recapRoute=$('recap-route');
+ function setRecap(first){
+   const i=routeNames.indexOf(first);
+   recapButton.hidden=i<0;
+   if(i<0)return;
+   for(const id of routeNames.slice(i).concat(routeNames.slice(0,i))){
+     const link=$('recap-'+id);
+     if(!link.querySelector('svg')){
+       const art=moonSheet?.querySelector('svg[data-body="'+id+'"]')?.cloneNode(true);
+       if(art){
+         // The same artwork remains in the flight tabs. Isolate local paint IDs.
+         for(const item of art.querySelectorAll('[id]'))item.id='log-'+item.id;
+         for(const item of art.querySelectorAll('[fill],[stroke],[clip-path]')){
+           for(const key of ['fill','stroke','clip-path']){
+             const v=item.getAttribute(key);
+             if(v?.startsWith('url(#'))item.setAttribute(key,v.replace('url(#','url(#log-'));
+           }
+         }
+         link.prepend(art);
+       }
+     }
+     recapRoute.append(link);
+   }
+ }
+ function finishVoyage(){
+   const first=worlds[voyage[0]].id;
+   endVoyage(true);
+   setRecap(first);
+   try{history.replaceState({...history.state,recapFirst:first},'')}catch{}
+   $('announce').textContent='Flight ended at '+worlds[active].name+'. Open Recap for the four moon stories.';
+ }
+ recapButton.onclick=()=>panel('recap');
+ recap.addEventListener('close',()=>{
+   if(document.activeElement===document.body&&!document.querySelector('dialog[open]'))
+     recapButton.focus({preventScroll:true});
+ });
  function showVoyage(stop){
+   if(!recapButton.hidden||history.state?.recapFirst){
+     setRecap(null);
+     const state={...history.state};delete state.recapFirst;
+     try{history.replaceState(state,'')}catch{}
+   }
    voyageStop=stop;
    stops.setAttribute('aria-label','Voyage stops, '+(stop+1)+' of '+voyage.length);
    const index=voyage[stop], world=worlds[index];
@@ -232,7 +274,7 @@
    if(focus)voyageLaunch.focus({preventScroll:true});
  }
  voyageLaunch.onclick=()=>{orderVoyage('');flyVoyage(0);voyageNext.focus({preventScroll:true})};
- voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):endVoyage(true);
+ voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):finishVoyage();
  voyageSkip.onclick=()=>{reset();saveCircuitView();voyageNext.focus({preventScroll:true})};
  voyageResume.onclick=()=>{if(voyageStop>=0&&mode==='pause')fly()};
  $('moonvoyage-exit').onclick=()=>endVoyage(true);
@@ -799,31 +841,34 @@
  }
  // The dialog already owns one history entry. Remember the link in that entry
  // so a freshly loaded flight page can return to the same part of the guide.
- $('record').addEventListener('click',e=>{
-   const link=e.target.closest('a[href]');
-   if(!link?.id||history.state?.orbitPanel!=='record'||e.metaKey||e.ctrlKey||e.shiftKey)return;
-   history.replaceState({...history.state,returnLink:link.id},'');
- });
- // A focused link can still be hidden underneath the sticky close bar.
- $('record').addEventListener('focusin',({target:link})=>{
-   if(!link.matches('a[href]'))return;
-   requestAnimationFrame(()=>{
-     if(link!==document.activeElement||!link.matches(':focus-visible,[data-returned]'))return;
-     const dialog=$('record'),r=link.getBoundingClientRect();
-     const top=dialog.querySelector('.bar').getBoundingClientRect().bottom+10;
-     const bottom=dialog.getBoundingClientRect().bottom-12;
-     if(r.top<top)dialog.scrollTop+=Math.floor(r.top-top);
-     else if(r.bottom>bottom)dialog.scrollTop+=Math.ceil(r.bottom-bottom);
+ for(const sheet of [$('record'),recap]){
+   sheet.addEventListener('click',e=>{
+     const link=e.target.closest('a[href]');
+     if(!link?.id||history.state?.orbitPanel!==sheet.id||e.metaKey||e.ctrlKey||e.shiftKey)return;
+     history.replaceState({...history.state,returnLink:link.id},'');
    });
- });
+   // A focused link can still be hidden underneath the sticky close bar.
+   sheet.addEventListener('focusin',({target:link})=>{
+     if(!link.matches('a[href]'))return;
+     requestAnimationFrame(()=>{
+       if(link!==document.activeElement||!link.matches(':focus-visible,[data-returned]'))return;
+       const dialog=sheet,r=link.getBoundingClientRect();
+       const bar=dialog.querySelector('.bar');
+       const top=Math.max(dialog.getBoundingClientRect().top,bar.getBoundingClientRect().bottom)+6;
+       const bottom=dialog.getBoundingClientRect().bottom-12;
+       if(r.top<top)dialog.scrollTop+=Math.floor(r.top-top);
+       else if(r.bottom>bottom)dialog.scrollTop+=Math.ceil(r.bottom-bottom);
+     });
+   });
+ }
  function syncPanel(){
    const {orbitPanel:id,returnLink}=history.state||{};
    const open=document.querySelector('dialog[open]');
-   if(id==='record'||id==='manual'){
+   if(id==='record'||id==='manual'||(id==='recap'&&!recapButton.hidden)){
      if(open?.id===id)return;
      panel(id);
      const link=returnLink&&$(returnLink);
-     if(link&&link.matches('#record a[href]')&&link.getClientRects().length){
+     if(link&&link.matches('a[href]')&&link.closest('dialog')?.id===id&&link.getClientRects().length){
        link.setAttribute('data-returned','');
        link.addEventListener('blur',()=>link.removeAttribute('data-returned'),{once:true});
        link.focus();
@@ -835,7 +880,7 @@
        reset(active,!inCrescent);
      }
      saveCircuitView();
-     $(open.id==='record'?'explore':'how').focus({preventScroll:true});
+     $(open.id==='recap'?'voyage-recap':open.id==='record'?'explore':'how').focus({preventScroll:true});
    }
  }
  addEventListener('popstate',syncPanel);
@@ -863,7 +908,7 @@
    const stop=voyage.indexOf(i);
    // A linked voyage opts in explicitly. A plain moon URL needs this entry's saved stop.
    if(stop>=0&&(linkedVoyage||history.state?.voyageWorld===worlds[i].id))showVoyage(stop);
-   else hideVoyage();
+   else {hideVoyage();setRecap(history.state?.recapFirst)}
    local=i>=8;
    const crescent=i>=0&&(saved?.crescent??(params.get('view')==='crescent'));
    reset(i<0?5:i,crescent);
