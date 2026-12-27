@@ -66,6 +66,40 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
  #record .visit-links .encounter svg{grid-column:1/-1;justify-self:center;width:100%;max-width:144px;height:48px}
 }
 
+#record .visit-links .flight-time:not([hidden]){
+ grid-template-columns:clamp(76px,22vw,104px) minmax(0,1fr) auto;
+ padding:10px 10px 10px 0;gap:10px;overflow:hidden;
+ background:linear-gradient(112deg,#0c172ae8,#162d43bc),url(library/specks.svg) center/cover;
+ border-color:#436182
+}
+#record .visit-links .flight-time:is(:focus-visible,:hover){border-color:#ace6ff;background-color:#396486}
+#record .visit-links .flight-time small{letter-spacing:.07em;color:#ffdc9c}
+#record .flight-time .light-path{display:block;position:relative;width:100%;height:60px;isolation:isolate}
+#record .flight-time .light-path::before,#record .flight-time .light-path::after{
+ content:"";position:absolute;top:50%;transform:translateY(-50%);border-radius:50%
+}
+#record .flight-time .light-path::before{
+ width:78px;height:78px;right:84%;
+ background:radial-gradient(circle at 56% 46%,#fff3d1,#ffc46d 52%,#ff963b 63%,#fff1c6 70%);
+ box-shadow:0 0 8px 2px #ffad4e,0 0 28px 9px #f7822444
+}
+#record .flight-time .light-path::after{
+ width:54%;aspect-ratio:1;right:0;box-shadow:-2px 0 9px #a4cfff4d;
+ background:var(--destination) center/contain no-repeat,radial-gradient(circle at 32% 35%,#bddeff,#335679 42%,#020710 65%)
+}
+#record .flight-time[data-planet=earth]{--destination:url(compass/discs/earth.webp)}
+#record .flight-time[data-planet=jupiter]{--destination:url(compass/discs/jupiter.webp)}
+#record .flight-time[data-planet=mars]{--destination:url(compass/discs/mars.webp)}
+#record .flight-time[data-planet=moon]{--destination:url(compass/discs/moon.webp)}
+#record .flight-time:is([data-planet=mars],[data-planet=moon]) .light-path::before{
+ right:76%;width:49%;height:auto;aspect-ratio:1;background:url(compass/discs/earth.webp) center/contain no-repeat,radial-gradient(circle at 35% 30%,#c5ecff,#2869ad 47%,#020917 70%);
+ box-shadow:0 0 10px #4b98ef73
+}
+#record .flight-time .light-path svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}
+@container mission (max-width:15.9rem){
+ #record .visit-links .flight-time:not([hidden]){grid-template-columns:minmax(0,1fr) auto;padding:0 10px 9px}
+ #record .flight-time .light-path{grid-column:1/-1;max-width:104px;margin-left:-10px}
+}
 #record .bar{background:#0a111d}#record #class{overflow-wrap:anywhere}#record .close{flex-shrink:0}</style><link rel="stylesheet" href="nova/transit.css"><link rel="stylesheet" href="nova/flare-solar.css?v=return1"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
 <style>
@@ -296,6 +330,22 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
   <circle cx="72" cy="66" r="11" fill="#ffcf74" opacity=".3"/><circle cx="72" cy="66" r="5" fill="#fffadc"/>
  </svg>
  <span><small>Cassini radar</small>Trace a pulse</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter flight-time" id="time-earth" data-planet="earth" hidden href="library.html?q=sunlight%20travel%20time#chapters">
+ <i class="light-path" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M14 30H56" stroke="#ffd691" stroke-width="1.8"/><circle cx="34" cy="30" r="6" fill="#ffbc4b" opacity=".26"/><circle cx="34" cy="30" r="3" fill="#fff6c9"/></svg></i>
+ <span><small>About 8.3 min</small>Follow sunlight to Earth</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter flight-time" id="time-jupiter" data-planet="jupiter" hidden href="library.html?q=how%20long%20does%20sunlight%20take%20to%20reach%20Jupiter#chapters">
+ <i class="light-path" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M14 30H56" stroke="#ffd691" stroke-width="1.8"/><circle cx="34" cy="30" r="6" fill="#ffbc4b" opacity=".26"/><circle cx="34" cy="30" r="3" fill="#fff6c9"/></svg></i>
+ <span><small>About 43.2 min</small>Follow sunlight to Jupiter</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter flight-time" id="time-moon" data-planet="moon" hidden href="library.html?q=lunar%20laser%20ranging#chapters">
+ <i class="light-path" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M23 25H49M49 35H23m5 -4 -5 4 5 4" stroke="#a1edff" stroke-width="1.8" fill="none"/><circle cx="36" cy="25" r="3" fill="#fff6d7"/></svg></i>
+ <span><small>Laser ranging</small>Bounce a pulse off the Moon</span><b aria-hidden="true">↗</b>
+</a>
+<a class="encounter flight-time" id="time-mars" data-planet="mars" hidden href="library.html?q=flight%20time%20to%20Mars#chapters">
+ <i class="light-path" aria-hidden="true"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M23 30H54" stroke="#ffce94" stroke-width="2" stroke-dasharray="2 4"/><circle cx="36" cy="30" r="3.4" fill="#fff2b7"/></svg></i>
+ <span><small>Perseverance</small>203 days to Mars</span><b aria-hidden="true">↗</b>
 </a>
 </div><div class="mission-options"><a id="reading" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px" href="library.html">Space Library ↗</a>
   <a id="lab-link" hidden></a>
