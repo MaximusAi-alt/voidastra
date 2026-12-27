@@ -775,3 +775,27 @@
  .ribbon-row:before{content:none}
 }
 @container (max-width:7.5rem){.ribbon-row{grid-template-columns:minmax(0,1fr)}}
+
+/* A static directory turns into the existing interactive moon picker when available. */
+.planet-ribbon :is(.moon-gateway,.moon-directory summary){
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;gap:10px;
+ justify-items:start;align-items:center;color:#f0f5ff;text-align:left;cursor:pointer;
+ min-height:49px;padding:7px 13px;margin:7px 0 1px;border:1px solid #819dbe59;border-radius:14px;
+ background:radial-gradient(ellipse at 3% 10%,#38577270,transparent 68%),linear-gradient(107deg,#142338,#0b1526);
+ font:600 .94rem/1.33 system-ui;overflow-wrap:anywhere;list-style:none
+}
+.planet-ribbon .moon-directory summary::-webkit-details-marker{display:none}
+.planet-ribbon .moon-gateway:after,.planet-ribbon .moon-directory summary:after{
+ content:'↗';justify-self:end;color:#ffdaab;font:500 1.2rem/1 system-ui
+}
+.planet-ribbon .moon-directory summary:after{content:'+'}
+.planet-ribbon .moon-directory[open] summary:after{content:'−'}
+.planet-ribbon .moon-directory div{display:flex;align-items:center;flex-wrap:wrap;gap:0 7px;border-bottom:1px solid var(--shelf-border)}
+.planet-ribbon .moon-directory b{width:100%;font:600 .84rem/1.3 system-ui;padding-top:8px;color:var(--topic)}
+.planet-ribbon .moon-directory a{display:grid;align-content:center;grid-template-rows:auto;text-decoration:underline;text-underline-offset:.25em;min-width:44px;padding:7px;font-size:.93rem}
+.planet-ribbon .moon-directory summary:focus-visible{outline:2px solid #addefe;outline-offset:2px}
+@media(hover:hover){.planet-ribbon :is(.moon-gateway,.moon-directory summary):hover{background-color:#253e59;border-color:#f3d099}}
+@container(max-width:15rem){
+ .planet-ribbon :is(.moon-gateway,.moon-directory summary){grid-template-columns:minmax(0,1fr) auto;padding:10px}
+ .planet-ribbon :is(.moon-gateway,.moon-directory summary) svg{display:none}
+}

@@ -1400,6 +1400,14 @@ function previewDeparture(link,stops){
 }
 // The static links lead to the same eight readers. Load portraits only near their shelf.
 {
+ const directory=$('.planet-ribbon .moon-directory');
+ if(directory){
+  const link=document.createElement('a');
+  link.className='moon-gateway';
+  link.href='library.html?q=Moons#chapters';
+  link.append(...directory.querySelector('summary').childNodes);
+  directory.replaceWith(link);
+ }
  const paint=group=>{
   for(const link of group.querySelectorAll('[data-planet]')){
    const img=document.createElement('img');
