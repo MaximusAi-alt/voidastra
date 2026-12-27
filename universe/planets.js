@@ -95,13 +95,13 @@
  // A view, never an address. Units are microradians and millionths of zoom.
  function encounterView(value,id){
    if(typeof value!=='string'||value.length>46||!value.startsWith(id+'.'))return null;
-   const m=/^(?:europa|enceladus)\.([01])([01])([136])([01])(?:\.(-?\d{1,7})\.(-?\d{1,7})\.(\d{6,7}))?$/.exec(value);
+   const m=/^(?:io|europa|enceladus)\.([01])([01])([136])([01])(?:\.(-?\d{1,7})\.(-?\d{1,7})\.(\d{6,7}))?$/.exec(value);
    if(!m)return null;
    const pose=m[5]!==undefined;
    if(pose&&(Math.abs(+m[5])>6283186||Math.abs(+m[6])>1450000||+m[7]<520000||+m[7]>2750000))return null;
    return {crescent:m[1]==='1',voyage:m[2]==='1',speed:+m[3],fill:m[4]==='1',pose,az:+m[5]/1e6,el:+m[6]/1e6,zoom:+m[7]/1e6};
  }
- const encounters=new Map([['europa','galileo'],['enceladus','cassini']]);
+ const encounters=new Map([['io','juno'],['europa','galileo'],['enceladus','cassini']]);
  function encounterLink(v,a){
    const mission=encounters.get(v.id);
    if(!mission)return;
@@ -495,7 +495,7 @@
  function route(){
    const url=new URL(location.href);
    // Consume a replay snapshot only on arrival. Later world changes must not revive it.
-   if(/^(?:europa|enceladus)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
+   if(/^(?:io|europa|enceladus)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
    if(voyageStop<0&&url.searchParams.get('voyage')==='moons')url.searchParams.delete('voyage');
    if(inCrescent)url.searchParams.set('view','crescent');
    else if(url.searchParams.get('view')==='crescent')url.searchParams.delete('view');
