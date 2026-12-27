@@ -81,7 +81,10 @@
        $('locator').style.left=X+'px';$('locator').style.top=Y+'px';
        $('locator').style.borderColor=i?'var(--blue)':'var(--gold)';
        $('small').hidden=!mark;
-       if(mark)$('small').textContent=pair[i].name+(D<1?' spans less than one screen pixel.':' is inside the dashed marker.');
+       if(mark){
+         const text=D<1?pair[i].name+' is under 1 px wide. Drag the marker.':'Drag the dashed marker to move '+name(pair[i])+'.';
+         if($('small').textContent!==text)$('small').textContent=text;
+       }
      }
      const tag=tags[i],tw=widths[i];
      const morph=clamp(t*4,0,1),pad=mark&&i===small?12:0;
@@ -97,6 +100,8 @@
      const gap=2*Math.abs(pair[0].r-pair[1].r);
      $('small').textContent=measure?'Each outline is one '+n+' diameter.':(split?'Split view · diameters differ by ≈ ':'Difference in diameter · about ')+fmt(gap,gap<50?1:0)+' km';
    }
+   if($('small').hidden)stage.removeAttribute('aria-describedby');
+   else if(!stage.hasAttribute('aria-describedby'))stage.setAttribute('aria-describedby','small');
    $('align').style.setProperty('--value',align+'%');
    $('align').value=align;
    $('align').setAttribute('aria-valuetext',align===0?'Separated':align===100?(split?'Centres aligned. Left half of '+name(pair[0])+', right half of '+name(pair[1])+'.':'Centres aligned'):Math.round(align)+'% aligned');
@@ -177,12 +182,21 @@
  };
  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
  // Direct manipulation complements the slider and two single-tap endpoints.
- for(const [i,disc] of discs.entries()){
+ for(const [index,disc] of [...discs,$('locator')].entries()){
    disc.onpointerdown=e=>{
      if(drag||e.button!==0||!e.isPrimary)return;
      cancelAnimationFrame(animation);
      const centre=d=>{const r=d.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
-     const here=centre(disc),there=centre(discs[1-i]);
+     // Use the model centres even if the pointer starts on the larger hit area.
+     let i=index;
+     if(disc===$('locator')){
+       i=pair[0].r<pair[1].r?0:1;
+       const other=discs[1-i].getBoundingClientRect(),[x,y]=centre(disc);
+       // The outer edge of the hit area can meet the other world. Keep its drag direction.
+       if(Math.hypot(e.clientX-x,e.clientY-y)>10&&
+          Math.hypot(e.clientX-other.left-other.width/2,e.clientY-other.top-other.height/2)<other.width/2)i=1-i;
+     }
+     const here=centre(discs[i]),there=centre(discs[1-i]);
      const dx=there[0]-here[0],dy=there[1]-here[1],distance=Math.hypot(dx,dy);
      drag={id:e.pointerId,x:e.clientX,y:e.clientY,from:align,ux:dx/(distance||1),uy:dy/(distance||1),
        travel:clamp(align<1?distance:distance>2?distance/(1-align/100):Math.min(stage.clientWidth,stage.clientHeight)*.65,75,440)};
