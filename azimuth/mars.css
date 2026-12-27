@@ -106,3 +106,4 @@
  #mars-time-steps i{max-width:60px}
  #mars-time-steps .rt-total strong{font-size:1.05rem}
 }
+#mars-time-steps [data-rounding] span {display:inline-block;max-width:100%}

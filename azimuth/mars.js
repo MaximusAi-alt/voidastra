@@ -11,7 +11,11 @@
   const timing=document.getElementById('mars-time-steps');
   if(timing){
     const field=name=>timing.querySelector('[data-'+name+']');
-    const clock=s=>Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s';
+    const clock=(s,end='')=>{
+      const stamp=document.createElement('span');
+      stamp.textContent=Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'+end;
+      return stamp;
+    };
     let separation;
     function explain(){
       const d=range.valueAsNumber;
@@ -22,9 +26,12 @@
       field('gap').textContent=d+' million km';
       field('leg').textContent=field('reply').textContent=one.toFixed(3)+' s';
       field('total').textContent=(2*one).toFixed(3)+' s';
-      field('rounding').textContent=total===2*display
-        ?'Here, doubling '+clock(display)+' gives the same result, '+clock(total)+'.'
-        :'Doubling '+clock(display)+' gives '+clock(2*display)+'. Rounding at the end gives '+clock(total)+'.';
+      const note=field('rounding');
+      if(total===2*display){
+        note.replaceChildren('Here, doubling ',clock(display),' gives the same result, ',clock(total,'.'));
+      }else{
+        note.replaceChildren('Doubling ',clock(display),' gives ',clock(2*display,'.'),' Rounding at the end gives ',clock(total,'.'));
+      }
     }
     timing.querySelector('.rt-flight').href='library.html?q=flight%20time%20to%20Mars#chapters';
     for(const pic of timing.querySelectorAll('img')){
@@ -92,6 +99,56 @@
   narrow.addEventListener('change', arrange);
   split.addEventListener('change', arrange);
   arrange();
+
+  // Remember the model and the reading link on this history entry only.
+  const readings = [...lab.querySelectorAll('a[href]:not([href^="#"])')];
+  const panels = [...lab.querySelectorAll('details')];
+  for (const link of readings) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+      try {
+        history.replaceState({...history.state, radioReturn: {
+          href: link.getAttribute('href'), keyboard: !event.detail,
+          km: range.valueAsNumber, step: position.valueAsNumber,
+          open: panels.map(panel => panel.open)
+        }}, '');
+      } catch {}
+    });
+  }
+  window.addEventListener('pageshow', event => {
+    const saved = history.state?.radioReturn;
+    if (!saved) return;
+    try {
+      const state = {...history.state};
+      delete state.radioReturn;
+      history.replaceState(state, '');
+    } catch {}
+    if (!event.persisted && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') return;
+    const link = readings.find(a => a.getAttribute('href') === saved.href);
+    if (!link || !Array.isArray(saved.open) || saved.open.length !== panels.length ||
+        !saved.open.every(value => typeof value === 'boolean')) return;
+    const valid = (control, value) => Number.isInteger(value) &&
+      value >= Number(control.min) && value <= Number(control.max) &&
+      (value - Number(control.min)) % Number(control.step || 1) === 0;
+    if (!valid(range, saved.km) || !valid(position, saved.step)) return;
+
+    panels.forEach((panel, i) => { panel.open = saved.open[i]; });
+    range.value = saved.km;
+    position.value = saved.step;
+    // A recovered form value alone doesn't redraw the signal, clock or challenge.
+    range.dispatchEvent(new Event('input', {bubbles: true}));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (document.hidden || ![document.body, link, lab].includes(document.activeElement)) return;
+      if (saved.keyboard === true) link.focus({preventScroll: true});
+      // Show both legs together if they fit. At high zoom, keep the link in reach.
+      const panel = link.closest('details');
+      const target = panel && panel.offsetHeight <= innerHeight - 16 ? panel : link;
+      const box = target.getBoundingClientRect();
+      if (box.top < 6 || box.bottom > innerHeight - 6)
+        target.scrollIntoView({block: 'center', behavior: 'instant'});
+    }));
+  });
 
   // If the visitor scrolled past the diagram, reveal just enough of it.
   // Leave oversized layouts alone and never move a slider sideways.
