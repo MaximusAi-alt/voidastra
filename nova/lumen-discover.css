@@ -1,0 +1,261 @@
+/* Discover · an atlas opening. Its original photographs, credits and radio states stay paired. */
+.nova-discover {
+  --discover-night: #040813;
+  --discover-ink: #fffaee;
+  --discover-ice: #bfedfa;
+  --discover-gold: #ffe0a8;
+  --discover-line: #a9c4df45;
+  --ivory: var(--discover-ink);
+  --sea: var(--discover-ice);
+  background:
+    radial-gradient(ellipse 60% 33rem at 84% 9rem, #12293d 0, transparent 95%),
+    var(--discover-night);
+}
+
+.nova-discover > header {
+  min-height: 60px;
+  border-color: var(--discover-line);
+}
+.nova-discover > header nav { gap: clamp(.65rem, 3vw, 2.2rem); }
+.nova-discover .discover-opening {
+  border: 0;
+  margin-block: 0;
+}
+
+.nova-discover .discover-field {
+  position: relative;
+  background: #080e1b;
+  border-color: var(--discover-line);
+  border-radius: .45rem;
+}
+.nova-discover .sky-scene {
+  min-height: clamp(430px, 63svh, 710px);
+}
+.nova-discover .discover-title {
+  padding: clamp(35px, 5.2cqi, 78px) clamp(18px, 5.1cqi, 76px) .75rem;
+}
+.nova-discover .discover-title p {
+  margin-bottom: .8rem;
+  color: var(--discover-gold);
+  letter-spacing: .17em;
+  font-size: .69rem;
+  line-height: 1.5;
+}
+.nova-discover .discover-title p::before {
+  width: 1.7rem;
+  box-shadow: 0 0 10px #ffc77888;
+}
+.nova-discover .discover-title h1 {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--discover-ink);
+  font: 500 min(17.4cqi, 11.5rem)/.91 Spectral, Georgia, serif;
+  letter-spacing: -.083em;
+  overflow-wrap: normal;
+  text-shadow: 0 .09em .27em #03061099;
+}
+.nova-discover .sky-photo.in-carina img { object-position: 60% 52%; }
+.nova-discover .sky-photo::after {
+  background:
+    linear-gradient(113deg, #050915a5, #05091514 60%, transparent 80%),
+    linear-gradient(180deg, #020613c4 0%, #05091629 30%, transparent 51%, #070c183c 73%, #080e1b 100%);
+}
+.nova-discover .sky-row.object {
+  width: min(calc(100% - 2rem), 27rem);
+  padding: 2px;
+  margin: .95rem clamp(16px, 5cqi, 76px);
+  background: #060d1aed;
+  border: 1px solid #a8c2da86;
+  border-radius: .35rem;
+  box-shadow: 0 5px 24px #0005, 0 0 22px #becfff10;
+}
+.nova-discover .sky-row.object span { border-radius: .24rem; min-height: 46px; }
+.nova-discover .object label + label { border: 0; }
+.nova-discover .object label:has(input:not(:checked)):hover span,
+.nova-discover .framing label:has(input:not(:checked)):hover span { background: #afc8ee1c; }
+.nova-discover .object input:checked + span {
+  background: linear-gradient(131deg, #fff5dd, #f8cf8e);
+  color: #1a140e;
+  box-shadow: inset 0 1px #fffdfa, 0 1px 10px #ecc68a2d;
+}
+.nova-discover .sky-row input:focus-visible + span {
+  outline: 2px solid var(--discover-ice);
+  outline-offset: -4px;
+}
+.nova-discover .object input:checked:focus-visible + span { outline-color: #51310b; }
+.nova-discover .framing {
+  color: #d9e3ee;
+  padding-inline: 1rem;
+}
+.nova-discover .framing input:checked + span {
+  color: var(--discover-ice);
+  border-color: var(--discover-ice);
+}
+.nova-discover .sky-source {
+  color: #c5d1df;
+  border-color: #a9c4df2b;
+  font-size: .75rem;
+}
+.nova-discover .sky-source strong { color: var(--discover-ink); }
+.nova-discover .sky-source a { text-decoration-color: #96b4cc; }
+.nova-discover .sky-source a:hover { color: var(--discover-ice); }
+
+.nova-discover .discover-opening #filters {
+  gap: .45rem;
+  margin-top: clamp(1rem, 3vw, 1.65rem);
+}
+.nova-discover .discover-opening #filters :is(.search, .select) {
+  margin: 0;
+  border-color: #8eb5cd73;
+  border-radius: .4rem;
+  background: #0c1729;
+}
+.nova-discover .discover-opening #filters .search {
+  background: linear-gradient(111deg, #102435, #0b1526 68%);
+}
+.nova-discover .discover-opening #filters .search svg { color: var(--discover-gold); }
+.nova-discover .discover-opening #filters :is(.search, .select):focus-within {
+  border-color: var(--discover-ice);
+}
+.nova-discover .discover-opening #filters input::placeholder {
+  color: #dae6f3;
+  font-size: 1rem;
+}
+.nova-discover .discover-opening #filters :is(input, select, button) { min-height: 47px; }
+.nova-discover .discover-opening #filters input { min-height: 53px; }
+.nova-discover .discover-opening #filters #clear {
+  position: static;
+  padding-inline: .6rem;
+}
+.nova-discover .discover-opening nav {
+  margin-top: .8rem;
+  border-block: 1px solid var(--discover-line);
+}
+.nova-discover .discover-opening nav a {
+  margin: 0;
+  color: #e7effa;
+  font-size: clamp(.8rem, 2.5vw, .98rem);
+  font-weight: 550;
+}
+.nova-discover .discover-opening nav a span { color: var(--discover-gold); }
+.nova-discover .discover-opening nav a:is(:hover, :focus-visible) {
+  background: #173046;
+  outline-color: var(--discover-ice);
+}
+.nova-discover .discover-opening + #count { margin-block: .75rem .1rem; }
+
+.nova-discover :is(#stories, #collections) h2 {
+  border-top-color: var(--discover-line);
+  color: var(--discover-ink);
+  font-size: clamp(2.55rem, 7.2vw, 6rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+  padding-top: .28em;
+  margin-bottom: clamp(.85rem, 2vw, 1.65rem);
+}
+.nova-discover :is(#stories, #collections) h2 small {
+  color: var(--discover-ice);
+  font: 550 .71rem/1.4 system-ui, sans-serif;
+  letter-spacing: .06em;
+}
+.nova-discover #gallery figure .photo {
+  outline-color: #c1e1f85c;
+  border-radius: .35rem;
+}
+.nova-discover #gallery figure .photo:focus-visible {
+  outline-color: var(--discover-ice);
+  outline-offset: 4px;
+}
+.nova-discover #gallery figure .photo > span b {
+  color: var(--discover-gold);
+  font-size: .69rem;
+  letter-spacing: .115em;
+}
+.nova-discover #gallery .photo i {
+  color: #ffe4b4;
+  border-color: #ffe4b4a3;
+  background-color: #040912c7;
+}
+.nova-discover #gallery .photo:is(:hover, :focus-visible) i {
+  color: #111318;
+  background: var(--discover-ink);
+}
+
+.nova-discover #collections .collection { border-color: var(--discover-line); }
+.nova-discover #collections .collection[open] {
+  background: linear-gradient(108deg, #101f30, #090e19);
+}
+.nova-discover #collections .collection[open] > summary,
+.nova-discover #collections .record { padding-inline: clamp(.6rem, 2.2vw, 1.5rem); }
+.nova-discover #collections .mission { color: var(--discover-gold); }
+.nova-discover #collections .question { color: #f2f2f5; }
+.nova-discover #collections summary:hover .question { color: var(--discover-ice); }
+
+@media (min-width: 621px) {
+  .nova-discover .discover-opening { margin-top: .85rem; }
+}
+
+@media (max-width: 780px) {
+  .nova-discover .discover-opening #filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+  .nova-discover .discover-opening #filters .search { grid-column: 1 / -1; }
+  .nova-discover #gallery .photo i {
+    top: auto;
+    right: 15px;
+    bottom: 16px;
+  }
+}
+
+@media (max-width: 620px) {
+  .nova-discover > header { min-height: 54px; border-bottom: 0; }
+  .nova-discover .discover-field {
+    margin-inline: calc(-1 * max(var(--gutter), env(safe-area-inset-right), env(safe-area-inset-left)));
+    border-inline: 0;
+    border-radius: 0;
+  }
+  .nova-discover .sky-scene { min-height: max(295px, min(96vw, 52svh)); }
+  .nova-discover .discover-title {
+    padding: clamp(23px, 8cqi, 40px) clamp(14px, 5cqi, 24px) .6rem;
+  }
+  .nova-discover .discover-title h1 { font-size: min(22cqi, 5.8rem); }
+  .nova-discover .discover-title p { margin-bottom: .55rem; }
+  .nova-discover .sky-photo::after {
+    background: linear-gradient(180deg, #050814a3, #05081423 29%, transparent 53%, #070c1829 72%, #080e1b 100%);
+  }
+  .nova-discover .sky-row.object { margin-bottom: .3rem; }
+  .nova-discover .sky-row.framing { max-width: min(100%, 29rem); }
+  .nova-discover .sky-source { padding: 0 max(.9rem, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  .nova-discover .discover-opening #filters { margin-top: .95rem; }
+  .nova-discover #gallery figure .photo > span { padding-right: 2.8rem; }
+}
+
+@container scene (max-width: 17rem) {
+  .nova-discover .sky-row.object { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nova-discover .sky-row.object label:last-child { grid-column: 1 / -1; }
+  .nova-discover .discover-title p { font-size: min(.69rem, 5.2cqi); }
+  .nova-discover .discover-title p::before { width: 1em; flex: none; }
+}
+
+@container scene (min-width: 46rem) {
+  .nova-discover .discover-field:has(.framing input:not([value=cover]):checked) .discover-title h1 {
+    font-size: min(8.8cqi, 8rem);
+  }
+}
+
+@container (max-width: 17rem) {
+  .nova-discover .discover-opening #filters { grid-template-columns: minmax(0, 1fr); }
+  .nova-discover .discover-opening #filters .search::before { content: none; }
+  .nova-discover .discover-opening #filters select { font-size: 1rem; }
+  .nova-discover .discover-opening nav a { font-size: max(.72em, 10px); }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .nova-discover .sky-scene { min-height: 295px; }
+}
+
+@media (forced-colors: active) {
+  .nova-discover .object input:checked + span,
+  .nova-discover .framing input:checked + span { outline: 2px solid Highlight; }
+  .nova-discover .sky-row input:focus-visible + span { outline: 2px dashed CanvasText; }
+}

@@ -1,0 +1,345 @@
+@media screen {
+  .journal-edition {
+    --journal-night: #070b16;
+    --journal-ice: #b9eff6;
+    --journal-gold: #ffdb9d;
+    --journal-line: #aacee047;
+    --journal-display: Spectral, Georgia, serif;
+  }
+
+  .journal-edition .lumen-title {
+    color: #fff8ed;
+    font-family: var(--journal-display);
+    font-weight: 500;
+    letter-spacing: -.075em;
+    line-height: .89;
+    text-wrap: initial;
+  }
+
+  .journal-edition .journal-title-main,
+  .journal-edition .journal-title-end { display: block; }
+
+  .journal-edition .lumen-title em {
+    color: var(--journal-title-accent, var(--journal-gold));
+    font-family: "Baskerville", "Times New Roman", serif;
+    font-weight: 400;
+    font-style: italic;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .journal-edition .journal-title-link {
+    color: var(--journal-ice);
+    font: 560 .2em/1.15 system-ui, sans-serif;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .journal-edition :is(.kicker, .pagehead, .edition) {
+    text-wrap: pretty;
+  }
+
+  .nova-journal.journal-edition .mast {
+    color: #f2fbfd;
+    font-size: clamp(1.44rem, 3vw, 2.25rem);
+    font-style: italic;
+  }
+
+  .nova-journal .cover { background: var(--journal-night); }
+
+  .nova-journal.journal-edition .headline .lumen-title {
+    margin: .15em 0 .18em -.045em;
+    font-size: clamp(5.8rem, 11.3vw, 13.2rem);
+    letter-spacing: -.07em;
+    line-height: .84;
+    text-shadow: 0 .06em .33em #02040d8c;
+  }
+
+  .nova-journal .journal-title-end {
+    display: flex;
+    gap: .12em;
+    align-items: baseline;
+    padding-inline-start: .31em;
+    font-size: 1.05em;
+  }
+
+  .nova-journal .lumen-title .journal-title-link {
+    flex: none;
+    font-size: .145em;
+    white-space: nowrap;
+  }
+
+  .nova-journal.journal-edition .headline .lumen-title em {
+    color: var(--journal-gold);
+    font-size: 1em;
+    line-height: inherit;
+    letter-spacing: -.051em;
+  }
+
+  .nova-journal .headline p {
+    max-width: 31ch;
+    color: #dce9ef;
+    font-family: var(--journal-display);
+    text-wrap: pretty;
+  }
+
+  .nova-journal.journal-edition .start {
+    color: #201911;
+    background: linear-gradient(125deg, #fff2d8, #ffd38e);
+    border-color: #ffd38e;
+  }
+
+  .nova-journal.journal-edition .selector {
+    column-gap: 12px;
+    row-gap: 7px;
+  }
+
+  .nova-journal.journal-edition .choices label { min-height: 48px; }
+
+  .nova-journal .cover .caption {
+    color: #d4e2ed;
+    text-wrap: pretty;
+  }
+
+  .nova-journal.journal-edition #inside {
+    background: linear-gradient(115deg, #14262d, #0d1325 70%);
+  }
+
+  .nova-journal.journal-edition #inside .chapters a {
+    font-size: clamp(1.05rem, 1.6vw, 1.6rem);
+  }
+
+  .nova-journal.journal-edition #inside .chapters span {
+    color: var(--journal-ice);
+  }
+
+  .nova-journal.journal-edition :is(#story, #seconds, #north) .pagehead {
+    margin-bottom: clamp(24px, 4.2vw, 68px);
+  }
+
+  .nova-journal.journal-edition #story {
+    background: #f2ecdf;
+  }
+
+  .nova-journal #story h2 {
+    max-width: 13ch;
+    color: #202535;
+    font-size: clamp(2.75rem, 6.2vw, 6.8rem);
+    letter-spacing: -.069em;
+  }
+
+  .nova-journal #story .copy .lead:first-letter {
+    color: #875033;
+    font-size: 4.3em;
+  }
+
+  .nova-journal :is(#seconds, #north, #orion) h2 { color: #f0f7fb; }
+  .nova-journal .refs h3 {
+    color: var(--journal-ice);
+    font: 500 clamp(1.45rem, 2.5vw, 2.3rem)/1.12 var(--journal-display);
+  }
+
+  :is(.journal-pair, .journal-rings) {
+    background: var(--journal-night);
+    --line: var(--journal-line);
+  }
+
+  :is(.journal-pair nav, .journal-rings header) {
+    background: #080c17;
+    padding-block: 2px;
+    min-height: 49px;
+  }
+
+  :is(.journal-pair nav, .journal-rings header) a:last-child {
+    color: var(--journal-ice);
+    font-style: italic;
+  }
+
+  :is(.journal-pair, .journal-rings) article {
+    color: #202535;
+    background: #f2ecdf;
+  }
+
+  :is(.journal-pair, .journal-rings) article h2 {
+    font: 500 clamp(2.5rem, 5vw, 5.3rem)/.97 var(--journal-display);
+    letter-spacing: -.066em;
+    text-wrap: balance;
+  }
+
+  :is(.journal-pair, .journal-rings) article p {
+    max-width: 53ch;
+    text-wrap: pretty;
+  }
+
+  :is(.journal-pair, .journal-rings) article a {
+    text-decoration-thickness: 1px;
+  }
+
+  .journal-pair {
+    --journal-title-accent: var(--journal-ice);
+    --lumen-top: #ccf3ff;
+    --lumen-base: #b8e6ff;
+  }
+
+  .journal-pair main > section {
+    background: radial-gradient(ellipse 66% 51% at 65% 53%, #203c55, #101b2d 64%, var(--journal-night));
+    border-bottom: 1px solid var(--journal-line);
+  }
+
+  .journal-pair .layout .lumen-title {
+    margin: .025em auto .025em;
+    font-size: clamp(3.3rem, 11.7vw, 6.4rem);
+    width: max-content;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .journal-pair .layout .journal-title-end {
+    padding-inline-start: .91em;
+    word-spacing: .075em;
+    font-size: .69em;
+    line-height: .99;
+  }
+
+  .journal-pair .layout .journal-title-end em {
+    font-size: 1.15em;
+    letter-spacing: -.065em;
+  }
+
+  .journal-pair .layout > div small {
+    margin-bottom: .77rem;
+    color: var(--journal-ice);
+  }
+
+  .journal-pair .layout .intro { color: #d9e8f6; }
+  .journal-pair figure > svg { filter: drop-shadow(0 10px 26px #0407107a); }
+  .journal-pair .switch { gap: 4px; }
+  .journal-pair .switch label { padding-inline: 9px; }
+
+  .journal-rings { --lumen-base: #ffc987; }
+
+  .journal-rings .lead {
+    background: radial-gradient(ellipse at 45% 44%, #34364a, #131e2c 44%, var(--journal-night) 80%);
+  }
+
+  .journal-rings .intro h1 {
+    margin: .12em auto .08em;
+    font-size: clamp(3rem, 13.3vw, 6.4rem);
+    max-width: 14ch;
+  }
+
+  .journal-rings .lumen-title .journal-title-link {
+    display: block;
+    margin-block-end: .72em;
+    color: #e8e9f3;
+  }
+
+  .journal-rings .intro h1 .journal-title-end {
+    font-size: 1.09em;
+    line-height: .97;
+  }
+
+  .journal-rings .kicker { color: var(--journal-gold); }
+  .journal-rings .panel .label {
+    min-height: 35px;
+    color: var(--journal-gold);
+  }
+
+  .journal-rings .cols strong {
+    display: block;
+    margin: 0 0 .28em;
+    color: #67402e;
+    font: 500 clamp(1.5rem, 3vw, 2.23rem)/1.07 var(--journal-display);
+    letter-spacing: -.04em;
+  }
+
+  @media (max-width: 800px) {
+    .nova-journal.journal-edition { --edge: clamp(16px, 5vw, 42px); --mast: 55px; }
+    .nova-journal.journal-edition header { min-height: var(--mast); }
+    .nova-journal.journal-edition .cover .locator {
+      min-height: 34px;
+      padding-top: 1px;
+      letter-spacing: .15em;
+    }
+    .nova-journal.journal-edition .cover .field { height: clamp(208px, 67vw, 480px); }
+    .nova-journal.journal-edition .field::after {
+      background: linear-gradient(0deg, var(--journal-night), #070b1644 24%, transparent 49%),
+                  linear-gradient(180deg, #070b1677, transparent 17%);
+    }
+    .nova-journal.journal-edition .headline { margin-top: clamp(-4.4rem, -10vw, -2.2rem); }
+    .nova-journal.journal-edition .headline .lumen-title { font-size: clamp(3.95rem, 20.15vw, 8rem); }
+    .nova-journal .headline .kicker { font-size: .64rem; }
+    .nova-journal .headline .kicker::before { width: 21px; }
+    .nova-journal .headline p { font-size: clamp(1.03rem, 4.8vw, 1.28rem); line-height: 1.27; }
+    .nova-journal.journal-edition .selector { padding-top: .68rem; }
+    .nova-journal .caption figcaption { column-gap: 11px; }
+
+    .journal-pair main > section { padding-top: clamp(16px, 4vw, 34px); }
+    .journal-pair .layout .lumen-title { font-size: clamp(3.6rem, 16.5vw, 6.4rem); }
+    .journal-rings .lead { padding-top: clamp(17px, 4.6vw, 43px); }
+    .journal-rings .lead .sky { margin-top: -.25rem; }
+  }
+
+  @media (max-width: 365px) {
+    .nova-journal.journal-edition .cover .field { height: clamp(177px, 60vw, 219px); }
+    .nova-journal.journal-edition .headline { margin-top: -2.2rem; }
+    .nova-journal .headline .start { margin-top: 11px; }
+    .nova-journal .selector .overline { letter-spacing: .09em; }
+    .journal-rings .intro h1 { font-size: clamp(2.35rem, 14vw, 3.15rem); }
+  }
+
+  @media (min-width: 850px) {
+    .journal-pair .layout .lumen-title { font-size: clamp(3.4rem, 7.7vw, 6.4rem); }
+  }
+
+  @media (min-width: 1050px) {
+    .journal-rings .intro h1 { font-size: clamp(3.25rem, 6.15vw, 6.4rem); }
+    .journal-pair .layout > div small, .journal-pair .layout .intro { text-align: left; }
+    .journal-pair .layout .lumen-title, .journal-pair .layout .intro { margin-inline-start: 0; }
+  }
+
+  @media (min-width: 520px) and (orientation: landscape) and (max-height: 500px) {
+    .journal-pair main > section { padding-top: 7px; }
+    .journal-pair .layout .lumen-title { font-size: clamp(2rem, 7.4svh, 3.5rem); }
+    .journal-pair .layout .journal-title-main, .journal-pair .layout .journal-title-end {
+      display: inline;
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .journal-edition .lumen-title em, .journal-edition .journal-title-link { color: CanvasText; }
+    .nova-journal.journal-edition .start { border-color: ButtonText; color: ButtonText; }
+  }
+}
+
+@supports selector(body:has(#warm:checked)) {
+  @media screen and (forced-colors: none) {
+    .journal-pair:has(#warm:checked) {
+      --journal-ice: #ffae87;
+      --journal-title-accent: #ffae87;
+    }
+    .journal-pair:has(#warm:checked) nav { background: #090200; }
+    html .journal-pair:has(#warm:checked) .lumen-title {
+      background: none;
+      filter: none;
+      animation: none;
+      color: #e0805b;
+      -webkit-text-fill-color: #e0805b;
+    }
+    .journal-pair:has(#warm:checked) .layout .intro { color: inherit; }
+  }
+}
+
+/* Let the chart and its title occupy separate rows at large reading sizes. */
+@media screen and (max-width:849px){
+ .journal-pair .layout{grid-template-columns:minmax(0,1fr)}
+ .journal-pair .layout > *{min-width:0}
+ .journal-pair .layout .lumen-title{overflow-wrap:anywhere;font-size:min(28vw,clamp(3.6rem,16.5vw,6.4rem))}
+ .journal-pair .layout .journal-title-main{text-wrap:balance}
+ .journal-pair .layout .journal-title-end{padding-inline-start:min(.91em,10vw)}
+ .journal-pair .layout small{text-wrap:balance}
+}
+@media screen and (orientation:landscape) and (max-height:510px){
+ .journal-pair .layout .lumen-title{font-size:clamp(2rem,7.4svh,3.5rem)}
+}

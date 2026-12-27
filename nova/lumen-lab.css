@@ -1,0 +1,233 @@
+/* A sunlit opening for the lab, followed by compact dark instrument panels. */
+body.nova-lab {
+  --lab-night: #060a13;
+  --lab-ice: #b0ebf0;
+  --lab-gold: #ffdfa4;
+  --lab-line: #9ed3df43;
+  background: radial-gradient(ellipse 65% 750px at 45% 660px, #112735, transparent), var(--lab-night);
+}
+.nova-lab > header {
+  position: relative;
+  background: #060b14f2;
+  border-bottom-color: #b9eafa3d;
+}
+.nova-lab > header nav { gap: .25rem clamp(.8rem, 4vw, 2.2rem); }
+.nova-lab .workbench { padding-top: 0; }
+
+/* Keep the Sun and Mercury in the same source framing on every screen. */
+.lumen-lab-cover {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  min-height: clamp(480px, 76svh, 840px);
+  margin-inline: calc(-1 * var(--g));
+  padding: clamp(52px, 16svh, 180px) var(--g) clamp(40px, 8svh, 92px);
+  background: #080b12;
+  border-block-end: 1px solid #fac78063;
+}
+.lumen-lab-art {
+  position: absolute;
+  inset: 0 0 0 16%;
+  z-index: -1;
+  margin: 0;
+}
+.lumen-lab-art :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lumen-lab-art img {
+  object-fit: cover;
+  object-position: 57% 45%;
+}
+.lumen-lab-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080b12 0%, #080b12f2 16%, #080b1240 56%, transparent 74%),
+              linear-gradient(0deg, #080b12 0%, #080b1299 20%, transparent 65%);
+  pointer-events: none;
+}
+.lumen-lab-art figcaption {
+  position: absolute;
+  inset: auto var(--g) 1.3rem auto;
+  z-index: 1;
+  padding: .2rem .5rem;
+  background: #080b12d1;
+  color: #f7d9ab;
+  font: 600 .65rem/1.4 ui-monospace, monospace;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.lumen-lab-copy { position: relative; align-self: end; min-width: 0; }
+.lumen-lab-copy > small {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  color: var(--lab-gold);
+  letter-spacing: .19em;
+}
+.lumen-lab-copy > small::before {
+  content: "";
+  width: 1.7em;
+  height: 1px;
+  background: currentColor;
+  box-shadow: 0 0 8px #ffd2858a;
+}
+.labtop .lumen-lab-copy h1 {
+  margin: .10em 0 .15em;
+  width: fit-content;
+  max-width: 100%;
+  color: #fff9e9;
+  font-size: clamp(5.4rem, 9vw, 10.1rem);
+  line-height: .93;
+  letter-spacing: -.075em;
+  text-wrap: initial;
+}
+.lumen-lab-copy > p {
+  max-width: 30ch;
+  color: #ecf2f7;
+  font-size: clamp(1.04rem, 1.55vw, 1.34rem);
+  text-wrap: pretty;
+}
+.lumen-lab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: 1.4rem;
+}
+.lumen-lab-actions a {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .55rem .9rem;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-weight: 650;
+  line-height: 1.15;
+  text-align: center;
+}
+.lumen-lab-actions .lumen-lab-launch {
+  color: #22170d;
+  background: linear-gradient(117deg, #fff3d4, #ffd29b);
+  box-shadow: inset 0 1px #fffaf0, 0 3px 24px #f8b65d44;
+}
+.lumen-lab-actions .lumen-lab-launch:hover { background: #fff5dc; }
+.lumen-lab-actions .lumen-lab-index {
+  color: #eafcff;
+  background: #071421e8;
+  border-color: #b7edf593;
+}
+.lumen-lab-actions .lumen-lab-index:hover { border-color: var(--lab-ice); background: #183140; }
+
+/* The opening routes retain their model imagery and existing destinations. */
+.lumen-lab-paths, .lumen-lab-directory {
+  color: #fff0d6;
+  font-size: clamp(2.55rem, 5.5vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+.lumen-lab-paths { margin: clamp(2.6rem, 6vw, 6rem) 0 .36em; }
+.lumen-lab-directory { margin: clamp(2.6rem, 6vw, 6rem) 0 .26em; }
+.nova-lab .lc-opening :is(.stellar, .lc-start) { border-radius: 9px; }
+.nova-lab .lc-opening { margin-top: 0; }
+.nova-lab .lc-opening strong { color: #fff3db; letter-spacing: -.05em; }
+.nova-lab .workbench .labtop #lab-menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0 clamp(.8rem, 2.1vw, 2.2rem);
+  border-bottom: 1px solid var(--lab-line);
+  padding-bottom: .4rem;
+  margin-block: .8rem clamp(2.75rem, 6vw, 6rem);
+}
+.nova-lab .workbench .labtop #lab-menu a {
+  min-height: 50px;
+  align-items: center;
+  gap: .45em;
+  justify-content: space-between;
+  padding: .5em 0;
+  border-top: 1px solid var(--lab-line);
+  color: #e0edf2;
+  line-height: 1.22;
+}
+.nova-lab .workbench .labtop #lab-menu a[href^="#"]::after,
+.nova-lab .workbench .labtop #lab-menu a[href^="lab.html?"]::after {
+  content: "↓" / "";
+  flex: none;
+  color: var(--lab-ice);
+}
+
+/* Frame the instruments without changing how their model surfaces are drawn. */
+.nova-lab .workbench :is(.experiment, .lc-lab, #detector-lab) {
+  border-top-color: var(--lab-line);
+}
+.nova-lab .workbench :is(.experiment, .lc-lab, #detector-lab) h2 {
+  color: #fff0d9;
+  letter-spacing: -.052em;
+  line-height: 1.02;
+}
+.nova-lab .workbench :is(.experiment, .lc-lab, #detector-lab) .lab-line > span { color: var(--lab-ice); }
+.nova-lab .workbench .lab-menu-link { border-color: #b7edf55b; }
+.nova-lab .workbench .desk .readout {
+  padding-inline: .72em;
+  border-color: var(--lab-line);
+  background: linear-gradient(95deg, #0f2636, #08111e);
+}
+.nova-lab .workbench .desk .readout strong { color: var(--lab-gold); }
+.nova-lab .workbench input[type=range] { accent-color: var(--lab-ice); }
+.nova-lab .workbench :is(.desk, .transit-controls) :is(details, fieldset) { border-color: var(--lab-line); }
+.nova-lab .workbench #transit .transit-plate {
+  border-color: #ffd99a68;
+  box-shadow: 0 15px 42px #04070f9c;
+}
+.nova-lab .workbench #transit .transit-controls {
+  padding: .55rem clamp(.85rem, 2.15vw, 1.6rem) .45rem;
+  border: 1px solid #9ed3df40;
+  border-radius: 12px;
+  background: linear-gradient(136deg, #112230, #0a101c 53%);
+}
+.nova-lab :is(a, input, button, summary):focus-visible {
+  outline: 3px solid var(--lab-ice);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .lumen-lab-cover {
+    min-height: 0;
+    padding-top: clamp(220px, 68vw, 410px);
+    padding-bottom: clamp(30px, 7vw, 60px);
+  }
+  .lumen-lab-art { inset: 0 0 auto; height: clamp(278px, 87vw, 500px); }
+  .lumen-lab-art img { object-position: 53% 48%; }
+  .lumen-lab-art::after {
+    background: linear-gradient(0deg, #080b12 0%, #080b12bd 23%, #080b1233 45%, transparent 68%);
+  }
+  .lumen-lab-art figcaption {
+    inset: .85rem var(--g) auto auto;
+    font-size: .6rem;
+  }
+  .labtop .lumen-lab-copy h1 { font-size: clamp(2.8rem, 16.4vw, 7rem); }
+  .lumen-lab-actions { margin-top: 1.12rem; }
+  .lumen-lab-actions a { min-height: 48px; padding-inline: .68rem; font-size: .92rem; }
+  .nova-lab .workbench .labtop #lab-menu {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.1rem), 1fr));
+  }
+  .nova-lab .workbench :is(.experiment, .lc-lab, #detector-lab) h2 {
+    font-size: clamp(2.3rem, 9vw, 4.25rem);
+  }
+}
+@media (max-width: 810px) {
+  .nova-lab .workbench #transit { padding-top: .9rem; }
+  .nova-lab .workbench #transit .transit-plate { width: min(100%, 25rem); }
+  .nova-lab .workbench #transit .starfield { width: min(100%, 17rem); margin-inline: auto; }
+}
+@media (max-width: 359px) {
+  .lumen-lab-actions { gap: .42rem; }
+  .lumen-lab-actions a { padding-inline: .47rem; font-size: .85rem; }
+}
+@media (forced-colors: active) {
+  .lumen-lab-actions a, .nova-lab .workbench #transit .transit-controls { border-color: ButtonText; }
+}

@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="corona/discover.css?v=guide1">
 <script src="corona/discover.js" defer></script>
 <link rel="stylesheet" href="nova/explore.css">
-</head>
+<link rel="stylesheet" href="nova/lumen-discover.css"><link rel="stylesheet" href="nova/lumen-reel.css"><link rel="stylesheet" href="nova/lumen-type.css"><script defer src="nova/lumen-reel.js"></script></head>
 <body class="nova-discover">
 <header><a class="brand" href="./" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
 <nav aria-label="Quick links"><a class="scope" href="telescope.html"><i aria-hidden="true"></i>Telescope</a><a href="#collections" id="jump">Collections <span aria-hidden="true">↓</span></a></nav></header>
@@ -30,7 +30,7 @@
 <div class="discover-opening">
   <div class="discover-field">
    <div class="sky-scene">
-    <div class="discover-title"><p>Through the telescope</p><h1>Discover</h1></div>
+    <div class="discover-title"><p>Through the telescope</p><h1 class="lumen-title">Discover</h1></div>
     <div class="sky-row object" role="radiogroup" aria-label="Photograph"><label><input type="radio" name="object" value="carina" checked><span>Cliffs</span></label><label><input type="radio" name="object" value="crab"><span>Crab</span></label><label><input type="radio" name="object" value="m31"><span>Andromeda</span></label></div>
     <div class="sky-photo in-carina" style="--x:40.57%;--y:19.6%;--ratio:1.72612198"><img srcset="atlas/assets/webb-small.webp 1800w, atlas/assets/webb.webp 3000w" sizes="(max-width: 600px) 600px, 100vw" src="atlas/assets/webb-small.webp" alt="Webb’s infrared view of a steep amber cloud edge with young stars scattered across it" fetchpriority="high"></div>
 <div class="sky-photo in-crab" style="--x:50%;--y:50%;--ratio:1.14798206"><img loading="lazy" src="plates/weic2326e.jpg" alt="Webb’s infrared view of the Crab Nebula, with pale wisps inside a ragged shell"></div>
@@ -47,6 +47,15 @@
 <div class="sky-source in-m31"><a href="andromeda.html#wise-source" rel="noreferrer"><strong>Andromeda · AllWISE ↗</strong> IPAC/NASA · CDS © CNRS/Unistra</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">ODbL 1.0</a></div>
 
   </div>
+<div role="search" aria-label="Explore VOID" id="filters" hidden>
+<label class="search"><span class="reader">Search by film, scene, mission, object or ID</span>
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Search the sky" enterkeyhint="search" spellcheck="false"></label>
+<label class="select"><span class="reader">Wavelength</span><select id="band"><option value="">All bands</option><option>Radio</option><option>Millimetre</option><option>Infrared</option><option>Visible</option><option>Ultraviolet</option><option>X-ray</option><option>Gamma ray</option></select></label>
+<label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Film</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
+<button type="button" id="clear">Clear</button>
+</div>
+<noscript><p>All entries are shown. Open a question for its details or use Find on Page to search.</p></noscript>
   <nav aria-label="Ways to discover">
     <a href="discover.html#stories">Sky stories <span aria-hidden="true">↓</span></a>
     <a href="discover.html#cinema">Cinema <span aria-hidden="true">↓</span></a>
@@ -67,15 +76,6 @@
 <div class="picked" id="picked-ngc-6505" data-show="story-lens"><p>From the guide · Euclid</p><h2>NGC 6505 · Einstein ring</h2><p>ESA image 506346 · gravitational lensing</p><div><a href="lens.html" data-start="">Open view →</a><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-wasp-39" data-show="story-wasp"><p>From the guide · NIRSpec</p><h2>WASP-39 b</h2><p>ESA/Webb weic2213b</p><div><a href="atmosphere.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2213b/" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-hl-tau" data-show="story-hl"><p>From the guide · ALMA</p><h2>HL Tauri · Taurus</h2><p>ESO image eso1436a</p><div><a href="tauri.html" data-start="">Open view →</a><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">Source record ↗</a></div></div>
-<div role="search" aria-label="Explore VOID" id="filters" hidden>
-<label class="search"><span class="reader">Search by film, scene, mission, object or ID</span>
-<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Search the sky" enterkeyhint="search" spellcheck="false"></label>
-<label class="select"><span class="reader">Wavelength</span><select id="band"><option value="">All bands</option><option>Radio</option><option>Millimetre</option><option>Infrared</option><option>Visible</option><option>Ultraviolet</option><option>X-ray</option><option>Gamma ray</option></select></label>
-<label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Film</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
-<button type="button" id="clear">Clear</button>
-</div>
-<noscript><p>All entries are shown. Open a question for its details or use Find on Page to search.</p></noscript>
 <div id="pulse-match" hidden><a><span><small></small><strong></strong></span><i aria-hidden="true">↗</i></a></div>
 <section id="stories" aria-labelledby="stories-label">
 <h2 id="stories-label">Sky stories <small>Explore offline</small></h2>
@@ -102,29 +102,36 @@
 <figcaption><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505">Close-up of the Einstein ring around galaxy NGC 6505</a> · ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li. Responsive crop · <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a></figcaption></figure></div>
 <p class="rights">Cropped Webb images of Cosmic Cliffs and the Crab · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></p>
 </section>
-<section id="cinema" aria-labelledby="cinema-label"><h2 id="cinema-label">Cinema <small>Choose a scene</small></h2><p class="cinema-note">Films include illustration · Some 4K editions are upscaled</p><div class="cuts"><article class="cut" id="film-planet-x" data-title="Planet X Planet Nine planet 9 Sedna Lowell Pluto orbit infrared hypothesis moving object hidden world cinema video movie films film">
-<a class="cut-main" href="planet-x.html"><img src="planetx/thumb.jpg" loading="lazy" alt=""><small>VOID CINEMA · 4K · 01:40</small><div><strong>Planet X</strong><span>Could a ninth planet hide beyond Neptune?</span></div></a>
+<section id="cinema" aria-labelledby="cinema-label"><div class="reel-head"><h2 id="cinema-label" class="lumen-title">Cinema</h2>
+<button id="reel-mode" type="button" hidden>All films</button></div>
+<div class="reel-nav" role="group" aria-label="Choose a film" hidden>
+ <span id="reel-count" aria-hidden="true"></span>
+ <div class="reel-picks"></div>
+ <div class="reel-step"><button id="reel-left" type="button" aria-label="Previous film">←</button><button id="reel-right" type="button" aria-label="Next film">→</button></div>
+ <span class="reel-live reader" role="status"></span>
+</div><div class="cuts"><article class="cut" id="film-planet-x" data-title="Planet X Planet Nine planet 9 Sedna Lowell Pluto orbit infrared hypothesis moving object hidden world cinema video movie films film">
+<a class="cut-main" href="planet-x.html"><img data-preview="planetx/thumb.jpg" src="planetx/limb.jpg" loading="lazy" alt=""><small>VOID CINEMA · 4K · 01:40</small><div><strong class="lumen-title">Planet <em>X</em></strong><span>Could a ninth planet hide beyond Neptune?</span><span class="reel-open">Open film</span></div></a>
 <div class="cut-tail"><a href="planet-x.html#case">Evidence</a><a href="planet-x.html#blink">Find the point</a><a href="planet-x.html#distance">Test distance</a></div></article><article class="cut" id="film-first-light" data-title="First Light webb wise infrared firstlight film films cinema movie movies scene scenes video">
-<a class="cut-main" href="first-light.html"><img src="cinema/horizon.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:40</small>
-<div><strong>First Light</strong><span>Illustrated dawn and three telescope images</span></div></a>
+<a class="cut-main" href="first-light.html"><img data-preview="cinema/thumbs/dawn.jpg" src="cinema/horizon.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:40</small>
+<div><strong class="lumen-title">First <em>Light</em></strong><span>Illustrated dawn and three telescope images</span><span class="reel-open">Open film</span></div></a>
 <nav class="frames" aria-label="First Light chapters"><a data-keys="Dawn sunrise horizon sun" data-cue="./#film=00&amp;mute=0" href="scenes.html#dawn"><img src="cinema/thumbs/dawn.jpg" alt="" loading="lazy">Dawn<time datetime="PT0S">00:00</time></a><a data-keys="Cliffs cosmic carina nebula" data-cue="./#film=80&amp;mute=0" href="scenes.html#cliffs"><img src="cinema/thumbs/cliffs.jpg" alt="" loading="lazy">Cliffs<time datetime="PT8S">00:08</time></a><a data-keys="Crab nebula pulsar" data-cue="./#film=160&amp;mute=0" href="scenes.html#crab"><img src="cinema/thumbs/crab.jpg" alt="" loading="lazy">Crab<time datetime="PT16S">00:16</time></a><a data-keys="M31 andromeda galaxy" data-cue="./#film=240&amp;mute=0" href="scenes.html#andromeda"><img src="cinema/thumbs/andromeda.jpg" alt="" loading="lazy">M31<time datetime="PT24S">00:24</time></a></nav>
 <div class="cut-tail"><a href="read-film.html#first-light" aria-label="Read First Light">Read film</a><a href="scenes.html#dawn">Scene guide →</a><a href="cinema/first-light.mp4" aria-label="First Light HD">HD</a><a href="cinema/first-light-4k.mp4" aria-label="First Light 4K">4K</a></div>
 </article><article class="cut" data-title="The Long Light Sun Mercury Venus Earth Egypt Nile ISS International Space Station Mars Jupiter Saturn Uranus Neptune planets solar system flight cinema illustration film films movie video 4K">
-<a class="cut-main" href="solar.html"><img src="cinema/solar.jpg" loading="lazy" alt=""><small>VOID CINEMA · 4K · 01:00</small><div><strong>The Long Light</strong><span>Eight planets in one minute</span></div></a>
+<a class="cut-main" href="solar.html"><img data-preview="cinema/solar-small.jpg" src="cinema/solar.jpg" loading="lazy" alt=""><small>VOID CINEMA · 4K · 01:00</small><div><strong class="lumen-title">The Long <em>Light</em></strong><span>Eight planets in one minute</span><span class="reel-open">Open film</span></div></a>
 <nav class="frames" aria-label="The Long Light chapters"><a data-keys="Mercury Sun" href="solar.html#sun"><img alt="" loading="lazy" src="cinema/solar-small.jpg">Mercury<time datetime="PT0S">00:00</time></a><a data-keys="Earth Nile Egypt ISS" href="solar.html#earth"><img alt="" loading="lazy" src="cinema/stops/earth.jpg">Earth<time datetime="PT12S">00:12</time></a><a data-keys="Saturn rings" href="solar.html#saturn"><img alt="" loading="lazy" src="cinema/stops/saturn.jpg">Saturn<time datetime="PT34S">00:34</time></a><a data-keys="Neptune" href="solar.html#neptune"><img alt="" loading="lazy" src="cinema/stops/neptune.jpg">Neptune<time datetime="PT50S">00:50</time></a></nav>
 <div class="cut-tail"><a href="solar.html#scene-guide">Read film</a><a href="solar.html">Watch film →</a><a href="cinema/The-Long-Light-HD.mp4" aria-label="The Long Light HD">HD</a><a href="cinema/The-Long-Light-4K.mp4" aria-label="The Long Light 4K">4K</a></div>
 </article><article class="cut" data-title="Ringfall ring fall planet planetary film films cinema movie movies scene scenes video">
-<a class="cut-main" href="ringfall/"><img src="ringfall/Ringfall-Poster.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:16</small>
-<div><strong>Ringfall</strong><span>An imagined flight through planetary rings</span></div></a>
+<a class="cut-main" href="ringfall/"><img data-preview="ringfall/scene-rings.jpg" src="ringfall/Ringfall-Poster.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:16</small>
+<div><strong class="lumen-title">Ringfall</strong><span>An imagined flight through planetary rings</span><span class="reel-open">Open film</span></div></a>
 <nav class="frames" aria-label="Ringfall chapters"><a data-keys="Ice shard frozen" data-cue="ringfall/#ice" href="ringfall/#ice"><img src="ringfall/scene-ice.jpg" alt="" loading="lazy">Ice<time datetime="PT0S">00:00</time></a><a data-keys="Shadow dark silence" data-cue="ringfall/#shadow" href="ringfall/#shadow"><img src="ringfall/scene-shadow.jpg" alt="" loading="lazy">Shadow<time datetime="PT6S">00:06</time></a><a data-keys="Sunlight sunrise glow dawn sun" data-cue="ringfall/#rf=9210.finished.0" href="ringfall/#sun"><img src="ringfall/scene-sun.jpg" alt="" loading="lazy">Sunlight<time datetime="PT9S">00:09</time></a><a data-keys="Rings ring planet" data-cue="ringfall/#rings" href="ringfall/#rings"><img src="ringfall/scene-rings.jpg" alt="" loading="lazy">Rings<time datetime="PT12S">00:12</time></a></nav>
 <div class="cut-tail"><a href="read-film.html#ringfall" aria-label="Read Ringfall">Read film</a><a href="ringfall/flight.html">Scene guide →</a><a href="ringfall/Ringfall-1080p.mp4?v=sunward1" aria-label="Ringfall HD">HD</a><a href="ringfall/Ringfall-4K.mp4?v=sunward1" aria-label="Ringfall 4K">4K</a></div>
 </article><article class="cut" data-title="Eventide earth sunrise saturn black hole illustrated flight cinema film films movie video">
-<a class="cut-main" href="eventide.html"><img src="cinema/rise.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:20</small><div><strong>Eventide</strong><span>From Earth’s sunrise to the light around a black hole</span></div></a>
+<a class="cut-main" href="eventide.html"><img data-preview="cinema/rise.jpg" src="cinema/rise-uhd.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:20</small><div><strong class="lumen-title">Eventide</strong><span>From Earth’s sunrise to the light around a black hole</span><span class="reel-open">Open film</span></div></a>
 <div class="cut-tail"><a href="./#ev-text">Film notes</a><a href="cinema/Eventide-1080p.mp4" aria-label="Eventide HD">HD</a><a href="cinema/Eventide-4K.mp4" aria-label="Eventide 4K">4K</a></div>
 </article><article class="cut" data-title="Dark Star black hole glowing ring ridge illustrated cinema film films movie video">
-<a class="cut-main" href="dark-star.html"><img src="cinema/dark.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:08</small><div><strong>Dark Star</strong><span>A dark centre emerges from a glowing ring</span></div></a>
+<a class="cut-main" href="dark-star.html"><img data-preview="cinema/dark.jpg" src="cinema/dark-uhd.jpg" loading="lazy" alt=""><small>VOID CINEMA · 00:08</small><div><strong class="lumen-title">Dark <em>Star</em></strong><span>A dark centre emerges from a glowing ring</span><span class="reel-open">Open film</span></div></a>
 <div class="cut-tail"><a href="./#ds-text">Film notes</a><a href="cinema/Dark-Star-1080p.mp4" aria-label="Dark Star HD">HD</a><a href="cinema/Dark-Star-4K.mp4" aria-label="Dark Star 4K">4K</a></div>
-</article></div></section>
+</article></div><p class="cinema-note">Films include illustration · Some 4K editions are upscaled</p></section>
 <section id="collections" aria-labelledby="collections-label">
 <h2 id="collections-label">Collections <small>Source links need internet</small></h2>
 <p id="cosmos">Where do the Webb and Roman footprints meet? <a id="open-map" href="footprints.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--sea);margin-right:10px">Explore the COSMOS map →</a></p>

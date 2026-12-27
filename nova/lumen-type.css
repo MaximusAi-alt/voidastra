@@ -1,0 +1,45 @@
+/* Light belongs to display lettering only. Keep solid text behind unsupported effects. */
+.lumen-title {
+ --pearl: #fffaf2;
+ --glaze: var(--lumen-top,#c5e8ff);
+ --alloy: var(--lumen-base,#ffc983);
+ font-kerning:normal;
+ font-variant-ligatures:common-ligatures;
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+ @media screen and (forced-colors:none) {
+  html body .lumen-title{
+   background-image:
+    linear-gradient(111deg,transparent 41%,#fff4 46%,#fff 49%,#fff 50%,#fff5 53%,transparent 58%),
+    linear-gradient(176deg,var(--glaze) 4%,var(--pearl) 34%,#fff 46%,var(--pearl) 55%,var(--alloy) 93%);
+   background-size:280% 100%,100% 100%;
+   background-repeat:no-repeat;
+   background-position:0% 50%,center;
+   -webkit-background-clip:text;
+   background-clip:text;
+   -webkit-text-fill-color:transparent;
+   text-shadow:none!important;
+   filter:drop-shadow(0 .025em .045em #0007) drop-shadow(0 .04em .26em var(--lumen-glow,#acdfff20));
+  }
+  .lumen-title :is(em,i,.title-accent){-webkit-text-fill-color:currentColor}
+  .lumen-title::selection,.lumen-title *::selection{background:#a9f7f0;color:#031226;-webkit-text-fill-color:#031226}
+  @media (prefers-reduced-motion:no-preference){
+   html body .lumen-title:not(.cut-main strong){animation:void-glint 1.72s cubic-bezier(.23,.58,.36,.98) .17s 1 backwards}
+   html body #cinema[data-reel] .cut[data-show] strong.lumen-title{animation:void-glint 1.36s ease-out .08s 1 backwards}
+   @keyframes void-glint{from{background-position:100% 50%,center}to{background-position:0% 50%,center}}
+  }
+ }
+}
+@media (prefers-contrast:more),(forced-colors:active),print{
+ html body .lumen-title{background:none;-webkit-text-fill-color:currentColor;filter:none;animation:none}
+}
+#eventide .launch .flare-lead.lumen-title{
+ --lumen-top:#bfdfff;--lumen-base:#ffc57e;--lumen-glow:#ffa56c36;
+ letter-spacing:-.052em;font-weight:500;line-height:1.105;
+}
+#eventide .flare-lead.lumen-title::before,#eventide .flare-lead.lumen-title::after{content:none}
+#eventide .launch .ev-line{text-wrap:balance}
+#cockpit #target.lumen-title{--lumen-top:rgb(var(--air,181,231,255));--lumen-base:#ffdaa7}
+.scene .lumen-title{--lumen-top:#caf6ff;--lumen-base:#ffcd84}
+#cinema :is(h2,.lumen-title){--lumen-top:#c4f0ff;--lumen-base:var(--metal,#ffce90)}
+.nova-discover h1.lumen-title,.nova-lab .lumen-title{--lumen-top:#aefffb;--lumen-base:#96c9ff;--lumen-glow:#56d8fc41}

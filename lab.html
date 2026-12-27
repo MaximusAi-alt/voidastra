@@ -369,9 +369,27 @@ body.measuring #parallax .ps-open{display:flex}
 #flux-walk :is(.flux-1,.flux-2,.flux-4){visibility:hidden}
 #fx-1:checked~* .flux-1,#fx-2:checked~* .flux-2,#fx-4:checked~* .flux-4{visibility:visible}
 @media(forced-colors:active){#flux-walk svg{forced-color-adjust:none;background:#080e1e}#flux-walk input:checked+label{border:4px double Highlight}}
-</style><link rel="stylesheet" href="nova/hub.css"></head>
+</style><link rel="stylesheet" href="nova/hub.css"><link rel="stylesheet" href="nova/lumen-lab.css"><link rel="stylesheet" href="nova/lumen-type.css"></head>
 <body class="nova-lab"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="library.html">← Library</a><a href="planets.html">Flight</a></nav></header><main id="main" class="workbench">
-<div class="labtop"><div class="nova-lab-title"><div><small>Interactive astronomy</small><h1>Space Lab</h1></div><a class="nova-jump" href="#lab-menu">All experiments <span aria-hidden="true">↓</span></a></div>
+<div class="labtop">
+<section class="lumen-lab-cover" aria-labelledby="space-lab-title">
+  <figure class="lumen-lab-art">
+    <picture>
+      <img src="cinema/solar.jpg" width="1920" height="1080" alt="The silhouette of Mercury against the glowing Sun." fetchpriority="high">
+    </picture>
+    <figcaption>Mercury in transit · VOID illustration</figcaption>
+  </figure>
+  <div class="lumen-lab-copy">
+    <small>Interactive astronomy</small>
+    <h1 class="lumen-title" id="space-lab-title">Space Lab</h1>
+    <p>Catch a hidden planet by measuring the light it blocks.</p>
+    <div class="lumen-lab-actions">
+      <a class="lumen-lab-launch" href="#transit">Try the transit <span aria-hidden="true">↓</span></a>
+      <a class="lumen-lab-index" href="#lab-menu">All experiments <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>
+<h2 class="lumen-lab-paths">Read the sky</h2>
 <div class="lc-opening"><a class="stellar" href="#parallax"><small>Starlight · 3 experiments</small><strong>Measure a star</strong><span>Distance, motion and light</span><b>Start with parallax&nbsp;↓</b>
 <svg viewBox="0 0 340 240" aria-hidden="true"><defs><radialGradient id="flare"><stop stop-color="white"/><stop offset=".057" stop-color="#c0eaff"/><stop offset=".14" stop-color="#67c8ff" stop-opacity=".94"/><stop offset=".34" stop-color="#175fff" stop-opacity=".49"/><stop offset="1" stop-color="#3355ef" stop-opacity="0"/></radialGradient></defs>
 <g transform="translate(170 120)"><circle r="154" fill="url(#flare)"/><g fill="none" stroke="#c1dbff" stroke-width=".8"><circle r="92" stroke-dasharray="2 5" opacity=".63"/><circle r="72" opacity=".22"/><path d="M-116 0H-63M63 0H116M0 -112V-66M0 112V66" opacity=".8"/></g><path d="M-167 0L-4 -2L0 -95L4 -2L167 0L4 2L0 95L-4 2Z" fill="#c6f2ff"/><path d="M-44 -44L44 44M-44 44L44 -44" stroke="#d8f6ff"/><circle r="7" fill="white"/></g></svg></a>
@@ -418,7 +436,7 @@ body.measuring #parallax .ps-open{display:flex}
  <a href="read-field-binocular-label.html#two-pointers"><small>02 · Binoculars</small>Fit two stars in view ↗</a>
  <a href="read-fly-perseid-radiant.html#trace-sky"><small>03 · Meteor simulation</small>Trace the trails ↗</a>
  </div></details>
-<nav id="lab-menu" tabindex="-1" aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="#read-light">Read the light</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="lab.html?run=binary,3,27#binary">Twin stars challenge</a><a href="lab.html?run=echo,1#echo">Light echo challenge</a><a href="lab.html?run=pulsar,1#pulsar">Pulsar timing challenge</a><a href="#comet">Comet tails</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="#detector-lab">Detector lab</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
+<h2 class="lumen-lab-directory">All experiments</h2><nav id="lab-menu" tabindex="-1" aria-label="Experiments"><a href="lab.html?run=transit,10,0#transit">Transit challenge</a><a href="#read-light">Read the light</a><a href="lab.html?run=orbit,2,4#orbit">Orbit challenge</a><a href="lab.html?run=spectrum,0#spectrum">Redshift challenge</a><a href="#eclipse">Eclipse</a><a href="lab.html?run=signal,225,0#signal">Mars radio</a><a href="lab.html?run=binary,3,27#binary">Twin stars challenge</a><a href="lab.html?run=echo,1#echo">Light echo challenge</a><a href="lab.html?run=pulsar,1#pulsar">Pulsar timing challenge</a><a href="#comet">Comet tails</a><a href="#phases">Moon phases</a><a href="#daylight">Daylight</a><a href="#resonance">Jupiter</a><a href="#parallax">Parallax</a><a href="#doppler">Doppler</a><a href="#brightness">Starlight</a><a href="#detector-lab">Detector lab</a><a href="read-assist.html#experiment-start">Flyby ↗</a></nav></div>
 <noscript>Each experiment shows a worked example. Enable JavaScript to change the values.</noscript>
 <section id="transit" class="experiment" aria-labelledby="transit-title">
 <div class="transit-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Exoplanets</span></small>
