@@ -7,7 +7,7 @@
   const range=get('phase'),canvas=get('canvas'),still=get('still'),notice=get('notice');
   const buttons=Array.from(root.querySelectorAll('[data-pick]'));
   const worlds=[["mercury","Mercury","4,879","solar.html#sun","Sun and Mercury","read-sol-mercury-day.html","Why does Mercury orbit twice between noons?"],["venus","Venus","12,104","solar.html#venus","Venus","read-world-venus-superrotation.html","How can clouds race around a slow-turning planet?"],["earth","Earth","12,742","solar.html#earth","Earth","read-world-earthshine-crescent.html","What lights the dark part of a crescent Moon?"],["mars","Mars","6,779","solar.html#mars","Mars","read-sol-marsquake-path.html","How can a distant marsquake probe the core?"],["jupiter","Jupiter","139,822","solar.html#jupiter","Jupiter","read-world-jupiter-xray-pulse.html","What made Jupiter’s X-ray aurora pulse in 2017?"],["saturn","Saturn","116,464","solar.html#saturn","Saturn","read-sol-saturn-hexagon.html","Why is there a hexagon at Saturn’s north pole?"],["uranus","Uranus","50,724","solar.html#uranus","Uranus","read-world-uranus-starlight-rings.html","How did a flickering star reveal Uranus’s rings?"],["neptune","Neptune","49,244","solar.html#neptune","Neptune","read-near-neptune-cloud-cycle.html","Why did many of Neptune’s bright clouds fade?"],["moon","The Moon","3,475","earth","Illustrated map","read-moon.html","How did Apollo mirrors measure the Moon’s retreat?"],["phobos","Phobos","22.2","mars","Spacecraft mosaic","read-phobos.html","Could Mars’s tides help explain the grooves on Phobos?"],["deimos","Deimos","12.4","mars","Artist’s model","read-deimos.html","Could one collision have smoothed the surface of Deimos?"],["io","Io","3,643","jupiter","Spacecraft mosaic","read-io.html","How did Juno test for a shallow magma ocean?"],["europa","Europa","3,122","jupiter","Spacecraft mosaic","read-europa.html","How did Galileo sense salty water beneath Europa’s ice?"],["ganymede","Ganymede","5,262","jupiter","Spacecraft mosaic","read-ganymede.html","What might power Ganymede’s own magnetic field?"],["callisto","Callisto","4,821","jupiter","Spacecraft mosaic","read-callisto.html","How did one impact leave rings across Callisto?"],["titan","Titan","5,150","saturn","Artist’s model","read-titan.html","How did Cassini spot the aftermath of methane rain?"],["enceladus","Enceladus","504","saturn","Cassini mosaic","read-enceladus.html","What did Cassini find inside Enceladus’s icy plume?"],["mimas","Mimas","396","saturn","Cassini mosaic","read-mimas.html","Why does Mimas’s shifting orbit hint at an ocean?"],["miranda","Miranda","472","uranus","Artist’s model","read-miranda.html","Could slowly flowing ice explain Miranda’s ridges and grooves?"],["ariel","Ariel","1,158","uranus","Artist’s model","read-ariel.html","How did Webb spot carbon dioxide ice on Ariel?"],["triton","Triton","2,705","neptune","Voyager 2 mosaic","read-triton.html","Could faint sunlight help launch Triton’s icy plumes?"]];
-  const src=new URL('sun.js?v=selene1',document.currentScript.src);
+  const src=new URL('sun.js?v=loupe1',document.currentScript.src);
   const count=8, byId=id=>worlds.findIndex(w=>w[0]===id);
   const palette=i=>buttons[i].style.getPropertyValue('--orb').trim();
   const hosts=new Map();
@@ -68,13 +68,91 @@
     const value=q.get('light')||'';
     return [chosen<0?4:chosen,/^\d{1,3}$/.test(value)&&Number(value)<=145?Number(value):46];
   };
-  [active,phase]=settings();
+  // Offsets are screen-space percentages of the projected radius, never coordinates on the sky.
+  const zoomButton=get('zoom');
+  let detail=false, cx=0, cy=0, aimed=false;
+  function centre(x,y){
+    const ratio=Math.min(1,84/Math.max(1,Math.hypot(x,y)));
+    cx=Math.round(x*ratio);cy=Math.round(y*ratio);
+  }
+  // Frame distinctive terrain from each map. Favour the sunward limb at crescent phases.
+  const focalPoints={
+    moon:[-32,3], phobos:[-9,24], deimos:[-26,-8], io:[-25,29],
+    europa:[-23,-8], ganymede:[-16,-33], callisto:[-13,-45], titan:[-18,-4],
+    enceladus:[-22,-15], mimas:[-52,12], miranda:[-9,1], ariel:[-14,-13], triton:[-31,-9]
+  };
+  function origin(){
+    aimed=false;
+    if(!detail){centre(0,0);return}
+    const [x,y]=focalPoints[worlds[active][0]]||[0,0];
+    const blend=Math.max(0,Math.min(1,(phase-68)/60));
+    centre(x*(1-blend)-49*blend,y*(1-blend)-32*blend);
+  }
+  function readCamera(){
+    const q=new URLSearchParams(location.search);
+    aimed=false;
+    detail=q.get('detail')==='2'&&byId(q.get('world'))>=0;
+    const m=/^(-?\d{1,2}),(-?\d{1,2})$/.exec(q.get('centre')||'');
+    if(detail&&m&&Math.hypot(+m[1],+m[2])<=85){cx=+m[1];cy=+m[2]}
+    else origin();
+  }
+  function cameraUI(){
+    const available=root.classList.contains('db-ready')&&typeof renderer?.radius==='function';
+    const open=available&&detail;
+    zoomButton.hidden=!available;
+    zoomButton.setAttribute('aria-pressed',String(open));
+    zoomButton.title=open?'Return to full view':'See a 2× close-up';
+    root.classList.toggle('db-detail-view',open);
+    get('tip').hidden=!open||aimed;
+    const locationText=[cx&&Math.abs(cx)+'% '+(cx<0?'left':'right'),cy&&Math.abs(cy)+'% '+(cy<0?'up':'down')].filter(Boolean).join(', ');
+    get('aim').textContent=open?(locationText?'View offset in disc radii, '+locationText:'View centred on disc'):'';
+  }
+  function paint(){
+    renderer.set(active,phase,detail?2:1,cx/100,cy/100);
+  }
+  function inspect(open,x,y){
+    if(!renderer||!root.classList.contains('db-ready'))return;
+    detail=open;
+    if(open&&Number.isFinite(x)){centre(x,y);aimed=true}else origin();
+    cameraUI();
+    try{paint()}catch{useStill();return}
+    remember();
+  }
+  zoomButton.addEventListener('click',()=>inspect(!detail));
+  zoomButton.addEventListener('keydown',e=>{
+    if(!detail||e.altKey||e.metaKey||e.ctrlKey)return;
+    const move={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12],Home:[-cx,-cy]}[e.key];
+    if(!move)return;
+    e.preventDefault();inspect(true,cx+move[0],cy+move[1]);
+  });
+  root.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&detail&&!e.defaultPrevented&&!zoomButton.hidden){
+      e.preventDefault();inspect(false);
+    }
+  });
+  function inspectPoint(x,y){
+    if(zoomButton.hidden)return;
+    const box=canvas.getBoundingClientRect();
+    const r=renderer.radius()*(detail?2:1);
+    if(!(r>0))return;
+    const px=cx+100*(x-box.left-box.width/2)/r;
+    const py=cy+100*(y-box.top-box.height/2)/r;
+    if(!detail&&Math.hypot(px,py)>102)return;
+    inspect(true,px,py);
+  }
+  [active,phase]=settings();readCamera();
   function remember(){
     // Keep the current stop shareable without adding a browser history entry per degree.
     if(location.protocol==='file:')return;
     const url=new URL(location.href);
     url.searchParams.set('world',worlds[active][0]);
     url.searchParams.set('light',String(phase));
+    if(detail){
+      url.searchParams.set('detail','2');
+      url.searchParams.set('centre',cx+','+cy);
+    }else{
+      url.searchParams.delete('detail');url.searchParams.delete('centre');
+    }
     url.hash='sky-orbits';
     try{history.replaceState(history.state,'',url)}catch{}
   }
@@ -94,14 +172,14 @@
     if(!render||frame||!renderer)return;
     frame=requestAnimationFrame(()=>{
       frame=0;
-      if(renderer)renderer.set(active,phase);
+      if(renderer)paint();
     });
   }
   function useStill(){
     const ticket=++photoId,[id,name]=worlds[active];
     clearTimeout(loadTimer);
     root.classList.remove('db-ready');
-    root.classList.add('db-static');
+    root.classList.add('db-static');cameraUI();
     get('value').hidden=true;
     caption.textContent='';
     range.disabled=true;play.disabled=true;stopCycle();
@@ -132,20 +210,21 @@
     get('value').hidden=false;
     caption.textContent='Move the light';
     root.classList.remove('db-static');
-    root.classList.add('db-ready');
+    root.classList.add('db-ready');cameraUI();
   }
   function draw(){
     if(!started)return;
     if(!renderer){if(loaded)useStill();return}
     clearTimeout(loadTimer);
     loadTimer=setTimeout(()=>{if(!root.classList.contains('db-ready'))useStill()},12000);
-    try{renderer.set(active,phase)}catch{useStill()}
+    try{paint()}catch{useStill()}
   }
   function select(index,save=true){
     const next=index;
     if(save&&next===active)return;
     stopCycle();play.disabled=true;
     active=next;
+    if(save)origin();
     const [id,name,diameter,scene,label,story,tease]=worlds[active];
     const isMoon=lunar(),parent=isMoon?byId(scene):active;
     if(isMoon){
@@ -200,7 +279,7 @@
     get('model').textContent=isMoon?label:active>5?'Artist’s model':'Illustrated map';
     get('map-source').hidden=active>5;
     get('drawn-source').hidden=isMoon||active<=5;
-    root.classList.remove('db-ready','db-static');
+    root.classList.remove('db-ready','db-static');cameraUI();
     caption.textContent='Move the light';
     get('value').hidden=false;
     range.disabled=false;
@@ -273,6 +352,7 @@
     const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;
     swipe=null;
     if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.5)select(relative(active,dx>0?-1:1));
+    else if(Math.hypot(dx,dy)<8)inspectPoint(e.clientX,e.clientY);
   });
   range.addEventListener('pointerdown',()=>stopCycle(true));
   range.addEventListener('input',()=>{stopCycle();setPhase(range.valueAsNumber)});
@@ -295,9 +375,18 @@
   root.addEventListener('focusin',begin,{once:true});
   root.addEventListener('pointerdown',begin,{once:true});
   addEventListener('popstate',()=>{
-    stopCycle();const [i,a]=settings();setPhase(a);
+    stopCycle();const [i,a]=settings();setPhase(a);readCamera();cameraUI();
     if(active!==i)select(i,false);
   });
+  // WebKit can discard the scroll position on a reload after rapid URL replacements.
+  // Repair only a missed, explicit close-up fragment. Preserve Back and manual scrolling.
+  addEventListener('pageshow',event=>{
+    if(event.persisted||!detail||location.hash!=='#sky-orbits')return;
+    requestAnimationFrame(()=>{
+      if(!scrollY&&location.hash==='#sky-orbits'&&section.getBoundingClientRect().top>=innerHeight)
+        section.scrollIntoView({block:'start',behavior:'instant'});
+    });
+  },{once:true});
   addEventListener('pagehide',event=>{
     stopCycle();if(event.persisted)return;
     ++loadSequence;++photoId;

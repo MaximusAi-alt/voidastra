@@ -220,8 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
-<link rel="stylesheet" href="nova/daybreak.css?v=selene1">
-<script src="nova/daybreak.js?v=lumen1" defer></script>
+<link rel="stylesheet" href="nova/daybreak.css?v=loupe1">
+<script src="nova/daybreak.js?v=loupe1" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -408,7 +408,14 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
     <button type="button" id="db-planets" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M4.55 12Q-1 18.6 4 18.3Q12.4 17 21 9Q25 4 18 6"/></svg>Planets</button>
     <button type="button" id="db-moons" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3.3A9 9 0 1 0 20.4 15 9 9 0 0 1 15 3.3Z"/><path d="M19 3v5m-2.5-2.5h5"/></svg>Moons</button>
    </div>
-   <span id="db-position">05 / 08</span>
+   <div id="db-tools">
+    <span id="db-position">05 / 08</span>
+    <button type="button" id="db-zoom" aria-label="2× close-up" aria-pressed="false" aria-controls="db-portrait" aria-describedby="db-zoom-help" hidden>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="db-more" d="M10 7v6"/></svg>2×
+    </button>
+    <span class="db-assist" id="db-zoom-help">Tap a detail to centre it. When zoomed, use the arrow keys to move the view, Home to centre or Escape to zoom out.</span>
+    <span class="db-assist" id="db-aim" aria-live="polite" aria-atomic="true"></span>
+   </div>
   </header>
   <div class="db-grid">
    <div class="db-scope">
@@ -421,6 +428,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
      </div>
      <button class="db-turn" id="db-prev" aria-label="Previous planet" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
      <button class="db-turn" id="db-next" aria-label="Next planet" type="button"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+     <span id="db-tip" hidden aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M10 1v5m0 8v5M1 10h5m8 0h5"/></svg><span>Tap to centre</span><span>Click to centre</span></span>
      <span class="db-notice" id="db-notice" role="status">Preparing the light…</span>
     </div>
     <div class="db-controls">

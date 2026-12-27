@@ -172,9 +172,19 @@
   };
   const radians = Math.PI / 180;
 
+  // Keep the ring tips in frame even on the narrowest supported phone.
+  function portraitRadius(width, height, ring) {
+    if (ring === 1) return Math.min(height * .29, width * .208);
+    if (ring === 2) return Math.min(height * .221, width * .37);
+    return Math.min(height * .43, width * .44);
+  }
+
+  const cameraOffset = value => Number.isFinite(value) ? Math.max(-.85, Math.min(.85, value)) : 0;
+
   window.createSunPortrait = (canvas, ready) => {
     let gl, program, buffer, texture, pending, observer;
     let uniforms = {}, index = -1, phase = 0, selection = 0;
+    let zoom = 1, centerX = 0, centerY = 0;
     let uploaded = false, reported = false, disposed = false;
     let drawnPhase, drawnWidth, drawnHeight;
     const report = success => {
@@ -252,13 +262,11 @@
       const angle = phase * radians;
       const light = [-.839*Math.sin(angle), .544*Math.sin(angle), -Math.cos(angle)];
 
-      // Keep the ring tips in frame even on the narrowest supported phone.
-      const radius = ring === 1 ? Math.min(h * .29,w * .208)
-                   : ring === 2 ? Math.min(h * .221,w * .37)
-                   : Math.min(h * .43,w * .44);
+      const radius = portraitRadius(w, h, ring) * zoom;
       gl.viewport(0, 0, w, h);
       gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(uniforms.center, w*.5, h*.5);
+      // The selected location moves to frame center. WebGL's y axis points up.
+      gl.uniform2f(uniforms.center, w * .5 - centerX * radius, h * .5 + centerY * radius);
       gl.uniform1f(uniforms.radius, radius);
       gl.uniform1f(uniforms.flatten, flatten);
       gl.uniform1f(uniforms.ring, ring);
@@ -287,6 +295,7 @@
       image.onload = () => {
         if (disposed || selection !== active || pending !== image) return;
         pending = null;
+        if (gl.isContextLost()) return;
         try {
           const limit = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE));
           let source = image;
@@ -365,9 +374,18 @@
     }
 
     return {
-      set(nextIndex, nextPhase) {
+      set(nextIndex, nextPhase, nextZoom = 1, x = 0, y = 0) {
         if (disposed || !Number.isInteger(nextIndex) || !portraits[nextIndex]) return;
         phase = Number.isFinite(nextPhase) ? Math.max(0, Math.min(180, nextPhase)) : 0;
+        const scale = nextZoom === 2 ? 2 : 1;
+        const targetX = cameraOffset(x);
+        const targetY = cameraOffset(y);
+        if (scale !== zoom || targetX !== centerX || targetY !== centerY) {
+          zoom = scale;
+          centerX = targetX;
+          centerY = targetY;
+          drawnPhase = undefined;
+        }
         if (nextIndex === index) {
           draw();
           return;
@@ -379,6 +397,10 @@
         drawnPhase = undefined;
         reported = false;
         load();
+      },
+      radius() {
+        if (disposed || index < 0) return 0;
+        return portraitRadius(canvas.clientWidth, canvas.clientHeight, portraits[index][5]);
       },
       destroy() {
         if (disposed) return;
