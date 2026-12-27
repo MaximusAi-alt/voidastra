@@ -590,7 +590,12 @@ function offerWorld(slot,world,url){
  study.textContent=still?'Fixed-light illustration':'2× light study';
  study.setAttribute('aria-label',still?'Fixed-light illustration of '+name:'2× light study · Look closer at '+name);
  if(!still)phaseIcon(study,46);
- slot.replaceChildren(flight,study);
+ const plan=document.createElement('a');
+ plan.className='world-plan';
+ plan.href='library.html?q='+encodeURIComponent('Fly from '+name)+'#chapters';
+ plan.textContent='Plan a flight';
+ plan.setAttribute('aria-label','Plan a flight from '+name);
+ slot.replaceChildren(flight,study,plan);
 }
 // The search index folds plural names. Use the original text here so that
 // "the Moon" still flies to Earth’s Moon. The choices are our featured set.
@@ -654,6 +659,75 @@ function showFamily(slot,host){
 const meanRadius={"mercury":2439.4,"venus":6051.8,"earth":6371.0084,"mars":3389.5,"jupiter":69911,"saturn":58232,"uranus":25362,"neptune":24622,"moon":1737.4,"phobos":11.08,"deimos":6.2,"io":1821.49,"europa":1560.8,"ganymede":2631.2,"callisto":2410.3,"titan":2574.76,"enceladus":252.1,"mimas":198.2,"miranda":235.8,"ariel":578.9,"triton":1352.6};
 // Only complete flight commands. Distances, messages and multi-stop
 // requests keep their own search results.
+// Preserve the direction and both endpoints in the ordinary, shareable search.
+// Complete "fly from A to B" requests still go straight to Flight.
+function flightPlanner(raw){
+ const text=queryLimit(raw).toLowerCase().trim().replace(/[?!.]$/,'').replace(/\s+/g,' ').replace(/\bthe moon\b/g,'moon');
+ const plan=/^plan (?:a|my) flight(?: from ([a-z]+)(?: to ([a-z]+))?)?$/.exec(text)||
+  /^(?:fly|flight) from ([a-z]+)$/.exec(text)||/^(?:flight planner|choose a destination)$/.exec(text);
+ if(!plan)return null;
+ const a=plan[1]||'earth',b=plan[2]||(a==='jupiter'?'europa':'jupiter');
+ if(a===b)return null;
+ const pair=[a,b].map(id=>worlds.find(w=>w.toLowerCase()===id));
+ if(!pair.every(Boolean))return null;
+ return ['Flight planner','Choose two worlds','planets.html?leg='+a+'.'+b+'#'+a,null,'planner',pair];
+}
+function showPlanner(slot,match){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ const name=w=>w==='Moon'?'the Moon':w;
+ let panel=slot.querySelector('.flight-planner');
+ if(!panel){
+  panel=document.createElement('section');
+  panel.className='flight-planner';
+  panel.setAttribute('aria-label','Plan a flight');
+  const stop=title=>'<label><small>'+title+'</small><i></i><b></b><select aria-label="'+title+'"></select></label>';
+  panel.innerHTML='<div class="plan-stops">'+stop('From')+
+   '<button type="button" aria-label="Swap departure and destination" title="Swap worlds">⇄</button>'+
+   stop('To')+'</div><div aria-live="polite" aria-atomic="true"><a class="plan-start"></a></div>';
+  const [from,to]=panel.querySelectorAll('select');
+  const choose=(a,b)=>{
+   q.value='Plan a flight from '+name(a)+' to '+name(b);
+   update({type:'plan'});
+  };
+  const swap=()=>choose(panel.dataset.to,panel.dataset.from);
+  panel.querySelector('button').onclick=swap;
+  for(const field of [from,to]){
+   for(const host of ['',...hostOrder]){
+    const group=document.createElement('optgroup');
+    group.label=host?'Moons of '+host:'Planets';
+    for(const world of worlds){
+     if((hosts[world.toLowerCase()]||'')===host)group.append(new Option(world==='Moon'?'The Moon':world,world));
+    }
+    field.append(group);
+   }
+   field.onchange=()=>from.value===to.value?swap():choose(from.value,to.value);
+  }
+  slot.replaceChildren(panel);
+ }
+ const [a,b]=match[5];
+ if(panel.dataset.from===a&&panel.dataset.to===b)return;
+ panel.dataset.from=a;panel.dataset.to=b;
+ panel.querySelectorAll('label').forEach((label,i)=>{
+  const world=match[5][i],art=label.querySelector('i');
+  label.querySelector('select').value=world;
+  label.querySelector('b').textContent=world==='Moon'?'The Moon':world;
+  if(art.dataset.world===world)return;
+  art.dataset.world=world;
+  art.replaceChildren();
+  if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.src='compass/discs/'+world.toLowerCase()+'.webp';
+   art.append(img);
+  }
+ });
+ const start=panel.querySelector('a');
+ start.href=match[2];
+ start.textContent='Start at '+name(a);
+ start.setAttribute('aria-label',start.textContent+' and fly to '+name(b)+' · Illustrated flight');
+}
 function flightFromSearch(raw){
  const text=queryLimit(raw).trim().toLowerCase().replace(/[.!?]$/,'').replace(/\s+/g,' ').replace(/\bthe moon\b/g,'moon');
  const forward=/^(?:fly|travel|flight) (?:from )?([a-z]+) to ([a-z]+)$/.exec(text);
@@ -756,6 +830,7 @@ function jump(query,observation,namedPlanet){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ if(match?.[4]==='planner'){showPlanner(slot,match);return}
  const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
  const same=match&&slot.firstChild?.getAttribute('href')===match[2];
@@ -1068,7 +1143,7 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value);
+ const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  if(activity?.[4]==='signal'){
   const page=activity[2].split(/[?#]/)[0];
@@ -1108,7 +1183,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
@@ -1173,12 +1248,27 @@ function prepareSearchCopy(){
  return {reset,show(active){button.hidden=!active}};
 }
 let lookupTimer=0;
-function update(event){
- searchCopy?.reset();
- try{history.replaceState(null,'',searchPath(event?.type==='submit'))}catch{
-  // Some file viewers allow per-entry state but forbid query rewrites.
+// Holding an arrow key in a select can exhaust WebKit's history quota.
+// Update the visible trip immediately. Coalesce only rapid picker URL edits.
+let lastPlanWrite=-Infinity,planTimer=0;
+function saveSearch(submitted){
+ try{history.replaceState(null,'',searchPath(submitted))}catch{
   if(location.protocol==='file:')try{history.replaceState({libraryQuery:queryLimit(q.value)},'')}catch{}
  }
+}
+function savePlan(){
+ clearTimeout(planTimer);planTimer=0;
+ lastPlanWrite=performance.now();
+ saveSearch(false);
+}
+function update(event){
+ searchCopy?.reset();
+ clearTimeout(planTimer);planTimer=0;
+ if(event?.type==='plan'){
+  const wait=160-(performance.now()-lastPlanWrite);
+  if(wait>0)planTimer=setTimeout(savePlan,wait);
+  else savePlan();
+ }else saveSearch(event?.type==='submit');
  limit=24;
  clearTimeout(lookupTimer);lookupTimer=0;
  if(q.value.trim()&&status!=='failed'){
@@ -1249,6 +1339,7 @@ window.addEventListener('online',()=>{if(q.value.trim())getText()});
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
+ if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
  if(!a||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
