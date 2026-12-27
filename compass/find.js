@@ -82,7 +82,7 @@ for(const item of ['field sheet','observing sheet','observation sheet','observin
  for(const words of ['saturn '+item,'print saturn '+item,'printable saturn '+item,'saturn printable '+item,'saturn '+item+' printable'])
   printGuides.set(words,'rings');
 }
-const titleOnly=query=>turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const titleOnly=query=>replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -116,9 +116,45 @@ const readingSets=new Map(),readingNames=new Map();
   ['detector lab','detector experiments','detector exercises']);
 }
 
+// Resolve a printed exercise title to its own shelf link, including the trail and step.
+// A future duplicate title must fall through to normal search.
+const namedExercises=new Map();
+{
+const byPath=new Map(rows.map(row=>[row.el.getAttribute('href'),row]));
+for(const a of all('#model-reads .g-index a[href]')){
+ const title=a.querySelector(':scope > span')?.textContent.trim(),key=norm(title||'');
+ const href=a.getAttribute('href'),base=href.split(/[?#]/)[0];
+ const row=byPath.get(base);
+ if(!key||!row)continue;
+ namedExercises.set(key,namedExercises.has(key)?null:{title,row,href});
+}
+}
+const replayOnly=new Set(['18 seconds apart','eighteen seconds apart','replay the flyby','replay galileo','orb26 eur ephio','orb26 eur ephio tab','e26','e 26']);
+const flybyNames=new Set([...replayOnly,
+ 'galileo at europa',
+ 'galileo flyby','galileo europa','galileo europa flyby','galileo s europa flyby','galileo flyby of europa',
+ 'europa flyby','europa flyby replay','galileo magnetometer','galileo flight data','galileo orbit 26',
+ 'galileo e26','europa e26'
+]);
+// A simplified trace of the measured signal. Its 37 vertices use the same times
+// and field magnitude scale as the full 361-sample chart in the Europa story.
+function drawFlyby(link){
+ link.className='flyby-record';
+ const ns='http://www.w3.org/2000/svg',plot=document.createElementNS(ns,'svg');
+ plot.setAttribute('viewBox','0 0 300 64');plot.setAttribute('preserveAspectRatio','none');
+ plot.setAttribute('aria-hidden','true');
+ const path=document.createElementNS(ns,'path');
+ path.setAttribute('d','M0 11.1L24.2 10.2L40 10.7L55 10.2L74.2 8.2L98.3 6.9L105 4.1L105.8 4.2L107.5 6.1L110 11.6L110.8 15.8L111.7 25.7L112.5 36.9L113.3 54.9L114.2 60.7L115 52L116.7 27.1L117.5 17.3L118.3 12.4L119.2 10.7L120.8 11.3L124.2 7.2L125 7L130 9L132.5 7.6L134.2 9L136.7 9.2L150 6.7L167.5 6.1L190.8 12.2L218.3 17L232.5 20.6L242.5 22.1L248.3 21.6L257.5 22L276.7 24.6L300 24.3');path.setAttribute('vector-effect','non-scaling-stroke');
+ plot.append(path);link.append(plot);
+ const hint=document.createElement('em');
+ hint.textContent='2 minutes of flight data · 361 readings';
+ link.append(hint);
+}
 function resultHref(row){
  const query=resultQuery;
  const context='?q='+encodeURIComponent(queryLimit(q.value));
+ const exact=namedExercises.get(query);
+ if(exact?.row===row)return exact.href.replace(/^[^?#]+/,base=>base+context).replace(/\?trail=/,'&trail=');
  if(interactiveQuery(query)||readingSets.has(query)){
   const route=exerciseRoutes.get(row.el.getAttribute('href'));
   if(route)return route.replace(/^[^?#]+/,base=>base+context).replace(/\?trail=/,'&trail=');
@@ -196,6 +232,13 @@ function draw(){
    el.querySelector('small').textContent='Euclid · NGC 6505';
   if(row.id==='waves'&&/^(?:gw150914|ligo|trace |.*chirp)/.test(resultQuery))
    el.querySelector('small').textContent='GW150914 · Synthetic tone';
+  const exact=namedExercises.get(resultQuery);
+  if(exact?.row===row){
+   el.classList.add('exact-activity');
+   const note=el.querySelector('.model-note');
+   if(note?.lastChild?.nodeType===3)note.lastChild.textContent='Interactive · '+exact.title;
+   else el.querySelector('small').textContent=exact.title;
+  }
   if(row===earlier)el.querySelector('small').prepend('Earlier match · ');
   el.href=resultHref(row);return el;
  });
@@ -471,6 +514,7 @@ function jump(query,observation,namedPlanet){
  else if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
  if(match[4]==='study')lightBadge(link,match[5]);
+ if(match[4]==='flyby')drawFlyby(link);
  if(outerTitle(query)){
   link.className='outer-entry';
   const worlds=document.querySelector('.outer-thread .outer-worlds');
@@ -610,6 +654,8 @@ if(sampler){
  sampler.hidden=false;
 }
 function contextualActivity(words,libraryQuery=''){
+ if(flybyNames.has(words))
+  return ['Galileo · 3 Jan 2000','Replay the Europa flyby','read-europa.html'+libraryQuery+'#galileo',null,'flyby'];
  if(/^(?:same orbit smaller shift|what if the star were farther away|compare parallax|compare two views six months apart|compare 4 and 10 parsecs)$/.test(words))
   return ['Space Lab · Parallax','Compare two stars at 4 and 10 parsecs','lab.html#parallax-scale','quest-parallax','model'];
  if(/^(?:move the detector|where did the light go|move the light detector|inverse square detector)$/.test(words))
@@ -699,7 +745,9 @@ function search(){
  const activity=query==='time a pulsar'?null:contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  if(activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
- jump(query,observation,keys.length>0);
+ const exact=namedExercises.get(query);
+ if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
+ jump(query,observation,keys.length>0||!!exact);
  $('#jump').toggleAttribute('data-timing',!!activity);
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
@@ -720,7 +768,7 @@ function search(){
   size.textContent=matched.length+' exercises';
   count.replaceChildren(size,' '+readingNames.get(query));
  }
- if((activity?.[4]==='preset'||activity?.[4]==='study')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if((activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
@@ -737,7 +785,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...flybyNames,...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
