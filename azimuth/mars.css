@@ -18,3 +18,57 @@
 .mars-challenge p { margin: .4rem 0; }
 .mars-challenge .mars-feedback { border-top: 1px solid #b8825466; padding-top: .65rem; color: #ffe1bd; font-weight: 600; }
 .mars-challenge .mars-feedback[data-met] { color: #c6f2d4; }
+/* The diagram is moved only while the single-column interactive layout is active. */
+#signal .vary > .diagram {
+  width: min(100%, 52svh, 410px);
+  margin: 3px auto 8px;
+  border-block: 1px solid #749bc452;
+  background: radial-gradient(ellipse at 5% 55%,#173e665e,transparent 52%),
+              radial-gradient(ellipse at 97% 52%,#78332a44,transparent 48%),
+              url(../library/specks.svg) center/cover, #070e1c;
+  border-radius: 14px;
+}
+#signal .vary > .diagram text { font-size: 18px; font-weight: 500; }
+#signal .vary > .diagram #clockL { font: 650 23px system-ui; font-variant-numeric: tabular-nums; }
+#signal .vary > .diagram text[fill="#a3e4ff"] { fill: #ace7ff; }
+#signal .vary > .diagram text[fill="#ffcf96"] { fill: #ffd397; }
+#signal .vary:has(> .diagram) .presets {
+  display: grid;
+  grid-template-columns: 1.12fr .85fr 1.03fr;
+  gap: 6px;
+}
+#signal .vary:has(> .diagram) .presets button {
+  min-width: 0;
+  padding: 6px 3px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border-radius: 12px;
+  border: 1px solid #9ec6ff52;
+  color: #daecff;
+  background: #101d31;
+  font: 600 .91rem/1.25 system-ui;
+  min-height: 50px;
+}
+#signal .vary:has(> .diagram) #sendL {
+  color: #211a14;
+  background: linear-gradient(115deg,#ffefcc,#f2c380);
+  border-color: transparent;
+}
+#signal .vary:has(> .diagram) :is(button,input):focus-visible {
+  outline: 2px solid #b1e6ff;
+  outline-offset: 2px;
+}
+#signal .vary > .mars-feedback {
+  margin: 12px 0 2px;
+  padding: 10px 12px;
+  border-left: 2px solid #f0c583;
+  background: #291e20;
+  color: #ffe1bd;
+  font-weight: 600;
+  line-height: 1.45;
+}
+#signal .vary > .mars-feedback[data-met] {
+  color: #c6f2d4;
+  border-color: #93d6be;
+  background: #0a242b;
+}

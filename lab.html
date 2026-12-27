@@ -26,7 +26,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 .sky-challenge button { min-height: 44px; margin-block: 0.15rem; padding-inline: 0.75rem; border: 1px solid #7d9fbf; border-radius: 0.35rem; background: #101724; color: #d9e9fb; font: inherit; cursor: pointer; }
 .sky-challenge .sky-challenge-result[data-met] { margin-top: 0.6rem; color: #c3ebc9; }
 </style>
-<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css"><script defer src="azimuth/mars.js"></script>
+<script defer src="polaris/challenge.js"></script><link rel="stylesheet" href="azimuth/mars.css?v=scope1"><script defer src="azimuth/mars.js?v=scope1"></script>
 <style>
 #lunar-challenge{--lunar-ink:#f5efe2;--lunar-accent:#f3d58f;min-width:0;margin:1.1rem 0;padding:.15rem .85rem;border:1px solid #8199ba66;border-radius:12px;background:radial-gradient(ellipse at 80% 24%,#1e2a42,#101728 62%);color:var(--lunar-ink)}
 #lunar-challenge[open]{padding-bottom:.85rem}
@@ -703,11 +703,11 @@ body.measuring #parallax .ps-open{display:flex}
 <circle id="pulseL" cx="200" cy="71" r="18" fill="url(#beam)"/><circle id="coreL" cx="200" cy="71" r="4" fill="white"/>
 <text id="clockL" x="200" y="139">+ 4 min 10 s</text></svg></div>
 <div class="desk"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Deep space radio</span></small><h2>Send a signal to Mars</h2>
-<p>You send a rover a command. How long before its reply can reach Earth? Change the gap between the two worlds and follow the signal there and back.</p>
+<p data-radio-brief="How long must Earth wait for a rover’s reply?">You send a rover a command. How long before its reply can reach Earth? Change the gap between the two worlds and follow the signal there and back.</p>
 <details class="mars-challenge" id="mars-challenge">
   <summary><span>Try it</span> Find a 20-minute reply</summary>
-  <p>Choose a fixed distance between Earth and Mars. The positions here are illustrative.</p>
-  <p>Adjust separation to get within 15 seconds of a 20-minute round trip. Send the signal to Mars and bring the reply back.</p>
+  <p data-radio-brief="Try a simulated gap between Earth and Mars.">Choose a fixed distance between Earth and Mars. The positions here are illustrative.</p>
+  <p data-radio-brief="Get within 15 seconds of the target and bring the reply home.">Adjust separation to get within 15 seconds of a 20-minute round trip. Send the signal to Mars and bring the reply back.</p>
   <details><summary>Hint</summary><p>Aim for 10 minutes each way. A signal takes about 25 minutes to go there and back at 225 million km. A smaller gap shortens the wait.</p></details>
   <noscript><p>In the worked example, a gap of 180 million km gives about 10 minutes each way. The diagram and readout below show the default 150-million-km example.</p></noscript>
   <p id="mars-feedback" class="mars-feedback" role="status" hidden></p>

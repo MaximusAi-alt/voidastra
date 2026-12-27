@@ -34,4 +34,58 @@
   card.addEventListener('toggle', update);
   feedback.hidden = false;
   update();
+
+  // Keep the one working diagram between the two controls on a narrow screen.
+  // The side-by-side landscape layout already keeps it visible.
+  const lab = card.closest('#signal');
+  const diagram = lab.querySelector('.diagram');
+  const controls = range.closest('.vary');
+  const narrow = matchMedia('(max-width: 810px)');
+  const split = matchMedia('(orientation: landscape) and (max-height: 500px)');
+  const copy = [...lab.querySelectorAll('[data-radio-brief]')].map(node => [node, node.textContent]);
+  function placeFeedback() {
+    const parent = card.open && diagram.parentNode === controls ? controls : card;
+    if (feedback.parentNode !== parent) parent.append(feedback);
+  }
+  card.addEventListener('toggle', placeFeedback);
+  function arrange() {
+    if (narrow.matches && !split.matches) {
+      if (diagram.parentNode !== controls) range.after(diagram);
+    } else if (diagram.parentNode !== lab) {
+      lab.prepend(diagram);
+    }
+    for (const [node, original] of copy) {
+      node.textContent = diagram.parentNode === controls ? node.dataset.radioBrief : original;
+    }
+    placeFeedback();
+  }
+  narrow.addEventListener('change', arrange);
+  split.addEventListener('change', arrange);
+  arrange();
+
+  // If the visitor scrolled past the diagram, reveal just enough of it.
+  // Leave oversized layouts alone and never move a slider sideways.
+  let frame = 0;
+  function revealControl(event) {
+    const target = event.target.closest('input,button');
+    if (!target || diagram.parentNode !== controls) return;
+    if (event.type === 'focusin' && !target.matches(':focus-visible')) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      if (diagram.parentNode !== controls || document.hidden) return;
+      const view = window.visualViewport;
+      if (view && view.scale > 1) return;
+      const top = (view?.offsetTop || 0) + 8;
+      const bottom = top + (view?.height || innerHeight) - 16;
+      const art = diagram.getBoundingClientRect();
+      const item = target.getBoundingClientRect();
+      if (item.bottom <= top || item.top >= bottom) return;
+      const start = Math.min(art.top, item.top);
+      const end = Math.max(art.bottom, item.bottom);
+      if (end - start > bottom - top) return;
+      const delta = Math.min(0, start - top) || Math.max(0, end - bottom);
+      if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: 'instant'});
+    });
+  }
+  for (const type of ['focusin', 'input', 'click']) controls.addEventListener(type, revealControl);
 })();
