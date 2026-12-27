@@ -79,7 +79,10 @@
      params.set('detail','2');
      params.set('centre',Number(m[3])+','+Number(m[4]));
    }
-   return {body,light,close,href:studyHome+'?'+params+'#sky-orbits'};
+   const href=studyHome+'?'+params+'#sky-orbits';
+   // Each Library page already identifies its world. Send only the validated view.
+   params.delete('world');
+   return {body,light,close,href,reader:'?'+params};
  })();
  if(originStudy){
    const a=$('study-return'),{body,light,close,href}=originStudy;
@@ -819,7 +822,8 @@
      $('class').dataset.full=$('class').textContent;
      $('record-radar').hidden=v.id!=='titan';
      for(const link of el.querySelectorAll('.visit-links [data-planet]'))link.hidden=link.dataset.planet!==v.id;
-     $('reading').href='read-'+v.id+'.html';
+     const keepLight=originStudy?.body.id===v.id&&/^https?:$/.test(location.protocol)&&!navigator.connection?.saveData;
+     $('reading').href='read-'+v.id+'.html'+(keepLight?originStudy.reader:'');
      $('reading').textContent='Read about '+v.name+' ↗';
      const days=moon?parseFloat(v.period):0;
      $('year').textContent=moon?(days<1?(days*24).toFixed(1)+' hours':Number(days.toPrecision(2))+' Earth days'):v.year;
