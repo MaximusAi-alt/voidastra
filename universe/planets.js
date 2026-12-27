@@ -477,7 +477,7 @@
      $('hint').textContent=fill?'Simulated fill light · Reset to clear':inCrescent?'Simulated crescent · ? for fill light':'In shadow · Tap ? for fill light';
      return;
    }
-   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Surface unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':voyageStop<0&&canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
+   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Full detail unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':voyageStop<0&&canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
  }
  function displayOrbit(){
    $('orbit').setAttribute('aria-pressed',String(orbiting));
@@ -701,7 +701,14 @@
    const target=worlds[active];
    return Math.min(28,Math.max(target.r*.86,hypot(...plus(camera.p,target.position,-1))*.21));
  }
+ // Apply the actual cockpit dimensions before the first paint. The moon
+ // strip can change the viewport before ResizeObserver delivers its first size.
+ let firstFrame=true;
  function frame(now){
+   if(firstFrame){
+     firstFrame=false;
+     if(w!==space.clientWidth||h!==space.clientHeight)size();
+   }
    request=0;
    const repaint=dirty;dirty=false;
    const dt=last?clamp((now-last)*.001,0,.055):0;last=now;
