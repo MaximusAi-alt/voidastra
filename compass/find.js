@@ -1326,6 +1326,67 @@ function showDiameters(link,pair){
 }
 // Match questions about the mechanism. A date, place, observing request or
 // different astronomical target keeps the ordinary Library route.
+// A shadow diagram for Earth's Moon. Keep dates, locations, observing requests
+// and other moons on the ordinary search path.
+function lunarView(query){
+ const form=query.replace(/^(?:please )?(?:show me |explain |tell me about )?/,'')
+  .replace(/^(?:what is|what s|what are|what causes|what makes|how do|how does|why do|why does|how is|how are|what happens (?:in|during)|types of) /,'')
+  .replace(/^(?:the|a|an) /,'');
+ const match=/^(?:(total|partial|penumbral) )?(?:lunar eclipses?|moon eclipses?|eclipses? of (?:the )?moon)(?: work| happen| occur| form| caused| formed| explained| types)?$/.exec(form);
+ if(match)return match[1]||'total';
+ if(/^(?:blood ?moon|why is (?:a |the )?blood moon red|why is (?:the )?moon red during (?:a )?(?:total )?lunar eclipse|moon (?:turn|go) red (?:during|in) (?:a )?(?:total )?(?:lunar )?eclipse)$/.test(form))return 'total';
+}
+function showLunarView(slot,query,initial){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ // The full-text index may finish loading during an interaction.
+ if(slot.querySelector('.lunar-key')?.dataset.request===query)return;
+ const card=document.createElement('section');
+ card.className='lunar-key';card.dataset.request=query;
+ const node=(parent,tag,copy)=>{
+  const el=document.createElement(tag);
+  if(copy)el.textContent=copy;
+  parent.append(el);return el;
+ };
+ node(card,'small','Shadow model · Choose a view');
+ node(card,'h3','Lunar eclipses');
+ node(card,'p','At full Moon, Earth can line up between the Sun and Moon, casting a shadow on the lunar surface.');
+ const strip=node(card,'div');
+ strip.setAttribute('role','group');strip.setAttribute('aria-label','Type of lunar eclipse');
+ const readings={
+  penumbral:'The Moon crosses only the faint outer shadow, the penumbra. The dimming can be so slight that you miss it.',
+  partial:'Only part of the Moon enters the dark inner shadow, the umbra. Its curved edge traces the shape of Earth.',
+  total:'The whole Moon enters Earth’s dark inner shadow, the umbra. Our air scatters more blue light than red. Sunlight filtered through it can give the Moon a copper glow.'
+ };
+ const note=node(card,'p');
+ note.setAttribute('role','status');note.setAttribute('aria-atomic','true');
+ const links=node(card,'nav');
+ links.setAttribute('aria-label','Lunar eclipse sources');
+ const source=node(links,'a','NASA guide');
+ source.href='https://science.nasa.gov/moon/eclipses/';
+ const credits=node(links,'a','Moon map credits');
+ credits.href='worlds.html#moon';
+ credits.setAttribute('aria-label','Moon map credits. Shading adapted from Solar System Scope, CC BY 4.0.');
+ function select(name){
+  card.dataset.shadow=name;
+  for(const button of strip.children)button.setAttribute('aria-pressed',String(button.value===name));
+  note.textContent=readings[name];
+ }
+ for(const name of Object.keys(readings)){
+  const button=node(strip,'button');
+  button.type='button';button.value=name;
+  node(button,'i').setAttribute('aria-hidden','true');
+  node(button,'span',name[0].toUpperCase()+name.slice(1));
+  button.onclick=()=>{
+   select(name);
+   searchCopy?.reset();
+   saveSearch(true);
+  };
+ }
+ const requested=new URLSearchParams(location.search).get('shadow');
+ select(Object.keys(readings).includes(requested)?requested:initial);
+ slot.replaceChildren(card);
+}
 function eclipseTopic(query){return /^(?:solar )?eclipses?$/.test(query)}
 function eclipseLesson(query){
  const form=query.replace(/^(?:please )?(?:show me |explain |tell me about )?/,'')
@@ -1447,6 +1508,7 @@ function jump(query,observation,namedPlanet,satellite){
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
  if(match?.[4]==='air-view'){showAir(slot,match);return}
+ if(match?.[4]==='lunar-key'){showLunarView(slot,query,match[5]);return}
  if(match?.[4]==='eclipse-key'){showEclipseLesson(slot);return}
  if(match?.[4]==='red-spot'){showSpot(slot);return}
  if(match?.[4]==='sunray'){solarDial(slot,match);return}
@@ -1924,7 +1986,8 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
+ const shadow=lunarView(query);
+ const activity=shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
   spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||atlasIntent()||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
@@ -1998,6 +2061,7 @@ function search(){
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
+ if(shadow)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Lunar eclipse model';
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
  if(activity?.[4]==='gallery')count.textContent='21 portraits';
@@ -2036,8 +2100,10 @@ for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...mirand
 function searchPath(submitted){
  const value=queryLimit(q.value);
  const dial=$('#jump:not([hidden]) .solar-dial[data-selected]');
+ const model=$('#jump:not([hidden]) .lunar-key');
+ const shadow=model?.dataset.request===norm(value)?'&shadow='+model.dataset.shadow:'';
  const time=dial?.dataset.question===value?'&sunMin='+(Number(dial.querySelector('input').value)/10).toFixed(1):'';
- return location.pathname+(value?'?q='+encodeURIComponent(value)+time:'')+(submitted&&value.trim()?'#chapters':'');
+ return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow:'')+(submitted&&value.trim()?'#chapters':'');
 }
 const searchCopy=prepareSearchCopy();
 function prepareSearchCopy(){
@@ -2179,7 +2245,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
