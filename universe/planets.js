@@ -458,21 +458,26 @@
      skyDraw(az,el,fov);lastSky=[az,el];
    }
    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);
-   const shift=framing*clamp(2-magnification,0,1);
+   const phase=leg?clamp(leg.elapsed/leg.duration,0,1):1;
+   const reveal=smooth(clamp(phase/.2,0,1));
+   const shift=framing*(leg?leg.offset+(1-leg.offset)*reveal:clamp(2-magnification,0,1));
    const midX=w*(.5-(w<h?.12:.055)*shift),midY=h*.5+moonDrop*shift+portraitDrop*(1-framing);
    // A low-key hint only while facing the night side in a stationary orbit.
    const dark=mode==='orbit'&&dot(front,worlds[active].sun)>.23;
    if(night!==dark){night=dark;hint()}
-   const bodies=[];
+   const bodies=[],restricted=local||active>=8;
+   // Keep the departing moon and its host in the same 3D projection.
+   // Both textures already belong to the flight's working set.
+   const home=homeOf(active),departing=leg?homeOf(leg.prev):-1;
    for(const planet of worlds){
      if(planet.i>=8&&planet.i!==active&&planet.i!==leg?.prev)continue;
-     if((local||active>=8)&&homeOf(planet.i)!==homeOf(active))continue;
+     if(restricted&&homeOf(planet.i)!==home&&homeOf(planet.i)!==departing)continue;
      const delta=plus(planet.position,p,-1),body=view(delta).map(v=>v/planet.r);
      if(body[2]<.025)continue;
      const r=focal/body[2];
      const x=midX+body[0]*r,y=midY-body[1]*r;
      const fade=clamp((hypot(...body)-1.02)*2.7,0,1);
-     bodies.push({fill:fill&&planet.i===active,i:planet.i,x,y,r,body,sun:view(planet.sun),pole:view(planet.pole),zero:view(planet.zero),fade,orbit:planet.az-az});
+     bodies.push({fill:leg?leg.lit===planet.i:fill&&planet.i===active,i:planet.i,x,y,r,body,sun:view(planet.sun),pole:view(planet.pole),zero:view(planet.zero),fade,orbit:planet.az-az});
    }
    bodies.sort((a,b)=>b.body[2]*radius[b.i]-a.body[2]*radius[a.i]);
    // Fade distant scenery around the focal world. The compressed route
@@ -482,8 +487,23 @@
      smooth(clamp((focus.r/Math.min(w,h)-.065)/.11,0,1))*
      smooth(clamp(1-hypot(focus.x-midX,focus.y-midY)/Math.min(w,h)*1.7,0,1)):0;
    for(const body of bodies){
+     let visibility=1;
      if(isolate&&body.i!==active&&body.i<8&&body.body[2]*radius[body.i]>focus.body[2]*radius[active])
-       body.fade*=1-isolate;
+       visibility=1-isolate;
+     if(leg){
+       const previousMoon=body.i>=8&&body.i===leg.prev&&body.i!==active;
+       if(previousMoon||(restricted&&homeOf(body.i)!==home)){
+         // Let the camera carry the old system out of frame. A close
+         // moon-to-moon pass can keep the starting moon in sight longer.
+         const leave=leg.nearby?(phase-.62)/.32:(phase-.16)/.26;
+         visibility=1-smooth(clamp(leave,0,1));
+       }
+       if(reveal<1){
+         const initial=leg.visible.get(body.i)??0;
+         visibility=initial+(visibility-initial)*reveal;
+       }
+     }
+     body.fade*=visibility;
      if(body.fade>0)spill(body);
    }
    projected=bodies;originX=midX;originY=midY;
@@ -519,7 +539,7 @@
        g.beginPath();g.moveTo(midX+u,midY+v);g.lineTo(midX+u*(1-tail),midY+v*(1-tail));g.stroke();
      }
    }
-   g.globalAlpha=1;scene.draw(bodies,w,h,dpr,focal,midX,midY);
+   g.globalAlpha=1;scene.draw(bodies,w,h,dpr,focal,midX,midY,mode==='fly');
    const state=views(active).every(i=>scene.loaded(i))?'ready':views(active).some(i=>scene.failed(i))?'unavailable':'loading';
    if(space.dataset.surface!==state){space.dataset.surface=state;hint()}
  }
@@ -645,6 +665,14 @@
    $('target').textContent=v.name;
    $('kind').textContent=moon?v.feature:v.kind+' · '+v.au+' AU from the Sun';
    $('status').textContent=(mode==='cruise'||mode==='drift'?'Free flight':local?(moon?'Moon of '+home.name:home.name+' system'):remaining?'Solar tour':'Solar System')+(local?'':'  /  '+String(active+1).padStart(2,'0'));
+   if(leg&&(mode==='fly'||mode==='pause')){
+     // The starting world can still occupy the frame on departure.
+     $('status').textContent='Destination';
+     if(leg.prev!==active){
+       const start=worlds[leg.prev];
+       $('kind').textContent='From '+(start.id==='moon'?'the Moon':start.name);
+     }
+   }
    $('moons').hidden=!home.children.length;
    $('moons').lastElementChild.textContent=local?'Planets':'Moons';
    $('moons').setAttribute('aria-label',local?(moon?'Planets · Return to '+home.name:'Planets · Show all eight planets'):'Moons · Choose a moon of '+home.name);
@@ -729,13 +757,16 @@
  }
  function depart(i,count=0){
    if(motion.matches){reset(i);$('announce').textContent='Viewing '+data[i].name;return}
-   const prev=active;setTarget(i);
+   const prev=active,offset=clamp(2-magnification,0,1),lit=fill?prev:-1;
+   const visible=new Map(projected.map(b=>[b.i,b.fade]));
+   if(!projected.length)for(const id of views(prev))visible.set(id,1);
+   setTarget(i);
    if(i===prev&&mode==='orbit'&&!count){reset(i);return}
    const v=worlds[i],travel=hypot(...plus(v.position,camera.p,-1));
    remaining=count;mode='fly';dwell=0;
    scene.keep([...new Set([...views(prev),...views(i)])]);
    const nearby=homeOf(prev)===homeOf(i);
-   leg={from:camera.p.slice(),az:camera.az,el:camera.el,framing,prev,nearby,
+   leg={from:camera.p.slice(),az:camera.az,el:camera.el,framing,prev,nearby,visible,offset,lit,
      duration:nearby?3.25:clamp(2.35+travel/235,3.1,5.4),elapsed:0,lift:clamp(.14*travel,26,148)};
    $('progress').firstElementChild.style.transform='scaleX(0)';
    update();$('announce').textContent='Flying to '+v.name;
@@ -745,7 +776,10 @@
  }
  function advanceLeg(dt){
    leg.elapsed+=dt;
-   const v=worlds[active],t=clamp(leg.elapsed/leg.duration,0,1),s=smooth(t);
+   // Ease the initial climb and final descent without changing the path,
+   // elapsed-time indicator or the timing of nearby flights.
+   const v=worlds[active],phase=clamp(leg.elapsed/leg.duration,0,1);
+   const t=leg.nearby?phase:smooth(phase),s=smooth(t);
    framing=leg.framing*(1-s)+(active>=8?s:0);
    const theta=v.az+(leg.nearby?.38:.83)*(1-s),el=v.el+.19*sin(t*PI);
    const to=plus(v.position,forward(theta,el),-distance(active));
@@ -761,8 +795,8 @@
    }else camera.p[1]+=leg.lift*sin(t*PI);
    const [az,pitch]=angles(plus(v.position,camera.p,-1)),q=smooth(Math.min(1,t*(leg.nearby?1.68:3.25)));
    camera.az=leg.az+atan2(sin(az-leg.az),cos(az-leg.az))*q;camera.el=leg.el+(pitch-leg.el)*q;
-   $('progress').firstElementChild.style.transform='scaleX('+t+')';
-   if(t<1)return;
+   $('progress').firstElementChild.style.transform='scaleX('+phase+')';
+   if(phase<1)return;
    camera.az=v.az;camera.el=v.el;place();leg=null;
    mode=remaining>1?'hold':'orbit';dwell=2.85;
    if(mode==='orbit')remaining=0;

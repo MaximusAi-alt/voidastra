@@ -308,9 +308,12 @@ window.createWorlds=function(canvas,records,invalidate) {
    canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
    canvas.addEventListener('webglcontextrestored',()=>{init();for(const slot of cache.values()){slot.texture=null;slot.uploaded=false}invalidate()});
  }
- function basic(o,item){
+ function basic(o,item,moving){
    const {x,y,r,i}=o;
-   ctx.save();ctx.translate(x,y);ctx.imageSmoothingQuality="high";
+   // Filtering hundreds of full-height map strips at high quality can
+   // stall WebKit's 2D renderer. Use its fast smoothing during a flight.
+   // The same full map is sampled at high quality on pause and arrival.
+   ctx.save();ctx.translate(x,y);ctx.imageSmoothingQuality=moving?'low':'high';
    const sat=i===5,ice=i===6;
    if(i===9||i===10)ctx.scale(1,i===9?.76:.82);
    function ring(half){
@@ -369,7 +372,7 @@ window.createWorlds=function(canvas,records,invalidate) {
    ctx.restore();
    if(sat||ice)ring(0);ctx.restore();
  }
- function draw(bodies,w,h,dpr,focal,cx,cy){
+ function draw(bodies,w,h,dpr,focal,cx,cy,moving=false){
    const width=Math.round(w*dpr),height=Math.round(h*dpr);
    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
    if(gl){
@@ -382,7 +385,7 @@ window.createWorlds=function(canvas,records,invalidate) {
      const outer=i===5||i===6?2.34:1.16;
      if(!gl){
        const pad=r*outer;
-       if(x+pad>=0&&x-pad<=w&&y+pad>=0&&y-pad<=h)basic(o,item);
+       if(x+pad>=0&&x-pad<=w&&y+pad>=0&&y-pad<=h)basic(o,item,moving);
        continue;
      }
      let x1=0,y1=0,x2=width,y2=height;
