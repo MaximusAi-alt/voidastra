@@ -1,0 +1,16 @@
+/* Preserve each New Horizons frame at its own aspect ratio, including at 2×. */
+.encounter.haze{--origin:64% 43%;--zoom:2.25}
+.encounter.cells{--origin:61% 18%;--zoom:2.5}
+.encounter.haze .negative{aspect-ratio:1600/900}
+.encounter.cells .negative{aspect-ratio:2736/2944}
+.encounter .negative{background:#000;isolation:isolate}
+.encounter .imprint{align-items:baseline}
+.encounter .imprint span:last-child{letter-spacing:.04em}
+.encounter .tools summary{max-width:100%}
+#frame-notes a{display:flex;width:fit-content;max-width:100%;box-sizing:border-box}
+#frame-notes .plate-file{color:var(--folio-near)}
+@media(max-width:900px){
+ .encounter.haze .negative{max-width:min(100%,88svh)}
+ .encounter.cells .negative{max-width:min(100%,48svh)}
+ .encounter .imprint{font-size:.65rem}
+}
