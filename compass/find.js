@@ -995,6 +995,55 @@ for(const moon of worlds.slice(worlds.indexOf('Moon'))){
  }
 }
 const screenings=[["eventide", "VOID Cinema", "Watch Eventide", "eventide.html", "cinema/frames/earth-480.jpg"], ["dark star", "VOID Cinema", "Watch Dark Star", "dark-star.html", "cinema/frames/arc-480.jpg"], ["first light", "VOID Cinema", "Watch First Light", "first-light.html", "cinema/thumbs/dawn.jpg"], ["the long light", "VOID Cinema", "Watch The Long Light", "solar.html", "cinema/solar-small.jpg"], ["ringfall", "VOID Cinema", "Watch Ringfall", "ringfall/", "ringfall/scene-rings.jpg"], ["cinema", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["films", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["movies", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["space films", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"], ["space movies", "VOID Cinema", "Explore all five films", "discover.html#cinema", "cinema/frames/earth-480.jpg"]];
+// Match the five VideoObject durations. Round only the displayed clock.
+const filmSeconds={'eventide.html':20,'dark-star.html':8,'first-light.html':40,'solar.html':60,'ringfall/':15.75};
+function cinemaResults(slot,film){
+ const target=film[3],collection=target==='discover.html#cinema';
+ slot.hidden=false;
+ slot.classList.remove('world-choice');
+ if(slot.firstElementChild?.dataset.programme===target)return;
+ function poster(item){
+  const [,brand,label,href,still]=item,seconds=filmSeconds[href];
+  const link=document.createElement('a'),title=document.createElement('span'),clock=document.createElement('time');
+  link.href=location.protocol==='file:'&&href==='ringfall/'?'ringfall/index.html':href;
+  link.className='screening';
+  link.setAttribute('aria-label',label+', '+seconds+' seconds');
+  if(!navigator.connection?.saveData){
+   const art=document.createElement('img');
+   art.alt='';
+   art.addEventListener('error',()=>art.remove(),{once:true});
+   art.src=still;
+   link.append(art);
+  }
+  const rounded=Math.round(seconds);
+  clock.dateTime='PT'+seconds+'S';
+  clock.textContent=[Math.floor(rounded/60),rounded%60].map(n=>String(n).padStart(2,'0')).join(':');
+  title.textContent=collection?label.slice(6):label;
+  if(!collection){
+   const tag=document.createElement('small');
+   tag.textContent=brand;
+   link.append(tag);
+  }
+  link.append(clock,title);
+  return link;
+ }
+ if(!collection){
+  const tile=poster(film);
+  tile.dataset.programme=target;
+  slot.replaceChildren(tile);
+  return;
+ }
+ const shelf=document.createElement('nav'),allFilms=document.createElement('a');
+ shelf.className='film-list';
+ shelf.dataset.programme=target;
+ shelf.setAttribute('aria-label','VOID Cinema');
+ for(const item of screenings)if(filmSeconds[item[3]])shelf.append(poster(item));
+ allFilms.className='film-catalogue';
+ allFilms.href=target;
+ allFilms.textContent='Browse scenes in Discover';
+ shelf.append(allFilms);
+ slot.replaceChildren(shelf);
+}
 function filmFor(query){
  const key=query.replace(/^(?:show me |play |watch )?(?:the film )?(?:void (?:astra )?)?(?:cinema )?/,'').replace(/ (?:movie|video|film|in 4k|4k)$/,'');
  return screenings.find(f=>f[0]===key);
@@ -1818,7 +1867,8 @@ function jump(query,observation,namedPlanet,satellite,family){
  const film=filmFor(query);
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
- const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ if(film&&!observation&&!webb){cinemaResults(slot,film);return}
+ const match=observation||webb|| (voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
  if(match?.[4]==='air-view'){showAir(slot,match);return}
  if(match?.[4]==='phase-wheel'){phaseChooser(slot,query,match[5]);return}
  if(match?.[4]==='io-key'){showIoEclipse(slot,query);return}
@@ -1850,7 +1900,6 @@ function jump(query,observation,namedPlanet,satellite,family){
  slot.hidden=!match;if(!match){slot.replaceChildren();return}
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
  if(webb||observation)link.className=match[3]==='sun'?'webb-view solar-link':'webb-view';
- else if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
  if(match[4]==='first-light')firstLightCard(link);
  if(match[4]==='departure')previewDeparture(link,match[5]);
@@ -2349,7 +2398,7 @@ function search(){
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family);
- $('#jump').toggleAttribute('data-timing',!!activity||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
@@ -2395,6 +2444,7 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ if(screening&&matched.length&&$('#jump .screening'))count.textContent='1 film · '+count.textContent;
  if(activity?.[4]==='first-light')count.textContent='1 puzzle · '+count.textContent;
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
  if(cycle!==undefined)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Moon phase model';
@@ -2604,7 +2654,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
