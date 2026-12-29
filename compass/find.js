@@ -1301,6 +1301,7 @@ function jump(query,observation,namedPlanet,satellite){
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
+ if(match[4]==='study'&&match[5]===90){edgeViews(slot,link,match[6],match[7]);return}
  if(match[4]==='diameters')showDiameters(link,match[5]);
  if(match[4]==='single-size')showSingleDiameter(link,match[5]);
  if(match[4]==='cruise'){cruiseCard(slot,link,match[5]);return}
@@ -1383,28 +1384,41 @@ function modeComparison(query){
  const id='quest-webb-timeseries';
  return ['WASP-39 b · Webb','Compare four observing modes','read-'+id+'.html?q='+encodeURIComponent(queryLimit(q.value))+'#coverage',id];
 }
+// Map a complete day/night request to one sphere. Keep the original
+// wording for articles and leave phase names, times and comparisons alone.
+function terminatorWorld(words){
+ if(!/\b(?:terminator|day|half|line|boundary)\b/.test(words)||/\bmoons\b/i.test(q.value))return;
+ const text=words.replace(/^(?:show me|show|what is|what s) /,'').replace(/^the /,'')
+  .replace(/\b(?:earth s moon|moon of earth|lunar)\b/g,'moon').replace(/\bthe moon\b/g,'moon');
+ const names=worlds.filter(name=>(' '+text+' ').includes(' '+name.toLowerCase()+' '));
+ if(names.length>1)return;
+ const target=names[0]||'Moon';
+ const phrase=names.length?text.replace(new RegExp('\\b'+target.toLowerCase()+'\\b(?: s\\b)?'),'@'):text;
+ const boundary=phrase.replace(/^@ (?:the )?/,'').replace(/ (?:on |of |for )?@$/,'');
+ if(/^(?:terminator|day (?:and )?night (?:line|boundary)|(?:line|boundary) between day and night|where (?:does day meet|day meets) night)$/.test(boundary))return target;
+ if(/^(@ day and night|day (?:and )?night (?:on|for) @|@ half (?:lit|light)|half lit @|half light (?:on |for )?@)$/.test(phrase))return target;
+}
 // Accept an explicit lighting or detail request for one world. Do not
 // reinterpret plain names, lunar phases or questions about observations.
 function lightStudy(words){
  // Keep the multiplication sign local to the model shortcut. Article ranking uses the original query.
  if(q.value.includes('×'))words=norm(q.value.replace(/\b2\s*×/g,'2x '));
+ const edge=terminatorWorld(words);
  const tokens=words.split(' ');
- const names=worlds.filter(name=>tokens.includes(name.toLowerCase()));
+ const names=edge?[edge]:worlds.filter(name=>tokens.includes(name.toLowerCase()));
  const general=/^(?:(?:solar system )?light study|move the light|play (?:one )?light cycle)$/.test(words);
- const boundary=/^(?:the )?(?:terminator|day night (?:line|boundary))$/;
  if(general)names.push('Jupiter');
- if(boundary.test(words))names.push('Moon');
  if(names.length!==1||/\bmoons\b/i.test(q.value))return;
  const id=names[0].toLowerCase(),name=id==='moon'?'the Moon':names[0];
- const phrase=general?'light study':boundary.test(words)?'terminator':
+ const phrase=general?'light study':
   words.replace(/\bthe moon\b/,'moon').replace(new RegExp('\\b'+id+'\\b(?: s\\b)?'),'@');
  const still=location.protocol==='file:'||navigator.connection?.saveData;
  let phase=46,zoom=false,label='Move the light on '+name;
  if(/^(?:@ (?:in )?(?:thin )?crescent|(?:thin )?crescent (?:on |of )?@|@ as a crescent)$/.test(phrase)){
   if(id==='moon')return; // The lunar phases experiment explains the Moon's changing shape.
   phase=145;label='See '+name+' as a crescent';
- }else if(boundary.test(phrase)||/^(?:@ (?:terminator|day night (?:line|boundary)|half lit)|(?:terminator|day night (?:line|boundary)) (?:on |of )?@|half lit @)$/.test(phrase)){
-  phase=90;label='Trace the day–night line on '+name;
+ }else if(edge){
+  phase=90;label='Trace the terminator on '+name;
  }else if(/^(?:@ (?:close up|closeup|detail|(?:at )?2x)|(?:close up|closeup|detail|2x) (?:of )?@|zoom (?:into |in on |in |on )?@|look closer at @|2x light study (?:of |on |for )?@|@ 2x light study|(?:see |show me )?@ up close)$/.test(phrase)
   || (!['venus','jupiter','saturn','uranus','neptune'].includes(id)&&/^(?:@ surface|surface (?:of )?@)$/.test(phrase))
   || (['mimas','moon','mercury','callisto'].includes(id)&&/^(?:@ craters?|craters? (?:on |of )?@)$/.test(phrase))
@@ -1414,9 +1428,37 @@ function lightStudy(words){
  const base=location.protocol==='file:'?'index.html':'./';
  const href=base+'?world='+id+(still?'':'&light='+phase+(zoom?'&detail=2':''))+'#sky-orbits';
  if(still)return ['Fixed light · Illustration','Explore '+name,href,null,'study',null];
- return ['Light model · '+(zoom?'2×':phase+'°'),label,href,null,'study',phase];
+ return ['Light model · '+(zoom?'2×':phase+'°'),label,href,null,'study',phase,id,name];
 }
 // The same projected terminator as the study, drawn without loading a surface map.
+// Three views of the same simplified globe. No map or live renderer in search.
+function edgeViews(slot,link,id,name){
+ link.classList.add('sunline');
+ const icon=link.querySelector('svg');
+ icon.setAttribute('viewBox','0 0 100 100');
+ icon.innerHTML='<defs>'+
+  '<radialGradient id="night-wash" cx=".75" cy=".25" r=".8"><stop stop-color="#324969"/><stop offset="1" stop-color="#070f21"/></radialGradient>'+
+  '<linearGradient id="day-wash"><stop stop-color="#fff5cb"/><stop offset=".75" stop-color="#f3bd79"/><stop offset="1" stop-color="#ca7551"/></linearGradient>'+
+  '</defs><circle cx="50" cy="50" r="48" fill="none" stroke="#b3cee7" stroke-width=".7" stroke-dasharray="1 3"/>'+
+  '<g transform="rotate(33 50 50)"><circle cx="50" cy="50" r="38" stroke="#90a1bb" fill="url(#night-wash)"/>'+
+  '<path d="M50 12a38 38 0 0 0 0 76Z" fill="url(#day-wash)"/>'+
+  '<path d="M12 50h76M24 23q26 16 52 0M24 77q26-16 52 0M50 12C18 28 18 72 50 88C82 72 82 28 50 12Z" fill="none" stroke="#a3969a" opacity=".6" stroke-width=".75"/>'+
+  '<path d="M50 4v92" stroke="#fff5dd" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="50" cy="12" r="2.5" fill="#fff5dd"/></g>';
+ const clue=document.createElement('p');
+ clue.textContent='At 90°, the line between day and night cuts the disc in half.'+(['saturn','uranus'].includes(id)?' Rings can cast separate shadows.':'');
+ link.append(clue);
+ const ends=document.createElement('div');
+ ends.className='sunline-ends';
+ for(const [angle,view] of [[0,'Full'],[145,'Crescent']]){
+  const a=document.createElement('a');
+  a.href='./?world='+id+'&light='+angle+'#sky-orbits';
+  a.setAttribute('aria-label',view+' · '+angle+'° on '+name);
+  phaseIcon(a,angle);
+  a.append(view+' · '+angle+'°');
+  ends.append(a);
+ }
+ slot.replaceChildren(link,ends);
+}
 function lightBadge(link,phase){
  link.className='light-study';
  if(phase!==null)phaseIcon(link,phase);
@@ -1897,7 +1939,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice'))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends'))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{

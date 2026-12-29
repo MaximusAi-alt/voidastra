@@ -799,3 +799,56 @@
  .planet-ribbon :is(.moon-gateway,.moon-directory summary){grid-template-columns:minmax(0,1fr) auto;padding:10px}
  .planet-ribbon :is(.moon-gateway,.moon-directory summary) svg{display:none}
 }
+
+/* One disc under three lighting angles. */
+#jump a.light-study.sunline{
+ grid-template-columns:minmax(0,1fr) clamp(70px,21vw,116px) auto;
+ margin:0;border-radius:17px 17px 0 0;gap:6px .65rem;
+ background:radial-gradient(ellipse at 90% -20%,#3a4f6c 0,transparent 60%),linear-gradient(120deg,#0e1729,#192946 92%);
+ border:1px solid #93bed45e;border-bottom:0;padding:1rem 1.15rem .9rem
+}
+#jump a.sunline small{letter-spacing:.09em;color:#ffda9f;line-height:1.35}
+#jump a.sunline span{font-size:clamp(1.33rem,3vw,2.1rem);line-height:1.12;letter-spacing:-.015em}
+#jump a.sunline svg{grid-area:1/2/3/3;width:100%;filter:drop-shadow(0 0 9px #ffbd7a3d)}
+#jump a.sunline:after{grid-area:1/3/3/4}
+#jump a.sunline p{grid-column:1/-1;font-size:.92rem;color:#dceaff;line-height:1.4;margin:4px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+#jump .sunline-ends{
+ display:flex;flex-wrap:wrap;gap:1px;background:#364658;
+ border:1px solid #93bed45e;border-radius:0 0 16px 16px;margin:0 0 20px
+}
+#jump .sunline-ends a{
+ flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;
+ background:#111f34;padding:6px 9px;min-height:49px;color:#dfedff;
+ font-weight:500;font-size:.87rem;margin:0;border:0;border-radius:0;overflow-wrap:anywhere
+}
+#jump .sunline-ends a:first-child{border-bottom-left-radius:15px}
+#jump .sunline-ends a:last-child{border-bottom-right-radius:15px}
+#jump .sunline-ends a:before,#jump .sunline-ends a:after{display:none}
+#jump .sunline-ends svg{width:30px;height:30px;flex:none;transform:rotate(33deg);color:#ffdd9e}
+#jump .sunline-ends a:focus-visible,#jump a.sunline:focus-visible{outline:3px solid #bfe7ff;outline-offset:-3px;z-index:1}
+#jump .sunline-ends a:hover{color:#fff0ce;background:#223759}
+#jump a.sunline:hover{border-color:#ffda9f}
+@container(max-width:24rem){
+ #jump a.light-study.sunline{grid-template-columns:minmax(0,1fr) 66px auto;gap:5px 7px;padding:13px 12px}
+ #jump a.sunline span{font-size:1.29rem}
+ #jump a.sunline p{font-size:.87rem}
+ #jump .sunline-ends a{padding-inline:6px;font-size:.83rem;gap:3px}
+ #jump .sunline-ends svg{width:25px;height:25px}
+}
+@container(max-width:17.6rem){
+ #jump a.sunline svg{grid-area:1/2}
+ #jump a.sunline:after{grid-area:1/3}
+ #jump a.sunline span{grid-area:2/1/3/-1}
+ #jump .sunline-ends a{flex-basis:100%}
+ #jump .sunline-ends a:first-child{border-radius:0}
+ #jump .sunline-ends a:last-child{border-radius:0 0 15px 15px}
+}
+@container(min-width:39rem){
+ #jump a.light-study.sunline{grid-template-columns:minmax(0,1fr) 142px auto;gap:5px 16px;padding:14px 28px}
+ #jump a.sunline small{align-self:end}
+ #jump a.sunline svg{grid-area:1/2/4/3}
+ #jump a.sunline:after{grid-area:1/3/4/4}
+ #jump a.sunline p{grid-area:3/1;align-self:start;font-size:1rem}
+ #jump .sunline-ends svg{width:36px;height:36px}
+ #jump .sunline-ends a{font-size:.96rem}
+}
