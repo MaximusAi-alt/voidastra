@@ -16,29 +16,34 @@
  const fmt=(n,p=0)=>n.toLocaleString('en-GB',{maximumFractionDigits:p});
  const name=w=>w.id==='moon'?'the Moon':w.name;
  const width=w=>fmt(w.r*2,w.r<50?1:0)+' km';
- const stage=$('stage'),discs=[$('da'),$('db')],tags=[$('ka'),$('kb')];
+ const stage=$('stage'),discs=[$('da'),$('db')];
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  let pair=[],index=0,align=0,animation=0,origin,notice,drag=null;
+ const plane=$('plane');
+ function diameterNote(little,measure,split){
+   const n=little.id==='moon'?'lunar':little.name;
+   const gap=2*Math.abs(pair[0].r-pair[1].r);
+   return measure?'Each outline is one '+n+' diameter.':(split?'Split view · diameters differ by ≈ ':'Difference in diameter · about ')+fmt(gap,gap<50?1:0)+' km';
+ }
  function layout(){
-   const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
-   // Read both label widths before writing disc positions to avoid a forced layout per disc.
-   const widths=tags.map(tag=>tag.offsetWidth);
+   const W=plane.clientWidth,H=plane.clientHeight;if(!W||!H)return;
    const largest=Math.max(...pair.map(w=>w.r)),ratios=pair.map(w=>w.r/largest);
    const t=align/100,wide=W>H*1.32,slant=wide?0:W>H*.91?.48:.95;
    const vx=Math.cos(slant),vy=Math.sin(slant),gap=clamp(Math.min(W,H)*.075,14,36);
-   const tiny=ratios.some(n=>n<.10);
-   const availW=W-12,availH=H-(tiny?76:50);
-   // Solve for the largest common linear scale with space for the labels.
+   const availW=W-8,availH=H-8;
+   // The minimum footprint reserves a 44 px pointer area for a tiny marker.
+   // Only r determines diameter. It stays proportional even below one pixel.
    const bounds=(d,f)=>{
      const r=ratios.map(n=>d*n/2),distance=(r[0]+r[1]+gap)*(1-f);
      const dx=distance*vx,dy=distance*vy;
-     const left=Math.min(-r[0],dx-r[1]),top=Math.min(-r[0],dy-r[1]);
-     const right=Math.max(r[0],dx+r[1]),bottom=Math.max(r[0],dy+r[1]);
+     const a=Math.max(22,r[0]),b=Math.max(22,r[1]);
+     const left=Math.min(-a,dx-b),top=Math.min(-a,dy-b);
+     const right=Math.max(a,dx+b),bottom=Math.max(a,dy+b);
      return {r,dx,dy,left,top,width:right-left,height:bottom-top};
    };
    let lo=0,hi=Math.min(availW,availH);
    for(let k=0;k<17;k++){const test=(lo+hi)/2,b=bounds(test,t);if(b.height>availH||b.width>availW)hi=test;else lo=test}
-   const box=bounds(lo,t),x=(W-box.width)/2-box.left,y=(H-box.height-(tiny?18:12*t))/2-box.top;
+   const box=bounds(lo,t),x=(W-box.width)/2-box.left,y=(H-box.height)/2-box.top;
    const small=ratios[0]<ratios[1]?0:1;
    const mark=box.r[small]*2<12;
    stage.classList.toggle('over',t>.02);
@@ -86,19 +91,10 @@
          if($('small').textContent!==text)$('small').textContent=text;
        }
      }
-     const tag=tags[i],tw=widths[i];
-     const morph=clamp(t*4,0,1),pad=mark&&i===small?12:0;
-     const tx=X*(1-morph)+((i?.75:.25)*W)*morph;
-     const edge=wide||i?Y+box.r[i]+4+pad:Y-box.r[i]-19-pad;
-     const ty=edge*(1-morph)+morph;
-     tag.style.left=clamp(tx,tw/2+3,W-tw/2-3)+'px';
-     tag.style.top=clamp(ty,1,H-(mark?36:16))+'px';
    });
    if(t===1&&!mark){
-     const n=pair[small].id==='moon'?'lunar':pair[small].name;
      $('small').hidden=false;
-     const gap=2*Math.abs(pair[0].r-pair[1].r);
-     $('small').textContent=measure?'Each outline is one '+n+' diameter.':(split?'Split view · diameters differ by ≈ ':'Difference in diameter · about ')+fmt(gap,gap<50?1:0)+' km';
+     $('small').textContent=diameterNote(pair[small],measure,split);
    }
    if($('small').hidden)stage.removeAttribute('aria-describedby');
    else if(!stage.hasAttribute('aria-describedby'))stage.setAttribute('aria-describedby','small');
@@ -184,6 +180,8 @@
      $('fly'+k).setAttribute('aria-label','Fly to '+w.name);
      renderDisc(discs[i],w);
    }
+   // Reserve room for the final readout before the slider starts moving.
+   $('reserve').textContent=diameterNote(little,ratio>=2.8&&ratio<30,ratio<1.2);
    measurements(pair[0],pair[1]);
    $('back').href=flight(origin||a);
    layout();sync();
@@ -291,6 +289,6 @@
  window.addEventListener('pageshow',e=>{if(e.persisted)read()});
  $('viewer').hidden=false;$('share').hidden=false;$('static').hidden=true;
  read();
- if(window.ResizeObserver)new ResizeObserver(layout).observe(stage);else window.addEventListener('resize',layout);
+ if(window.ResizeObserver)new ResizeObserver(layout).observe(plane);else window.addEventListener('resize',layout);
  document.fonts.ready.then(layout);
 })();

@@ -130,3 +130,101 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
  #about #method{margin-bottom:10px}
  #diameter-math .dm-world{margin-bottom:7px}
 }
+
+/* The two labels, the drawing surface and the explanation have their own space.
+   The drawing uses one linear scale, including when the labels wrap. */
+:root{font-size:100%}
+#viewer{min-width:0;grid-template-columns:minmax(0,1fr)}
+#stage{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+ min-height:max(198px,13rem);grid-template-columns:minmax(0,1fr)
+}
+#scale-key{
+ width:min(100%,43rem);justify-self:center;display:flex;flex-wrap:wrap;
+ gap:.22rem .6rem;align-items:center;justify-content:space-around;
+ padding:2px 2px 0;pointer-events:none
+}
+#scale-key .tag{
+ position:static;transform:none;min-width:0;max-width:100%;gap:.45em;
+ font-size:.78rem;font-weight:650;line-height:1.3;letter-spacing:.04em;
+ text-transform:none;overflow-wrap:anywhere;white-space:normal;
+ border-radius:2rem;padding:.14em .72em;background:#0a1421;
+ background:linear-gradient(120deg,color-mix(in srgb,var(--c) 12%,#0b1221),#06101b);
+ border:1px solid color-mix(in srgb,var(--c) 28%,transparent)
+}
+#scale-key .tag:before{width:.49em;height:.49em}
+#plane{position:relative;min-width:0;min-height:0}
+#scale-foot{
+ display:grid;text-align:center;font-size:.765rem;line-height:1.3;
+ color:var(--grey);padding:0 1px 3px;text-wrap:balance;overflow-wrap:anywhere
+}
+#scale-foot>*{grid-area:1/1}
+#reserve{visibility:hidden}
+#small{position:static;font-size:inherit;color:#dbe7f5}
+#viewer .notes{font-size:.765rem;line-height:1.25;gap:.5em;flex-wrap:wrap;text-align:center}
+#info{color:var(--field-ice);text-underline-offset:.27em;text-decoration-color:#74c5e59c}
+#viewer .title{grid-template-columns:44px minmax(0,1fr) 44px}
+#viewer .title .eyebrow{font-size:.68rem;letter-spacing:.09em}
+#viewer .title h1{font-size:clamp(1.4rem,6.9vw,3rem)}
+#fact{font-size:clamp(.84rem,1.38vw,1.1rem);line-height:1.32}
+#viewer .story,#viewer .tools{min-width:0;overflow-wrap:anywhere}
+#viewer .pair label{font-size:clamp(1.18rem,4.9vw,1.625rem);gap:.34rem}
+#viewer .number,#viewer .option a,.align,header a,header button{font-size:.835rem}
+#viewer .number{font-weight:550}
+#viewer .option a{min-width:min(90px,100%)}
+.align{gap:.45rem}
+#align{min-width:58px}
+#viewer .notes span{padding-block:3px}
+#viewer .notes #info{min-width:44px}
+#viewer .pair{background:linear-gradient(105deg,#f4bb6a09,transparent 50%,#64cfff09)}
+@media(orientation:landscape) and (max-height:580px){
+ #viewer{grid-template-columns:49% minmax(0,1fr)}
+ #viewer .title h1{font-size:clamp(1.25rem,3.1vw,1.85rem)}
+ #viewer .title .eyebrow{font-size:.64rem;letter-spacing:.045em}
+ #viewer .pair label{font-size:1.09rem}
+ #viewer #fact{font-size:.8rem}
+ #viewer .notes{font-size:.75rem;gap:.5rem}
+ #viewer .notes span{max-width:53%}
+ body{container-type:inline-size}
+ @container(max-width:33rem){
+  header{position:static;width:100%;padding-right:max(12px,env(safe-area-inset-right))}
+  /* Keep both discs beside the controls while a tall right column scrolls. */
+  #viewer #stage{
+   position:sticky;top:env(safe-area-inset-top);align-self:start;margin:0;
+   min-height:0;height:min(100%,calc(100dvh - env(safe-area-inset-top) - max(6px,env(safe-area-inset-bottom))))
+  }
+ }
+}
+@media(max-width:42rem){
+ header{flex-wrap:wrap;gap:.1rem 8px}
+ header img{width:clamp(52px,17vw,70px)}
+ header a,header button{gap:.24em}
+ .align{gap:.28rem}
+ #viewer .notes span{max-width:57%}
+}
+#viewer .tools{container-type:inline-size}
+@container (max-width:15.7rem){
+ #viewer .notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 3px}
+ #viewer .notes span{max-width:none}
+ .align{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ #align{width:95%;justify-self:center;grid-column:1/-1;grid-row:2}
+ #viewer .pair label{font-size:1rem;gap:.18em}
+ #viewer .pair label:before{display:none}
+ #viewer .pair label span:first-child{color:var(--c)}
+ #viewer .option a{width:100%}
+}
+@media(max-width:22rem) and (orientation:portrait){
+ #viewer .title .eyebrow{letter-spacing:.04em}
+}
+@media(forced-colors:active){
+ #scale-key .tag{border-color:CanvasText}
+ #scale-key .tag:before{background:CanvasText}
+}
+@container(max-width:10.75rem){
+ #viewer .pair{grid-template-columns:minmax(0,1fr)}
+ #viewer .option{display:flex;gap:0 .24rem;align-items:center;justify-content:space-around;flex-wrap:wrap}
+ #viewer .option label{width:100%}
+ #viewer .option a{width:auto}
+ #viewer .option+.option{border-top:1px solid var(--line)}
+ #viewer .option+.option:before{content:none}
+}

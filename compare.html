@@ -8,9 +8,9 @@
 <meta name="description" content="Choose any two of eight planets and thirteen moons. Slide their discs together at a common scale and fly to either world.">
 <link rel="canonical" href="https://www.voidastra.com/compare.html">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="universe/compare.css?v=measure1">
+<link rel="stylesheet" href="universe/compare.css?v=scale1">
 <script defer src="universe/globe.js?v=meridian"></script>
-<script defer src="universe/compare.js?v=study2"></script>
+<script defer src="universe/compare.js?v=scale1"></script>
 <style>
 #about{overflow-wrap:anywhere;scroll-padding-block:6px}
 #about h2{font-size:1.75rem;line-height:1.1}
@@ -47,12 +47,14 @@
   <p id="fact" aria-live="polite" aria-atomic="true"></p>
  </section>
  <div id="stage" role="img" aria-label="Worlds at a shared diameter scale">
-   <div class="disc" id="da"><canvas></canvas></div>
-   <div class="disc" id="db"><canvas></canvas></div>
-   <div id="ruler" aria-hidden="true"></div>
-   <div id="locator" hidden></div>
-   <div id="ka" class="tag"></div><div id="kb" class="tag"></div>
-   <p id="small" hidden></p>
+   <div id="scale-key"><div id="ka" class="tag"></div><div id="kb" class="tag"></div></div>
+   <div id="plane">
+    <div class="disc" id="da"><canvas></canvas></div>
+    <div class="disc" id="db"><canvas></canvas></div>
+    <div id="ruler" aria-hidden="true"></div>
+    <div id="locator" hidden></div>
+   </div>
+   <div id="scale-foot"><span id="reserve" aria-hidden="true"></span><p id="small" hidden></p></div>
  </div>
  <section class="tools" aria-label="Compare two worlds">
   <div class="align">
