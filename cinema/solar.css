@@ -208,3 +208,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .orbits i:nth-child(2){color:#f2dbbc;transform:translateY(-12%)}
 .orbits i:nth-child(3){color:#adceef;transform:translateY(-14%)}
 .orbits i:last-child{color:#f3ad48}
+
+/* This film names the starting scene. Give the label room beside its play mark. */
+@media screen and (max-width:760px){
+ body[data-screening="solar"] .screen>#start.start{
+  width:max-content;max-width:calc(100% - 44px);max-height:none;
+  min-height:46px;gap:10px;padding:9px 17px 9px 15px;border-radius:100px;
+  font-size:.875rem;line-height:1.25;text-align:left;
+  box-shadow:0 0 0 3px #ffe5c522,0 0 0 4px #ffecd54d,0 4px 16px #000a,0 0 24px #ffcf8526
+ }
+ .start .play-icon{flex:none;font-size:12px;line-height:1}
+ .start span:last-child{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+}
+@media screen and (max-width:620px) and (orientation:portrait){
+ .screen{grid-template-columns:minmax(0,1fr)}
+ .screen video{align-self:start}
+ /* Large type may need a second line. Keep the centre of the poster clear. */
+ .screen .start{margin-top:calc(28.125vw + 1rem)}
+}
