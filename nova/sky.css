@@ -223,3 +223,41 @@ html:has(#sky-menu[open]){overflow:hidden}
 .world-flight .earth .globe:before{z-index:1}
 .world-flight .mars .globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(174deg,#fff2d5,transparent 10%),radial-gradient(ellipse 31% 7% at 42% 43%,#5b261698,transparent)}
 .world-flight .mercury .globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 43% 69%,#30262570 6%,transparent 9%),radial-gradient(circle at 56% 33%,#35262170 4%,transparent 7%),radial-gradient(circle at 21% 55%,#331e193d 4%,transparent 7%)}
+
+/* The dialog owns scrolling. Reserve room for its header when links receive focus. */
+@media screen {
+ #sky-menu[open] {
+  --rail:calc(clamp(16px,4.4vw,68px) + max(0px,50vw - 665px));
+  --left:max(var(--rail),env(safe-area-inset-left));
+  --right:max(var(--rail),env(safe-area-inset-right));
+  --cap-top:max(20px,env(safe-area-inset-top));
+  --cap-base:clamp(12px,2.1svh,30px);
+  max-height:100dvh;
+  scroll-padding-block:calc(var(--cap-top) + max(48px,2rem,min(6vw,5.1rem)) + var(--cap-base) + 8px) 8px
+ }
+ #sky-menu[open] .sky-wrap {
+  max-width:none;padding:0 var(--right) max(18px,env(safe-area-inset-bottom)) var(--left)
+ }
+ #sky-menu[open] .sky-cap {
+  position:sticky;top:0;z-index:2;flex:none;gap:8px;flex-wrap:nowrap;
+  margin:0 calc(-1 * var(--right)) 8px calc(-1 * var(--left));
+  padding:var(--cap-top) var(--right) var(--cap-base) var(--left);
+  background:linear-gradient(100deg,#15263c,#070c16 86%)
+ }
+ #sky-menu .sky-cap::after {
+  position:absolute;content:"";inset:auto var(--right) 0 var(--left);height:1px;
+  background:linear-gradient(90deg,#ffd59d88,#bde0ff29 62%,transparent)
+ }
+ #sky-menu .sky-cap form {flex:none}
+ #sky-menu[open] #sky-index {margin-block:0}
+ #sky-menu a:focus-visible {outline:2px solid #ffdfae;outline-offset:2px}
+}
+@media screen and (max-height:510px){
+ #sky-menu[open] {--cap-top:max(10px,env(safe-area-inset-top));--cap-base:8px}
+}
+@container (max-width:19rem){
+ #sky-menu[open] #sky-index {font-size:1.12rem}
+ #sky-menu[open] .sky-cap button {width:46px;height:46px;padding:0;position:relative}
+ #sky-menu .sky-cap button span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #sky-menu .sky-cap button svg {width:23px;height:23px}
+}
