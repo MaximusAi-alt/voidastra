@@ -1355,3 +1355,43 @@
  #jump .io-key button[aria-pressed=true]{border:2px solid Highlight}
  #jump .io-key :is(a,button):focus-visible{outline-color:Highlight}
 }
+
+/* A two-stop flight from a Library search. Other mission cards use their own scales. */
+#jump a.direct-leg{
+ margin-bottom:5px;padding-top:.85rem;border-radius:18px 18px 6px 6px;
+ background:radial-gradient(ellipse 65% 125% at 7% 0%,#253d60aa,transparent),
+ radial-gradient(ellipse 62% 100% at 97% 80%,#68402d73,transparent),#060a15
+}
+#jump a.direct-leg:before{
+ content:'';position:absolute;inset:0;z-index:-1;width:auto;height:auto;box-shadow:none;border-radius:0;
+ background:radial-gradient(1px 1px at 68% 42%,#d4e3ff,transparent) 0 0/59px 41px,
+ radial-gradient(1.3px 1.3px at 14% 30%,#ffe0ae,transparent) 0 0/93px 73px;
+ mask-image:linear-gradient(transparent,#000 35%,#000 55%,transparent 85%)
+}
+#jump .direct-leg small{font:650 .68rem/1.4 system-ui;letter-spacing:.13em;color:#f8dcaf}
+#jump .direct-leg .flight-path{--globe:clamp(70px,26cqi,132px);margin:12px auto}
+#jump .direct-leg .flight-path>div>div{box-shadow:-1px -1px 2px #d5eaffaa,0 0 22px #5f93cf49}
+#jump .direct-leg .flight-path>div:last-child>div{box-shadow:-1px -1px 2px #ffdfa5aa,0 0 22px #fea65940}
+#jump .direct-leg span{font:600 .95rem/1.4 system-ui;min-height:44px}
+#jump .leg-tools{display:grid;grid-template-columns:1fr 1.18fr;gap:5px;margin:0 0 .78rem}
+#jump .leg-tools :is(button,a){
+ appearance:none;display:flex;align-items:center;justify-content:center;gap:.4em;cursor:pointer;
+ border-radius:6px 6px 14px 14px;min-height:46px;min-width:0;padding:.45rem;margin:0;
+ border:1px solid #94b8ee49;background:#0e1c30;color:#d1ebff;font:610 .88rem/1.25 system-ui;
+ text-align:center;overflow-wrap:anywhere
+}
+#jump .leg-tools a{color:#ffdaa5;background:#251d23;border-color:#e5b07845}
+#jump .leg-tools a:before{display:none}
+#jump .leg-tools button:before{content:'⇄';font:1.35rem/1 system-ui}
+#jump .leg-tools a:after{font-size:1rem;color:inherit}
+#jump .leg-tools :is(a,button):hover{border-color:currentColor}
+#jump .leg-tools :is(a,button):focus-visible{outline:3px solid #ffedc5;outline-offset:-4px}
+@container (max-width:16rem){
+ #jump .leg-tools{grid-template-columns:1fr}
+ #jump .leg-tools :is(button,a){border-radius:9px}
+}
+
+#jump .direct-leg~.pair-notes a{align-self:stretch}
+@media(max-width:355px){
+ #count:has(~ #jump .direct-leg){font-size:1.38rem;line-height:1.25}
+}

@@ -1189,14 +1189,36 @@ function showPlanner(slot,match){
 }
 function flightFromSearch(raw){
  const text=queryLimit(raw).trim().toLowerCase().replace(/[.!?]$/,'').replace(/\s+/g,' ').replace(/\bthe moon\b/g,'moon');
- const forward=/^(?:fly|travel|flight) (?:from )?([a-z]+) to ([a-z]+)$/.exec(text);
- const back=!forward&&/^(?:fly|travel|flight) to ([a-z]+) from ([a-z]+)$/.exec(text);
+ // Preserve the arrow before the full-text normaliser removes punctuation.
+ // Match the whole request so questions about a journey stay in search.
+ const route=text.replace(/^(?:fly|travel|flight) /,'');
+ const forward=/^(?:from )?([a-z]+)(?: to | *(?:→|->) *)([a-z]+)$/.exec(route);
+ const back=!forward&&(/^to ([a-z]+) from ([a-z]+)$/.exec(route)||/^([a-z]+) *(?:←|<-) *([a-z]+)$/.exec(route));
  if(!forward&&!back)return null;
  const [a,b]=forward?forward.slice(1):back.slice(1).reverse();
  if(a===b)return null;
  const pair=[a,b].map(id=>worlds.find(w=>w.toLowerCase()===id));
  if(!pair[0]||!pair[1])return null;
  return ['Illustrated flight','Start at '+(a==='moon'?'the Moon':pair[0]),'planets.html?leg='+a+'.'+b+'#'+a,null,'leg',pair];
+}
+// Explicit routes keep both endpoints in the same order in Flight, Compare and the readers.
+function flightTools(slot,pair){
+ if(slot.querySelector('.leg-tools'))return;
+ const [a,b]=pair.map(name=>name==='Moon'?'the Moon':name);
+ const tools=document.createElement('div'),reverse=document.createElement('button'),compare=document.createElement('a');
+ tools.className='leg-tools';
+ reverse.type='button';reverse.textContent='Reverse';
+ reverse.setAttribute('aria-label','Reverse route. Start at '+b+' and fly to '+a);
+ reverse.onclick=()=>{
+  q.value=b+' to '+a;
+  update({type:'submit'});
+  slot.querySelector('.leg-tools button')?.focus({preventScroll:true});
+ };
+ compare.href='compare.html?a='+pair[0].toLowerCase()+'&b='+pair[1].toLowerCase();
+ compare.textContent='Compare sizes';
+ compare.setAttribute('aria-label','Compare sizes of '+a+' and '+b);
+ tools.append(reverse,compare);
+ slot.append(tools);
 }
 function showFlight(link,pair){
  link.className='flight-pair';
@@ -1697,7 +1719,10 @@ function jump(query,observation,namedPlanet,satellite){
  if(match[4]==='atlas')atlasPreview(link,match);
  if(match[4]==='single-size')showSingleDiameter(link,match[5]);
  if(match[4]==='cruise'){cruiseCard(slot,link,match[5]);return}
- if(match[4]==='leg')showFlight(link,match[5]);
+ if(match[4]==='leg'){
+  showFlight(link,match[5]);
+  link.classList.add('direct-leg');
+ }
  if(match[4]==='radio')drawRadio(link,match[5]);
  if(match[4]==='plot')drawLabPlot(link,match[5]);
  if(match[4]==='signal')drawSignal(link,match[5]);
@@ -2140,7 +2165,7 @@ function search(){
  const comparison=modeComparison(query);
  const shadow=lunarView(query),cycle=phaseChoice(query);
  const activity=ioEclipse(query)?['Io','In Jupiter’s shadow',null,'terrain-io-eclipse-air','io-key']:cycle!==undefined?['Moon','Moon phases',null,null,'phase-wheel',cycle]:shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
-  spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||atlasIntent()||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
+  spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:flightFromSearch(q.value)||libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||atlasIntent()||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightPlanner(q.value));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
  if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
@@ -2188,7 +2213,9 @@ function search(){
  results.toggleAttribute('data-collection',readingNames.has(query));
  const selected=reading?current.getAttribute('href'):returnHref;
  promoted=0;
- if(activity?.[4]==='diameters'&&$('#jump .diameter-pair')){
+ const direct=activity?.[4]==='leg'&&$('#jump .direct-leg');
+ if(direct)flightTools($('#jump'),activity[5]);
+ if(direct||(activity?.[4]==='diameters'&&$('#jump .diameter-pair'))){
   showPairNotes($('#jump'),activity[5]);
   // Count real matches once, in their featured positions. Companion links
   // outside the search results never inflate the question count on Back.
@@ -2228,6 +2255,7 @@ function search(){
   count.replaceChildren(size,' '+(galilean?'Galilean moons':plutoGroup?'Pluto and Charon':readingNames.get(query)));
  }
  if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='single-size'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
+ if(direct)count.textContent='1 flight · '+(matched.length-promoted+2)+' readings';
  hint.hidden=!active||plutoGroup||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
@@ -2403,7 +2431,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
