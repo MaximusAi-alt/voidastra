@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://www.voidastra.com/planets.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/flight.css?v=clear-view1">
-<link rel="stylesheet" href="universe/planets.css?v=host1">
+<link rel="stylesheet" href="universe/planets.css?v=cue1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=far1"></script>
-<script defer src="universe/planets.js?v=limb1"></script>
+<script defer src="universe/planets.js?v=cue1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -598,8 +598,12 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
   <a id="study-current" hidden></a><a id="atlas" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold);margin-left:16px" href="worlds.html">4K portrait &amp; credits ↗</a></div><dl><div><dt>Mean radius, approx.</dt><dd id="radius"></dd></div><div><dt id="reference">Mean distance from Sun</dt><dd id="au"></dd></div><div><dt id="duration">One orbit</dt><dd id="year"></dd></div></dl>
   <p class="credit" id="details">1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.</p>
   <div class="sources"><a id="source">NASA facts ↗</a><a id="radii">JPL sizes ↗</a><a hidden id="periodLink" href="https://ssd.jpl.nasa.gov/sats/elem/sep.html">JPL orbits ↗</a></div>
-  <a id="film" class="watch">Watch the film scene ↗</a>
-  <p class="credit" id="filmCredit">The Long Light · AI illustration</p>
+  <a id="film" class="watch" hidden>
+   <span class="scene-action"><i aria-hidden="true">▶</i><span class="scene-command">Open scene</span></span>
+   <time id="filmTime"></time>
+   <strong id="filmTitle"></strong>
+   <span id="filmCredit">The Long Light · AI illustration</span>
+  </a>
  </div>
 </dialog>
 <dialog id="recap" aria-labelledby="recap-title">

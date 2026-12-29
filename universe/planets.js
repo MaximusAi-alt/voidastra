@@ -82,7 +82,7 @@
    const href=studyHome+'?'+params+'#sky-orbits';
    // Each Library page already identifies its world. Send only the validated view.
    params.delete('world');
-   return {body,light,close,href,reader:'?'+params};
+   return {body,light,close,href,token:args[0],reader:'?'+params};
  })();
  // Only forward the validated light study, never the rest of a Flight URL.
  const studyFragment=originStudy?'#study='+new URLSearchParams(location.search).get('study'):'';
@@ -1126,6 +1126,44 @@
  }
  $('record').addEventListener('scroll',nameInBar,{passive:true});
  addEventListener('resize',nameInBar);
+ // Chapter starts from The Long Light. Load one still when the card comes into view.
+ const chapters={"mercury":["Mercury against the Sun","#sun",0,"cinema/solar-small.jpg"],"venus":["Clouds over Venus","#venus",6,"cinema/stops/venus.jpg"],"earth":["Earth and the Nile","#earth",12,"cinema/stops/earth.jpg"],"mars":["Canyons of Mars","#mars",20,"cinema/stops/mars.jpg"],"jupiter":["Jupiter’s great storm","#jupiter",26,"cinema/stops/jupiter.jpg"],"saturn":["Saturn’s rings","#saturn",34,"cinema/stops/saturn.jpg"],"uranus":["The rings of Uranus","#uranus",44,"cinema/stops/uranus.jpg"],"neptune":["Clouds on Neptune","#neptune",50,"cinema/stops/neptune.jpg"]};
+ const film=$('film');
+ let posterWatch;
+ function offerScene(v){
+   posterWatch?.disconnect();
+   const scene=chapters[v.id];
+   const prior=film.querySelector('img');
+   const images=scene&&!navigator.connection?.saveData;
+   if(!images||prior?.getAttribute('src')!==scene[3])prior?.remove();
+   film.hidden=!scene;
+   if(!scene){
+     film.removeAttribute('href');
+     return;
+   }
+   const [label,fragment,seconds,poster]=scene;
+   const study=originStudy&&chapters[originStudy.body.id]&&/^https?:$/.test(location.protocol)&&!navigator.connection?.saveData;
+   film.href='solar.html'+(study?'?study='+encodeURIComponent(originStudy.token):'')+fragment;
+   $('filmTitle').textContent=label;
+   $('filmTime').dateTime='PT'+seconds+'S';
+   $('filmTime').textContent='00:'+String(seconds).padStart(2,'0');
+   if(!images||film.querySelector('img'))return;
+   function showStill(){
+     const img=document.createElement('img');
+     img.alt='';img.decoding='async';
+     img.addEventListener('error',()=>img.remove(),{once:true});
+     img.src=poster;
+     film.prepend(img);
+   }
+   if(!('IntersectionObserver' in window)){showStill();return}
+   const observer=new IntersectionObserver(entries=>{
+     if(posterWatch!==observer||!entries.some(entry=>entry.isIntersecting))return;
+     observer.disconnect();
+     if($('record').open&&!film.hidden)showStill();
+   },{root:$('record'),rootMargin:'72px 0px'});
+   posterWatch=observer;
+   observer.observe(film);
+ }
  function panel(id){
    brake();const el=$(id);
    if(id==='manual')lightControl();
@@ -1152,8 +1190,7 @@
      lightLink(v);
      $('atlas').href='worlds.html'+(originStudy?'?'+studyFragment.slice(1):'')+'#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
      $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
-     $('film').hidden=$('filmCredit').hidden=moon;
-     if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);
+     offerScene(v);
    }
    if(!history.state?.orbitPanel){
      const pose=mode==='orbit'?{world:worlds[active].id,az:camera.az,el:camera.el,zoom:magnification,fill}:null;
