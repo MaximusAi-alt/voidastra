@@ -440,7 +440,7 @@ function boundaryPortrait(link,row,world){
 // These portraits identify an article's world, not a feature on its surface.
 // Keep just one portrait per subject in a list. The question stays the link.
 const articleWorlds=new Map();
-for(const [world,articles] of Object.entries({"mercury":"mercury sol-mercury-hollows terrain-mercury-ghost-rims terrain-mercury-magnesium-province terrain-nathair-facula terrain-pantheon-fossae world-caloris-antipode world-mercury-carbon world-mercury-scarps","venus":"venus near-venus-cold-collar near-venus-moving-edge sol-venus-vent terrain-maxwell-radar-line terrain-venus-pancake-domes world-venus-tessera world-venus-vortex","earth":"earth","mars":"mars near-mars-seasonal-streaks near-martian-twilight-clouds sol-jezero-flood sol-mars-dust terrain-bagnold-large-ripples terrain-mars-north-spirals terrain-mars-south-dry-ice terrain-mawrth-clay-stack terrain-nili-carbonates terrain-noctis-mineral-pockets terrain-olympus-aureole world-martian-spiders world-valles-landslides","jupiter":"jupiter sol-red-spot-depth sol-jupiter-dilute terrain-jupiter-fading-belt terrain-jupiter-great-blue-spot terrain-jupiter-great-cold-spot terrain-jupiter-upper-jet world-jupiter-equator-ammonia","saturn":"saturn near-saturn-string-pearls sol-saturn-hexagon sol-saturn-storm terrain-saturn-polar-heat","uranus":"uranus near-uranus-august-storms sol-uranus-polar-cap","neptune":"neptune near-neptune-cloud-cycle sol-neptune-shadows terrain-neptune-southern-warmth terrain-neptune-true-colour world-neptune-infrared-clouds","moon":"moon terrain-aristarchus-mantle terrain-compton-belkovich terrain-hadley-lava terrain-ina-young-or-old terrain-orientale-rings terrain-schrodinger-canyons terrain-tycho-melt world-farside-basalt world-lunar-scarps world-reiner-gamma world-tranquillitatis-pit","phobos":"phobos","deimos":"deimos","io":"io sol-io-hotspots terrain-io-lake-margins","europa":"europa near-europa-salt-colour terrain-europa-ridge-pairs","ganymede":"ganymede near-ganymede-salt-patches terrain-uruk-sulcus","callisto":"callisto sol-callisto-craters","titan":"titan near-titan-detached-haze sol-titan-sand terrain-titan-cold-cloud terrain-titan-magic-island world-kraken-glint","enceladus":"enceladus","mimas":"mimas","miranda":"miranda","ariel":"ariel","triton":"triton terrain-triton-cantaloupe"})){
+for(const [world,articles] of Object.entries({"mercury":"mercury sol-mercury-hollows terrain-mercury-ghost-rims terrain-mercury-magnesium-province terrain-nathair-facula terrain-pantheon-fossae world-caloris-antipode world-mercury-carbon world-mercury-scarps","venus":"venus near-venus-cold-collar near-venus-moving-edge sol-venus-vent terrain-maxwell-radar-line terrain-venus-pancake-domes world-venus-tessera world-venus-vortex","earth":"earth near-agulhas-rings world-pacific-tsunami world-plankton-colours near-fundy-resonance world-freeboard near-greenland-dark-ice world-columbia-front world-antarctic-meteorites near-antarctic-hidden-lakes","mars":"mars near-mars-seasonal-streaks near-martian-twilight-clouds sol-jezero-flood sol-mars-dust terrain-bagnold-large-ripples terrain-mars-north-spirals terrain-mars-south-dry-ice terrain-mawrth-clay-stack terrain-nili-carbonates terrain-noctis-mineral-pockets terrain-olympus-aureole world-martian-spiders world-valles-landslides world-medusae-echoes near-mars-basal-echo","jupiter":"jupiter sol-red-spot-depth sol-jupiter-dilute terrain-jupiter-fading-belt terrain-jupiter-great-blue-spot terrain-jupiter-great-cold-spot terrain-jupiter-upper-jet world-jupiter-equator-ammonia","saturn":"saturn near-saturn-string-pearls sol-saturn-hexagon sol-saturn-storm terrain-saturn-polar-heat","uranus":"uranus near-uranus-august-storms sol-uranus-polar-cap","neptune":"neptune near-neptune-cloud-cycle sol-neptune-shadows terrain-neptune-southern-warmth terrain-neptune-true-colour world-neptune-infrared-clouds","moon":"moon terrain-aristarchus-mantle terrain-compton-belkovich terrain-hadley-lava terrain-ina-young-or-old terrain-orientale-rings terrain-schrodinger-canyons terrain-tycho-melt world-farside-basalt world-lunar-scarps world-reiner-gamma world-tranquillitatis-pit","phobos":"phobos","deimos":"deimos","io":"io sol-io-hotspots terrain-io-lake-margins","europa":"europa near-europa-salt-colour terrain-europa-ridge-pairs near-europa-oxygen-flow sol-europa-carbon terrain-europa-peroxide","ganymede":"ganymede near-ganymede-salt-patches terrain-uruk-sulcus sol-ganymede-rocking","callisto":"callisto sol-callisto-craters","titan":"titan near-titan-detached-haze sol-titan-sand terrain-titan-cold-cloud terrain-titan-magic-island world-kraken-glint near-titan-tide-delay near-titan-receding-orbit","enceladus":"enceladus terrain-enceladus-shell-rock near-enceladus-ocean-phosphate near-enceladus-tidal-brightness","mimas":"mimas","miranda":"miranda","ariel":"ariel","triton":"triton terrain-triton-cantaloupe"})){
  for(const id of articles.split(' '))articleWorlds.set(id,world);
 }
 const portraitObserver=window.IntersectionObserver&&new IntersectionObserver(entries=>{
@@ -481,10 +481,28 @@ function pictureResults(){
   for(const link of pending)if(link.isConnected)portraitObserver.observe(link);
  },120);
 }
-// Only navigate existing results. A world can occur in several articles.
-const worldJump=$('#world-jump'),worldBack=document.createElement('button');
-worldBack.type='button';
-worldBack.id='world-return';
+// Navigate the matching questions without filtering or reordering the Library.
+const worldJump=$('#world-jump'),worldBar=document.createElement('div');
+worldBar.id='world-trail';
+const worldControl=(key,text)=>{
+ const button=document.createElement('button');
+ button.type='button';button.id='world-'+key;button.textContent=text;
+ return button;
+};
+const worldBack=worldControl('return','↑ Worlds'),worldPrev=worldControl('prev','‹'),worldNext=worldControl('next','›');
+worldBack.setAttribute('aria-label','Worlds · Return to Jump by world');
+const worldPosition=document.createElement('span');
+worldPosition.id='world-position';
+const worldSteps=document.createElement('div');
+worldSteps.append(worldPosition,worldPrev,worldNext);
+function clearWorld(){
+ const last=worldBar.nextElementSibling;
+ if(last){
+  last.removeAttribute('data-place');
+  last.removeAttribute('aria-describedby');
+ }
+ worldBar.remove();
+}
 function showWorldJump(){
  if(!worldJump)return;
  worldJump.hidden=true;
@@ -494,23 +512,28 @@ function showWorldJump(){
  grid.replaceChildren();
  if(!q.value.trim()||status==='pending'||promoted||!$('#jump').hidden||$('#reading-place')||
     results.matches('[data-moons],[data-boundary],[data-collection]'))return;
- const first=new Map();
+ const groups=new Map();
  matched.forEach((row,i)=>{
   const world=articleWorlds.get(row.id);
-  if(world&&!first.has(world))first.set(world,i);
+  if(!world)return;
+  if(!groups.has(world))groups.set(world,[]);
+  groups.get(world).push(i);
  });
- // Skip searches whose opening page has no clear set of worlds.
- if([...first.values()].filter(i=>i<24).length<3)return;
+ if([...groups.values()].filter(indices=>indices[0]<24).length<3)return;
  worldJump.hidden=false;
- worldJump.querySelector('span').textContent=first.size;
+ worldJump.querySelector('span').textContent=groups.size;
  worldJump.ontoggle=()=>{
   if(!worldJump.open||grid.childElementCount)return;
-  for(const [world,i] of first){
+  for(const [world,indices] of groups){
    const btn=document.createElement('button'),rank=document.createElement('small');
+   const name=world==='moon'?'The Moon':world[0].toUpperCase()+world.slice(1);
+   const total=indices.length;
    btn.type='button';
    btn.dataset.world=world;
-   rank.textContent='Result '+(i+1);
-   btn.append(world==='moon'?'The Moon':world[0].toUpperCase()+world.slice(1),rank);
+   btn.dataset.result=indices[0]+1;
+   rank.textContent=total+(total===1?' question':' questions');
+   btn.title='Start at result '+btn.dataset.result;
+   btn.append(name,rank);
    if(!navigator.connection?.saveData){
     const img=document.createElement('img');
     img.alt='';img.width=img.height=38;img.decoding='async';
@@ -519,38 +542,52 @@ function showWorldJump(){
     btn.prepend(img);
     img.src='compass/discs/'+world+'.webp';
    }
-   btn.onclick=()=>{
-    const row=matched[i];
+   function visit(step){
+    const i=indices[step],row=matched[i];
+    if(!row||articleWorlds.get(row.id)!==world)return;
+    clearWorld();
     if(i>=limit){limit=Math.ceil((i+1)/24)*24;draw()}
-    worldBack.remove();
     const link=results.children[i];
     if(!link||link.getAttribute('href')!==resultHref(row))return;
-    results.querySelector('[data-place]')?.removeAttribute('data-place');
     worldJump.open=false;
     link.setAttribute('data-place','');
-    worldBack.textContent='↑ Jump by world';
     worldBack.onclick=()=>{
-     worldBack.remove();
-     link.removeAttribute('data-place');
+     clearWorld();
      worldJump.open=true;
      btn.focus({preventScroll:true});
      btn.scrollIntoView({block:'center',behavior:'instant'});
     };
-    link.before(worldBack);
+    worldBar.replaceChildren(worldBack);
+    if(total>1){
+     worldPosition.textContent=name+' · '+(step+1)+' of '+total;
+     link.setAttribute('aria-describedby',worldPosition.id);
+     for(const [button,direction,word] of [[worldPrev,-1,'Previous'],[worldNext,1,'Next']]){
+      const next=step+direction;
+      button.disabled=indices[next]===undefined;
+      button.setAttribute('aria-label',word+' question about '+name);
+      button.onclick=()=>visit(next);
+     }
+     worldBar.append(worldSteps);
+    }
+    link.before(worldBar);
     link.focus({preventScroll:true});
-    link.scrollIntoView({block:link.offsetHeight>innerHeight?'start':'center',behavior:'instant'});
-   };
+    if(link.offsetHeight+2*worldBar.offsetHeight+12>innerHeight)
+     worldBar.scrollIntoView({block:'start',behavior:'instant'});
+    else link.scrollIntoView({block:'center',behavior:'instant'});
+   }
+   btn.onclick=()=>visit(0);
    grid.append(btn);
   }
  };
 }
 results.addEventListener('keydown',event=>{
- if(event.key==='Escape'&&worldBack.isConnected&&event.target===worldBack.nextElementSibling){
-  event.preventDefault();
-  worldBack.click();
- }
+ if(!worldBar.isConnected||event.target!==worldBar.nextElementSibling||
+    event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+ const control=event.key==='Escape'?worldBack:event.key==='ArrowRight'?worldNext:event.key==='ArrowLeft'?worldPrev:null;
+ if(control?.isConnected&&!control.disabled){event.preventDefault();control.click()}
 });
 function draw(){
+ clearWorld();
  const current=document.activeElement;
  const anchors=matched.slice(promoted,limit).map(row=>{
   const el=row.el.cloneNode(true);
@@ -2788,7 +2825,7 @@ $('form').hidden=false;
 q.addEventListener('input',update);
 $('form').onsubmit=e=>{e.preventDefault();if(q.value.trim())getText();update(e);count.focus();count.scrollIntoView()};
 $('#filters button').onclick=()=>{q.value='';update();q.focus()};
-more.onclick=()=>{worldBack.remove();const i=results.children.length;limit+=24;draw();results.children[i]?.focus()};
+more.onclick=()=>{clearWorld();const i=results.children.length;limit+=24;draw();results.children[i]?.focus()};
 window.addEventListener('online',()=>{if(q.value.trim())getText()});
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('hashchange',reveal);restore();
