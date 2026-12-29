@@ -17,12 +17,18 @@
 .occ-events text{fill:currentColor;font:600 28px system-ui,sans-serif;text-anchor:middle}
 .occ-events path{fill:none;stroke:currentColor;stroke-width:3.8;stroke-linejoin:round}
 .occ-events circle{fill:currentColor}
-.occ-events .miss{color:#fcb5ae}
 .occ-events .target,.occ-events .matched{color:#ffcb72}
 .occ-events :is(.target,.matched) circle{r:10px;stroke:#382008;stroke-width:2}
 .occ-events :is(.target,.matched) text{font-weight:800;text-decoration:underline}
 .occ-events :is(.target,.matched) path{stroke-width:7}
 .occ-art ellipse.matched{stroke:#ffd681;stroke-width:5}
+.occ-art ellipse.paired{stroke:#6ee2f2;stroke-width:4;filter:drop-shadow(0 0 4px #40dcff80)}
+.occ-events .paired{color:#89f3ff}
+.occ-events .paired circle{r:8px;stroke:#062433}
+.occ-events .paired text{text-decoration:none}
+.occ-events .paired path{stroke-width:6}
+.occ-events .miss{color:#ffb4aa}
+.occ-events .miss path{stroke-width:7}
 .occ-task{font-size:1.05rem;color:#f4f8fc;text-wrap:pretty}
 #after-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:.8rem 0 .45rem}
 #flickers button{min-height:46px;min-width:0;border:1px solid #487587;color:#daf9ff;border-radius:13px;background:#102432;font:600 1rem/1 system-ui,sans-serif;padding:5px;cursor:pointer}
@@ -31,6 +37,9 @@
 #flickers button[aria-disabled=true]{cursor:default}
 #flickers button.matched,#flickers #occ-next{color:#1c1206;background:#ffda93;border-color:#ffda93}
 #flickers #occ-next{border-radius:40px;padding-inline:16px}
+#flickers button.paired{position:relative;background:linear-gradient(#143849,#103042);border-color:#64cadb;color:#b2f6ff}
+#flickers button.paired::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:4px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+#flickers button.paired.miss{background:#4b2632;color:#ffd5c8;border-color:currentColor}
 .occ-bar{min-height:46px}
 #occ-note{flex:1 1 9rem;color:#cae3f0;font-size:.94rem}
 #occ-help summary{cursor:pointer;color:var(--gold);min-height:44px;padding:10px 0}
@@ -106,13 +115,20 @@ a.ring-step:focus-visible{outline:2px solid #ffda97;outline-offset:4px}
  const buttons = Array.from(root.querySelectorAll('#after-options button'));
  const next = find('#occ-next'), score = find('#pairs'), note = find('#occ-note');
  const prompt = find('#occ-task'), order = [2,5,1,3,4];
+ const reading = [
+  'Follow the gold ring. Second on the way in means second to last on the way out.',
+  'The innermost ring makes the last dip before the blackout and the first one after it.',
+  'The outermost ring is the first one the star crosses and the last one it leaves.',
+  'The middle ring makes the third dip on both sides of the blackout.',
+  'Five dips on each side, five rings. The star crossed them in reverse order on its way out.'
+ ];
  let position = 0, solved = false;
  const marker = (name,n) => find('[data-'+name+'="'+n+'"]');
  const count = n => { score.textContent = n+' of 5 paired' };
  const question = () => {
   const index = order[position];
   solved = false;
-  root.querySelectorAll('.target,.matched,.miss').forEach(el=>el.classList.remove('target','matched','miss'));
+  root.querySelectorAll('.target,.matched,.miss,.paired').forEach(el=>el.classList.remove('target','matched','miss','paired'));
   marker('before',index).classList.add('target');
   prompt.textContent = 'Dip '+index+' before the blackout is gold. Which dip after it came from the same ring?';
   next.hidden = true;
@@ -120,7 +136,14 @@ a.ring-step:focus-visible{outline:2px solid #ffda97;outline-offset:4px}
    button.removeAttribute('aria-disabled');button.removeAttribute('tabindex');
    button.setAttribute('aria-label','After dip '+(n+1));
   });
-  note.textContent = 'Read both sides from left to right.';
+  for(const previous of order.slice(0,position)){
+   const after=6-previous,button=buttons[after-1];
+   for(const el of [marker('orbit',previous),marker('before',previous),marker('after',after),button]){
+    el.classList.add('matched','paired');
+   }
+   button.setAttribute('aria-label','After dip '+after+', paired with before dip '+previous);
+  }
+  note.textContent = position?'Blue rings show your earlier pairs.':'Read both sides from left to right.';
   count(position);
  };
  function attempt(n){
@@ -141,37 +164,50 @@ a.ring-step:focus-visible{outline:2px solid #ffda97;outline-offset:4px}
   buttons.forEach(el=>{el.setAttribute('aria-disabled','true');el.tabIndex=-1});
   count(position+1);
   const last = position===4;
-  note.textContent = 'Before '+index+' pairs with after '+answer+'. '+(last?'Five pairs reveal five rings.':'Follow the gold ring.');
+  prompt.textContent = reading[position];
+  note.textContent = 'Before '+index+' pairs with after '+answer+'. '+(last?'All five rings paired.':(4-position===1?'One ring left.':(4-position)+' rings left.'));
   next.textContent = last?'Play again':'Next ring';
   next.hidden=false;
  }
- buttons.forEach((button,n)=>button.addEventListener('click',()=>attempt(n)));
+ buttons.forEach((button,n)=>button.addEventListener('click',()=>{if(!solved){attempt(n);if(solved)remember()}}));
  next.addEventListener('click',()=>{
   position=(position+1)%order.length;
   question();
+  remember();
   buttons[0].focus({preventScroll:true});
  });
  question();
  score.hidden=false;
  find('#occ-play').hidden=false;
  const bridge=find('.ring-step'),help=find('#occ-help');
- bridge.addEventListener('click',event=>{
-  if(event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.shiftKey||event.metaKey)return;
-  const visit={position,solved,open:help.open,keyboard:event.detail===0};
+ const back=document.querySelector('#back');
+ // Save while this entry is current. A pagehide write during a history
+ // traversal can land on the destination in WebKit.
+ function remember(focusLink=null){
+  const visit={position,solved,open:help.open,keyboard:!!focusLink,back:focusLink===back};
   try{history.replaceState({...history.state,flickerReturn:visit},'')}catch{}
+ }
+ for(const link of [bridge,back])link?.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.shiftKey||event.metaKey)return;
+  remember(event.detail===0?link:null);
  });
+ help.addEventListener('toggle',()=>remember());
  addEventListener('pageshow',event=>{
   const visit=history.state?.flickerReturn;
   if(!visit)return;
-  try{const state={...history.state};delete state.flickerReturn;history.replaceState(state,'')}catch{}
-  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  if(!Number.isInteger(visit.position)||visit.position<0||visit.position>=order.length)return;
+  const returning=event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  if(!returning||!Number.isInteger(visit.position)||visit.position<0||visit.position>=order.length){
+   try{const state={...history.state};delete state.flickerReturn;history.replaceState(state,'')}catch{}
+   return;
+  }
   position=visit.position;
   help.open=visit.open===true;
   question();
   if(visit.solved===true)attempt(5-order[position]);
+  if(visit.keyboard)remember();
   if(visit.keyboard)requestAnimationFrame(()=>{
-   bridge.focus({preventScroll:true});bridge.scrollIntoView({block:'nearest',behavior:'instant'});
+   const link=visit.back===true&&back?back:bridge;
+   link.focus({preventScroll:true});link.scrollIntoView({block:'nearest',behavior:'instant'});
   });
  });
 })();
