@@ -649,7 +649,7 @@
    if(!host.children.length)return;
    endVoyage();
    if(active!==parent){
-     // A moon's Planets button and a tap on its parent are explicit flights.
+     // The destination button and a tap on the planet both leave this moon.
      local=false;
      depart(parent);
      return;
@@ -729,8 +729,11 @@
      }
    }
    $('moons').hidden=!home.children.length;
-   $('moons').lastElementChild.textContent=local?'Planets':'Moons';
-   $('moons').setAttribute('aria-label',local?(moon?'Planets · Return to '+home.name:'Planets · Show all eight planets'):'Moons · Choose a moon of '+home.name);
+   const system=$('moons'),destination='To '+home.name;
+   system.classList.toggle('to-host',moon);
+   system.lastElementChild.textContent=moon?destination:local?'Planets':'Moons';
+   system.setAttribute('aria-label',moon?destination+' from '+(v.id==='moon'?'the Moon':v.name):
+     local?'Planets · Show all eight planets':'Moons · Choose a moon of '+home.name);
    $('startLabel').textContent=mode==='pause'?'Resume':moving?'Pause':motion.matches?(local?'Next stop':'Next planet'):local?'Moon tour':'Tour all eight';
    $('play').hidden=!!boarding&&mode==='orbit';
    if(boarding&&mode==='orbit'){
@@ -814,6 +817,10 @@
    scene.keep(views(i));place();update();
  }
  function depart(i,count=0){
+   // A planned leg can start from the main button, the world strip or the planet itself.
+   if(boarding?.to===i&&mode==='orbit'&&!count&&voyageStop<0){
+     flown=boarding;boarding=null;
+   }
    if(motion.matches){reset(i);$('announce').textContent='Viewing '+data[i].name;return}
    const prev=active,offset=clamp(2-magnification,0,1),lit=fill?prev:-1;
    const visible=new Map(projected.map(b=>[b.i,b.fade]));
@@ -867,7 +874,7 @@
    if(mode==='pause'){mode=paused;last=0;update();return}
    if(boarding&&mode==='orbit'){
      const i=boarding.to;
-     flown=boarding;boarding=null;local=i>=8;
+     local=i>=8;
      depart(i);return;
    }
    if(motion.matches){reset(nextStop());return}

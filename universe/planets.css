@@ -275,3 +275,15 @@ body[data-solar-clear] #clear-view-note {
  #cockpit #return-leg{border:1px solid ButtonText}
  #cockpit #return-leg:focus-visible{outline-color:Highlight}
 }
+
+/* A flight to the parent planet, distinct from browsing a list. */
+#moons.to-host{
+ padding-inline:7px;gap:4px;
+ background:linear-gradient(115deg,#412b19f5,#151927ed 92%);
+ border-color:#ffcf8794;color:#ffe2ae;
+ box-shadow:inset 0 1px 0 #fff2c91a,0 1px 15px #e69f5212;
+}
+#moons.to-host:hover,#moons.to-host:focus-visible{color:white;border-color:var(--gold)}
+#moons.to-host svg>g:first-child{display:none}
+#moons.to-host svg>g:last-child{display:inline}
+@media(max-width:450px){#moons.to-host{padding-inline:4px;gap:3px}}
