@@ -1285,3 +1285,73 @@
  #jump .phase-wheel svg{forced-color-adjust:none}
  #jump .phase-options button[aria-pressed=true]{border:2px solid Highlight}
 }
+
+/* Io in eclipse · the changing illumination is illustrative. */
+#jump .io-key{
+ --rim:#87bafe;--sky:#20385c;container-type:inline-size;isolation:isolate;position:relative;
+ overflow:hidden;overflow-wrap:anywhere;padding:0 clamp(14px,4vw,28px) 9px;
+ margin-bottom:1.25rem;border-radius:20px;border:1px solid #c9daff48;
+ background:linear-gradient(163deg,#141d32,#070b16 57%,#101723);color:#fff9ec
+}
+#jump .io-key[data-light=sun]{--rim:#ffc577;--sky:#6d3f1c}
+#jump .io-key header{
+ display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;gap:5%;
+ position:relative;isolation:isolate;padding:1.1rem 0;background:none;
+ width:auto;inset:auto;min-height:0;border:0
+}
+#jump .io-key header:before{
+ content:'';position:absolute;inset:0 -14%;z-index:-1;
+ background:radial-gradient(1px 1px at 22% 50%,#f6e5c8,transparent) 0 0/81px 53px,
+ radial-gradient(1px 1px at 68% 42%,#a7d6ff,transparent) 0 0/53px 41px,
+ radial-gradient(ellipse 49% 80% at 78% 46%,var(--sky),transparent 93%);
+ mask-image:linear-gradient(#000 80%,transparent)
+}
+#jump .io-key small{font:650 .68rem/1.4 system-ui,sans-serif;color:#ffdaaa;letter-spacing:.115em}
+#jump .io-key h3{font:500 clamp(1.78rem,9.2cqi,3.35rem)/1.01 var(--type);margin:.38rem 0 0;letter-spacing:-.04em;text-transform:none;color:inherit}
+#jump .io-key i{
+ width:min(40cqi,210px);justify-self:center;display:block;aspect-ratio:1;
+ background:radial-gradient(circle at 30% 28%,#fff2ae,#925325 60%,#0b0c19 73%);
+ border-radius:50%;position:relative;box-shadow:-1px -1px 1px var(--rim),-4px -3px 28px var(--sky)
+}
+#jump .io-key img{display:block;width:100%;height:100%;border-radius:inherit}
+#jump .io-key i:after{
+ content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(circle at 22% 29%,#12234370,#090f23a6 53%,#030510cd)
+}
+#jump .io-key[data-light=sun] i:after{opacity:0}
+@media(prefers-reduced-motion:no-preference){#jump .io-key i:after{transition:opacity .38s ease}}
+#jump .io-key [role=group]{display:flex;gap:4px;border-radius:12px;padding:3px;border:1px solid #a8cafa38;background:#050916}
+#jump .io-key button{
+ appearance:none;flex:1;min-height:44px;min-width:0;padding:.4em;border:0;border-radius:9px;
+ color:#c4d5e7;background:none;cursor:pointer;font:600 .94rem/1.2 system-ui,sans-serif;
+ overflow-wrap:anywhere
+}
+#jump .io-key button[aria-pressed=true]{color:#080d1b;background:linear-gradient(115deg,#fff8eb,var(--rim))}
+#jump .io-key p{color:#eef4fd;font:400 1rem/1.45 system-ui,sans-serif;margin:.9rem 0 .28rem;text-wrap:pretty;max-width:54ch}
+#jump .io-key nav{display:flex;gap:0 1.25rem;flex-wrap:wrap}
+#jump .io-key nav a{
+ display:inline-flex;align-items:center;gap:.28em;border:none;background:none;
+ color:#ffdaa9;font:570 .86rem/1.3 system-ui,sans-serif;min-height:44px;
+ padding:0;margin:0;border-radius:3px;text-decoration:underline;text-underline-offset:.23em
+}
+#jump .io-key a:after{font-size:1rem;color:inherit}
+#jump .io-key a:before{display:none}
+#jump .io-key :is(a,button):focus-visible{outline:3px solid white;outline-offset:2px}
+@media(min-width:55rem){
+ #jump .io-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:0 5%;padding-block:1.55rem 1rem}
+ #jump .io-key header{grid-area:1/1/4/2;display:flex;flex-direction:column-reverse;gap:1rem;padding:0 0 .6rem;text-align:center}
+ #jump .io-key h3{font-size:clamp(1.75rem,3vw,2.65rem)}
+ #jump .io-key i{width:min(18cqi,164px)}
+ #jump .io-key header:before{inset:-1.5rem -8% 0;mask-image:radial-gradient(ellipse 60% 60% at 50% 40%,black 32%,transparent)}
+ #jump .io-key [role=group]{align-self:end}
+ #jump .io-key nav{align-self:start}
+}
+@container (max-width:17rem){
+ #jump .io-key header{gap:2%;grid-template-columns:minmax(0,1fr) 36%}
+ #jump .io-key i{width:36cqi}
+ #jump .io-key h3{font-size:1.53rem}
+}
+@media(forced-colors:active){
+ #jump .io-key button[aria-pressed=true]{border:2px solid Highlight}
+ #jump .io-key :is(a,button):focus-visible{outline-color:Highlight}
+}

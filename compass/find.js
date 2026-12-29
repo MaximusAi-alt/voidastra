@@ -1410,6 +1410,64 @@ function phaseChooser(slot,query,initial){
  show(preset?preset[0]:initial);
  slot.replaceChildren(card);
 }
+// The ALMA result is a line signal across Io, not a visible-light map.
+function ioEclipse(query){
+ const form=query.replace(/^(?:please )?(?:show me |explain |tell me about |what is |what happens (?:to )?)?/,'')
+  .replace(/^(?:the |a |an )/,'');
+ return /^(?:io(?: s)?(?: atmosphere)? (?:(?:in|during|entering) (?:an |the )?)?(?:eclipses?|jupiter s shadow)|(?:solar )?eclipses? (?:of|on|at) io|io (?:passes|moves|goes) (?:into|through) jupiter s shadow|io s eclipse and the vanishing atmosphere|why does part of io s atmosphere freeze when jupiter hides the sun)$/.test(form);
+}
+function showIoEclipse(slot,query){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ if(slot.querySelector('.io-key')?.dataset.request===query)return;
+ const card=document.createElement('section');
+ card.className='io-key';card.dataset.request=query;
+ card.setAttribute('aria-label','Io in Jupiter’s shadow');
+ const node=(parent,tag,text)=>{
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  parent.append(el);return el;
+ };
+ const scene=node(card,'header');
+ const title=node(scene,'div');
+ node(title,'small','Io · Illustration');
+ node(title,'h3','In Jupiter’s shadow');
+ const disc=node(scene,'i');
+ disc.setAttribute('aria-hidden','true');
+ if(!navigator.connection?.saveData){
+  const map=node(disc,'img');
+  map.alt='';map.width=256;map.height=256;
+  map.onerror=()=>map.remove();
+  map.src='compass/discs/io.webp';
+ }
+ const strip=node(card,'div');
+ strip.setAttribute('role','group');
+ strip.setAttribute('aria-label','Compare Io in sunlight and eclipse');
+ const note=node(card,'p');
+ note.setAttribute('aria-live','polite');note.setAttribute('aria-atomic','true');
+ const links=node(card,'nav');
+ links.setAttribute('aria-label','Io map and measurements');
+ node(links,'a','ALMA study').href='https://arxiv.org/abs/2009.07729';
+ node(links,'a','Io map credits').href='worlds.html#io';
+ const states={
+  sun:['Sunlight','Sunlight turns frost back into gas. ALMA’s sulphur dioxide signal was about two to three times as strong as in eclipse.'],
+  dark:['Eclipse','Jupiter blocks the sunlight. As Io cools, some sulphur dioxide freezes onto the surface. ALMA still detected gas in the shadow.']
+ };
+ function select(key){
+  card.dataset.light=key;
+  for(const button of strip.children)button.setAttribute('aria-pressed',String(button.value===key));
+  note.textContent=states[key][1];
+ }
+ for(const [key,[label]] of Object.entries(states)){
+  const button=node(strip,'button',label);
+  button.type='button';button.value=key;
+  button.onclick=()=>{
+   select(key);searchCopy?.reset();saveSearch(true);
+  };
+ }
+ select(new URLSearchParams(location.search).get('ioLight')==='sun'?'sun':'dark');
+ slot.replaceChildren(card);
+}
 // A shadow diagram for Earth's Moon. Keep dates, locations, observing requests
 // and other moons on the ordinary search path.
 function lunarView(query){
@@ -1568,13 +1626,21 @@ function showAir(slot,match){
 function jump(query,observation,namedPlanet,satellite){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
+ // A named satellite in eclipse is not Earth's solar eclipse exercise.
+ const eclipseQuery=!observation&&/\beclips(?:e|es|ed)\b/.test(words);
+ let otherMoons=[];
+ if(eclipseQuery){
+  const tokens=words.split(' ');
+  otherMoons=worlds.filter(n=>n!=='Moon'&&hosts[n.toLowerCase()]&&tokens.includes(n.toLowerCase()));
+  if(otherMoons.length===1)satellite=otherMoons[0];
+ }
  if(satellite&&!observation){
   const url='planets.html#'+satellite.toLowerCase();
   slot.hidden=false;
   if(!previousWorld||slot.firstElementChild?.getAttribute('href')!==url)offerWorld(slot,satellite,url);
   return;
  }
- const ex=gravity.some(item=>item.terms.includes(query))?null:experimentFor(words);
+ const ex=otherMoons.length||gravity.some(item=>item.terms.includes(query))?null:experimentFor(words);
  if((namedPlanet&&!observation)||(onShelf(query)&&observation?.[4]!=='signal')){
   slot.classList.remove('world-choice');
   slot.hidden=true;slot.replaceChildren();return;
@@ -1593,6 +1659,7 @@ function jump(query,observation,namedPlanet,satellite){
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
  if(match?.[4]==='air-view'){showAir(slot,match);return}
  if(match?.[4]==='phase-wheel'){phaseChooser(slot,query,match[5]);return}
+ if(match?.[4]==='io-key'){showIoEclipse(slot,query);return}
  if(match?.[4]==='lunar-key'){showLunarView(slot,query,match[5]);return}
  if(match?.[4]==='eclipse-key'){showEclipseLesson(slot);return}
  if(match?.[4]==='red-spot'){showSpot(slot);return}
@@ -2072,7 +2139,7 @@ function search(){
  }
  const comparison=modeComparison(query);
  const shadow=lunarView(query),cycle=phaseChoice(query);
- const activity=cycle!==undefined?['Moon','Moon phases',null,null,'phase-wheel',cycle]:shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
+ const activity=ioEclipse(query)?['Io','In Jupiter’s shadow',null,'terrain-io-eclipse-air','io-key']:cycle!==undefined?['Moon','Moon phases',null,null,'phase-wheel',cycle]:shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
   spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||atlasIntent()||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
@@ -2148,6 +2215,7 @@ function search(){
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
  if(cycle!==undefined)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Moon phase model';
  if(shadow)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Lunar eclipse model';
+ if(activity?.[4]==='io-key')count.textContent='1 illustration · '+count.textContent;
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
  if(activity?.[4]==='gallery')count.textContent='21 portraits';
@@ -2190,8 +2258,10 @@ function searchPath(submitted){
  const shadow=model?.dataset.request===norm(value)?'&shadow='+model.dataset.shadow:'';
  const wheel=$('#jump:not([hidden]) .phase-wheel');
  const phase=wheel?.dataset.request===norm(value)?'&cycle='+wheel.dataset.cycle:'';
+ const io=$('#jump:not([hidden]) .io-key');
+ const light=io?.dataset.request===norm(value)?'&ioLight='+io.dataset.light:'';
  const time=dial?.dataset.question===value?'&sunMin='+(Number(dial.querySelector('input').value)/10).toFixed(1):'';
- return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow+phase:'')+(submitted&&value.trim()?'#chapters':'');
+ return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow+phase+light:'')+(submitted&&value.trim()?'#chapters':'');
 }
 const searchCopy=prepareSearchCopy();
 function prepareSearchCopy(){
@@ -2333,7 +2403,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
