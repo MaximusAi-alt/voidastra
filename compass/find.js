@@ -319,7 +319,7 @@ let status='idle',limit=24,matched=[];
 const outerTitle=query=>/^beyond jupiter(?: path| trail| journey)?$/.test(query);
 function getText(){
  const term=norm(q.value);
- if(outerTitle(term)||titleOnly(term)||plutoMoons())return;
+ if(outerTitle(term)||titleOnly(term)||plutoMoons()||moonNames(term))return;
  if(status==='ready'||status==='pending')return;
  status='pending';
  const script=document.createElement('script');
@@ -432,6 +432,7 @@ function draw(){
    else el.querySelector('small').textContent=exact.title;
   }
   if(row===earlier)el.querySelector('small').prepend('Earlier match · ');
+  if(results.hasAttribute('data-moons'))illustrateHost(el,row);
   el.href=resultHref(row);return el;
  });
  const at=current?.parentElement===results?anchors.findIndex(a=>a.href===current.href):-1;
@@ -459,11 +460,41 @@ function meaning(s){
  .replace(/\b(beneath|below|underneath)\b/g,'under').replace(/\b(rays|neutrinos|spots|detectors|phases|rings)\b/g,w=>w.slice(0,-1));
 }
 const rankText=text=>meaning(text).replace(/\btails\b/g,'tail');
+// These are two different moons. The illustrations show their parent planets.
+function moonNames(term){
+ const words=term.replace(/^(?:compare |(?:the )?difference between )/,'').replace(/ (?:or|and|versus|vs|compared (?:to|with)) /,' ');
+ return words==='titan titania'||words==='titania titan';
+}
+function showMoonNames(query,pair){
+ const intro=$('#name-pair'),sources=$('#name-sources'),invite=$('#name-invite');
+ if(!intro||!sources||!invite)return;
+ intro.hidden=sources.hidden=!pair;
+ invite.hidden=query!=='titan'&&query!=='titania';
+}
+function illustrateHost(link,row){
+ const titan=row.id==='titan',planet=titan?'Saturn':'Uranus',name=titan?'Titan':'Titania';
+ link.querySelector('small').textContent=name;
+ const figure=document.createElement('i'),art=document.createElement('i'),caption=document.createElement('em');
+ figure.className='parent-world '+planet.toLowerCase();
+ art.className='art';art.setAttribute('aria-hidden','true');
+ caption.textContent=planet;
+ const relation=document.createElement('span');
+ relation.className='sr';relation.textContent='Orbits ';
+ caption.prepend(relation);
+ figure.append(art,caption);
+ link.append(figure);
+ if(!navigator.connection?.saveData){
+  const img=document.createElement('img');
+  img.alt='';img.width=256;img.height=256;img.decoding='async';
+  img.onerror=()=>img.remove();
+  art.append(img);img.src='compass/discs/'+planet.toLowerCase()+'.webp';
+ }
+}
 function rankMatches(query,rows){
  const phrase=rankText(query),clean=[...new Set(phrase.split(' ').filter(w=>w&&!stop.has(w)))];
  const words=clean.length?clean:query.split(' ');
- // Io is a complete moon name. Ion and ionosphere remain ordinary prefix searches.
- const allowPrefix=words.at(-1)!=='io'&&!(words.at(-1)==='comet'&&words.includes('tail'));
+ // Keep whole moon names distinct from ion, Titania and titanium.
+ const allowPrefix=!['io','titan'].includes(words.at(-1))&&!(words.at(-1)==='comet'&&words.includes('tail'));
  const phrases=words.slice(1).map((w,i)=>words[i]+' '+w);
  const hits=[],frequency=words.map(()=>0);
  for(const r of rows){
@@ -2200,13 +2231,13 @@ function search(){
  resultQuery=query;
  const screening=filmFor(query);
  // The entire Pluto selection is in the page, including when the full index is offline.
- const plutoGroup=plutoMoons();
+ const plutoGroup=plutoMoons(),pair=moonNames(query);
  // Rank the subject, keeping the original wording in the input, link and history.
  const subject=moonSubject(),satellite=namedSatellite(subject),group=requestedFamily(subject);
  const family=group||((jovianFamily(subject)||allMoons(subject))?'Jupiter':null);
  const readingQuery=satellite?satellite.toLowerCase():group?'moon of '+group.toLowerCase():query;
  const keys=[...new Set(designations(query))];
- matched=plutoGroup||titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(readingQuery==='solar eclipses'?'solar eclipse':readingQuery,rows):[];
+ matched=plutoGroup||pair||titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(readingQuery==='solar eclipses'?'solar eclipse':readingQuery,rows):[];
  if(active&&(!keys.length||onShelf(query))){
   if(readingSets.has(query)){
    matched=readingSets.get(query);
@@ -2258,7 +2289,7 @@ function search(){
  if(activity?.[4]==='gallery'||activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
- jump(query,observation,plutoGroup||keys.length>0||!!exact,satellite,family);
+ jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family);
  $('#jump').toggleAttribute('data-timing',!!activity||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
@@ -2271,6 +2302,9 @@ function search(){
   const guides=ids.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
   matched=[...new Set([...guides,...matched])];
  }
+ if(pair)matched=['titan','terrain-titania-messina-faults'].map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+ showMoonNames(query,pair);
+ results.toggleAttribute('data-moons',pair);
  results.toggleAttribute('data-collection',readingNames.has(query));
  const selected=reading?current.getAttribute('href'):returnHref;
  promoted=0;
@@ -2320,7 +2354,7 @@ function search(){
  }
  if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='single-size'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  if(direct)count.textContent='1 flight · '+(matched.length-promoted+2)+' readings';
- hint.hidden=!active||plutoGroup||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
+ hint.hidden=!active||plutoGroup||pair||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
   count.scrollIntoView({block:'start',behavior:'instant'});
@@ -2509,7 +2543,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
