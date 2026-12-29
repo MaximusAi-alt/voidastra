@@ -109,7 +109,7 @@
 .db-kicker i {height:1px;width:24px;background:currentColor}
 #db-name {
   margin:.055em 0 0;letter-spacing:-.065em;
-  font:500 min(17.8vw,5.45rem)/1.08 Spectral,Georgia,serif;
+  font:500 min(17.8vw,5.45rem,var(--db-limit,100vw))/1.08 Spectral,Georgia,serif;
   color:#fffaf3;width:fit-content;max-width:100%;padding-right:.08em;
   text-shadow:0 3px 34px rgba(var(--db-axis),.2)
 }
@@ -177,7 +177,7 @@
  #daybreak .db-size {margin-bottom:1rem;justify-content:flex-start;gap:1em}
  #daybreak .db-actions a {flex-grow:0;padding-inline:clamp(1em,1.55vw,2em)}
  #daybreak #db-story {justify-content:flex-start;max-width:32ch;margin-top:.7em;border-top:1px solid var(--db-rule)}
- #db-name {font-size:min(7.7vw,7.2rem)}
+ #db-name {font-size:min(7.7vw,7.2rem,var(--db-limit,100vw))}
  #daybreak .db-kicker {font-size:.77rem}
 }
 @media(max-width:355px){
@@ -222,7 +222,7 @@
  #daybreak .db-hat {padding-bottom:5px}
  #daybreak .db-text {padding-top:0}
  #daybreak .db-grid {padding-top:4px;gap:22px}
- #db-name {font-size:3.65rem}
+ #db-name {font-size:min(3.65rem,var(--db-limit,100vw))}
  #daybreak .db-size {margin-bottom:0}
 }
 
@@ -251,7 +251,7 @@
 #daybreak.db-lunar #db-host {color:var(--db-ice)}
 #daybreak.db-lunar .db-kicker i {order:1;width:18px;color:#d5e7ffc7}
 #daybreak.db-lunar #db-model {order:2}
-#daybreak.db-lunar #db-name.db-long {font-size:min(16.4vw,5.3rem)}
+#daybreak.db-lunar #db-name.db-long {font-size:min(16.4vw,5.3rem,var(--db-limit,100vw))}
 #daybreak.db-lunar .db-art {filter:drop-shadow(0 6px 13px #03071369)}
 #daybreak.db-lunar .db-orbit {
  width:116%;height:68%;transform:translate(-50%,-50%) rotate(-24deg);
@@ -319,7 +319,7 @@
 #db-lunar-source {color:#d1dfed}
 #db-lunar-source [data-credit] {padding-left:13px;border-left:1px solid var(--db-gold)}
 @media (min-width:820px) {
- #daybreak.db-lunar #db-name.db-long {font-size:min(6.5vw,6.1rem)}
+ #daybreak.db-lunar #db-name.db-long {font-size:min(6.5vw,6.1rem,var(--db-limit,100vw))}
  #daybreak .db-moon-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,4vw,64px)}
  #daybreak .db-family button {padding-inline:min(1.1vw,17px)}
  #daybreak .db-actions #db-homeworld {flex:0 1 auto;padding-inline:clamp(1em,1.55vw,2em)}
@@ -418,4 +418,42 @@
 }
 @media(forced-colors:active){
  #daybreak #db-zoom[aria-pressed=true] {color:ButtonText;outline:2px solid Highlight}
+}
+
+#daybreak .db-view-title {
+  display:flex; align-items:center; justify-content:space-between; gap:7px;
+  container-type:inline-size; flex-wrap:wrap;
+}
+#daybreak #db-copy {
+  flex:0 0 auto; position:relative; isolation:isolate;
+  display:grid; justify-items:center; align-content:center; gap:3px;
+  min-width:66px; min-height:48px; padding:4px; border-radius:14px;
+  font:570 .69rem/1.17 system-ui,sans-serif; color:#ffe0b1;
+  border:1px solid #f6c98e45; background:linear-gradient(145deg,#24232c,#181d2c);
+}
+#daybreak #db-copy svg {width:1.65em;height:1.65em;stroke-width:1.8}
+#daybreak #db-copy:not(.db-copied) path+path,
+#daybreak #db-copy.db-copied path:first-child {display:none}
+#daybreak #db-copy:hover {border-color:#f6c98e96}
+#daybreak #db-copy.db-copied {color:#c9faff;border-color:#b2eeff78}
+#daybreak #db-manual {
+  display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;
+  background:#0c192b; border-radius:12px; border:1px solid var(--db-rule);
+  padding:5px 8px 9px; margin-top:8px;
+}
+#daybreak #db-manual label {font-size:.875rem;line-height:1.35;padding-inline:5px}
+#daybreak #db-dismiss {grid-area:1/2;width:44px;height:44px;font-size:1.6rem;color:var(--db-gold)}
+#daybreak #db-address {
+  grid-column:1/-1;min-width:0;width:100%;height:44px;border:1px solid #80bbd68f;
+  border-radius:7px;padding:6px 9px;color:#fff;background:#030914;
+  font:1rem/1.35 system-ui,sans-serif;user-select:text;-webkit-user-select:text;
+}
+@supports (width:1cqi) {
+  #daybreak .db-view-title {--db-title-room:calc(100cqi - 76px)}
+  #daybreak:is([data-world="ganymede"],[data-world="moon"]) #db-name {--db-limit:calc(var(--db-title-room) / 4.37)}
+  #daybreak:is([data-world="mercury"],[data-world="neptune"],[data-world="miranda"]) #db-name {--db-limit:calc(var(--db-title-room) / 3.50)}
+  #daybreak[data-world="enceladus"] #db-name {--db-limit:calc(var(--db-title-room) / 4.17)}
+}
+@media (forced-colors:active) {
+  #daybreak #db-copy, #daybreak #db-dismiss {border:1px solid ButtonText}
 }

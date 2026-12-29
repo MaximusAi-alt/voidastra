@@ -220,8 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
-<link rel="stylesheet" href="nova/daybreak.css?v=loupe1">
-<script src="nova/daybreak.js?v=atlas1" defer></script>
+<link rel="stylesheet" href="nova/daybreak.css?v=view1">
+<script src="nova/daybreak.js?v=view1" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -453,7 +453,19 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
    </div>
    <div class="db-text">
     <div class="db-kicker"><i aria-hidden="true"></i> <span id="db-host" hidden></span><span id="db-model">Illustrated map</span></div>
-    <h2 id="db-name" aria-live="polite" aria-atomic="true">Jupiter</h2>
+    <div class="db-view-title">
+     <h2 id="db-name" aria-live="polite" aria-atomic="true">Jupiter</h2>
+     <button id="db-copy" type="button" hidden aria-controls="db-manual" title="Copy a link to this light and framing">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14a5 5 0 0 0 7 .4l4-4a5 5 0 1 0-7-7l-2.4 2.4M15 10a5 5 0 0 0-7-.4l-4 4a5 5 0 0 0 7 7l2.4-2.4"/><path d="m4 12 5 5L20 6"/></svg>
+      <span>Copy view</span>
+     </button>
+    </div>
+    <span class="db-assist" id="db-copy-status" role="status"></span>
+    <div id="db-manual" hidden>
+     <label for="db-address">Select and copy this view link</label>
+     <input type="url" id="db-address" readonly spellcheck="false" autocomplete="off">
+     <button type="button" id="db-dismiss" aria-label="Close view link">×</button>
+    </div>
     <a class="db-size" href="compare.html?a=jupiter" id="db-compare"><span>Mean diameter <b id="db-diameter">139,822 km</b></span><span>Compare <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M6 18 18 6M7 6h11v11"/></svg></span></a>
     <div class="db-actions">
      <a href="planets.html#jupiter" id="db-fly"><span>Fly to Jupiter</span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class=""><path d="M6 18 18 6M7 6h11v11"/></svg></a>

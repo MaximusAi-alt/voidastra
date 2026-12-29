@@ -24,6 +24,68 @@
   let frame=0,swipe=null,loadTimer=0,photoId=0,loadSequence=0;
   const play=get('cycle');
   let timer=0;
+  // Scene links are independent of the current chapter and incoming query.
+  function copyControl(){
+    const copy=get('copy'),address=get('address'),manual=get('manual');
+    if(!copy||!address||!manual||!/^https?:$/.test(location.protocol))return;
+    const label=copy.querySelector('span'),status=get('copy-status');
+    let revision=0,feedback=0,dirty=false;
+    function reset(){
+      if(!dirty)return;
+      dirty=false;
+      ++revision;
+      clearTimeout(feedback);
+      if(!manual.hidden){manual.hidden=true;address.value=''}
+      if(status.textContent)status.textContent='';
+      if(label.textContent!=='Copy view'){
+        copy.classList.remove('db-copied');
+        label.textContent='Copy view';
+      }
+    }
+    function update(){
+      reset();
+      copy.hidden=!root.classList.contains('db-ready')||!!navigator.connection?.saveData;
+    }
+    function dismiss(){reset();copy.focus({preventScroll:true})}
+    get('dismiss').addEventListener('click',dismiss);
+    manual.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss()}
+    });
+    address.addEventListener('click',()=>address.select());
+    copy.addEventListener('click',async()=>{
+      if(copy.hidden||!root.classList.contains('db-ready'))return;
+      pauseInPlace();
+      reset();
+      dirty=true;
+      const ticket=revision;
+      const [id,name]=worlds[active];
+      const query=new URLSearchParams({world:id,light:String(phase)});
+      if(detail&&root.classList.contains('db-detail-view')){
+        query.set('detail','2');
+        query.set('centre',cx+','+cy);
+      }
+      const url='https://www.voidastra.com/?'+query+'#sky-orbits';
+      try{
+        await navigator.clipboard.writeText(url);
+        if(ticket!==revision)return;
+        copy.classList.add('db-copied');
+        label.textContent='Copied';
+        status.textContent=name+' view link copied.';
+        feedback=setTimeout(reset,2600);
+      }catch{
+        if(ticket!==revision)return;
+        address.value=url;
+        manual.hidden=false;
+        status.textContent='Select and copy the link below.';
+        if(document.activeElement===copy||document.activeElement===document.body){
+          address.focus();
+          address.select();
+        }
+      }
+    });
+    return {reset,update};
+  }
+  const shareView=copyControl();
   function stopCycle(save=false){
     if(!timer)return;
     cancelAnimationFrame(timer);
@@ -34,6 +96,7 @@
     if(save)remember();
   }
   play.addEventListener('click',()=>{
+    shareView?.reset();
     if(timer){stopCycle(true);return}
     const start=performance.now(),initial=phase;
     const angle=Math.acos(1-2*initial/145);
@@ -60,6 +123,7 @@
   function pauseInPlace(){
     // Keep an automatically paused view shareable without redirecting a different chapter.
     stopCycle(!location.hash||location.hash==='#sky-orbits');
+    flushAddress();
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseInPlace()});
   const settings=()=>{
@@ -97,6 +161,7 @@
     else origin();
   }
   function cameraUI(){
+    shareView?.update();
     const available=root.classList.contains('db-ready')&&typeof renderer?.radius==='function';
     const open=available&&detail;
     zoomButton.hidden=!available;
@@ -168,6 +233,33 @@
     const plate=get('atlas');
     if(plate.getAttribute('href')!==atlas)plate.setAttribute('href',atlas);
   }
+  // WebKit can reject rapid history updates. Keep the image and all links
+  // immediate, grouping only bursts of address-bar changes on this entry.
+  let pendingAddress=null,addressTimer=0;
+  const writes=[];
+  function cancelAddress(){
+    clearTimeout(addressTimer);
+    pendingAddress=null;
+  }
+  function flushAddress(){
+    const next=pendingAddress;
+    cancelAddress();
+    if(!next||next.from!==location.href)return;
+    try{
+      history.replaceState(history.state,'',next.url);
+      writes.push(performance.now());
+    }catch{}
+  }
+  function syncAddress(url){
+    cancelAddress();
+    if(url.href===location.href)return;
+    const now=performance.now();
+    while(writes.length&&now-writes[0]>=30000)writes.shift();
+    pendingAddress={from:location.href,url};
+    const wait=writes.length<30?0:650-(now-writes[writes.length-1]);
+    if(wait>0)addressTimer=setTimeout(flushAddress,wait);
+    else flushAddress();
+  }
   function remember(){
     flightLink();studyLink();
     // Keep the current stop shareable without adding a browser history entry per degree.
@@ -182,7 +274,7 @@
       url.searchParams.delete('detail');url.searchParams.delete('centre');
     }
     url.hash='sky-orbits';
-    try{history.replaceState(history.state,'',url)}catch{}
+    syncAddress(url);
   }
   // Project a sphere's terminator. This small cue shows the same angle as the illustration.
   function phaseDisc(){
@@ -191,6 +283,7 @@
     get('lit').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
   }
   function setPhase(n,render=true){
+    shareView?.reset();
     phase=Math.min(145,Math.max(0,Math.round(n)));
     phaseDisc();flightLink();studyLink();
     range.value=String(phase);
@@ -401,6 +494,7 @@
   root.addEventListener('focusin',begin,{once:true});
   root.addEventListener('pointerdown',begin,{once:true});
   addEventListener('popstate',()=>{
+    cancelAddress();
     stopCycle();const [i,a]=settings();setPhase(a);readCamera();cameraUI();studyLink();
     if(active!==i)select(i,false);
   });
@@ -414,6 +508,8 @@
     });
   },{once:true});
   addEventListener('pagehide',event=>{
+    flushAddress();
+    shareView?.reset();
     stopCycle();if(event.persisted)return;
     ++loadSequence;++photoId;
     clearTimeout(loadTimer);cancelAnimationFrame(frame);renderer?.destroy();renderer=null;
