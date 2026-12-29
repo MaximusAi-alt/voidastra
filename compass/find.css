@@ -1395,3 +1395,44 @@
 @media(max-width:355px){
  #count:has(~ #jump .direct-leg){font-size:1.38rem;line-height:1.25}
 }
+
+/* Two readings under the day/night model. The labels carry the meaning even without images. */
+#results .row[data-daylight]{
+ --shine:231,167,102;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;
+ align-items:center;position:relative;isolation:isolate;overflow:clip;
+ padding:17px 12px;border-top:1px solid #d8e9fc38;
+ background:radial-gradient(ellipse at right,rgba(var(--shine),.12),transparent 72%)
+}
+#results .row[data-daylight=moon]{--shine:145,189,255}
+#results .row[data-daylight]>small{
+ grid-area:1/1;letter-spacing:.1em;font:650 .7rem/1.35 system-ui,sans-serif;
+ color:#ffdbad;overflow-wrap:anywhere
+}
+#results .row[data-daylight=moon]>small{color:#b8dcff}
+#results .row[data-daylight]>b{grid-area:1/2;color:#ebf2ff;font-size:1.04rem}
+#results .row[data-daylight]>span{
+ grid-area:2/1/3/-1;font-size:clamp(1.2rem,3.2vw,1.83rem);
+ line-height:1.14;text-wrap:pretty;overflow-wrap:anywhere
+}
+#results .row[data-daylight]>.model-note{grid-column:1/-1;font-size:.85rem;margin-top:3px}
+#results .row[data-daylight]>img{
+ position:absolute;z-index:-1;pointer-events:none;
+ width:clamp(75px,23%,124px);height:auto;max-height:calc(100% - 12px);object-fit:contain;top:50%;right:0;
+ transform:translate(16%,-50%);filter:drop-shadow(0 0 12px rgba(var(--shine),.22))
+}
+#results .row[data-daylight]:has(>img){padding-right:clamp(79px,23%,134px)}
+#results .row[data-daylight]:hover>span{text-decoration:underline;text-underline-offset:.16em}
+#results .row[data-daylight]:focus-visible{outline:2px solid #c4e7ff;outline-offset:2px}
+#results .rim-light::before{
+ content:"";width:1.22em;height:1.22em;flex:none;
+ background:radial-gradient(circle at 27% 24%,#ffdd94 17%,transparent 19%),
+  radial-gradient(ellipse at 50% 56%,#243552 32%,#d8e6ff 34% 40%,transparent 43%),
+  radial-gradient(ellipse at 50% 68%,#98a5bf 40%,transparent 44%)
+}
+@media(max-width:760px){#results .row[data-daylight]{padding-block:15px}}
+#results[data-boundary]{container:daylight / inline-size}
+@container daylight (max-width:16rem){
+ #results .row[data-daylight]:has(>img){padding-right:12px}
+ #results .row[data-daylight]>img{display:none}
+}

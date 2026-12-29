@@ -406,6 +406,37 @@ function showReadingPlace(){
  }
  marker.querySelector('small').textContent='Jump to result '+(index-promoted+1);
 }
+// Keep the chosen world and the lunar example in the ordinary article list.
+// Their original links, question counts and return positions stay together.
+function boundaryReadings(world){
+ if(!world){delete results.dataset.boundary;return}
+ const id=world.toLowerCase();
+ results.dataset.boundary=id;
+ const lead=id==='moon'?['fly-lunar-x']:[id,'fly-lunar-x'];
+ const readings=lead.map(key=>rows.find(row=>row.id===key)).filter(Boolean);
+ matched=[...new Set([...readings,...matched])];
+}
+function boundaryPortrait(link,row,world){
+ const example=row.id==='fly-lunar-x';
+ if(!example&&row.id!==world)return;
+ const id=example?'moon':world;
+ link.dataset.daylight=id;
+ const label=link.querySelector('small');
+ if(!example)label.prepend('Explore ');
+ else{
+  if(world!=='moon')label.textContent='Moon · Day and night';
+  const note=document.createElement('em');
+  note.className='model-note rim-light';
+  note.textContent='Interactive · Light a crater';
+  link.append(note);
+ }
+ if(navigator.connection?.saveData)return;
+ const image=document.createElement('img');
+ image.width=image.height=96;image.alt='';image.decoding='async';
+ image.onerror=()=>image.remove();
+ image.src='compass/discs/'+id+'.webp';
+ link.append(image);
+}
 function draw(){
  const current=document.activeElement;
  const anchors=matched.slice(promoted,limit).map(row=>{
@@ -431,6 +462,7 @@ function draw(){
    if(note?.lastChild?.nodeType===3)note.lastChild.textContent='Interactive · '+exact.title;
    else el.querySelector('small').textContent=exact.title;
   }
+  if(results.dataset.boundary)boundaryPortrait(el,row,results.dataset.boundary);
   if(row===earlier)el.querySelector('small').prepend('Earlier match · ');
   if(results.hasAttribute('data-moons'))illustrateHost(el,row);
   el.href=resultHref(row);return el;
@@ -2303,6 +2335,7 @@ function search(){
   matched=[...new Set([...guides,...matched])];
  }
  if(pair)matched=['titan','terrain-titania-messina-faults'].map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+ boundaryReadings(activity?.[4]==='study'&&terminatorWorld(query));
  showMoonNames(query,pair);
  results.toggleAttribute('data-moons',pair);
  results.toggleAttribute('data-collection',readingNames.has(query));
@@ -2543,7 +2576,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
