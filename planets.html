@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="universe/planets.css?v=home1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=far1"></script>
-<script defer src="universe/planets.js?v=rings1"></script>
+<script defer src="universe/planets.js?v=article1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -55,6 +55,16 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
 @media(max-width:355px){#record .visit-links .encounter:not([hidden]){gap:8px;padding-inline:9px}}
 #record .visit-links{container:mission / inline-size}
 #record .mission-options{display:contents}
+#record #article-return:not([hidden]){
+ display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;flex:0 0 100%;
+ width:100%;min-height:48px;margin:6px 0 3px;padding:9px 10px;border-block:1px solid #94ceff42;
+ color:#abdcff;background:linear-gradient(98deg,#1837538a,transparent);text-decoration:none;
+}
+#article-return small{display:block;font:650 .68rem/1.45 system-ui;letter-spacing:.105em;text-transform:uppercase;color:#abdcff}
+#article-return strong{display:block;color:#f3f7ff;font:560 1rem/1.35 system-ui;text-wrap:pretty;overflow-wrap:anywhere}
+#article-return:is(:focus-visible,:hover) strong{text-decoration:underline;text-underline-offset:.18em}
+#record #article-return:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+
 #record .visit-links:has(.encounter:not([hidden])) + .mission-options{
  display:flex;flex-wrap:wrap;align-items:center;column-gap:18px
 }
@@ -576,7 +586,11 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
 </svg>
  <span><small>Interior models</small>What lies under the ice?</span><b aria-hidden="true">↗</b>
 </a>
-</div><div class="mission-options"><a id="reading" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px" href="library.html">Space Library ↗</a>
+</div><div class="mission-options"><a id="article-return" hidden>
+  <svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M5 12V4.5a23 23 0 0 1 9 1.6 23 23 0 0 1 9-1.6v17a23 23 0 0 0-9 1.5V6.1M4 18h6m-3-3-3 3 3 3"/></svg>
+  <span><small>Back to article</small><strong></strong></span>
+</a>
+<a id="reading" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px" href="library.html">Space Library ↗</a>
   <a id="lab-link" hidden></a>
   <a id="study-current" hidden></a><a id="atlas" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold);margin-left:16px" href="worlds.html">4K portrait &amp; credits ↗</a></div><dl><div><dt>Mean radius, approx.</dt><dd id="radius"></dd></div><div><dt id="reference">Mean distance from Sun</dt><dd id="au"></dd></div><div><dt id="duration">One orbit</dt><dd id="year"></dd></div></dl>
   <p class="credit" id="details">1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.</p>
