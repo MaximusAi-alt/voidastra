@@ -327,3 +327,59 @@ body[data-solar-clear] #clear-view-note {
  #record #film{min-height:clamp(8.6rem,51svh,11.5rem);padding-block:11px}
  #film strong{font-size:clamp(1.5rem,4vw,2rem)}
 }
+
+/* One portrait per open record. The numeric radius is the scale cue. */
+#record .record-head{
+ display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;gap:0 7px;
+ position:relative;isolation:isolate;margin:0 -4px 0 0
+}
+#record .record-id{min-width:0;container-type:inline-size}
+#record .record-id #title{
+ margin:0;font:500 clamp(1.75rem,25cqi,3.45rem)/1.04 Spectral,Georgia,serif;
+ letter-spacing:-.04em;text-wrap:balance;overflow-wrap:anywhere
+}
+#record .record-id #title.long-name{font-size:clamp(1.5rem,19.8cqi,3.25rem)}
+#record .record-scale{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:5px 0 0;
+ font:500 .8rem/1.25 system-ui,sans-serif;color:#c1d0e2;overflow-wrap:anywhere
+}
+#record .record-scale b{font-weight:620;color:#ffdfae;font-variant-numeric:tabular-nums}
+#record #record-disc{
+ width:100%;aspect-ratio:1;position:relative;display:grid;place-items:center;
+ isolation:isolate;pointer-events:none
+}
+#record-disc:before{
+ content:"";position:absolute;inset:-6% 0;z-index:-1;border-radius:50%;
+ background:radial-gradient(circle at 45% 47%,color-mix(in srgb,var(--glow) 40%,transparent),transparent 70%);
+ box-shadow:0 0 30px color-mix(in srgb,var(--glow) 15%,transparent)
+}
+#record-disc:after{
+ content:"";position:absolute;inset:20% 3%;z-index:-1;border:1px solid #f3f9ff38;
+ border-radius:50%;transform:rotate(-32deg) scaleX(1.09)
+}
+#record-disc img{
+ display:block;width:94%;height:auto;aspect-ratio:1;object-fit:contain;
+ filter:drop-shadow(0 5px 8px #0009)
+}
+#record-disc:empty:before{inset:19%;background:none;border:1px solid var(--glow);box-shadow:inset 3px 1px var(--glow)}
+#record .guide .record-head #feature{grid-column:1/-1;margin:5px 0}
+#record .guide{container:guide / inline-size}
+@media(max-width:460px){
+ #record .bar{padding-block:6px}
+ #record .record-scale{font-size:.84rem;gap:1px 4px}
+}
+@media(orientation:landscape) and (max-height:460px){
+ #record .record-head{grid-template-columns:minmax(0,1fr) minmax(0,.86fr) 58px}
+ #record .record-head #record-disc{grid-column:3;grid-row:1}
+ #record .record-id #title{margin-right:0;font-size:clamp(1.75rem,16cqi,2.2rem)}
+ #record .record-scale{margin-top:2px}
+ #record .guide .record-head #feature{grid-column:2;grid-row:1;line-height:1.2;margin:0}
+}
+@container guide (max-width:13rem){
+ #record .record-head{grid-template-columns:minmax(0,1fr) 25%}
+ #record .record-id{display:contents}
+ #record .record-id #title,#record .record-id #title.long-name{grid-column:1/-1;grid-row:1;font-size:1.34rem}
+ #record .record-head #record-disc{grid-column:2;grid-row:2}
+ #record .record-head .record-scale{grid-column:1;grid-row:2}
+ #record .guide .record-head #feature{grid-column:1/-1;grid-row:3;margin:6px 0}
+}

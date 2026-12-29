@@ -1164,6 +1164,26 @@
    posterWatch=observer;
    observer.observe(film);
  }
+ // The record and its heading use the same rounded value, including tiny moons.
+ function recordHeading(v){
+   $('quick-radius').textContent='≈ '+$('radius').textContent;
+   const title=$('title'),slot=$('record-disc');
+   title.classList.toggle('long-name',v.name.length>=8);
+   slot.style.setProperty('--glow',tint[v.i]);
+   const src='compass/discs/'+v.id+'.webp';
+   if(navigator.connection?.saveData){
+     slot.replaceChildren();
+     return;
+   }
+   if(slot.firstElementChild?.getAttribute('src')===src)return;
+   const img=document.createElement('img');
+   img.width=img.height=256;
+   img.alt='';
+   img.decoding='async';
+   img.addEventListener('error',()=>img.remove(),{once:true});
+   img.src=src;
+   slot.replaceChildren(img);
+ }
  function panel(id){
    brake();const el=$(id);
    if(id==='manual')lightControl();
@@ -1182,6 +1202,7 @@
      const days=moon?parseFloat(v.period):0;
      $('year').textContent=moon?(days<1?(days*24).toFixed(1)+' hours':Number(days.toPrecision(2))+' Earth days'):v.year;
      $('radius').textContent=v.radius.toLocaleString('en-GB',{maximumFractionDigits:v.radius<50?2:1})+' km';
+     recordHeading(v);
      $('reference').textContent=moon?'Orbits':'Mean distance from Sun';
      $('duration').textContent=moon?'One orbit, approx.':'One orbit';
      $('au').textContent=moon?host.name:v.au+' AU';

@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://www.voidastra.com/planets.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/flight.css?v=clear-view1">
-<link rel="stylesheet" href="universe/planets.css?v=cue1">
+<link rel="stylesheet" href="universe/planets.css?v=limelight1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=far1"></script>
-<script defer src="universe/planets.js?v=cue1"></script>
+<script defer src="universe/planets.js?v=limelight1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -376,7 +376,14 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
 <dialog id="record" aria-labelledby="title">
  <div class="bar"><p class="eyebrow" id="class"></p><button class="close" aria-label="Close guide">×</button></div>
  <div class="guide">
-  <h2 id="title"></h2><h3 id="feature"></h3><p id="caption"></p><div class="visit-links"><a id="visit-mercury-noon" data-planet="mercury" hidden href="read-sol-mercury-day.html#mercury-noon"><svg viewBox="0 0 46 42" aria-hidden="true"><circle cx="24" cy="21" r="16" fill="#172337" stroke="#8999b0"/><path d="M24 5a16 16 0 0 0 0 32Z" fill="#d9b68b"/><circle cx="18" cy="14" r="3.2" fill="#926b56"/><circle cx="30" cy="26" r="4" fill="#0a1222"/><path d="M8 21H24" stroke="#202438" stroke-width="2"/><path d="M8 16l5 5-5 5-5-5Z" fill="#86f7ff" stroke="#102539" stroke-width="1.5"/></svg><span>When does noon return?</span><b aria-hidden="true">↗</b></a><a id="visit-cloud-race" data-planet="venus" hidden href="read-world-venus-superrotation.html#cloud-race"><svg viewBox="0 0 46 42" aria-hidden="true"><ellipse cx="23" cy="21" rx="20" ry="16" fill="#182437" stroke="#e5ac55"/><ellipse cx="23" cy="21" rx="12" ry="9" fill="#251e26" stroke="#86cddd"/><path d="M31 9a3 3 0 0 1 3-3 4 4 0 0 1 7 1 2.5 2.5 0 0 1-1 5h-7a2 2 0 0 1-2-3Z" fill="#ffd482"/><path d="m13 22 4 4-4 4-4-4Z" fill="#9be9ff"/></svg><span>Race the clouds</span><b aria-hidden="true">↗</b></a><a id="visit-maat" data-planet="venus" hidden href="read-sol-venus-vent.html#maat"><svg viewBox="0 0 46 42" aria-hidden="true"><circle cx="23" cy="21" r="18" fill="#e7904b"/><path d="M6 16L18 4M6 23L25 4M7 29L31 5M10 33L35 8M14 36L38 12M19 38L40 17M25 38L40 23M32 36L38 30" stroke="#6a3129" stroke-width="2"/><circle cx="23" cy="21" r="13.35" fill="#52bec1" stroke="#102736"/><path d="M23 4V38M6 21H40" stroke="#e3fcff" opacity=".5" stroke-dasharray="2 2"/></svg><span>Compare two radar passes</span><b aria-hidden="true">↗</b></a><a class="encounter" id="visit-miranda" data-planet="miranda" hidden href="read-miranda.html#ice-flow">
+  <div class="record-head">
+   <div class="record-id">
+    <h2 id="title"></h2>
+    <p class="record-scale">Mean radius <b id="quick-radius"></b></p>
+   </div>
+   <div id="record-disc" aria-hidden="true"></div>
+   <h3 id="feature"></h3>
+  </div><p id="caption"></p><div class="visit-links"><a id="visit-mercury-noon" data-planet="mercury" hidden href="read-sol-mercury-day.html#mercury-noon"><svg viewBox="0 0 46 42" aria-hidden="true"><circle cx="24" cy="21" r="16" fill="#172337" stroke="#8999b0"/><path d="M24 5a16 16 0 0 0 0 32Z" fill="#d9b68b"/><circle cx="18" cy="14" r="3.2" fill="#926b56"/><circle cx="30" cy="26" r="4" fill="#0a1222"/><path d="M8 21H24" stroke="#202438" stroke-width="2"/><path d="M8 16l5 5-5 5-5-5Z" fill="#86f7ff" stroke="#102539" stroke-width="1.5"/></svg><span>When does noon return?</span><b aria-hidden="true">↗</b></a><a id="visit-cloud-race" data-planet="venus" hidden href="read-world-venus-superrotation.html#cloud-race"><svg viewBox="0 0 46 42" aria-hidden="true"><ellipse cx="23" cy="21" rx="20" ry="16" fill="#182437" stroke="#e5ac55"/><ellipse cx="23" cy="21" rx="12" ry="9" fill="#251e26" stroke="#86cddd"/><path d="M31 9a3 3 0 0 1 3-3 4 4 0 0 1 7 1 2.5 2.5 0 0 1-1 5h-7a2 2 0 0 1-2-3Z" fill="#ffd482"/><path d="m13 22 4 4-4 4-4-4Z" fill="#9be9ff"/></svg><span>Race the clouds</span><b aria-hidden="true">↗</b></a><a id="visit-maat" data-planet="venus" hidden href="read-sol-venus-vent.html#maat"><svg viewBox="0 0 46 42" aria-hidden="true"><circle cx="23" cy="21" r="18" fill="#e7904b"/><path d="M6 16L18 4M6 23L25 4M7 29L31 5M10 33L35 8M14 36L38 12M19 38L40 17M25 38L40 23M32 36L38 30" stroke="#6a3129" stroke-width="2"/><circle cx="23" cy="21" r="13.35" fill="#52bec1" stroke="#102736"/><path d="M23 4V38M6 21H40" stroke="#e3fcff" opacity=".5" stroke-dasharray="2 2"/></svg><span>Compare two radar passes</span><b aria-hidden="true">↗</b></a><a class="encounter" id="visit-miranda" data-planet="miranda" hidden href="read-miranda.html#ice-flow">
  <svg viewBox="0 0 130 82" aria-hidden="true">
   <defs><linearGradient id="m-sheet" x2="0" y2="1"><stop stop-color="#b9ecff"/><stop offset=".46" stop-color="#3b6082"/><stop offset="1" stop-color="#17253f"/></linearGradient>
   <radialGradient id="m-up"><stop stop-color="#fff8ae"/><stop offset=".55" stop-color="#e78147"/><stop offset="1" stop-color="#aa534d" stop-opacity="0"/></radialGradient></defs>
