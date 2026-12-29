@@ -284,7 +284,7 @@
 #daybreak .db-family>span {display:flex;gap:8px;align-items:center;font:500 .83rem/1.35 system-ui,sans-serif;color:#b9cde1}
 #daybreak .db-family>div {display:flex;gap:2px 0;flex-wrap:wrap;align-items:center;justify-content:flex-start}
 #daybreak .db-family button {
- position:relative;flex:0 1 auto;min-height:44px;min-width:44px;padding:3px clamp(7px,2vw,14px);
+ position:relative;flex:0 1 auto;min-height:44px;min-width:44px;padding:max(3px,.19em) clamp(7px,2vw,14px);
  display:inline-flex;gap:7px;align-items:center;justify-content:center;
  font:500 clamp(.98rem,1.5vw,1.21rem)/1.24 var(--aurora-display);letter-spacing:-.024em;
  border-radius:5px;text-align:center;color:#eff7ff;
@@ -292,8 +292,14 @@
 #daybreak .db-family button[aria-pressed=true] {
  color:#ffdead;background:linear-gradient(115deg,#f8bc6933,#f9c5890e);box-shadow:inset 0 -1px #ffcd86;
 }
+/* Paint inside the existing gap. Selecting a moon must never move its neighbours. */
 #daybreak .db-family button[aria-pressed=true] i {
- width:6px;height:6px;border-radius:50%;background:var(--orb);box-shadow:0 0 8px var(--orb);flex:none
+ flex:none;width:8px;height:8px;margin-inline:-4px;border-radius:50%;
+ background:radial-gradient(circle at 30% 28%,#fff,var(--orb) 35%,#182334 95%);
+ box-shadow:0 0 0 1px #fff5,0 0 7px color-mix(in srgb,var(--orb) 65%,transparent)
+}
+@media(forced-colors:active){
+ #daybreak .db-family button[aria-pressed=true] i{outline:1px solid ButtonText}
 }
 #db-lunar-source {color:#d1dfed}
 #db-lunar-source [data-credit] {padding-left:13px;border-left:1px solid var(--db-gold)}
