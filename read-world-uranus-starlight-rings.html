@@ -191,7 +191,10 @@ a.ring-step:focus-visible{outline:2px solid #ffda97;outline-offset:4px}
   if(event.defaultPrevented||event.button||event.altKey||event.ctrlKey||event.shiftKey||event.metaKey)return;
   remember(event.detail===0?link:null);
  });
- help.addEventListener('toggle',()=>remember());
+ help.addEventListener('toggle',()=>{
+  // A queued toggle can arrive after the link has saved its keyboard return.
+  if(history.state?.flickerReturn?.open!==help.open)remember();
+ });
  addEventListener('pageshow',event=>{
   const visit=history.state?.flickerReturn;
   if(!visit)return;
