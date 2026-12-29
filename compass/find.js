@@ -1932,7 +1932,7 @@ function lightStudy(words){
   zoom=true;label='Look closer at '+name;
  }else if(!general&&!/^(?:@ (?:light|lighting|light study|sunlight|light cycle)|(?:light|lighting|sunlight|light study|move the light) (?:on |for )?@)$/.test(phrase))return;
  const base=location.protocol==='file:'?'index.html':'./';
- const href=base+'?world='+id+(still?'':'&light='+phase+(zoom?'&detail=2':''))+'#sky-orbits';
+ const href=base+'?world='+id+(still?'':'&light='+phase+(edge?'&lesson=terminator':zoom?'&detail=2':''))+'#sky-orbits';
  if(still)return ['Fixed light · Illustration','Explore '+name,href,null,'study',null];
  return ['Light model · '+(zoom?'2×':phase+'°'),label,href,null,'study',phase,id,name];
 }

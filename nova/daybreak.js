@@ -177,11 +177,21 @@
     if(!title||!saved)return;
     const name=worlds[active][1];
     title.textContent=name;
+    const close=get('close-edge'),mark=get('saved-lit');
+    if(close){
+      const same=phase===90&&!detail;
+      close.hidden=!same;
+      saved.parentElement.hidden=same;
+      if(same){
+        mark.ownerSVGElement.setAttribute('hidden','');
+        restore.setAttribute('aria-label','Close the terminator guide for '+name);
+        return;
+      }
+    }
     saved.textContent=phase+'° · '+(detail?'2×':'1×');
     restore.setAttribute('aria-label','Restore '+phase+(phase===1?' degree':' degrees')+
       (detail?', 2× close-up':', full view')+' of '+name);
     // Take the same projected disc shown beside the slider, before switching to 90°.
-    const mark=get('saved-lit');
     mark.setAttribute('d',get('lit').getAttribute('d'));
     mark.ownerSVGElement.removeAttribute('hidden');
   }
@@ -209,7 +219,7 @@
     remember();
   }
   restore?.addEventListener('click',showHalf);
-  root.addEventListener('keydown',e=>{
+  section.addEventListener('keydown',e=>{
     if(previousView&&e.key==='Escape'&&!e.defaultPrevented){
       e.preventDefault();
       showHalf();
@@ -277,6 +287,18 @@
     inspect(true,px,py);
   }
   [active,phase]=settings();readCamera();
+  // Only the Library's explicit day/night lesson opens the explanation.
+  // Remove its cue on this entry so a reload or shared view stays independent.
+  function readLesson(){
+    const url=new URL(location.href),q=url.searchParams;
+    if(!/^https?:$/.test(url.protocol)||!q.getAll('lesson').includes('terminator'))return '';
+    const requested=url.hash==='#sky-orbits'&&[...q].length===3&&
+      q.get('world')===worlds[active][0]&&q.get('light')==='90';
+    q.delete('lesson');
+    try{history.replaceState(history.state,'',url)}catch{return ''}
+    return requested?url.href:'';
+  }
+  let lessonAddress=readLesson();
   // The cockpit has its own lighting. Carry only the values needed for the return trip.
   function flightLink(){
     const id=worlds[active][0];
@@ -341,6 +363,7 @@
     else flushAddress();
   }
   function remember(){
+    lessonAddress='';
     flightLink();studyLink();
     // Keep the current stop shareable without adding a browser history entry per degree.
     if(location.protocol==='file:')return;
@@ -386,6 +409,7 @@
     });
   }
   function useStill(){
+    lessonAddress='';
     const ticket=++photoId,[id,name]=worlds[active];
     clearTimeout(loadTimer);
     root.classList.remove('db-ready');
@@ -421,6 +445,11 @@
     caption.textContent='Move the light';
     root.classList.remove('db-static');
     root.classList.add('db-ready');cameraUI();flightLink();studyLink();
+    if(lessonAddress){
+      const open=lessonAddress===location.href&&phase===90&&!detail;
+      lessonAddress='';
+      if(open)showHalf();
+    }
   }
   function draw(){
     if(!started)return;
@@ -603,6 +632,7 @@
   root.addEventListener('focusin',begin,{once:true});
   root.addEventListener('pointerdown',begin,{once:true});
   addEventListener('popstate',()=>{
+    lessonAddress='';
     leaveHalf();
     cancelAddress();
     stopCycle();const [i,a]=settings();setPhase(a);readCamera();cameraUI();studyLink();
