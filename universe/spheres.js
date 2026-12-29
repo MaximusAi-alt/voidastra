@@ -46,7 +46,7 @@ window.createWorlds=function(canvas,records,invalidate) {
    warm.set(entry.id,decodeMip(entry.id));
    if(entry.parent)warm.set(entry.parent,decodeMip(entry.parent));
  }
- const cache=new Map(),tourFiles=new Map();
+ const cache=new Map(),distant=new Map(),tourFiles=new Map();
  const path=i=>i===2?'horizon/terra.webp':(i<8?'planets/':'moons/')+records[i].id+'.webp?v=meridian';
  // Hold only compressed images while the tour runs. Keep decoded textures bounded by keep().
  function prepareTour(stops){
@@ -230,8 +230,19 @@ window.createWorlds=function(canvas,records,invalidate) {
    const id=records[i].id;
    const mip=slot.mip=warm.get(id)||decodeMip(id);
    mip.onload=()=>{
-     if(!slot.ready&&cache.get(i)===slot)invalidate();
+     if(!slot.ready&&(cache.get(i)===slot||distant.get(i)===slot))invalidate();
    };
+ }
+ // Only visible planets reach this path. Keep at most eight embedded
+ // miniatures, outside the full-size loading and tour queues.
+ function background(i){
+   if(i>=8)return;
+   if(!distant.has(i)){
+     const slot={};
+     distant.set(i,slot);
+     prime(i,slot);
+   }
+   return distant.get(i);
  }
  function surface(item){
    if(item?.ready)return item.image;
@@ -261,7 +272,10 @@ window.createWorlds=function(canvas,records,invalidate) {
  }
  function load(i){
    if(cache.has(i))return cache.get(i);
-   const image=new Image(),slot={image,ready:false,uploaded:false};
+   // Promote the miniature in place so its texture stays visible during loading.
+   const image=new Image(),slot=distant.get(i)||{};
+   distant.delete(i);
+   slot.image=image;slot.ready=false;
    cache.set(i,slot);
    let localURL='',retried=false;
    slot.release=()=>{
@@ -286,7 +300,7 @@ window.createWorlds=function(canvas,records,invalidate) {
      }
      slot.failed=true;invalidate();
    };
-   prime(i,slot);
+   if(!slot.mip)prime(i,slot);
    const file=tourFiles.get(i);
    if(file)file.then(blob=>{
      if(cache.get(i)!==slot)return;
@@ -306,7 +320,7 @@ window.createWorlds=function(canvas,records,invalidate) {
  }
  if(gl){
    canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
-   canvas.addEventListener('webglcontextrestored',()=>{init();for(const slot of cache.values()){slot.texture=null;slot.uploaded=false}invalidate()});
+   canvas.addEventListener('webglcontextrestored',()=>{init();for(const slot of [...cache.values(),...distant.values()]){slot.texture=null;slot.uploaded=false}invalidate()});
  }
  function basic(o,item,moving){
    const {x,y,r,i}=o;
@@ -380,12 +394,12 @@ window.createWorlds=function(canvas,records,invalidate) {
      gl.uniform2f(uniform.screen,cx*dpr,(h-cy)*dpr);gl.uniform1f(uniform.focus,focal*dpr);
    }else{ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h)}
    for(const o of bodies){
-     const {x,y,r,i}=o,item=cache.get(i);
+     const {x,y,r,i}=o;
      if(o.fade<=0)continue;
      const outer=i===5||i===6?2.34:1.16;
      if(!gl){
        const pad=r*outer;
-       if(x+pad>=0&&x-pad<=w&&y+pad>=0&&y-pad<=h)basic(o,item,moving);
+       if(x+pad>=0&&x-pad<=w&&y+pad>=0&&y-pad<=h)basic(o,cache.get(i)||background(i),moving);
        continue;
      }
      let x1=0,y1=0,x2=width,y2=height;
@@ -398,6 +412,7 @@ window.createWorlds=function(canvas,records,invalidate) {
        y1=Math.max(0,Math.floor(my-ry));y2=Math.min(height,Math.ceil(my+ry));
        if(x2<=x1||y2<=y1)continue;
      }
+     const item=cache.get(i)||background(i);
      upload(item||cache.values().next().value);
      gl.scissor(x1,y1,x2-x1,y2-y1);
      gl.uniform3fv(uniform.body,o.body);gl.uniform3fv(uniform.sun,o.sun);
