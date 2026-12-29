@@ -352,19 +352,19 @@ function restoreResultFocus(){
 }
 // Full text can arrive between Tab and Enter. Keep the selected article in
 // the list even when the best matches now cover more words from the query.
-let earlier=null;
+let earlier=null,promoted=0;
 function keepReading(link){
  earlier=null;
  if(!link||!q.value.trim())return;
  const row=rows.find(r=>resultHref(r)===link);
  if(!row)return;
  const index=matched.indexOf(row);
- if(index<0){earlier=row;matched.unshift(row)}
+ if(index<0){earlier=row;matched.splice(promoted,0,row)}
  else if(index>=limit)limit=Math.ceil((index+1)/24)*24;
 }
 function draw(){
  const current=document.activeElement;
- const anchors=matched.slice(0,limit).map(row=>{
+ const anchors=matched.slice(promoted,limit).map(row=>{
   const el=row.el.cloneNode(true);
   if(row.id==='deep-ngc5907-stream'&&/\b(condor|lanzetta|eastern stream|western stream)\b/.test(resultQuery))
    el.querySelector('small').textContent='Condor · NGC 5907';
@@ -1272,6 +1272,27 @@ function worldComparison(raw){
  const [a,b]=pair.map(w=>w.toLowerCase());
  return ['Mean diameter','Compare sizes','compare.html?a='+a+'&b='+b,null,'diameters',pair];
 }
+// Two field notes from the same 21-world list as the light study.
+const pairNotes={"mercury":["read-sol-mercury-day.html","Why does Mercury orbit twice between noons?"],"venus":["read-world-venus-superrotation.html","How can clouds race around a slow-turning planet?"],"earth":["read-world-earthshine-crescent.html","What lights the dark part of a crescent Moon?"],"mars":["read-sol-marsquake-path.html","How can a distant marsquake probe the core?"],"jupiter":["read-world-jupiter-xray-pulse.html","What made Jupiter’s X-ray aurora pulse in 2017?"],"saturn":["read-sol-saturn-hexagon.html","Why is there a hexagon at Saturn’s north pole?"],"uranus":["read-world-uranus-starlight-rings.html","How did a flickering star reveal Uranus’s rings?"],"neptune":["read-near-neptune-cloud-cycle.html","Why did many of Neptune’s bright clouds fade?"],"moon":["read-moon.html","How did Apollo mirrors measure the Moon’s retreat?"],"phobos":["read-phobos.html","Could Mars’s tides help explain the grooves on Phobos?"],"deimos":["read-deimos.html","Could one collision have smoothed the surface of Deimos?"],"io":["read-io.html","How did Juno test for a shallow magma ocean?"],"europa":["read-europa.html","How did Galileo sense salty water beneath Europa’s ice?"],"ganymede":["read-ganymede.html","What might power Ganymede’s own magnetic field?"],"callisto":["read-callisto.html","How did one impact leave rings across Callisto?"],"titan":["read-titan.html","How did Cassini spot the aftermath of methane rain?"],"enceladus":["read-enceladus.html","What did Cassini find inside Enceladus’s icy plume?"],"mimas":["read-mimas.html","Why does Mimas’s shifting orbit hint at an ocean?"],"miranda":["read-miranda.html","Could slowly flowing ice explain Miranda’s ridges and grooves?"],"ariel":["read-ariel.html","How did Webb spot carbon dioxide ice on Ariel?"],"triton":["read-triton.html","Could faint sunlight help launch Triton’s icy plumes?"]};
+function showPairNotes(slot,pair){
+ const suffix='?q='+encodeURIComponent(queryLimit(q.value));
+ let nav=slot.querySelector('.pair-notes');
+ if(!nav){
+  nav=document.createElement('nav');
+  nav.className='pair-notes';
+  nav.setAttribute('aria-label','Read about both worlds');
+  for(const name of pair){
+   const a=document.createElement('a'),tag=document.createElement('small'),question=document.createElement('span');
+   tag.textContent=name;
+   question.textContent=pairNotes[name.toLowerCase()][1];
+   a.append(tag,question);
+   nav.append(a);
+  }
+  slot.append(nav);
+ }
+ // The same pair can be requested in different words. Keep the exact search on return.
+ pair.forEach((name,i)=>nav.children[i].href=pairNotes[name.toLowerCase()][0]+suffix);
+}
 function showDiameters(link,pair){
  link.className='diameter-pair';
  const radii=pair.map(w=>meanRadius[w.toLowerCase()]);
@@ -1950,7 +1971,18 @@ function search(){
   matched=[...new Set([...guides,...matched])];
  }
  results.toggleAttribute('data-collection',readingNames.has(query));
- keepReading(reading?current.getAttribute("href"):returnHref);
+ const selected=reading?current.getAttribute('href'):returnHref;
+ promoted=0;
+ if(activity?.[4]==='diameters'&&$('#jump .diameter-pair')){
+  showPairNotes($('#jump'),activity[5]);
+  // Count real matches once, in their featured positions. Companion links
+  // outside the search results never inflate the question count on Back.
+  const featured=new Set(all('#jump .pair-notes a').map(a=>a.getAttribute('href')));
+  const pinned=matched.filter(row=>featured.has(resultHref(row)));
+  promoted=pinned.length;
+  if(promoted)matched=[...pinned,...matched.filter(row=>!pinned.includes(row))];
+  keepReading(featured.has(selected)?null:selected);
+ }else keepReading(selected);
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
@@ -2140,14 +2172,14 @@ $('form').hidden=false;
 q.addEventListener('input',update);
 $('form').onsubmit=e=>{e.preventDefault();if(q.value.trim())getText();update(e);count.focus();count.scrollIntoView()};
 $('#filters button').onclick=()=>{q.value='';update();q.focus()};
-more.onclick=()=>{const i=limit;limit+=24;draw();results.children[i]?.focus()};
+more.onclick=()=>{const i=results.children.length;limit+=24;draw();results.children[i]?.focus()};
 window.addEventListener('online',()=>{if(q.value.trim())getText()});
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.air-view')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{

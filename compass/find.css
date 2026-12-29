@@ -1122,3 +1122,21 @@
   #moon-voyage[data-mode] .mv-way i{margin-top:0}
  }
 }
+/* Keep the scale illustration primary. Each reading has its own target. */
+#jump:has(> .pair-notes) a.diameter-pair{margin-bottom:6px}
+#jump .pair-notes{display:grid;gap:1px;grid-template-columns:minmax(0,1fr);border:1px solid #93b0d840;border-radius:14px;background:#34415b;margin:0 0 20px;overflow:hidden}
+#jump .pair-notes a{--ink:#b6e4ff;gap:4px 10px;margin:0;padding:13px 15px;min-height:48px;border:none;border-radius:0;background:linear-gradient(108deg,#13263d,#0b1425 83%);color:#f3f6ff;overflow-wrap:anywhere}
+#jump .pair-notes a+a{--ink:#ffda9f;background:linear-gradient(108deg,#292237,#0b1425 83%)}
+#jump .pair-notes a:before{content:none}
+#jump .pair-notes small{font:650 .72rem/1.35 system-ui;letter-spacing:.13em;color:var(--ink)}
+#jump .pair-notes span{font:500 clamp(1.12rem,3.4cqi,1.35rem)/1.21 var(--type);text-wrap:pretty;letter-spacing:-.01em}
+#jump .pair-notes a:after{font:1.21rem/1 system-ui;color:var(--ink)}
+#jump .pair-notes a:focus-visible{outline:3px solid #ffe2a4;outline-offset:-4px}
+#jump .pair-notes a:is(:hover,:active) span{text-decoration:underline;text-underline-offset:.16em}
+@container (min-width:36rem){
+ #jump .pair-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #jump .pair-notes a{align-content:start;padding:17px}
+ #jump .pair-notes a:after{grid-row:1}
+ #jump .pair-notes span{grid-column:1/-1}
+}
+@media (forced-colors:active){#jump .pair-notes a{border:1px solid LinkText}}
