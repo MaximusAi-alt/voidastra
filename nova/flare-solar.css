@@ -233,10 +233,10 @@ body {--frost:#b2f2ed}
 
 /* Moon portraits are navigation markers, independent of the scene's zoom. */
 #cockpit #strip.local{
- --moon-disc:34px;--moon-rim:44px;--host-disc:31px;--host-saturn:24px;
+ --moon-disc:34px;--marker-rim:44px;--host-disc:31px;--host-saturn:24px;
 }
-#cockpit #strip.local button .icon{
- position:relative;isolation:isolate;width:var(--moon-rim);flex:none
+#cockpit #strip button .icon{
+ position:relative;isolation:isolate;width:var(--marker-rim);flex:none
 }
 #cockpit #strip.local button .icon i{
  width:var(--moon-disc);height:var(--moon-disc);
@@ -248,39 +248,120 @@ body {--frost:#b2f2ed}
  position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
  border-radius:50%;box-shadow:0 0 0 1px #aac4df4a
 }
-#cockpit #strip.local button[aria-current]::before{content:none}
-#cockpit #strip.local button[aria-current] .icon::before{
+#cockpit #strip button[aria-current]::before{content:none}
+#cockpit #strip button[aria-current] .icon::before{
  content:"";position:absolute;box-sizing:border-box;
- width:var(--moon-rim);height:var(--moon-rim);border-radius:50%;
+ width:var(--marker-rim);height:var(--marker-rim);border-radius:50%;
  border:1px solid #bee9ff;box-shadow:0 0 13px #60c3ff66,inset 0 0 7px #65caff80;
  background:#10283b;z-index:-1
 }
-#cockpit #strip.local button[aria-current] .icon::after{
- content:"";position:absolute;top:calc(50% - var(--moon-rim)/2 - 1.5px);
+#cockpit #strip button[aria-current] .icon::after{
+ content:"";position:absolute;top:calc(50% - var(--marker-rim)/2 - 1.5px);
  width:4px;height:4px;border-radius:50%;background:#ffe6ab;box-shadow:0 0 6px #ffbb62
 }
 @media(min-width:780px) and (min-height:600px){
- #cockpit #strip.local{--moon-disc:37px;--moon-rim:46px;--host-disc:34px;--host-saturn:26px}
+ #cockpit #strip.local{--moon-disc:37px;--marker-rim:46px;--host-disc:34px;--host-saturn:26px}
 }
 @media(orientation:landscape) and (max-height:599px){
- #cockpit #strip.local{--moon-disc:23px;--moon-rim:30px;--host-disc:22px;--host-saturn:17px}
+ #cockpit #strip.local{--moon-disc:23px;--marker-rim:30px;--host-disc:22px;--host-saturn:17px}
 }
 @media(prefers-reduced-motion:no-preference){
- #cockpit #strip.local button[aria-current] .icon::before{animation:select-world .32s ease-out both}
+ #cockpit #strip button[aria-current] .icon::before{animation:select-world .32s ease-out both}
 }
 @media(forced-colors:active){
- #cockpit #strip.local button[aria-current] .icon::before{border:2px solid Highlight}
+ #cockpit #strip button[aria-current] .icon::before{border:2px solid Highlight}
 }
 /* A host tile can rejoin the eight-planet strip. Keep its original icon there. */
 #cockpit #strip:not(.local) .icon img{display:none}
 @media(orientation:landscape) and (max-height:599px){
  #cockpit #strip.local:has(button:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
  #cockpit #strip.local:has(button:nth-child(5)) button:first-child{
-  grid-row:span 2;--host-disc:36px;--moon-rim:44px;gap:6px
+  grid-row:span 2;--host-disc:36px;--marker-rim:44px;gap:6px
  }
  #cockpit #strip.local:has(button:nth-child(5)) button:first-child .icon{height:44px}
  #cockpit #strip.local:has(button:nth-child(5)) button:first-child::after{
   content:"";position:absolute;inset:9% 0 9% auto;width:1px;
   background:linear-gradient(transparent,#a9cef65e,transparent)
  }
+}
+
+/* Flight's planet key. These illustrative markers are independent of zoom. */
+#cockpit #strip:not(.local){
+ --orb:clamp(29px,7.7vw,36px);--marker-rim:clamp(38px,10vw,45px)
+}
+#cockpit #strip:not(.local) button{
+ font-size:clamp(10.25px,2.8vw,12px);line-height:1.26
+}
+#cockpit #strip:not(.local) button span:last-child{
+ white-space:nowrap;letter-spacing:-.025em
+}
+#cockpit #strip:not(.local) .icon i{
+ width:calc(var(--orb)*var(--factor,1));height:calc(var(--orb)*var(--factor,1));
+ box-shadow:inset -3px -2px 5px #0008,inset 1px .5px 2px #fff8,0 0 0 1px #030713,0 2px 7px #0008
+}
+#strip:not(.local) [data-id="mercury"] i{
+ --factor:.77;
+ background:radial-gradient(circle at 68% 34%,#75675f 6%,#e7d6c8 8%,transparent 12%),
+ radial-gradient(circle at 36% 67%,#5e5653 6%,#c9b8aa 10%,transparent 14%),
+ radial-gradient(circle at 24% 36%,#8e7d72 4%,transparent 8%),
+ radial-gradient(circle at 38% 31%,#dfd0bc,#998e86 56%,#554e50)
+}
+#strip:not(.local) [data-id="venus"] i{
+ --factor:.9;
+ background:repeating-radial-gradient(ellipse 110% 60% at 7% 0,#ffedc5aa 8%,#feb26122 18%,#ffe5a847 28%),
+ linear-gradient(130deg,#fff7da,#e5a242 55%,#a96035)
+}
+#strip:not(.local) [data-id="earth"] i{
+ --factor:.96;
+ background:radial-gradient(circle at 42% 35%,#81dbff,#126bc6 57%,#062d6a 77%,#63d2ff)
+}
+#strip:not(.local) [data-id="earth"] i::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(145deg,#74975c 20%,#e3c280 48%,#7da465 63%,#46765b);
+ clip-path:polygon(22% 36%,36% 27%,30% 19%,51% 8%,62% 16%,74% 12%,89% 27%,79% 43%,70% 34%,57% 33%,68% 53%,60% 61%,57% 74%,44% 83%,41% 60%,24% 56%,17% 47%)
+}
+#strip:not(.local) [data-id="earth"] i::after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:linear-gradient(162deg,transparent 36%,#e2f8ffab 39%,transparent 46%),
+ radial-gradient(ellipse 57% 12% at 26% 72%,#effaff9c,transparent)
+}
+#strip:not(.local) [data-id="mars"] i{
+ --factor:.83;
+ background:radial-gradient(ellipse 45% 13% at 51% 2%,#ffe5d3 36%,transparent 85%),
+ radial-gradient(ellipse 44% 21% at 66% 62%,#7e3021 12%,transparent 95%),
+ radial-gradient(circle at 22% 45%,#a44128 7%,transparent 19%),
+ linear-gradient(150deg,#ffd1a3,#ec7446 58%,#993922)
+}
+#strip:not(.local) [data-id="jupiter"] i{
+ background:radial-gradient(ellipse 18% 10% at 41% 67%,#b44726 36%,#efa06c 60%,transparent 93%),
+ linear-gradient(7deg,#693d32,#e9c294 18%,#94614f 21%,#fff0d7 30%,#be794e 37%,#f4cfaa 41%,#fff7de 52%,#ad593a 57%,#eab583 66%,#edd9bb 72%,#9b7764 77%,#e7c99f)
+}
+#strip:not(.local) [data-id="saturn"] i{
+ --factor:.7;
+ background:linear-gradient(159deg,#fff7d2,#d3a565 34%,#f7dca3 42%,#ffdba4 58%,#bf9555 67%,#e5c697)
+}
+#strip:not(.local) [data-id="uranus"] i{
+ --factor:.91;
+ background:linear-gradient(100deg,#77ced3,#c9fffa 29%,#96e0df 59%,#4f98af)
+}
+#strip:not(.local) [data-id="neptune"] i{
+ --factor:.89;
+ background:linear-gradient(14deg,#163988,#377fd1 36%,#2666b7 45%,#689cd9 53%,#3477d5 60%,#63acf2)
+}
+@media(orientation:portrait) and (max-width:359px){
+ #cockpit #strip:not(.local){
+  grid-template-columns:repeat(4,minmax(0,1fr));--orb:22px;--marker-rim:28px;
+  background:linear-gradient(90deg,transparent,#abd4f22e 20% 80%,transparent) center/100% 1px no-repeat
+ }
+ #cockpit #strip:not(.local)::before{display:none}
+ #cockpit #strip:not(.local) button{
+  min-height:44px;padding:0;flex-direction:row;justify-content:flex-start;gap:2px;
+  font-size:clamp(10.5px,3.3vw,11.5px)
+ }
+ #cockpit #strip:not(.local) .icon{height:36px}
+}
+@media(orientation:landscape) and (max-height:599px){
+ #cockpit #strip:not(.local){--orb:23px;--marker-rim:28px}
+ #cockpit #strip:not(.local) button{font-size:11px;line-height:1.17;padding-bottom:2px}
+ #cockpit #strip:not(.local) .icon{height:29px}
 }
