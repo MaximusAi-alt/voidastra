@@ -96,7 +96,41 @@ function showSpot(slot){
  const story=slot.querySelector('.spot-story');
  story.setAttribute('href','read-sol-red-spot-depth.html?q='+encodeURIComponent(queryLimit(q.value))+'#soundings');
 }
-const titleOnly=query=>(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+// Generated from the atlas credit lines and the 21 existing Library destinations.
+// Only a whole request for one portrait should displace a flight or a reading.
+const atlasItems=new Map([["mercury",["Mercury","Illustrated map","sol-mercury-day"]],["venus",["Venus","Illustrated map","world-venus-superrotation"]],["earth",["Earth","Illustrated map","world-earthshine-crescent"]],["mars",["Mars","Illustrated map","sol-marsquake-path"]],["jupiter",["Jupiter","Illustrated map","world-jupiter-xray-pulse"]],["saturn",["Saturn","Illustrated map","sol-saturn-hexagon"]],["uranus",["Uranus","Artist’s model","world-uranus-starlight-rings"]],["neptune",["Neptune","Artist’s model","near-neptune-cloud-cycle"]],["moon",["The Moon","Illustrated map","moon"]],["phobos",["Phobos","Spacecraft mosaic","phobos"]],["deimos",["Deimos","Artist’s model","deimos"]],["io",["Io","Spacecraft mosaic","io"]],["europa",["Europa","Spacecraft mosaic","europa"]],["ganymede",["Ganymede","Spacecraft mosaic","ganymede"]],["callisto",["Callisto","Spacecraft mosaic","callisto"]],["titan",["Titan","Artist’s model","titan"]],["enceladus",["Enceladus","Cassini mosaic","enceladus"]],["mimas",["Mimas","Cassini mosaic","mimas"]],["miranda",["Miranda","Artist’s model","miranda"]],["ariel",["Ariel","Artist’s model","ariel"]],["triton",["Triton","Voyager 2 mosaic","triton"]]]);
+function atlasIntent(){
+ const raw=queryLimit(q.value).toLowerCase().trim().replace(/[’']/g,"'").replace(/[?.!]$/,'')
+  .replace(/\b4[\s-]*k\b/g,'4k').replace(/\s+/g,' ')
+  .replace(/^(?:(?:please )?(?:open|find|view|see|show(?: me)?|go to) )?(?:the )?/,'')
+  .replace(/\b(?:the |earth's )?moon\b/,'moon');
+ if(!/\b(?:4k|portrait|atlas|credits)\b/.test(raw))return;
+ const label='(?:(?:4k )?(?:portrait(?: and (?:map )?credits)?|atlas(?: portrait)?|map credits|map and credits|portrait credits)|4k(?: (?:map|view|image))?)';
+ const suffix=new RegExp("^([a-z]+)(?:'s)? (?:in )?("+label+")$").exec(raw);
+ const prefix=!suffix&&new RegExp('^('+label+') (?:for |of )?(?:the )?([a-z]+)$').exec(raw);
+ const id=suffix?.[1]||prefix?.[2],record=atlasItems.get(id);
+ if(!record)return;
+ const [name,kind,story]=record;
+ return ['4K portrait',name,'worlds.html#'+id,story,'atlas',id,kind];
+}
+function atlasPreview(link,match){
+ link.className='atlas-portrait';
+ const disc=document.createElement('i'),kind=document.createElement('em'),action=document.createElement('b');
+ disc.setAttribute('aria-hidden','true');
+ kind.textContent=match[6];
+ action.textContent='Open portrait & credits';
+ if(!navigator.connection?.saveData){
+  const photo=document.createElement('img');
+  photo.alt='';photo.width=256;photo.height=256;photo.decoding='async';
+  photo.onload=()=>disc.classList.add('ready');
+  photo.onerror=()=>photo.remove();
+  photo.src='compass/discs/'+match[5]+'.webp';
+  disc.append(photo);
+ }
+ link.append(kind,action,disc);
+}
+
+const titleOnly=query=>!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -1401,6 +1435,7 @@ function jump(query,observation,namedPlanet,satellite){
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='study'&&match[5]===90){edgeViews(slot,link,match[6],match[7]);return}
  if(match[4]==='diameters')showDiameters(link,match[5]);
+ if(match[4]==='atlas')atlasPreview(link,match);
  if(match[4]==='single-size')showSingleDiameter(link,match[5]);
  if(match[4]==='cruise'){cruiseCard(slot,link,match[5]);return}
  if(match[4]==='leg')showFlight(link,match[5]);
@@ -1808,7 +1843,7 @@ function search(){
  }
  const comparison=modeComparison(query);
  const activity=airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
-  spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
+  spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||atlasIntent()||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
  if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
@@ -1872,6 +1907,7 @@ function search(){
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
+ if(activity?.[4]==='atlas')count.textContent=matched.length?'1 portrait · '+count.textContent:'1 portrait';
  const galilean=host==='Jupiter'&&jovianFamily(moonRequest());
  if(galilean||plutoGroup||readingNames.has(query)){
   const size=document.createElement('small');

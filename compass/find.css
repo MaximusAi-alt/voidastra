@@ -968,3 +968,55 @@
  #jump .air-view .air-art i{forced-color-adjust:none}
  #jump .air-view a{border:1px solid LinkText}
 }
+/* The Library uses one existing 256px illustration, never the full atlas file. */
+#jump a.atlas-portrait{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(92px,29vw,164px);
+ grid-template-rows:auto auto auto auto;position:relative;
+ column-gap:clamp(7px,1.8vw,18px);row-gap:.26rem;
+ padding:clamp(12px,3.5vw,24px);border-color:#9cbbda66;
+ color:#f7f7fb;line-height:1.2;text-decoration:none;
+ background:radial-gradient(ellipse at 91% 9%,#3146638f,transparent 58%),linear-gradient(130deg,#17283d,#050c17 73%)
+}
+#jump a.atlas-portrait::before,#jump a.atlas-portrait::after{display:none}
+#jump a.atlas-portrait :is(small,span,b,em){grid-column:1;overflow-wrap:anywhere;min-width:0}
+#jump a.atlas-portrait small{font:650 .77rem/1.38 system-ui,sans-serif;letter-spacing:.13em;color:#ffd99f}
+#jump a.atlas-portrait span{font:500 clamp(1.7rem,5.8vw,3rem)/1.1 var(--type);letter-spacing:-.02em}
+#jump a.atlas-portrait em{font:450 .98rem/1.38 system-ui,sans-serif;color:#c2ddf7}
+#jump a.atlas-portrait b{margin-top:.4rem;font:600 .94rem/1.42 system-ui,sans-serif;color:#ffe0ac}
+#jump a.atlas-portrait b::after{content:" ↗"}
+#jump a.atlas-portrait i{
+ position:relative;grid-row:1/5;grid-column:2;display:block;
+ width:100%;aspect-ratio:1;align-self:center;isolation:isolate;border-radius:50%;
+ box-shadow:0 0 0 1px #8dbdeb41,0 0 20px #5b90cd24;
+ background:none
+}
+#jump a.atlas-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+#jump a.atlas-portrait:hover{border-color:#ffdfa5}
+#jump a.atlas-portrait:focus-visible{outline:3px solid #ffe3b1;outline-offset:3px}
+@supports (container-type:inline-size){
+ #jump:has(.atlas-portrait){container-type:inline-size}
+ @container (width < 20rem){
+  #jump a.atlas-portrait{grid-template-columns:minmax(0,1fr) 27%;row-gap:.32rem}
+  #jump a.atlas-portrait span{font-size:1.54rem}
+  #jump a.atlas-portrait i{grid-row:1/4}
+  #jump a.atlas-portrait b{grid-column:1/-1}
+ }
+ @container (width < 14rem){
+  #jump a.atlas-portrait{grid-template-columns:minmax(0,1fr) 27%;column-gap:.24rem}
+  #jump a.atlas-portrait span{font-size:1.33rem}
+  #jump a.atlas-portrait :is(span,em,b){grid-column:1/-1}
+  #jump a.atlas-portrait i{grid-row:1}
+ }
+}
+/* A grid stands in for unavailable preview art, without inventing a surface. */
+#jump a.atlas-portrait i:not(.ready){
+ background:linear-gradient(transparent 49.5%,#9dcdfa96 49.5% 50.5%,transparent 50.5%),
+ linear-gradient(90deg,transparent 49.5%,#9dcdfa96 49.5% 50.5%,transparent 50.5%),
+ radial-gradient(circle at 40% 28%,#37618777,#15263b 62%,#081529);
+ box-shadow:inset 0 0 0 1px #a9d9ffad,0 0 18px #6fb9fc26;transform:rotate(-18deg)
+}
+#jump a.atlas-portrait i:not(.ready)::before,#jump a.atlas-portrait i:not(.ready)::after{
+ content:"";position:absolute;inset:0 24%;border:1px solid #a9d9ff99;border-radius:50%
+}
+#jump a.atlas-portrait i:not(.ready)::after{inset:24% 0}
+#jump a.atlas-portrait i:not(.ready) img{visibility:hidden}
