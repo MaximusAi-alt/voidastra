@@ -151,6 +151,23 @@
    try{history.replaceState(state,'',url())}catch{}
  }
  function flight(id){return 'planets.html'+(study?'?'+study:'')+'#'+id}
+ // A planned flight opens at the first world. Departure is always opt-in.
+ // Keep a genuine way back when the visit began in Flight or a light study.
+ function flightLinks(first,second){
+   const back=$('back'),route=$('pair-flight');
+   back.href=flight(origin||first.id);
+   if(!route)return;
+   route.hidden=!!(origin||study);
+   back.hidden=!route.hidden;
+   if(route.hidden){
+     route.removeAttribute('href');
+     return;
+   }
+   route.href='planets.html?leg='+first.id+'.'+second.id+'#'+first.id;
+   route.querySelector('.pf-route').textContent=first.name+' → '+second.name;
+   route.title='Start at '+name(first)+', then fly to '+name(second);
+   route.setAttribute('aria-label','Fly both · '+route.title);
+ }
  // Use the same volume-equivalent radii as the discs, in the selected order.
  function measurements(first,second){
    const block=$('diameter-math');
@@ -211,7 +228,7 @@
    // Reserve room for the final readout before the slider starts moving.
    $('reserve').textContent=diameterNote(little,ratio>=2.8&&ratio<30,ratio<1.2);
    measurements(pair[0],pair[1]);
-   $('back').href=flight(origin||a);
+   flightLinks(pair[0],pair[1]);
    layout();sync();
  }
  function step(delta){
@@ -228,15 +245,30 @@
    };
    animation=requestAnimationFrame(advance);
  }
- function read(){
+ // Remember only a keyboard departure on this history entry. The shared URL
+ // stays a comparison, and an ordinary open never steals focus.
+ $('pair-flight')?.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   sync({flightReturn:e.currentTarget.getAttribute('href')});
+ });
+ function read(event){
    const saved=readStudy();
    study=saved?saved[0]:'';
    studyReturn(saved);
    const restore=history.state?.atlasReturn;
+   const departure=history.state?.flightReturn;
    const q=new URLSearchParams(location.search);
    const entry=q.get('from')||(!q.has('b')&&q.get('a'));
    origin=worlds.has(entry)?entry:null;
    show(q.get('a'),q.get('b'),q.get('align'));
+   const route=$('pair-flight');
+   if(departure&&route&&!route.hidden&&route.getAttribute('href')===departure&&
+      (event?.persisted||event?.type==='popstate'||performance.getEntriesByType('navigation')[0]?.type==='back_forward')){
+     requestAnimationFrame(()=>{
+       if(document.activeElement===document.body&&!route.hidden&&route.getAttribute('href')===departure)
+         route.focus({preventScroll:true});
+     });
+   }
    // The previous history entry belongs to this pair. No modal state in shared URLs.
    const key=restore&&['mapa','mapb'].find(k=>$(k).hash==='#'+restore);
    if(key){
@@ -316,7 +348,7 @@
    }catch{const input=$('link').querySelector('input');input.value=href;$('link').showModal();input.select()}
  };
  window.addEventListener('popstate',read);
- window.addEventListener('pageshow',e=>{if(e.persisted)read()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)read(e)});
  $('viewer').hidden=false;$('share').hidden=false;$('static').hidden=true;
  read();
  if(window.ResizeObserver)new ResizeObserver(layout).observe(plane);else window.addEventListener('resize',layout);
