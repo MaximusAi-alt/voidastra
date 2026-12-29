@@ -128,6 +128,33 @@ body:has(#loupe[open]){overflow:hidden}
  font:500 .85rem/1.4 system-ui;color:#c5daef;white-space:nowrap;pointer-events:none
 }
 .aurora-worlds .hero[hidden]{display:none}
+/* Keep both detail actions beside the overview on a small phone. */
+#loupe .lens-tools,#loupe .aim>div,#loupe .lens-head>div{min-width:0}
+#loupe .aim{gap:clamp(8px,3.3vw,24px);flex-wrap:wrap}
+#loupe .aim>div{flex:0 1 10.9rem;max-width:100%}
+#loupe .scale{gap:.38rem}
+#loupe .lens-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.26rem}
+#loupe .lens-actions button{padding:.3em .45em;line-height:1.25;font-size:.89rem}
+#loupe #recentre{margin:0}
+#loupe #copy-detail{display:inline-flex;align-items:center;justify-content:center;gap:.4em;position:relative;color:#bdeaff;border:none;background:transparent}
+#loupe #copy-detail svg{width:1.22em;height:1.22em;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round}
+#loupe #copy-detail:hover,#loupe #recentre:hover{background:#213650}
+#loupe #detail-manual{display:block;text-align:left;padding:.48rem .25rem;font:500 .86rem/1.4 system-ui;color:#d5edff}
+#loupe #detail-manual[hidden]{display:none}
+#loupe #detail-url{display:block;width:100%;min-height:44px;box-sizing:border-box;padding:.6rem;margin-top:.3rem;font:400 1rem/1.3 system-ui;color:#f1f6ff;background:#060e1c;border:1px solid #6582a3;border-radius:5px;user-select:text;-webkit-user-select:text}
+#loupe #copy-status{position:absolute;width:1px;height:1px;white-space:nowrap;overflow:hidden;clip-path:inset(50%)}
+#loupe .lens-tools{container-type:inline-size}
+@container(max-width:16.8rem){
+ #loupe .aim{gap:.4rem}
+ #loupe .aim>div{flex-basis:9.7rem}
+ #loupe #overview{width:72px;height:72px}
+ #loupe .lens-actions button{font-size:.83rem;padding-inline:.3em}
+}
+@media(max-width:365px){
+ #loupe .aim>div{flex-basis:10.35rem}
+ #loupe .aim{gap:9px}
+ #loupe #overview{width:82px;height:82px}
+}
 </style><noscript><style>
 .aurora-worlds .light-study,.aurora-worlds img[data-portrait]{display:none}
 .aurora-worlds .lead noscript,.aurora-worlds .visual noscript{display:contents}
@@ -141,7 +168,10 @@ body:has(#loupe[open]){overflow:hidden}
   <div class="lens-tools">
    <div class="aim"><canvas id="overview" width="200" height="200" aria-hidden="true"></canvas>
     <div><div class="scale"><button id="out" aria-label="Zoom out">−</button><output id="level" aria-live="polite"></output><button id="in" aria-label="Zoom in">+</button></div>
-     <button id="recentre">Reset view</button></div></div>
+     <div class="lens-actions"><button id="recentre" aria-label="Reset view">Reset</button>
+      <button id="copy-detail" aria-label="Copy link to this detail"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5M7 11l-2 2a4.95 4.95 0 007 7l4-4a4.95 4.95 0 000-7M17 13l2-2a4.95 4.95 0 00-7-7L8 8a4.95 4.95 0 000 7"/></svg><span>Copy link</span></button></div></div></div>
+   <span id="copy-status" role="status" aria-atomic="true"></span>
+   <label id="detail-manual" hidden>Select and copy the detail link<input id="detail-url" readonly spellcheck="false" autocapitalize="off"></label>
    <p id="lens-help">Drag or use arrow keys to move. Tap the small globe to jump.</p>
    <p id="lens-credit"></p>
   </div>
@@ -294,13 +324,14 @@ body:has(#loupe[open]){overflow:hidden}
   mini.strokeStyle='#ffe5aa';mini.lineWidth=4;mini.strokeRect(left*200,top*200,sx*200,sy*200)
  }
  function zoom(level){
-  z=clamp(level,1,8);$('level').value=z+'×'
+  changed();z=clamp(level,1,8);$('level').value=z+'×'
   $('out').disabled=z===1;$('in').disabled=z===8;refresh()
  }
  function reset(){x=y=.5;zoom(2)}
  $('out').onclick=()=>zoom(z/2);$('in').onclick=()=>zoom(z*2);$('recentre').onclick=reset
  field.onkeydown=e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return
+  if(!settle())return
   const step=e.shiftKey ? .4 : .12
   switch(e.key){
    case 'ArrowLeft':x-=step*sx;break
@@ -312,11 +343,11 @@ body:has(#loupe[open]){overflow:hidden}
    case 'Home':reset();break
    default:return
   }
-  e.preventDefault();refresh()
+  e.preventDefault();changed();refresh()
  }
  for(const c of [field,map]){
   c.onpointerdown=e=>{
-   if(!e.isPrimary||e.button||!sx)return
+   if(!e.isPrimary||e.button||!settle())return
    c.setPointerCapture(e.pointerId)
    drag={id:e.pointerId,x,y,px:e.clientX,py:e.clientY}
    if(c===map)c.onpointermove(e)
@@ -326,44 +357,131 @@ body:has(#loupe[open]){overflow:hidden}
    const r=c.getBoundingClientRect()
    if(c===map){x=(e.clientX-r.left)/r.width;y=(e.clientY-r.top)/r.height}
    else{x=drag.x-(e.clientX-drag.px)*sx/r.width;y=drag.y-(e.clientY-drag.py)*sy/r.height}
-   refresh()
+   changed();refresh()
   }
   c.onlostpointercapture=c.onpointercancel=c.onpointerup=e=>{if(e.pointerId===drag?.id)drag=null}
  }
  new ResizeObserver(refresh).observe(field)
- function show(button){
+ function show(button,direct=false,initial=null){
   const section=button.closest('section'),img=section.querySelector('.visual img')
   if(!img.naturalWidth||d.open)return
   const name=section.querySelector('h2').textContent
+  clearCopy();arrival=null;fromLink=direct
   source=img;owner=button
   $('body-name').textContent=name
   $('art-kind').textContent=section.querySelector('small').textContent
   $('lens-credit').replaceChildren(...Array.from(section.querySelector('p').childNodes,n=>n.cloneNode(true)))
   field.setAttribute('aria-label',name+' detail, simulated sunlight. Arrow keys to move, plus or minus to zoom, Home to reset.')
   d.showModal();d.scrollTop=0
-  const saved=history.state?.detail
-  if(history.state?.portrait===section.id&&saved&&[1,2,4,8].includes(saved.z)&&
+  const saved=initial||history.state?.detail
+  if((initial||history.state?.portrait===section.id)&&saved&&[1,2,4,8].includes(saved.z)&&
      Number.isFinite(saved.x)&&Number.isFinite(saved.y)){
    x=saved.x;y=saved.y;zoom(saved.z)
   }else reset()
   field.focus({preventScroll:true})
  }
- // Remember this crop in the existing history entry only when leaving via a credit.
+ // A shared view describes one crop of the complete square portrait.
+ // Centre units are hundred-thousandths of its width, not surface coordinates.
+ const copy=$('copy-detail'),manual=$('detail-manual'),text=$('detail-url'),status=$('copy-status')
+ let ticket=0,saveTimer=0,confirmTimer=0,fromLink=false
+ const shareBase=document.querySelector('link[rel=canonical]').href
+ const current=()=>owner?.closest('section').id
+ function readView(){
+  const values=new URLSearchParams(location.search).getAll('view')
+  if(values.length!==1||values[0].length>32)return null
+  const m=/^([a-z]{2,12})\.([1248])\.(\d{1,6})\.(\d{1,6})$/.exec(values[0])
+  if(!m||location.hash!=='#'+m[1]||+m[3]>100000||+m[4]>100000)return null
+  if(!document.getElementById(m[1])?.matches('main section[id]'))return null
+  return {id:m[1],z:+m[2],x:+m[3]/100000,y:+m[4]/100000}
+ }
+ let arrival=readView()
+ // A slow download must never move focus once the visitor has moved on.
+ function abandon(){arrival=null}
+ for(const event of ['pointerdown','keydown','wheel','hashchange'])addEventListener(event,abandon,{once:true,passive:true})
+ function clearCopy(){
+  ticket++;clearTimeout(confirmTimer)
+  manual.hidden=true;text.value=''
+  status.textContent='';copy.querySelector('span').textContent='Copy link'
+ }
+ function saveView(){
+  clearTimeout(saveTimer)
+  if(!owner||!d.open||history.state?.portrait!==current())return
+  try{history.replaceState({...history.state,detail:{x,y,z}},'')}catch{}
+ }
+ function changed(){
+  clearCopy()
+  clearTimeout(saveTimer)
+  saveTimer=setTimeout(saveView,160)
+ }
+ // A key or drag can arrive before the first frame, or between zoom and paint.
+ function settle(){
+  if(frame){cancelAnimationFrame(frame);draw()}
+  return !!(sx&&sy)
+ }
+ function publishable(){
+  settle()
+  const url=new URL(shareBase)
+  url.searchParams.set('view',[current(),z,Math.round(100000*x),Math.round(100000*y)].join('.'))
+  url.hash=current()
+  return url.href
+ }
+ copy.onclick=async()=>{
+  if(!owner||!d.open)return
+  const link=publishable()
+  saveView();clearCopy()
+  const token=ticket
+  try{
+   await navigator.clipboard.writeText(link)
+   if(token!==ticket||!d.open)return
+   copy.querySelector('span').textContent='Copied'
+   status.textContent='Detail link copied'
+   confirmTimer=setTimeout(clearCopy,2300)
+  }catch{
+   if(token!==ticket||!d.open)return
+   manual.hidden=false;text.value=link;text.focus()
+   text.select();text.setSelectionRange(0,link.length)
+   text.scrollIntoView({block:'nearest'})
+   status.textContent='Select and copy the link below'
+  }
+ }
+ // Shared arrivals reuse the current entry. Ordinary Inspect opens one new entry.
+ function reveal(button){
+  const id=button.closest('section').id
+  if(d.open)return
+  if(history.state?.portrait===id){
+   show(button,!!history.state.directView)
+  }else if(arrival?.id===id&&location.hash==='#'+id){
+   const view=arrival;arrival=null
+   try{history.replaceState({...history.state,portrait:id,detail:view,directView:true},'')}catch{}
+   show(button,true,view)
+  }
+ }
+ function dismiss(){
+  saveView()
+  if(fromLink){
+   const url=new URL(location.href),state={...history.state}
+   url.searchParams.delete('view')
+   delete state.portrait;delete state.detail;delete state.directView
+   try{history.replaceState(state,'',url)}catch{}
+   fromLink=false;d.close()
+  }else if(history.state?.portrait===current())history.back()
+  else d.close()
+ }
+
+ // Preserve the latest crop before navigating to an image credit.
  $('lens-credit').addEventListener('click',e=>{
   if(!e.target.closest('a[href]')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return
   if(history.state?.portrait!==owner?.closest('section').id)return
   try{history.replaceState({...history.state,detail:{x,y,z}},'')}catch{}
  })
- function dismiss(){
-  if(history.state?.portrait===owner?.closest('section').id)history.back()
-  else d.close()
- }
+
  $('lens-close').onclick=dismiss
  d.oncancel=e=>{e.preventDefault();dismiss()}
  // Let the browser complete fragment navigation before restoring focus.
  // Forward can already have opened a new inspection by the time this event arrives.
  d.onclose=()=>{
   if(d.open||!owner)return
+  clearTimeout(saveTimer);clearCopy();fromLink=false
   cancelAnimationFrame(frame);frame=0;sx=sy=0
   source=null;drag=null;field.width=1;mini.clearRect(0,0,200,200)
   owner?.focus({preventScroll:true});owner=null
@@ -371,7 +489,7 @@ body:has(#loupe[open]){overflow:hidden}
  const buttons=new Map()
  function sync(){
   const b=buttons.get(history.state?.portrait)
-  if(b)show(b)
+  if(b)reveal(b)
   else if(d.open)d.close()
  }
  addEventListener('popstate',sync)
@@ -400,7 +518,7 @@ body:has(#loupe[open]){overflow:hidden}
    img.hidden=failed
    a.setAttribute('aria-label',failed?'Preview unavailable. '+originalLabel:originalLabel)
    b.hidden=!img.naturalWidth
-   if(!b.hidden&&history.state?.portrait===section.id)show(b)
+   if(!b.hidden)reveal(b)
   }
   img.addEventListener('load',ready);img.addEventListener('error',ready);ready()
  }
