@@ -1206,3 +1206,82 @@
  #jump .lunar-key i{forced-color-adjust:none}
  #jump .lunar-key button[aria-pressed=true]{border-bottom:3px solid Highlight}
 }
+
+/* Eight north-up views, using the same cycle as Space Lab. */
+#jump .phase-wheel{
+ container-type:inline-size;isolation:isolate;padding:clamp(12px,3.9vw,28px);
+ border:1px solid #afc6e64a;border-radius:20px;
+ background:radial-gradient(ellipse 70% 60% at 12% 12%,#38598152,transparent 85%),
+  linear-gradient(145deg,#0f1728,#050916 62%,#131929);
+ color:#f6f8ff;overflow-wrap:anywhere;margin:0 0 1.4rem
+}
+#jump .phase-wheel .phase-lead{
+ display:grid;grid-template-columns:min(34%,155px) minmax(0,1fr);
+ gap:clamp(10px,5cqi,30px);align-items:center;position:relative
+}
+#jump .phase-lead:before{
+ content:'';position:absolute;inset:-8px -5px;z-index:-1;
+ background:radial-gradient(1px 1px at 37% 50%,#ebfaff,transparent) 0 0/47px 29px,
+ radial-gradient(1.6px 1.6px at 58% 81%,#c5d9ffa8,transparent) 0 0/81px 61px;
+ mask-image:linear-gradient(100deg,#000,transparent 65%)
+}
+#jump .phase-lead>svg{width:100%;height:auto;border-radius:50%;box-shadow:0 0 26px #9bcaff36,0 0 76px #5580c035}
+#jump .phase-lead small{display:block;color:#f9d69c;font:650 .68rem/1.38 system-ui,sans-serif;letter-spacing:.09em}
+#jump .phase-lead h3{margin:.22rem 0;text-transform:none;letter-spacing:-.025em;font:500 clamp(1.52rem,7cqi,2.5rem)/1.06 var(--type);color:inherit}
+#jump .phase-lead p{color:#c9def8;font:550 .9rem/1.4 system-ui,sans-serif;margin:0}
+#jump .phase-wheel a{
+ display:inline-flex;align-items:center;justify-content:flex-start;
+ gap:.34em;background:none;border:0;border-radius:4px;
+ padding:0;margin:0;color:#ffdda8;min-height:44px;
+ font:630 .87rem/1.3 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.22em
+}
+#jump .phase-wheel a:before{display:none}
+#jump .phase-wheel a:after{font-size:1rem;color:inherit}
+#jump .phase-wheel .phase-lead a{
+ background:linear-gradient(110deg,#fff0cf,#ffce92);color:#141225;
+ margin-top:.58rem;padding:.45rem .68rem;border-radius:24px;
+ letter-spacing:-.012em;text-decoration:none;font-size:.85rem
+}
+#jump .phase-options{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.27rem;
+ margin:1.08rem 0 .8rem;padding-top:.86rem;border-top:1px solid #bbcfff33
+}
+#jump .phase-options button{
+ display:flex;flex-direction:column;align-items:center;appearance:none;gap:.35rem;
+ background:none;color:#dce6f8;cursor:pointer;border:1px solid transparent;
+ padding:.5rem .08rem;min-height:44px;border-radius:12px;min-width:0
+}
+#jump .phase-options button svg{display:block;width:clamp(1.65rem,9cqi,2.25rem);max-width:92%;height:auto}
+#jump .phase-options button span{
+ font:550 clamp(.76rem,3.6cqi,.91rem)/1.17 system-ui,sans-serif;
+ letter-spacing:-.02em;max-width:100%;overflow-wrap:anywhere;text-wrap:balance
+}
+#jump .phase-options button[aria-pressed=true]{background:linear-gradient(145deg,#f4b97428,#efb47012);border-color:#efc384;color:#ffdfae}
+#jump .phase-options button:hover{background-color:#28365285}
+#jump .phase-wheel :is(button,a):focus-visible{outline:3px solid white;outline-offset:1px}
+#jump .phase-wheel>p{font:400 .95rem/1.44 system-ui,sans-serif;color:#dce5f5;margin:0;max-width:65ch;text-wrap:pretty}
+#jump .phase-wheel nav{display:flex;flex-wrap:wrap;gap:0 1rem;justify-content:flex-start;margin:.33rem 0 -.5rem}
+@container (min-width:43rem){
+ #jump .phase-options{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #jump .phase-wheel .phase-lead{grid-template-columns:min(23%,172px) minmax(0,1fr)}
+}
+@media (min-width:60rem){
+ #jump .phase-wheel{display:grid;grid-template-columns:1.45fr 1fr;column-gap:clamp(2rem,5vw,4.5rem)}
+ #jump .phase-wheel .phase-lead{grid-area:1/1/3/2;grid-template-columns:min(34%,172px) minmax(0,1fr);gap:1.6rem}
+ #jump .phase-wheel .phase-lead h3{font-size:clamp(1.8rem,3vw,2.25rem)}
+ #jump .phase-wheel>p{grid-area:1/2;align-self:end;font-size:1rem}
+ #jump .phase-wheel nav{grid-area:2/2;align-self:start}
+ #jump .phase-options{grid-area:3/1/4/3;margin-bottom:0}
+}
+@container (max-width:18.4rem){
+ #jump .phase-lead h3{min-height:2.12em;align-content:center}
+}
+@container (max-width:16rem){
+ #jump .phase-wheel .phase-lead{grid-template-columns:minmax(0,1fr);text-align:center}
+ #jump .phase-lead>svg{width:min(7rem,60%);margin:auto}
+ #jump .phase-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (forced-colors:active){
+ #jump .phase-wheel svg{forced-color-adjust:none}
+ #jump .phase-options button[aria-pressed=true]{border:2px solid Highlight}
+}

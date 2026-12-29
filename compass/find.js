@@ -1326,6 +1326,90 @@ function showDiameters(link,pair){
 }
 // Match questions about the mechanism. A date, place, observing request or
 // different astronomical target keeps the ordinary Library route.
+// The same cycle positions and north-up projection as the Space Lab controls.
+// The intermediate shapes are examples within each phase.
+const phases=[
+ [0,'New Moon'],[10,'Waxing crescent'],[25,'First quarter'],[40,'Waxing gibbous'],
+ [50,'Full Moon'],[60,'Waning gibbous'],[75,'Third quarter'],[90,'Waning crescent']
+];
+function phaseChoice(query){
+ const form=query.replace(/^(?:please )?(?:show me |explain |tell me about |what is |what s |what are )?/,'')
+  .replace(/^(?:the |a |an )/,'').replace(/^last quarter\b/,'third quarter');
+ if(/^(?:(?:lunar|moon) (?:phases?|cycle)|phases? of (?:the )?moon|eight moon phases|8 moon phases|why does (?:the )?moon change shape)$/.test(form))return 25;
+ const found=phases.find(([,name])=>form===name.toLowerCase()||form===name.toLowerCase()+' moon'&&!name.endsWith('Moon'));
+ return found?.[0];
+}
+function phaseChooser(slot,query,initial){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ if(slot.querySelector('.phase-wheel')?.dataset.request===query)return;
+ const card=document.createElement('section');
+ card.className='phase-wheel';card.dataset.request=query;
+ card.setAttribute('aria-label','Eight phases of the Moon');
+ const node=(parent,tag,text)=>{
+  const el=document.createElement(tag);
+  if(text)el.textContent=text;
+  parent.append(el);return el;
+ };
+ const svg=(parent,tag,attrs)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value);
+  parent.append(el);return el;
+ };
+ function shape(k){
+  if(!k)return 'M0 0';
+  const c=Math.cos(k*Math.PI/50),r=Math.abs(c)*122,wax=k<=50;
+  const edge=wax?1:0,bend=wax===(c<0)?1:0;
+  return 'M200 24 A122 122 0 0 '+edge+' 200 268 '+(r<.01?'L200 24':'A'+r+' 122 0 0 '+bend+' 200 24')+'Z';
+ }
+ function disc(parent){
+  const art=svg(parent,'svg',{viewBox:'74 20 252 252','aria-hidden':'true',focusable:'false'});
+  svg(art,'circle',{cx:200,cy:146,r:122,fill:'#0b1121',stroke:'#7794bb','stroke-width':3});
+  return art;
+ }
+ const lead=node(card,'div');lead.className='phase-lead';
+ const art=disc(lead);
+ const clip=svg(svg(art,'defs',{}),'clipPath',{id:'library-sunlit'});
+ const path=svg(clip,'path',{});
+ const face=svg(art,'g',{'clip-path':'url(#library-sunlit)'});
+ svg(face,'circle',{cx:200,cy:146,r:122,fill:'#fff2d5'});
+ svg(face,'image',{href:'compass/discs/moon.webp',x:78,y:4,width:283,height:283,opacity:.86});
+ const info=node(lead,'div');
+ node(info,'small','Moon phases · Model');
+ const status=node(info,'div');status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
+ const title=node(status,'h3'),amount=node(status,'p');
+ const launch=node(info,'a','Open in Space Lab');
+ const strip=node(card,'div');strip.className='phase-options';
+ strip.setAttribute('role','group');strip.setAttribute('aria-label','Choose a Moon phase');
+ function show(k){
+  const name=phases.find(row=>row[0]===k)[1];
+  card.dataset.cycle=k;
+  path.setAttribute('d',shape(k));
+  title.textContent=name;
+  const lit=Math.round(50*(1-Math.cos(k*Math.PI/50)));
+  amount.textContent=lit+'% of the disc lit';
+  launch.href='lab.html?run=phases,'+k+'#phases';
+  launch.setAttribute('aria-label','Open in Space Lab · '+name);
+  for(const button of strip.children)button.setAttribute('aria-pressed',String(+button.value===k));
+ }
+ for(const [k,name] of phases){
+  const button=node(strip,'button');button.type='button';button.value=k;
+  svg(disc(button),'path',{d:shape(k),fill:'#ffe6bb'});
+  node(button,'span',name);
+  button.onclick=()=>{
+   show(k);searchCopy?.reset();saveSearch(true);
+  };
+ }
+ node(card,'p','As the Moon orbits Earth, our view of its sunlit half changes. We see more as it waxes and less as it wanes. North is up in this model.');
+ const links=node(card,'nav');links.setAttribute('aria-label','Moon phase sources');
+ node(links,'a','NASA guide').href='https://science.nasa.gov/moon/moon-phases/';
+ const credits=node(links,'a','Moon map credits');credits.href='worlds.html#moon';
+ credits.setAttribute('aria-label','Moon map credits. Lighting adapted from Solar System Scope, CC BY 4.0.');
+ const requested=new URLSearchParams(location.search).get('cycle');
+ const preset=phases.find(([k])=>String(k)===requested);
+ show(preset?preset[0]:initial);
+ slot.replaceChildren(card);
+}
 // A shadow diagram for Earth's Moon. Keep dates, locations, observing requests
 // and other moons on the ordinary search path.
 function lunarView(query){
@@ -1508,6 +1592,7 @@ function jump(query,observation,namedPlanet,satellite){
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
  if(match?.[4]==='air-view'){showAir(slot,match);return}
+ if(match?.[4]==='phase-wheel'){phaseChooser(slot,query,match[5]);return}
  if(match?.[4]==='lunar-key'){showLunarView(slot,query,match[5]);return}
  if(match?.[4]==='eclipse-key'){showEclipseLesson(slot);return}
  if(match?.[4]==='red-spot'){showSpot(slot);return}
@@ -1986,8 +2071,8 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const shadow=lunarView(query);
- const activity=shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
+ const shadow=lunarView(query),cycle=phaseChoice(query);
+ const activity=cycle!==undefined?['Moon','Moon phases',null,null,'phase-wheel',cycle]:shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
   spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||atlasIntent()||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
@@ -2061,6 +2146,7 @@ function search(){
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
+ if(cycle!==undefined)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Moon phase model';
  if(shadow)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Lunar eclipse model';
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
@@ -2102,8 +2188,10 @@ function searchPath(submitted){
  const dial=$('#jump:not([hidden]) .solar-dial[data-selected]');
  const model=$('#jump:not([hidden]) .lunar-key');
  const shadow=model?.dataset.request===norm(value)?'&shadow='+model.dataset.shadow:'';
+ const wheel=$('#jump:not([hidden]) .phase-wheel');
+ const phase=wheel?.dataset.request===norm(value)?'&cycle='+wheel.dataset.cycle:'';
  const time=dial?.dataset.question===value?'&sunMin='+(Number(dial.querySelector('input').value)/10).toFixed(1):'';
- return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow:'')+(submitted&&value.trim()?'#chapters':'');
+ return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow+phase:'')+(submitted&&value.trim()?'#chapters':'');
 }
 const searchCopy=prepareSearchCopy();
 function prepareSearchCopy(){
@@ -2245,7 +2333,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.air-view,.pair-notes')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
