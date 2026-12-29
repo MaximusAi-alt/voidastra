@@ -481,6 +481,75 @@ function pictureResults(){
   for(const link of pending)if(link.isConnected)portraitObserver.observe(link);
  },120);
 }
+// Only navigate existing results. A world can occur in several articles.
+const worldJump=$('#world-jump'),worldBack=document.createElement('button');
+worldBack.type='button';
+worldBack.id='world-return';
+function showWorldJump(){
+ if(!worldJump)return;
+ worldJump.hidden=true;
+ worldJump.open=false;
+ worldJump.ontoggle=null;
+ const grid=worldJump.querySelector('div');
+ grid.replaceChildren();
+ if(!q.value.trim()||status==='pending'||promoted||!$('#jump').hidden||$('#reading-place')||
+    results.matches('[data-moons],[data-boundary],[data-collection]'))return;
+ const first=new Map();
+ matched.forEach((row,i)=>{
+  const world=articleWorlds.get(row.id);
+  if(world&&!first.has(world))first.set(world,i);
+ });
+ // Skip searches whose opening page has no clear set of worlds.
+ if([...first.values()].filter(i=>i<24).length<3)return;
+ worldJump.hidden=false;
+ worldJump.querySelector('span').textContent=first.size;
+ worldJump.ontoggle=()=>{
+  if(!worldJump.open||grid.childElementCount)return;
+  for(const [world,i] of first){
+   const btn=document.createElement('button'),rank=document.createElement('small');
+   btn.type='button';
+   btn.dataset.world=world;
+   rank.textContent='Result '+(i+1);
+   btn.append(world==='moon'?'The Moon':world[0].toUpperCase()+world.slice(1),rank);
+   if(!navigator.connection?.saveData){
+    const img=document.createElement('img');
+    img.alt='';img.width=img.height=38;img.decoding='async';
+    img.loading='lazy';
+    img.onload=()=>img.classList.add('ready');
+    btn.prepend(img);
+    img.src='compass/discs/'+world+'.webp';
+   }
+   btn.onclick=()=>{
+    const row=matched[i];
+    if(i>=limit){limit=Math.ceil((i+1)/24)*24;draw()}
+    worldBack.remove();
+    const link=results.children[i];
+    if(!link||link.getAttribute('href')!==resultHref(row))return;
+    results.querySelector('[data-place]')?.removeAttribute('data-place');
+    worldJump.open=false;
+    link.setAttribute('data-place','');
+    worldBack.textContent='↑ Jump by world';
+    worldBack.onclick=()=>{
+     worldBack.remove();
+     link.removeAttribute('data-place');
+     worldJump.open=true;
+     btn.focus({preventScroll:true});
+     btn.scrollIntoView({block:'center',behavior:'instant'});
+    };
+    link.before(worldBack);
+    link.focus({preventScroll:true});
+    link.scrollIntoView({block:link.offsetHeight>innerHeight?'start':'center',behavior:'instant'});
+   };
+   grid.append(btn);
+  }
+ };
+}
+results.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&worldBack.isConnected&&event.target===worldBack.nextElementSibling){
+  event.preventDefault();
+  worldBack.click();
+ }
+});
 function draw(){
  const current=document.activeElement;
  const anchors=matched.slice(promoted,limit).map(row=>{
@@ -2501,6 +2570,7 @@ function search(){
   keepReading(featured.has(selected)?null:selected);
  }else keepReading(selected);
  draw();
+ showWorldJump();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
  showSubject(active);
@@ -2718,7 +2788,7 @@ $('form').hidden=false;
 q.addEventListener('input',update);
 $('form').onsubmit=e=>{e.preventDefault();if(q.value.trim())getText();update(e);count.focus();count.scrollIntoView()};
 $('#filters button').onclick=()=>{q.value='';update();q.focus()};
-more.onclick=()=>{const i=results.children.length;limit+=24;draw();results.children[i]?.focus()};
+more.onclick=()=>{worldBack.remove();const i=results.children.length;limit+=24;draw();results.children[i]?.focus()};
 window.addEventListener('online',()=>{if(q.value.trim())getText()});
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()});
 window.addEventListener('hashchange',reveal);restore();
