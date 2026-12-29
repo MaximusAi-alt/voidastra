@@ -261,10 +261,11 @@
     if(get('fly').getAttribute('href')!==href)get('fly').setAttribute('href',href);
   }
   function studyLink(){
-    const [id,,,,,story]=worlds[active];
-    const link=get('story');
+    const [id,,,scene,,story]=worlds[active];
+    const link=get('story'),compare=get('compare');
+    let pair='compare.html?a='+id+(lunar()?'&b='+scene+'&from='+id:'');
     let href=story,atlas='worlds.html#'+id;
-    // A still illustration has no adjustable light or crop to carry into the article.
+    // A still illustration has no adjustable light or crop to resume.
     if(root.classList.contains('db-ready')&&
         /^https?:$/.test(location.protocol)&&!navigator.connection?.saveData){
       const q=new URLSearchParams({light:String(phase)});
@@ -273,9 +274,13 @@
         q.set('centre',cx+','+cy);
       }
       href+='?'+q;
-      atlas='worlds.html?study='+id+'.'+phase+(q.has('centre')?'.'+cx+'.'+cy:'')+'#'+id;
+      const study='study='+id+'.'+phase+(q.has('centre')?'.'+cx+'.'+cy:'');
+      atlas='worlds.html?'+study+'#'+id;
+      // Compare moves the fragment into its history entry and shares only the pair.
+      pair+='#'+study;
     }
     if(link.getAttribute('href')!==href)link.setAttribute('href',href);
+    if(compare.getAttribute('href')!==pair)compare.setAttribute('href',pair);
     const plate=get('atlas');
     if(plate.getAttribute('href')!==atlas)plate.setAttribute('href',atlas);
   }
@@ -433,7 +438,6 @@
     get('position').textContent=String(1+active-(isMoon?count:0)).padStart(2,'0')+(isMoon?' / 13':' / 08');
     get('name').classList.toggle('db-long',name.length>8);
     get('diameter').textContent=diameter+' km';
-    get('compare').href='compare.html?a='+id+(isMoon?'&b='+scene+'&from='+id:'');
     flightLink();
     get('fly').querySelector('span').textContent='Fly to '+(id==='moon'?'the Moon':name);
     if(!isMoon){
