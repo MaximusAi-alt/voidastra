@@ -99,11 +99,34 @@ function showSpot(slot){
 // Generated from the atlas credit lines and the 21 existing Library destinations.
 // Only a whole request for one portrait should displace a flight or a reading.
 const atlasItems=new Map([["mercury",["Mercury","Illustrated map","sol-mercury-day"]],["venus",["Venus","Illustrated map","world-venus-superrotation"]],["earth",["Earth","Illustrated map","world-earthshine-crescent"]],["mars",["Mars","Illustrated map","sol-marsquake-path"]],["jupiter",["Jupiter","Illustrated map","world-jupiter-xray-pulse"]],["saturn",["Saturn","Illustrated map","sol-saturn-hexagon"]],["uranus",["Uranus","Artist’s model","world-uranus-starlight-rings"]],["neptune",["Neptune","Artist’s model","near-neptune-cloud-cycle"]],["moon",["The Moon","Illustrated map","moon"]],["phobos",["Phobos","Spacecraft mosaic","phobos"]],["deimos",["Deimos","Artist’s model","deimos"]],["io",["Io","Spacecraft mosaic","io"]],["europa",["Europa","Spacecraft mosaic","europa"]],["ganymede",["Ganymede","Spacecraft mosaic","ganymede"]],["callisto",["Callisto","Spacecraft mosaic","callisto"]],["titan",["Titan","Artist’s model","titan"]],["enceladus",["Enceladus","Cassini mosaic","enceladus"]],["mimas",["Mimas","Cassini mosaic","mimas"]],["miranda",["Miranda","Artist’s model","miranda"]],["ariel",["Ariel","Artist’s model","ariel"]],["triton",["Triton","Voyager 2 mosaic","triton"]]]);
+// Match whole collection requests only. A single Moon atlas stays on Earth's Moon.
+const collectionQuery=/^(?:4k (?:portraits|worlds|atlas|planets and moons)|(?:flight|worlds?|planet(?:ary)?|solar system|planets and moons) atlas|atlas of (?:worlds|planets|planets and moons)|(?:all )?(?:21 )?worlds (?:in )?4k|(?:all )?21 worlds|(?:all )?21 (?:4k )?portraits|(?:world|planet|planetary) portraits|planets and moons in 4k)$/;
+function galleryPreview(link){
+ link.className='atlas-gallery';
+ const strip=document.createElement('i'),action=document.createElement('b');
+ strip.setAttribute('aria-hidden','true');
+ action.textContent='Choose a world';
+ for(const id of ['jupiter','io','neptune']){
+  const frame=document.createElement('i');
+  if(!navigator.connection?.saveData){
+   const img=document.createElement('img');
+   img.alt='';img.width=256;img.height=256;img.decoding='async';
+   img.onerror=()=>img.remove();
+   img.onload=()=>frame.classList.add('ready');
+   img.src='compass/discs/'+id+'.webp';
+   frame.append(img);
+  }
+  strip.append(frame);
+ }
+ link.append(strip,action);
+}
 function atlasIntent(){
  const raw=queryLimit(q.value).toLowerCase().trim().replace(/[’']/g,"'").replace(/[?.!]$/,'')
   .replace(/\b4[\s-]*k\b/g,'4k').replace(/\s+/g,' ')
   .replace(/^(?:(?:please )?(?:open|find|view|see|show(?: me)?|go to) )?(?:the )?/,'')
   .replace(/\b(?:the |earth's )?moon\b/,'moon');
+ if(collectionQuery.test(raw.replace(/^(?:browse|explore) (?:the )?/,'')))
+  return ['8 planets · 13 moons','Worlds in 4K','worlds.html#choose-world',null,'gallery'];
  if(!/\b(?:4k|portrait|atlas|credits)\b/.test(raw))return;
  const label='(?:(?:4k )?(?:portrait(?: and (?:map )?credits)?|atlas(?: portrait)?|map credits|map and credits|portrait credits)|4k(?: (?:map|view|image))?)';
  const suffix=new RegExp("^([a-z]+)(?:'s)? (?:in )?("+label+")$").exec(raw);
@@ -1435,6 +1458,7 @@ function jump(query,observation,namedPlanet,satellite){
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='study'&&match[5]===90){edgeViews(slot,link,match[6],match[7]);return}
  if(match[4]==='diameters')showDiameters(link,match[5]);
+ if(match[4]==='gallery')galleryPreview(link);
  if(match[4]==='atlas')atlasPreview(link,match);
  if(match[4]==='single-size')showSingleDiameter(link,match[5]);
  if(match[4]==='cruise'){cruiseCard(slot,link,match[5]);return}
@@ -1871,7 +1895,7 @@ function search(){
   matched=matched.filter(row=>row.el.getAttribute('href')!==page&&
     [row.name,row.title,row.body].some(field=>(' '+field+' ').includes(moon)));
  }
- if(activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
+ if(activity?.[4]==='gallery'||activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  const satellite=namedSatellite();
@@ -1907,6 +1931,7 @@ function search(){
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
+ if(activity?.[4]==='gallery')count.textContent='21 portraits';
  if(activity?.[4]==='atlas')count.textContent=matched.length?'1 portrait · '+count.textContent:'1 portrait';
  const galilean=host==='Jupiter'&&jovianFamily(moonRequest());
  if(galilean||plutoGroup||readingNames.has(query)){

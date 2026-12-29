@@ -7,6 +7,7 @@ body{margin:0;background:#03060c;color:#eee}main{max-width:1080px;width:89%;marg
  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr));
  font-size:.95rem;gap:5px 6px;margin:0;padding:0 0 16px
 }
+#choose-world{scroll-margin-block-start:12px}
 .jump h2{
  grid-column:1/-1;display:flex;align-items:center;gap:12px;
  font:600 .82em/1.35 system-ui,sans-serif;text-transform:uppercase;
@@ -447,7 +448,7 @@ body:has(#world-panel[open]){overflow:hidden}
   <span><b>Great Red Spot</b><span>Jupiter · Illustrated map</span></span>
  </span>
 </a>
-</div><small>Flight atlas &nbsp; / &nbsp; 21 worlds</small><h1>Worlds <span class="aurora-script">in 4K</span></h1><p>Zoom into Jupiter’s storm, then fly around its volcanic moon Io.</p></div><details class="pick"><summary id="world-list">Jump to a planet or moon</summary><nav class="jump" aria-label="Jump to a world">
+</div><small>Flight atlas &nbsp; / &nbsp; 21 worlds</small><h1>Worlds <span class="aurora-script">in 4K</span></h1><p>Zoom into Jupiter’s storm, then fly around its volcanic moon Io.</p></div><details class="pick"><summary id="world-list">Jump to a planet or moon</summary><nav class="jump" id="choose-world" tabindex="-1" aria-label="Jump to a world">
 <h2>Planets</h2>
 <a href="#mercury"><i aria-hidden="true"></i>Mercury</a>
 <a href="#venus"><i aria-hidden="true"></i>Venus</a>
@@ -909,7 +910,7 @@ body:has(#world-panel[open]){overflow:hidden}
  const triggers=new Map([...document.querySelectorAll('a.switch-world')].map(a=>[a.closest('section').id,a]));
  const close=document.getElementById('switch-close');
  const space=document.createElement('div');
- let from,offset,owned=false;
+ let from,offset,owned=false,returnURL;
  function open(id){
   if(panel.open||!triggers.has(id)||document.getElementById('loupe').open)return;
   from=triggers.get(id);
@@ -927,16 +928,18 @@ body:has(#world-panel[open]){overflow:hidden}
  }
  function finish(keepPlace=false){
   if(!panel.open)return;
+  returnURL=location.href;
   panel.close();
   space.replaceWith(list);
   from.focus({preventScroll:true});
   owned=false;
   dispatchEvent(new Event('atlasindex'));
   if(keepPlace){
-   const trigger=from,top=offset;
+   // A second Back may already have restored the list before the next frame.
+   const trigger=from,top=offset,url=returnURL;
    requestAnimationFrame(()=>{
     // The original fragment may be several worlds away from the reader.
-    if(panel.open||document.activeElement!==trigger&&document.activeElement!==document.body)return;
+    if(location.href!==url||panel.open||document.activeElement!==trigger&&document.activeElement!==document.body)return;
     const shift=trigger.getBoundingClientRect().top-top;
     if(Math.abs(shift)>1)scrollBy({top:shift,behavior:'instant'});
    });
@@ -963,7 +966,7 @@ body:has(#world-panel[open]){overflow:hidden}
  }
  // Some browsers clear focus after popstate, just before dispatching close.
  panel.addEventListener('close',()=>{
-  if(!panel.open&&document.activeElement===document.body)from.focus({preventScroll:true});
+  if(!panel.open&&location.href===returnURL&&document.activeElement===document.body)from.focus({preventScroll:true});
  });
  panel.addEventListener('cancel',e=>{e.preventDefault();dismiss()});
  close.addEventListener('click',dismiss);
