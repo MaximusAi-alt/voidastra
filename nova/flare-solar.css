@@ -230,3 +230,57 @@ body {--frost:#b2f2ed}
  #cockpit .moonvoyage-entry:not(.with-study):has(#voyage-recap:not([hidden])) #voyage-recap{padding-inline:5px}
 }
 #manual #crescent svg{transform:none}
+
+/* Moon portraits are navigation markers, independent of the scene's zoom. */
+#cockpit #strip.local{
+ --moon-disc:34px;--moon-rim:44px;--host-disc:31px;--host-saturn:24px;
+}
+#cockpit #strip.local button .icon{
+ position:relative;isolation:isolate;width:var(--moon-rim);flex:none
+}
+#cockpit #strip.local button .icon i{
+ width:var(--moon-disc);height:var(--moon-disc);
+ box-shadow:inset -5px -3px 9px #000a,inset 1px 1px 2px #fff7,0 0 0 1px #060914,0 2px 8px #0008
+}
+#cockpit #strip.local button:first-child i{width:var(--host-disc);height:var(--host-disc)}
+#cockpit #strip.local button[data-id="saturn"] i{width:var(--host-saturn);height:var(--host-saturn)}
+#cockpit #strip.local .icon img{
+ position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;
+ border-radius:50%;box-shadow:0 0 0 1px #aac4df4a
+}
+#cockpit #strip.local button[aria-current]::before{content:none}
+#cockpit #strip.local button[aria-current] .icon::before{
+ content:"";position:absolute;box-sizing:border-box;
+ width:var(--moon-rim);height:var(--moon-rim);border-radius:50%;
+ border:1px solid #bee9ff;box-shadow:0 0 13px #60c3ff66,inset 0 0 7px #65caff80;
+ background:#10283b;z-index:-1
+}
+#cockpit #strip.local button[aria-current] .icon::after{
+ content:"";position:absolute;top:calc(50% - var(--moon-rim)/2 - 1.5px);
+ width:4px;height:4px;border-radius:50%;background:#ffe6ab;box-shadow:0 0 6px #ffbb62
+}
+@media(min-width:780px) and (min-height:600px){
+ #cockpit #strip.local{--moon-disc:37px;--moon-rim:46px;--host-disc:34px;--host-saturn:26px}
+}
+@media(orientation:landscape) and (max-height:599px){
+ #cockpit #strip.local{--moon-disc:23px;--moon-rim:30px;--host-disc:22px;--host-saturn:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #cockpit #strip.local button[aria-current] .icon::before{animation:select-world .32s ease-out both}
+}
+@media(forced-colors:active){
+ #cockpit #strip.local button[aria-current] .icon::before{border:2px solid Highlight}
+}
+/* A host tile can rejoin the eight-planet strip. Keep its original icon there. */
+#cockpit #strip:not(.local) .icon img{display:none}
+@media(orientation:landscape) and (max-height:599px){
+ #cockpit #strip.local:has(button:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cockpit #strip.local:has(button:nth-child(5)) button:first-child{
+  grid-row:span 2;--host-disc:36px;--moon-rim:44px;gap:6px
+ }
+ #cockpit #strip.local:has(button:nth-child(5)) button:first-child .icon{height:44px}
+ #cockpit #strip.local:has(button:nth-child(5)) button:first-child::after{
+  content:"";position:absolute;inset:9% 0 9% auto;width:1px;
+  background:linear-gradient(transparent,#a9cef65e,transparent)
+ }
+}

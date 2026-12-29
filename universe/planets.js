@@ -176,6 +176,7 @@
    $('strip').style.setProperty('--n',track.length);
    $('strip').setAttribute('aria-label',local?home.name+' and selected moons':'Planets in order from the Sun');
    $('strip').replaceChildren(...track.map(i=>tiles[i]));
+   queuePortraits();
  }
  const points=new Map(),held=new Set();
  const camera={p:[0,0,0],az:0,el:0};
@@ -278,6 +279,7 @@
    voyagePanel.hidden=true;
    voyageResume.hidden=true;
    $('cockpit').classList.remove('moonvoyage-active');
+   queuePortraits();
  }
  function endVoyage(focus=false){
    if(voyageStop<0)return;
@@ -342,6 +344,33 @@
    a.innerHTML='<span class="icon" aria-hidden="true"><i></i></span><span>'+v.name+'</span>';
    a.onclick=()=>depart(i);return a;
  });
+ // Flight buttons live for the life of the page, even when a different
+ // family takes their place. Request only the final visible moon strip.
+ const portraitRequests=new WeakSet();
+ let portraitTimer;
+ function queuePortraits(){
+   clearTimeout(portraitTimer);
+   if(!local||voyageStop>=0||navigator.connection?.saveData)return;
+   portraitTimer=setTimeout(()=>{
+     if(!local||voyageStop>=0||document.hidden||navigator.connection?.saveData||
+        document.body.hasAttribute('data-solar-clear')||!$('strip').getClientRects().length)return;
+     for(const i of track){
+       const tile=tiles[i];
+       if(portraitRequests.has(tile))continue;
+       const disc=tile.querySelector('.icon i');
+       const image=new Image(256,256);
+       portraitRequests.add(tile);
+       image.alt='';image.decoding='async';image.fetchPriority='low';
+       image.onload=()=>disc.append(image);
+       image.onerror=()=>portraitRequests.delete(tile);
+       image.src='compass/discs/'+worlds[i].id+'.webp';
+     }
+   },120);
+ }
+ // Leaving a voyage or clear view can expose the same menu without
+ // changing the active world. No request is needed while controls are hidden.
+ addEventListener('pageshow',queuePortraits);
+ document.addEventListener('visibilitychange',queuePortraits);
  // Keep tour timing independent of texture, viewport and camera updates.
  let dirty=true;
  const schedule=()=>{if(!request&&!document.hidden)request=requestAnimationFrame(frame)};
@@ -964,6 +993,7 @@
  const viewButton=$('clear-view');
  function setClearView(active){
    document.body.toggleAttribute('data-solar-clear',active);
+   if(!active)queuePortraits();
    viewButton.setAttribute('aria-expanded',String(!active));
    viewButton.lastElementChild.textContent=active?'Show controls':'Clear view';
    if(!window.ResizeObserver)size();
