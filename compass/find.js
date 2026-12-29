@@ -1697,9 +1697,12 @@ if(journeys){
   else if(!pic.naturalWidth)pic.remove();
  }
 }
+let restoreVoyage;
 const departure=$('#moon-voyage');
 if(departure){
  const ports=Array.from(departure.querySelectorAll('a[data-moon]'));
+ const destination=link=>({href:link.getAttribute('href'),label:link.getAttribute('aria-label')});
+ const readings=ports.map(destination);
  for(const [i,link] of ports.entries()){
   const name=link.querySelector('span').textContent;
   link.href='planets.html?voyage=moons&start='+link.dataset.moon+'#'+link.dataset.moon;
@@ -1713,6 +1716,40 @@ if(departure){
  }
  departure.querySelector('small').textContent='Flight · 4 stops';
  departure.querySelector('p').textContent='Choose your first moon';
+ // Keep the four original articles in the static markup. Search always
+ // points to the flight captured above, whichever mode the shelf shows.
+ const picker=departure.querySelector('.mv-switch');
+ if(picker){
+  const choices=Array.from(picker.querySelectorAll('button'));
+  const flights=ports.map(destination);
+  const missions={io:'Juno',europa:'Galileo',enceladus:'Cassini',titan:'Cassini'};
+  const notes=ports.map(a=>{
+   const note=document.createElement('i');
+   note.textContent=missions[a.dataset.moon];
+   note.setAttribute('aria-hidden','true');
+   note.hidden=true;
+   a.append(note);
+   return note;
+  });
+  const switchMode=mode=>{
+   if(mode===departure.dataset.mode)return;
+   departure.dataset.mode=mode;
+   const read=mode==='read';
+   choices.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===mode)));
+   departure.querySelector('small').textContent=read?'Four mission stories':'Flight · 4 stops';
+   departure.querySelector('p').textContent=read?'Choose a moon to read about':'Choose your first moon';
+   for(const [i,link] of ports.entries()){
+    const {href,label}=(read?readings:flights)[i];
+    link.setAttribute('href',href);
+    link.setAttribute('aria-label',read&&!label.includes(notes[i].textContent)?label+' · '+notes[i].textContent:label);
+    notes[i].hidden=!read;
+   }
+  };
+  choices.forEach(button=>button.addEventListener('click',()=>switchMode(button.dataset.mode)));
+  switchMode('fly');
+  picker.hidden=false;
+  restoreVoyage=href=>switchMode(readings.some(item=>item.href===href)?'read':'fly');
+ }
 }
 
 const sampler=$('#light-choice');
@@ -2045,18 +2082,27 @@ function update(event){
 // Restore only the originally chosen reading or journey link on traversal back.
 const shelf=$('#model-reads');
 if(shelf){
+ function clearModelFrom(){
+  try{const s={...history.state};delete s.modelFrom;history.replaceState(s,'')}catch{}
+ }
  document.addEventListener('click',e=>{
   const a=e.target.closest?.('#model-reads .g-index a,.outer-thread a,#moon-voyage a,#time-journey a,.planet-ribbon a');
-  if(!a||e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(e.defaultPrevented||e.button||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(!a){
+   if(history.state?.modelFrom?.[3]&&e.target.closest?.('a[href],.mv-switch button'))clearModelFrom();
+   return;
+  }
   const from=a.getAttribute('href');
-  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage,#time-journey,.planet-ribbon')]},'')}catch{}
+  try{history.replaceState({...history.state,modelFrom:[from,!e.detail,!!a.closest('.outer-thread,#moon-voyage,#time-journey,.planet-ribbon'),!!a.closest('#moon-voyage')]},'')}catch{}
  });
  window.addEventListener('pageshow',e=>{
   const visit=history.state?.modelFrom;
   if(!Array.isArray(visit))return;
-  try{const s={...history.state};delete s.modelFrom;history.replaceState(s,'')}catch{}
+  if(!visit[3])clearModelFrom();
   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  const a=all(visit[2]?'.outer-thread a,#moon-voyage a,#time-journey a,.planet-ribbon a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
+  // Forward and Back may revisit this same history entry more than once.
+  if(visit[3])restoreVoyage?.(visit[0]);
+  const a=all(visit[3]?'#moon-voyage a':visit[2]?'.outer-thread a,#moon-voyage a,#time-journey a,.planet-ribbon a':'#model-reads .g-index a').find(a=>a.getAttribute('href')===visit[0]);
   if(!a||q.value.trim())return;
   if(visit[2]){
    // The browser can restore #paths after pageshow, moving the anchor off screen.

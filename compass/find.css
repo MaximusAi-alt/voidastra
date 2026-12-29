@@ -1069,3 +1069,56 @@
  #jump .atlas-gallery i:nth-child(2) img{left:-9%;top:-35%;width:112%}
  #jump .atlas-gallery i:nth-child(3) img{left:8%;top:3%;width:107%}
 }
+
+/* One set of moons, two ways to explore. No controls until the links are ready. */
+#moon-voyage .mv-switch:not([hidden]){
+ display:grid;grid-template-columns:1fr 1fr;gap:3px;max-width:100%;
+ width:min(100%,16rem);padding:3px;border:1px solid #92b5d74f;
+ background:#050c19d9;border-radius:28px;
+}
+#moon-voyage .mv-switch button{
+ display:flex;align-items:center;justify-content:center;gap:.42em;min-width:0;
+ min-height:44px;border-radius:24px;padding:.25em .36em;
+ color:#ccdef1;font:600 .9rem/1.25 system-ui,sans-serif;
+}
+#moon-voyage .mv-switch svg{flex:none;width:1.24em;height:1.24em}
+#moon-voyage .mv-switch button:hover{color:#fff;background:#25374b}
+#moon-voyage .mv-switch button[aria-pressed=true]{
+ color:#14131a;background:linear-gradient(120deg,#fff1d5,#ffcf93);
+ box-shadow:0 0 15px #ffca8d30,inset 0 0 0 1px #fff7;
+}
+#moon-voyage[data-mode=read] .mv-switch button[aria-pressed=true]{
+ background:linear-gradient(120deg,#e3f8ff,#a4def3);box-shadow:0 0 16px #64d6ff2b,inset 0 0 0 1px #fff7;
+}
+#moon-voyage .mv-switch button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#moon-voyage[data-mode=read] small{color:#afe5fb}
+#moon-voyage[data-mode=read] .mv-way:before{display:none}
+#moon-voyage .mv-way i:not([hidden]){
+ font:500 .75rem/1.38 system-ui;color:#b5d9ef;margin-top:.16em;
+}
+#moon-voyage[data-mode] .mv-intro{align-items:center;row-gap:10px}
+#moon-voyage[data-mode] .mv-intro p{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+@container (min-width:49rem){
+ #moon-voyage .mv-switch:not([hidden]){margin-top:1rem}
+}
+@container (max-width:29.5rem){
+ #moon-voyage .mv-switch:not([hidden]){width:100%}
+}
+@container (max-width:12rem){
+ #moon-voyage .mv-switch svg{display:none}
+}
+@media(forced-colors:active){
+ #moon-voyage .mv-switch button{border:1px solid ButtonText}
+ #moon-voyage .mv-switch button[aria-pressed=true]{border:3px solid Highlight;text-decoration:underline}
+ #moon-voyage .mv-switch button:focus-visible{outline-color:Highlight}
+}
+/* Keep both rows together on short phones with very large type. */
+@media(max-height:670px){
+ #moon-voyage[data-mode]{scroll-margin-block:12px}
+ @container (max-width:11rem){
+  #moon-voyage[data-mode] .mv-intro small{display:none}
+  #moon-voyage[data-mode] h2{font-size:1.68rem}
+  #moon-voyage[data-mode] .mv-way svg{width:53%}
+  #moon-voyage[data-mode] .mv-way i{margin-top:0}
+ }
+}
