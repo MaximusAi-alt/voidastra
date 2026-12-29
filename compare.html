@@ -8,9 +8,9 @@
 <meta name="description" content="Choose any two of eight planets and thirteen moons. Slide their discs together at a common scale and fly to either world.">
 <link rel="canonical" href="https://www.voidastra.com/compare.html">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="universe/compare.css?v=scale1">
+<link rel="stylesheet" href="universe/compare.css?v=phase1">
 <script defer src="universe/globe.js?v=meridian"></script>
-<script defer src="universe/compare.js?v=trail1"></script>
+<script defer src="universe/compare.js?v=phase1"></script>
 <style>
 #about{overflow-wrap:anywhere;scroll-padding-block:6px}
 #about h2{font-size:1.75rem;line-height:1.1}
@@ -34,6 +34,10 @@
 </head>
 <body class="aurora-field aurora-compare">
 <header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="77" height="23" alt="VOID"></a>
+<a id="compare-study" hidden>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path/></svg>
+ <span class="cs-world"></span><span class="cs-kind">Study</span><span class="cs-angle"></span>
+</a>
 <a id="back" href="planets.html"><span aria-hidden="true">←</span> Flight</a>
 <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg> Share</button></header>
 <main id="viewer" hidden>

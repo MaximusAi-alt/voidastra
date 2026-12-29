@@ -119,7 +119,32 @@
    const m=/^study=([a-z]{2,12})\.(\d{1,3})(?:\.(-?\d{1,2})\.(-?\d{1,2}))?$/.exec(value);
    if(!m||!worlds.has(m[1])||+m[2]>145)return '';
    if(m[3]!==undefined&&Math.hypot(+m[3],+m[4])>85)return '';
-   return value;
+   return m;
+ }
+ // This phase belongs to the saved study, not the two diameter illustrations.
+ function studyReturn(m){
+   const link=$('compare-study');
+   if(!link)return;
+   if(!m||!/^https?:$/.test(location.protocol)||navigator.connection?.saveData){
+     link.hidden=true;
+     link.removeAttribute('href');
+     return;
+   }
+   const [,id,light,x,y]=m,angle=Number(light),name=worlds.get(id).name;
+   const q=new URLSearchParams({world:id,light:String(angle)});
+   if(x!==undefined){
+     q.set('detail','2');
+     q.set('centre',Number(x)+','+Number(y));
+   }
+   const cos=Math.cos(angle*Math.PI/180);
+   const edge=angle===90?'L12 22':'A'+Math.abs(10*cos)+' 10 0 0 '+(cos>0?1:0)+' 12 22';
+   link.querySelector('path').setAttribute('d','M12 2'+edge+'A10 10 0 0 1 12 2Z');
+   link.querySelector('.cs-world').textContent=name+' ·';
+   link.querySelector('.cs-angle').textContent=angle+'°';
+   link.title='Return to '+name+' light study at '+angle+'°'+(x===undefined?'':' · 2× close-up');
+   link.setAttribute('aria-label','Return to '+name+' · Study '+angle+'°'+(x===undefined?'':' · 2× close-up'));
+   link.href='index.html?'+q+'#sky-orbits';
+   link.hidden=false;
  }
  function sync(state=null){
    if(study)state={...state,lightStudy:study};
@@ -204,7 +229,9 @@
    animation=requestAnimationFrame(advance);
  }
  function read(){
-   study=readStudy();
+   const saved=readStudy();
+   study=saved?saved[0]:'';
+   studyReturn(saved);
    const restore=history.state?.atlasReturn;
    const q=new URLSearchParams(location.search);
    const entry=q.get('from')||(!q.has('b')&&q.get('a'));
