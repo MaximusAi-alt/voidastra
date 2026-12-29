@@ -144,16 +144,22 @@
  let local=false,orbiting=false,track=planets,selection='',framing=0;
  let moonDrop=0,portraitDrop=0,portraitRadius=0;
  const phaseJump=$('phase-jump');
+ function lightName(){return worlds[active].id==='moon'?'the Moon':worlds[active].name}
  function phaseState(){
    if(!phaseJump)return;
    phaseJump.disabled=mode!=='orbit';
-   phaseJump.setAttribute('aria-pressed',String(inCrescent));
+   // Name the next action. Current lighting and fill stay in the flight hint.
+   const action=inCrescent?'Daylight':'Crescent';
+   const label=phaseJump.querySelector('span');
+   if(label.textContent!==action)label.textContent=action;
+   phaseJump.toggleAttribute('data-daylight',inCrescent);
+   phaseJump.setAttribute('aria-label',action+' view of '+lightName());
    phaseJump.title=inCrescent?'Return to daylight':'Show a simulated crescent';
  }
  if(phaseJump)phaseJump.onclick=()=>{
    if(mode!=='orbit')return;
    reset(active,!inCrescent);
-   if(!inCrescent)$('announce').textContent='Daylight view of '+worlds[active].name;
+   if(!inCrescent)$('announce').textContent='Daylight view of '+lightName();
  };
  let projected=[],originX=0,originY=0,tap=null,canReturn=false;
  function views(i){
@@ -822,8 +828,9 @@
  };
  function lightControl(){
    $('phase-control').hidden=mode!=='orbit';
-   const title=worlds[active].id==='moon'?'the Moon':worlds[active].name;
+   const title=lightName();
    $('crescent').querySelector('span').textContent=inCrescent?'Return to daylight':'See the crescent';
+   $('crescent').querySelector('use')?.setAttribute('href',inCrescent?'#flight-to-daylight':'#flight-to-crescent');
    $('phase-note').textContent=inCrescent?'Reset the camera and turn off fill light.':'See sunlight trace the edge of '+title+' from a new angle. This view is simulated.';
    $('lighting').hidden=mode!=='orbit';
    $('fill').setAttribute('aria-pressed',String(fill));

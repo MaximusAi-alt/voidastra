@@ -35,10 +35,28 @@ body {--frost:#b2f2ed}
 }
 #cockpit #orbit[aria-pressed=true]{background:#2d231c;color:var(--gold);border-color:#f4c77d}
 #cockpit #hint{letter-spacing:.02em}
-#phase-jump{font-size:13px;color:#dbecfb;font-weight:550;padding-inline:10px}
-#phase-jump i{width:16px;height:16px;border-radius:50%;border:1px solid var(--gold);background:linear-gradient(110deg,#020b19 28%,#ad7d4f 36%,#ffe7aa 65%);transform:rotate(-28deg)}
-#phase-jump[aria-pressed=true]{color:var(--gold)}
-#phase-jump[aria-pressed=true] i{background:radial-gradient(ellipse 100% 95% at 21% 25%,transparent 65%,#ffe1b3 70%);box-shadow:0 0 11px #ffc98966}
+/* One tap moves to the light shown on the button. */
+#phase-jump{
+ position:relative;isolation:isolate;min-height:44px;font-size:13px;font-weight:620;
+ padding-inline:10px;gap:4px;color:#def0ff;border-radius:13px
+}
+#phase-jump::before{
+ content:"";position:absolute;inset:3px 0;border-radius:12px;z-index:-1;
+ background:linear-gradient(115deg,#263f6099,#101c32);
+ box-shadow:inset 0 0 0 1px #a0c5f755
+}
+#phase-jump span{min-width:4.52em;white-space:nowrap;line-height:1.2}
+#phase-jump svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 4px #9fd9ff44)}
+#phase-jump:not([data-daylight]) .to-daylight,#phase-jump[data-daylight] .to-crescent{display:none}
+#phase-jump[data-daylight]{color:#ffe3aa}
+#phase-jump[data-daylight]::before{
+ background:linear-gradient(110deg,#55371dd9,#251b1b);
+ box-shadow:inset 0 0 0 1px #ffc67b80
+}
+#phase-jump[data-daylight] svg{filter:drop-shadow(0 0 4px #ffaf5080)}
+#phase-jump:hover::before{box-shadow:inset 0 0 0 1px currentColor}
+#cockpit .with-study #phase-jump{padding-inline:6px}
+#cockpit .with-study #phase-jump svg{width:20px;height:20px}
 .moonvoyage-entry{align-items:center;gap:clamp(4px,2.2vw,24px)}
 .moonvoyage-entry:before{content:"";height:16px;width:1px;background:#aec9f34d}
 #phase-jump{order:-1}
@@ -93,7 +111,7 @@ body {--frost:#b2f2ed}
  @keyframes select-world{from{transform:scale(.68);opacity:.2}to{transform:none;opacity:1}}
 }
 @media(forced-colors:active){
- #phase-jump[aria-pressed=true]{outline:2px solid Highlight}
+ #phase-jump{border:1px solid ButtonText}#phase-jump:focus-visible{outline-color:Highlight}
  #cockpit #strip button[aria-current]:before{border-color:Highlight}
 }
 @media (orientation:landscape) and (max-height:599px){
@@ -171,8 +189,44 @@ body {--frost:#b2f2ed}
 }
 @media (orientation:landscape) and (max-height:599px){
  #cockpit .moonvoyage-entry.with-study {margin-bottom:0}
- #cockpit .with-study #moonvoyage-start>span,#cockpit .with-study #phase-jump i {display:none}
+ #cockpit .with-study #moonvoyage-start>span {display:none}
  #study-return {padding:2px 4px}
  #cockpit .with-study #moonvoyage-start {max-width:53px;line-height:1.2;white-space:normal}
 }
 @media(forced-colors:active){#study-return {border:1px solid LinkText}}
+
+/* Keep the name beside a saved study, including the four-stop recap. */
+@media (max-width:480px),(max-height:530px),(orientation:landscape) and (max-height:599px){
+ #cockpit .with-study #phase-jump{padding-inline:4px}
+ #cockpit .with-study:has(#voyage-recap:not([hidden])) #phase-jump{
+  flex-direction:column;gap:1px;min-width:60px;font-size:11.5px;padding-inline:2px
+ }
+ #cockpit .with-study:has(#voyage-recap:not([hidden])) #phase-jump::before{inset:0}
+}
+@media (orientation:landscape) and (max-height:599px){
+ #cockpit .with-study #phase-jump{flex-direction:column;gap:1px;min-width:60px;padding-inline:2px}
+ #cockpit .with-study #phase-jump::before{inset:0}
+ #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1fr) 57px 47px 44px;
+  gap:1px;width:calc(100% + 8px);max-width:none;margin:0 -4px
+ }
+ #cockpit .with-study:has(#voyage-recap:not([hidden])) #study-return{padding-inline:0;letter-spacing:-.02em}
+ #cockpit .with-study:has(#voyage-recap:not([hidden])) #study-return small{font-size:10px}
+ #cockpit .with-study:has(#voyage-recap:not([hidden])) #phase-jump{min-width:0}
+ #cockpit .with-study:has(#voyage-recap:not([hidden])) #moonvoyage-start{max-width:47px;padding:0}
+ #cockpit .with-study #voyage-recap{padding:0;font-size:11.5px}
+ #cockpit .with-study #voyage-recap svg{display:none}
+}
+#moonvoyage-start > span svg{display:block;width:1em;height:1em}
+#cockpit .with-study #moonvoyage-start > span svg{width:17px;height:17px}
+@media (orientation:landscape) and (max-height:599px){
+ #cockpit .moonvoyage-entry:not(.with-study):has(#voyage-recap:not([hidden])) #phase-jump{
+  flex-direction:column;min-width:64px;gap:1px
+ }
+ #cockpit .moonvoyage-entry:not(.with-study):has(#voyage-recap:not([hidden])) #phase-jump::before{inset:0}
+ #cockpit .moonvoyage-entry:not(.with-study):has(#voyage-recap:not([hidden])) #moonvoyage-start{
+  max-width:76px;white-space:normal;line-height:1.2
+ }
+ #cockpit .moonvoyage-entry:not(.with-study):has(#voyage-recap:not([hidden])) #voyage-recap{padding-inline:5px}
+}
+#manual #crescent svg{transform:none}

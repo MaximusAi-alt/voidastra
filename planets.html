@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="universe/planets.css?v=clear-view1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=levels1"></script>
-<script defer src="universe/planets.js?v=atlas1"></script>
+<script defer src="universe/planets.js?v=daylight1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -131,7 +131,7 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
  #record .visit-links .moon-visit:not([hidden]){grid-template-columns:minmax(0,1fr) auto}
  #record .moon-scale,#record .visit-links .moon-visit svg{grid-column:1/-1;width:108px;justify-self:start;height:60px}
 }
-#record .bar{background:#0a111d}#record #class{overflow-wrap:anywhere}#record .close{flex-shrink:0}</style><link rel="stylesheet" href="nova/transit.css"><link rel="stylesheet" href="nova/flare-solar.css?v=return1"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
+#record .bar{background:#0a111d}#record #class{overflow-wrap:anywhere}#record .close{flex-shrink:0}</style><link rel="stylesheet" href="nova/transit.css"><link rel="stylesheet" href="nova/flare-solar.css?v=daylight1"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
 <style>
 #moonvoyage{container:journey / inline-size}
@@ -181,8 +181,7 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
 @media(max-width:480px),(max-height:530px){
  #voyage-recap{font-size:12px;padding-inline:8px;gap:3px}
  #cockpit .moonvoyage-entry:has(#voyage-recap:not([hidden])){column-gap:4px}
- #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) :is(#moonvoyage-start>span,#phase-jump span,#voyage-recap svg){display:none}
- #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) #phase-jump i{display:inline-block}
+ #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) :is(#moonvoyage-start>span,#voyage-recap svg){display:none}
  #cockpit .moonvoyage-entry.with-study:has(#voyage-recap:not([hidden])) #moonvoyage-start{max-width:60px;white-space:normal;line-height:1.2}
 }
 @media(max-width:355px){
@@ -294,8 +293,34 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
    </div>
    <div class="moonvoyage-entry">
     <a id="study-return" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25344b" stroke="#c6d8eb"/><path fill="#ffdfad"/></svg><span><b>↩ Light study</b><small></small></span></a>
-    <button type="button" id="phase-jump" aria-label="Crescent view" aria-pressed="false"><i aria-hidden="true"></i><span>Crescent</span></button>
-    <button id="moonvoyage-start" type="button"><span aria-hidden="true">☾</span> Moon voyage <small>4 stops</small></button>
+    <button type="button" id="phase-jump" aria-label="Crescent view">
+     <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32">
+      <defs>
+       <radialGradient id="phase-sun" cx=".4" cy=".35" r=".7">
+        <stop stop-color="#fffde0"/><stop offset=".62" stop-color="#ffda89"/><stop offset="1" stop-color="#ed9448"/>
+       </radialGradient>
+       <radialGradient id="phase-dark" cx=".25" cy=".28" r=".86">
+        <stop stop-color="#334460"/><stop offset="1" stop-color="#050b1c"/>
+       </radialGradient>
+      </defs>
+      <g id="flight-to-crescent" class="to-crescent" transform="rotate(28 16 16)">
+       <circle cx="16" cy="16" r="12" fill="url(#phase-dark)" stroke="#a2c5ee" stroke-width=".9"/>
+       <path fill="#ffe5ae" d="M16 4a12 12 0 0 1 0 24a6.25 12 0 0 0 0-24Z"/>
+      </g>
+      <g id="flight-to-daylight" class="to-daylight">
+       <path d="M16 2v3M16 27v3M2 16h3M27 16h3M6 6l2.25 2.25M23.75 23.75 26 26M6 26l2.25-2.25M23.75 8.25 26 6" stroke="#ffda88" stroke-linecap="round" stroke-width="1.8" fill="none"/>
+       <circle cx="16" cy="16" r="8.25" fill="url(#phase-sun)"/>
+      </g>
+     </svg>
+     <span>Crescent</span>
+    </button>
+    <button id="moonvoyage-start" type="button"><span aria-hidden="true"><svg width="21" height="21" viewBox="0 0 26 26" fill="none" focusable="false">
+     <path d="M3.5 18.5Q9 4 18 5.5C27 7 20 20 13 21" stroke="#c5dfff" stroke-width="1.5" stroke-linecap="round"/>
+     <circle cx="3.5" cy="18.5" r="2.6" fill="#fed998"/>
+     <circle cx="9.5" cy="8.6" r="2.4" fill="#daaa88"/>
+     <circle cx="21" cy="7.4" r="2.9" fill="#ceebff"/>
+     <circle cx="13" cy="21" r="3.1" fill="#ffc875"/>
+    </svg></span> Moon voyage <small>4 stops</small></button>
     <button type="button" id="voyage-recap" hidden aria-haspopup="dialog" aria-label="Open Moon Voyage recap"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 6h9a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="6" r="2.6" fill="currentColor"/><circle cx="19" cy="18" r="2.6" fill="currentColor"/></svg>Recap</button>
    </div>
    <section id="moonvoyage" aria-label="Moon voyage" hidden>
@@ -582,7 +607,7 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
  </div>
  <div id="phase-control" hidden>
   <button id="crescent" type="button" aria-describedby="phase-note">
-   <svg aria-hidden="true" viewBox="0 0 28 28" width="26" height="26"><circle cx="14" cy="14" r="12" fill="#182338" stroke="#64799b"/><path d="M14 2a12 12 0 0 1 0 24c9-4 9-20 0-24Z" fill="#ffdda6"/></svg>
+   <svg aria-hidden="true" viewBox="0 0 32 32" width="26" height="26"><use href="#flight-to-crescent"/></svg>
    <span>See the crescent</span><span aria-hidden="true">→</span>
   </button>
   <p id="phase-note"></p>
