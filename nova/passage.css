@@ -105,3 +105,31 @@
   .folio-reader .more > .passage:focus-visible {outline-color:Highlight}
   .folio-reader .passage-title {text-decoration:underline}
 }
+
+/* The phase belongs to the reader’s light study, separate from Flight. */
+.folio-reader #passage-study {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:7px;
+  margin:clamp(12px,4cqi,22px) clamp(6px,2cqi,14px) 0;
+  padding-top:clamp(10px,3cqi,16px);
+  border-top:1px solid #add6ee42;
+  font:500 clamp(.8rem,.72rem + .5cqi,.95rem)/1.4 var(--folio-sans);
+  color:#d5e7f8;
+}
+.folio-reader #passage-study svg {width:1.55em;height:1.55em;filter:drop-shadow(0 0 5px #ffc77236)}
+.folio-reader #passage-study > span:last-child {font-variant-numeric:tabular-nums;color:#ffdfac}
+@container (width < 16rem) {
+  .folio-reader #passage-study {grid-template-columns:auto minmax(0,1fr);row-gap:1px}
+  .folio-reader #passage-study svg {grid-row:span 2}
+  .folio-reader #passage-study > span:last-child {grid-column:2}
+}
+@container (width < 9.5rem) {
+  .folio-reader .passage:has(#passage-study) .passage-track {row-gap:5px}
+  .folio-reader .passage:has(#passage-study) .passage-stop svg {width:18%}
+  .folio-reader #passage-study {margin-top:9px;padding-top:7px}
+  .folio-reader #passage-study .after-flight {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+  }
+}

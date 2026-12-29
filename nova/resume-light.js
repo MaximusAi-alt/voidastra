@@ -46,6 +46,22 @@
  back.querySelector('span').textContent=angle+'° · '+(detail?'2×':'1×');
  entry.parentElement.classList.add('light-context');
  entry.after(back);
+ // The itinerary starts here. Only the return trip uses the study lighting.
+ const circuit='planets.html?voyage=moons&start='+world;
+ const voyage=document.querySelector('a.passage[href="'+circuit+'#'+world+'"]');
+ if(voyage){
+   voyage.setAttribute('href',circuit+'&study='+snapshot+'#'+world);
+   const cue=document.createElement('span'),reading=document.createElement('span');
+   cue.id='passage-study';
+   reading.textContent=back.querySelector('span').textContent;
+   const caption=document.createElement('span'),when=document.createElement('span');
+   when.className='after-flight';
+   when.textContent=' after flight';
+   caption.append('Light study',when);
+   cue.append(back.querySelector('svg').cloneNode(true),caption,reading);
+   voyage.append(cue);
+   voyage.setAttribute('aria-describedby','passage-track passage-study');
+ }
  // Keep the credit destination fixed by the reader. Its portrait still has
  // published lighting. The second line describes the separate light study.
  const atlas=document.querySelector('a[href="worlds.html#'+world+'"]');
