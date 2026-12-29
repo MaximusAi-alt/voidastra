@@ -1,0 +1,12 @@
+/* The coloured panels stay together inside the single published graphic. */
+.encounter.peaks{--origin:95% 13%;--zoom:1.8}
+.encounter.mons{--origin:48% 51%;--zoom:1.85}
+.encounter.peaks .negative{aspect-ratio:2000/1042}
+.encounter.mons .negative{aspect-ratio:879/906;max-width:504px;margin:auto}
+.encounter .plate-key{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.2rem;line-height:1.3}
+.plate-key b{padding:.55rem 0;border-top:2px solid currentColor;letter-spacing:.05em;text-transform:uppercase;font-size:.72rem;overflow-wrap:anywhere;color:#f3e4d3}
+.plate-key b+b{color:#e5abff}
+@media(max-width:900px){
+ .encounter.peaks .negative{max-width:min(100%,90svh)}
+ .encounter.mons .negative{max-width:min(100%,50svh)}
+}
