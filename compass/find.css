@@ -1460,7 +1460,7 @@
 
 /* Film stills are decorative. The title and running time stay in the link. */
 #jump:has([data-programme]){container-type:inline-size}
-#jump .film-list{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:1rem}
+#jump .film-list{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:1rem}
 #jump a.screening{
  --veil:linear-gradient(0deg,#060b16fa 0%,#060915c7 23%,#0609120a 73%);
  display:grid;grid-template: minmax(1.7rem,1fr) auto auto / 1fr auto;
@@ -1477,10 +1477,10 @@
 #jump a.screening time{grid-area:1/2;align-self:start;justify-self:end;border-radius:.4rem;background:#050b16e6;padding:.24em .5em;color:#fff4db;font:650 .8rem/1.3 system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #jump a.screening small{grid-area:2/1/3/3;color:#ffd698;letter-spacing:.12em}
 #jump a.screening span{grid-area:3/1/4/3;font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.05;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
-#jump .film-list a.screening{margin:0;min-height:7.1rem;padding:.7rem;gap:0 .4rem;grid-template-rows:minmax(2.8rem,1fr) auto auto}
+#jump .film-list a.screening{margin:0;min-height:clamp(5.8rem,14.7svh,8.8rem);padding:.625rem;gap:0 .4rem;grid-template-rows:minmax(2rem,1fr) auto auto}
 #jump .film-list .screening span{font-size:clamp(1.09rem,3vw,1.43rem);line-height:1.1}
-#jump .film-list .screening:first-child{grid-column:1/-1;min-height:8.4rem}
-#jump .film-list .screening:first-child span{font-size:clamp(1.6rem,4.4vw,2.6rem)}
+#jump .film-list .screening:is(:first-child,[href="planet-x.html"]){grid-column:1/-1;min-height:clamp(6.2rem,17svh,10.2rem)}
+#jump .film-list .screening:is(:first-child,[href="planet-x.html"]) span{font-size:clamp(1.6rem,4.4vw,2.6rem)}
 #jump a.film-catalogue{grid-column:1/-1;display:flex;justify-content:space-between;min-height:46px;padding:.55rem .25rem;margin:0;background:none;border:0;color:#ffdb99;font:600 .95rem/1.3 system-ui,sans-serif;border-radius:4px}
 #jump a.film-catalogue:before{display:none}
 #jump a.film-catalogue:after{font-size:1.12rem}
@@ -1488,12 +1488,34 @@
 #jump a:is(.screening,.film-catalogue):focus-visible{outline:3px solid #a6deff;outline-offset:2px}
 @container(max-width:16rem){#jump .film-list{grid-template-columns:minmax(0,1fr)}}
 @container(min-width:38rem){
- #jump .film-list{grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:12px}
- #jump .film-list a.screening{padding:1rem;min-height:9.5rem}
- #jump .film-list .screening:first-child{grid-area:1/1/3/2;padding:1.4rem}
+ #jump .film-list{grid-template-columns:1.12fr 1fr 1.12fr;gap:12px}
+ #jump .film-list a.screening{padding:1rem;min-height:clamp(11rem,18vw,14rem)}
+ #jump .film-list .screening:is(:first-child,[href="planet-x.html"]){grid-column:auto;min-height:clamp(11rem,18vw,14rem)}
 }
 /* Keep the opening credit outside the link text. */
 #jump a.screening[href="first-light.html"] img{height:154%;object-position:65% 100%}
 #jump a.screening[data-programme]{
  --veil:linear-gradient(0deg,#070c18f5,#060b16b8 32%,#080f1b12 80%),linear-gradient(90deg,#030b19a6,transparent 83%)
+}
+
+/* The illustrated Planet X feature closes the programme. */
+#jump .screening[href="planet-x.html"] img{object-position:30% 23%}
+#jump .screening[href="planet-x.html"] small{
+ text-transform:none;text-wrap:balance;letter-spacing:.012em;font:550 .8rem/1.25 system-ui,sans-serif;
+ color:#d2ebff;text-shadow:0 1px 3px #020816
+}
+#jump .screening[data-programme="planet-x.html"]{min-height:clamp(13rem,37vw,21rem);margin-bottom:0}
+#jump .film-guide{display:grid;gap:0;margin:1rem 0 1.5rem;align-items:stretch}
+#jump .film-guide p{grid-column:1/-1;margin:0 0 .75rem;max-width:36ch;color:#fcf5e6;font:clamp(1.45rem,3.6vw,2rem)/1.12 var(--type);text-wrap:balance}
+#jump .film-guide a{
+ display:flex;justify-content:space-between;margin:0;padding:.55rem .15rem;
+ min-height:48px;background:none;border:0;border-top:1px solid #aac9f73d;
+ border-radius:0;font:560 1rem/1.25 system-ui,sans-serif;color:#cce7ff
+}
+#jump .film-guide a:before{display:none}
+#jump .film-guide a:after{font-size:1rem}
+#jump .film-guide a:hover{color:#ffdb99}
+#jump .film-guide a:focus-visible{outline:3px solid #a6deff;outline-offset:-2px}
+@container(min-width:38rem){
+ #jump .film-guide{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.5rem}
 }
