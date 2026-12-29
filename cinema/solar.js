@@ -278,8 +278,22 @@ function offerStudyReturn(){
   const curve=light===90?'L12 22':'A'+(10*Math.abs(r)).toFixed(3)+' 10 0 0 '+(r>0?1:0)+' 12 22';
   link.querySelector('path').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
   link.hidden=false;
+  return input[0];
 }
-offerStudyReturn();
+const originStudy=offerStudyReturn();
+const reading=document.querySelector('#film-reading');
+// The transcript is the single source for both assisted and static reading.
+function showReading(index){
+  if(!reading)return;
+  const link=descriptions[index]?.querySelector('.scene-reading');
+  reading.hidden=!link;
+  if(!link)return;
+  const target=new URL(link.href);
+  if(originStudy)target.searchParams.set('study',originStudy);
+  reading.href=target.href;
+  reading.querySelector('span').textContent=link.textContent;
+  reading.style.setProperty('--ink-light',chapters[index].style.getPropertyValue('--planet'));
+}
 
 const guide=document.querySelector('#light-tour');
 const tour=document.querySelector('#explore-light');
@@ -295,6 +309,7 @@ function inspect(index,changeHash=false) {
   continueOnLoad=false;
   if(changeHash && location.hash!==chapters[index].hash) history.pushState(null,'',chapters[index].hash);
   showChapter(index);
+  showReading(index);
   guide.querySelector('h3').textContent=name;
   // The first poster shows Mercury against the Sun, before the close flyby.
   note.textContent=!requested && index===0
@@ -329,6 +344,7 @@ function leaveTour(resume=false) {
     }
   }
   guide.hidden=true;
+  if(reading)reading.hidden=true;
   tour.setAttribute('aria-expanded','false');
   tour.textContent='Explore the planets';
 }
@@ -358,6 +374,28 @@ document.addEventListener('keydown',e=>{
   if(!guide.hidden && e.key==='Escape'){leaveTour();tour.focus({preventScroll:true})}
 });
 tour.hidden=false;
+// A native Back may reload the document. Remember the open stop on this
+// history entry, independently of copied scene links and the playback clock.
+reading?.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  try{history.replaceState({...history.state,filmReading:chapters[current].hash},'')}catch{}
+});
+window.addEventListener('pageshow',()=>{
+  const url=new URL(location.href);
+  const flag=url.searchParams.getAll('tour');
+  const fromReader=flag.length===1&&flag[0]==='1'&&chapterFromHash()>=0;
+  const back=history.state?.filmReading===chapters[current].hash;
+  if(!fromReader&&!back)return;
+  // Consume the request once. Closing the guide and reloading stays closed.
+  const state={...history.state};
+  delete state.filmReading;
+  if(fromReader)url.searchParams.delete('tour');
+  try{history.replaceState(state,'',url.href)}catch{}
+  const stop=current;
+  requestAnimationFrame(()=>{
+    if(guide.hidden&&!requested&&stop===current)tour.click();
+  });
+});
 
 // Some Chromium connections suspend a long byte-range response until the server times out.
 // On a fast desktop connection, read the selected file once after Play. All other paths
