@@ -1641,3 +1641,16 @@
  #world-jump:not([hidden]) + #results .row{padding-block:11px}
  #world-jump:not([hidden]) + #results .row[data-orb]{padding-block:10px}
 }
+
+/* Show the reading position in place of the chooser until it is resumed. */
+#chapters #reading-place[data-world]{
+ grid-template-columns:38px minmax(0,1fr) auto;gap:8px;padding-inline:8px;
+ background:radial-gradient(circle at 22px 53%,#37455d,transparent 54px),linear-gradient(110deg,#253042,#211d27 75%,#392d30)
+}
+#chapters #reading-place[data-world]>:first-child{justify-self:center}
+#chapters #reading-place[data-world] img{filter:drop-shadow(0 3px 4px #0008)}
+#chapters #reading-place[data-world] img+svg{display:none}
+#chapters #reading-place[data-world] small{
+ text-transform:none;font-size:.8rem;letter-spacing:.01em;line-height:1.35;
+ margin-bottom:2px;text-wrap:balance
+}

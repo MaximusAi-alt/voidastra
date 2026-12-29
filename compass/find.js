@@ -343,6 +343,10 @@ function restoreResultFocus(){
   // Full-text results can arrive after pageshow or replace the initial list.
   if(status==='pending'&&!found?.closest('#jump'))return;
   returnHref=null;
+  if(found?.parentElement===results&&resumeTrail&&(document.activeElement===document.body||document.activeElement===found)){
+   const href=found.getAttribute('href');
+   if(resumeTrail(matched.find(row=>resultHref(row)===href)))return;
+  }
   if(found?.offsetWidth&&document.activeElement===document.body){
    found.focus({preventScroll:true});
    const box=found.getBoundingClientRect();
@@ -395,6 +399,7 @@ function showReadingPlace(){
   marker.onclick=()=>{
    const i=matched.indexOf(row);
    if(i<promoted||q.value!==term)return;
+   if(resumeTrail?.(row))return;
    if(i>=limit){limit=Math.ceil((i+1)/24)*24;draw()}
    const link=results.children[i-promoted];
    if(!link||link.getAttribute('href')!==resultHref(row))return;
@@ -404,7 +409,7 @@ function showReadingPlace(){
   };
   slot.before(marker);
  }
- marker.querySelector('small').textContent='Jump to result '+(index-promoted+1);
+ if(!marker.dataset.world) marker.querySelector('small').textContent='Jump to result '+(index-promoted+1);
 }
 // Keep the chosen world and the lunar example in the ordinary article list.
 // Their original links, question counts and return positions stay together.
@@ -503,37 +508,106 @@ function clearWorld(){
  }
  worldBar.remove();
 }
+let resumeTrail;
 function showWorldJump(){
+ resumeTrail=null;
  if(!worldJump)return;
  worldJump.hidden=true;
  worldJump.open=false;
  worldJump.ontoggle=null;
  const grid=worldJump.querySelector('div');
  grid.replaceChildren();
- if(!q.value.trim()||status==='pending'||promoted||!$('#jump').hidden||$('#reading-place')||
+ if(!q.value.trim()||status==='pending'||promoted||!$('#jump').hidden||
     results.matches('[data-moons],[data-boundary],[data-collection]'))return;
  const groups=new Map();
  matched.forEach((row,i)=>{
   const world=articleWorlds.get(row.id);
-  if(!world)return;
+  if(!world||row===earlier)return;
   if(!groups.has(world))groups.set(world,[]);
   groups.get(world).push(i);
  });
  if([...groups.values()].filter(indices=>indices[0]<24).length<3)return;
- worldJump.hidden=false;
+ const marker=$('#reading-place');
+ const label=world=>world==='moon'?'The Moon':world[0].toUpperCase()+world.slice(1);
+ function visit(world,step){
+  const indices=groups.get(world),i=indices?.[step],row=matched[i];
+  if(!row||articleWorlds.get(row.id)!==world)return false;
+  clearWorld();
+  if(i>=limit){limit=Math.ceil((i+1)/24)*24;draw()}
+  const link=results.children[i];
+  if(!link||link.getAttribute('href')!==resultHref(row))return false;
+  // Exchange the bookmark for the chooser only after a successful return.
+  if(marker?.isConnected){marker.remove();place=null}
+  worldJump.hidden=false;
+  worldJump.open=false;
+  link.setAttribute('data-place','');
+  worldBack.onclick=()=>{
+   clearWorld();
+   worldJump.open=true;
+   fill();
+   const btn=grid.querySelector('[data-world="'+world+'"]');
+   btn.focus({preventScroll:true});
+   btn.scrollIntoView({block:'center',behavior:'instant'});
+  };
+  worldBar.replaceChildren(worldBack);
+  if(indices.length>1){
+   const name=label(world);
+   worldPosition.textContent=name+' · '+(step+1)+' of '+indices.length;
+   link.setAttribute('aria-describedby',worldPosition.id);
+   for(const [button,direction,word] of [[worldPrev,-1,'Previous'],[worldNext,1,'Next']]){
+    const next=step+direction;
+    button.disabled=indices[next]===undefined;
+    button.setAttribute('aria-label',word+' question about '+name);
+    button.onclick=()=>visit(world,next);
+   }
+   worldBar.append(worldSteps);
+  }
+  link.before(worldBar);
+  link.focus({preventScroll:true});
+  if(link.offsetHeight+2*worldBar.offsetHeight+12>innerHeight)
+   worldBar.scrollIntoView({block:'start',behavior:'instant'});
+  else link.scrollIntoView({block:'center',behavior:'instant'});
+  return true;
+ }
+ // Re-derive membership and position from the current result list, never the URL.
+ resumeTrail=row=>{
+  if(!row||row===earlier)return false;
+  const world=articleWorlds.get(row.id);
+  const step=groups.get(world)?.indexOf(matched.indexOf(row));
+  return step>=0&&visit(world,step);
+ };
+ if(marker&&place){
+  const world=articleWorlds.get(place.row.id),indices=groups.get(world);
+  const i=matched.indexOf(place.row),step=indices?.indexOf(i);
+  if(step>=0&&indices.length>1){
+   const name=label(world),progress=(step+1)+' of '+indices.length;
+   marker.dataset.world=world;
+   marker.querySelector('small').textContent='Result '+(i+1)+' · '+name+' '+progress;
+   marker.setAttribute('aria-label','Jump to result '+(i+1)+', '+name+' '+progress+', '+marker.querySelector('strong').textContent);
+   if(!navigator.connection?.saveData&&!marker.querySelector('img')){
+    const img=document.createElement('img');
+    img.alt='';img.width=img.height=38;img.decoding='async';
+    img.onload=()=>{
+     if(marker.isConnected&&marker.dataset.world===world&&!marker.querySelector('img'))marker.prepend(img);
+    };
+    img.src='compass/discs/'+world+'.webp';
+   }
+  }
+ }
+ worldJump.hidden=!!marker;
  worldJump.querySelector('span').textContent=groups.size;
- worldJump.ontoggle=()=>{
+ worldJump.ontoggle=fill;
+ function fill(){
   if(!worldJump.open||grid.childElementCount)return;
   for(const [world,indices] of groups){
    const btn=document.createElement('button'),rank=document.createElement('small');
-   const name=world==='moon'?'The Moon':world[0].toUpperCase()+world.slice(1);
    const total=indices.length;
    btn.type='button';
    btn.dataset.world=world;
    btn.dataset.result=indices[0]+1;
    rank.textContent=total+(total===1?' question':' questions');
    btn.title='Start at result '+btn.dataset.result;
-   btn.append(name,rank);
+   btn.append(label(world),rank);
    if(!navigator.connection?.saveData){
     const img=document.createElement('img');
     img.alt='';img.width=img.height=38;img.decoding='async';
@@ -542,43 +616,10 @@ function showWorldJump(){
     btn.prepend(img);
     img.src='compass/discs/'+world+'.webp';
    }
-   function visit(step){
-    const i=indices[step],row=matched[i];
-    if(!row||articleWorlds.get(row.id)!==world)return;
-    clearWorld();
-    if(i>=limit){limit=Math.ceil((i+1)/24)*24;draw()}
-    const link=results.children[i];
-    if(!link||link.getAttribute('href')!==resultHref(row))return;
-    worldJump.open=false;
-    link.setAttribute('data-place','');
-    worldBack.onclick=()=>{
-     clearWorld();
-     worldJump.open=true;
-     btn.focus({preventScroll:true});
-     btn.scrollIntoView({block:'center',behavior:'instant'});
-    };
-    worldBar.replaceChildren(worldBack);
-    if(total>1){
-     worldPosition.textContent=name+' · '+(step+1)+' of '+total;
-     link.setAttribute('aria-describedby',worldPosition.id);
-     for(const [button,direction,word] of [[worldPrev,-1,'Previous'],[worldNext,1,'Next']]){
-      const next=step+direction;
-      button.disabled=indices[next]===undefined;
-      button.setAttribute('aria-label',word+' question about '+name);
-      button.onclick=()=>visit(next);
-     }
-     worldBar.append(worldSteps);
-    }
-    link.before(worldBar);
-    link.focus({preventScroll:true});
-    if(link.offsetHeight+2*worldBar.offsetHeight+12>innerHeight)
-     worldBar.scrollIntoView({block:'start',behavior:'instant'});
-    else link.scrollIntoView({block:'center',behavior:'instant'});
-   }
-   btn.onclick=()=>visit(0);
+   btn.onclick=()=>visit(world,0);
    grid.append(btn);
   }
- };
+ }
 }
 results.addEventListener('keydown',event=>{
  if(!worldBar.isConnected||event.target!==worldBar.nextElementSibling||
