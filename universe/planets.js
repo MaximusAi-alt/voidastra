@@ -342,7 +342,7 @@
  });
  // The two-world route is an invitation, consumed by the first departure.
  // A hash alone, another tour or a saved study always keeps its own controls.
- let boarding=null;
+ let boarding=null,flown=null;
  function directRoute(params,from){
    if(from<0||!params.has('leg')||[...params].length!==1)return null;
    const parts=params.get('leg').split('.');
@@ -350,6 +350,38 @@
    const to=worlds.findIndex(w=>w.id===parts[1]);
    return to<0||to===from?null:{from,to};
  }
+ // The boarding invitation is consumed at departure. Keep the two endpoints
+ // on this history entry only, so Back can restore them without relaunching.
+ function pairedComparison(){
+   const link=$('compare'),here=worlds[active],pair=boarding||flown;
+   link.toggleAttribute('data-pair',!!pair);
+   if(!pair){
+     link.href='compare.html?a='+here.id+studyFragment;
+     link.setAttribute('aria-label','Compare the size of '+here.name);
+     link.removeAttribute('title');
+     return;
+   }
+   const a=worlds[pair.from],b=worlds[pair.to];
+   const label=w=>w.id==='moon'?'the Moon':w.name;
+   const pending=boarding?'#depart='+a.id+'.'+b.id:'';
+   link.href='compare.html?a='+a.id+'&b='+b.id+'&from='+here.id+pending;
+   link.title='Compare the sizes of '+label(a)+' and '+label(b);
+   link.setAttribute('aria-label',link.title);
+ }
+ $('compare').addEventListener('click',e=>{
+   if(!(boarding||flown)||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+   try{history.replaceState({...history.state,compareReturn:e.currentTarget.getAttribute('href')},'')}catch{}
+ });
+ addEventListener('pageshow',e=>{
+   const saved=history.state?.compareReturn;
+   if(!saved)return;
+   const state={...history.state};delete state.compareReturn;
+   try{history.replaceState(state,'')}catch{}
+   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+   const link=$('compare');
+   if(saved===link.getAttribute('href')&&document.activeElement===document.body&&link.offsetWidth)
+     link.focus({preventScroll:true});
+ });
  const hashIndex=()=>worlds.findIndex(v=>'#'+v.id===location.hash);
  const tiles=worlds.map((v,i)=>{
    const a=document.createElement('button');a.dataset.id=v.id;
@@ -636,8 +668,6 @@
  }
  function setTarget(i,crescent=false){
    fill=false;active=i;magnification=1;orbiting=false;
-   $('compare').href='compare.html?a='+worlds[i].id+studyFragment;
-   $('compare').setAttribute('aria-label','Compare the size of '+worlds[i].name);
    space.dataset.surface='loading';
    inCrescent=crescent;
    route();
@@ -645,6 +675,8 @@
  function route(){
    const url=new URL(location.href);
    if(boarding&&(active!==boarding.from||inCrescent||voyageStop>=0))boarding=null;
+   if(flown&&(active!==flown.to||voyageStop>=0||originStudy))flown=null;
+   pairedComparison();
    if(!boarding&&url.searchParams.has('leg'))url.searchParams.delete('leg');
    // Consume a replay snapshot only on arrival. Later world changes must not revive it.
    if(/^(?:io|europa|enceladus|titan)\./.test(url.searchParams.get('orbit')))url.searchParams.delete('orbit');
@@ -659,9 +691,11 @@
    const state={...previous};
    if(voyageWorld===undefined)delete state.voyageWorld;
    else state.voyageWorld=voyageWorld;
+   if(flown)state.flownPair=worlds[flown.from].id+'.'+worlds[flown.to].id;
+   else delete state.flownPair;
    delete state.fileOrbit;
    delete state.circuitView;
-   if(url.href!==location.href||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit||previous?.circuitView){
+   if(url.href!==location.href||state.flownPair!==previous?.flownPair||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit||previous?.circuitView){
      try{history.replaceState(Object.keys(state).length?state:null,'',url)}catch{
        // Some file viewers accept a fragment and entry state but reject query changes.
        // Ending a voyage or rotating out of crescent light may leave the hash unchanged.
@@ -740,7 +774,7 @@
    if(mode==='pause'){mode=paused;last=0;update();return}
    if(boarding&&mode==='orbit'){
      const i=boarding.to;
-     boarding=null;local=i>=8;
+     flown=boarding;boarding=null;local=i>=8;
      depart(i);return;
    }
    if(motion.matches){reset(nextStop());return}
@@ -789,7 +823,7 @@
    camera.p=p;
  }
  function cruise(){
-   if(boarding){boarding=null;route()}
+   if(boarding||flown){boarding=flown=null;route()}
    leaveCrescent();
    orbiting=false;
    if(mode==='cruise'){brake();return}
@@ -1022,6 +1056,15 @@
    orderVoyage(linkedVoyage?(saved?saved.start:first):'');
    const hash=hashIndex();
    boarding=directRoute(params,hash);
+   // A fresh destination URL has no previous leg. A history return may have
+   // the exact ordered pair, even if the browser discarded the Flight page.
+   flown=null;
+   const prior=history.state?.flownPair;
+   if(!boarding&&!linkedVoyage&&!originStudy&&typeof prior==='string'&&hash>=0){
+     const from=worlds.findIndex(w=>w.id===prior.split('.')[0]);
+     const pair=directRoute(new URLSearchParams({leg:prior}),from);
+     if(pair?.to===hash)flown=pair;
+   }
    const i=linkedVoyage&&!voyage.includes(hash)?voyage[0]:hash;
    const stop=voyage.indexOf(i);
    // A linked voyage opts in explicitly. A plain moon URL needs this entry's saved stop.

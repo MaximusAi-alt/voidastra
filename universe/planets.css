@@ -216,3 +216,13 @@ body[data-solar-clear] #clear-view-note {
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);
  }
 }
+
+/* Match the two coloured endpoints used by the comparison. */
+#compare[data-pair]{position:relative}
+#compare[data-pair]::after{
+ content:"";position:absolute;inset:auto 6% 4px;height:6px;pointer-events:none;
+ background:radial-gradient(circle at 3px center,#ffdb9c 2.25px,transparent 3px),
+            radial-gradient(circle at calc(100% - 3px) center,#9bdcff 2.25px,transparent 3px),
+            linear-gradient(90deg,#ffdb9caa,#9bdcffaa) center / calc(100% - 10px) 1px no-repeat
+}
+@media (forced-colors:active){#compare[data-pair]{text-decoration:underline}}

@@ -146,7 +146,17 @@
    link.href='index.html?'+q+'#sky-orbits';
    link.hidden=false;
  }
+ // Previewing the comparison before departure should leave the original
+ // flight ready to board. Only known world IDs can define this return.
+ let pendingLeg='';
+ function readPendingLeg(entry){
+   const key=location.hash?location.hash.slice(1):history.state?.pendingLeg;
+   if(study||!entry||typeof key!=='string')return '';
+   const m=/^depart=([a-z]+)\.([a-z]+)$/.exec(key);
+   return m&&entry===m[1]&&worlds.has(m[2])&&m[1]!==m[2]?key:'';
+ }
  function sync(state=null){
+   if(pendingLeg)state={...state,pendingLeg};
    if(study)state={...state,lightStudy:study};
    try{history.replaceState(state,'',url())}catch{}
  }
@@ -155,7 +165,7 @@
  // Keep a genuine way back when the visit began in Flight or a light study.
  function flightLinks(first,second){
    const back=$('back'),route=$('pair-flight');
-   back.href=flight(origin||first.id);
+   back.href=pendingLeg?'planets.html?leg='+pendingLeg.slice(7)+'#'+origin:flight(origin||first.id);
    if(!route)return;
    route.hidden=!!(origin||study);
    back.hidden=!route.hidden;
@@ -260,6 +270,7 @@
    const q=new URLSearchParams(location.search);
    const entry=q.get('from')||(!q.has('b')&&q.get('a'));
    origin=worlds.has(entry)?entry:null;
+   pendingLeg=readPendingLeg(origin);
    show(q.get('a'),q.get('b'),q.get('align'));
    const route=$('pair-flight');
    if(departure&&route&&!route.hidden&&route.getAttribute('href')===departure&&
