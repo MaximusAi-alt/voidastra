@@ -152,7 +152,7 @@
   function studyLink(){
     const [id,,,,,story]=worlds[active];
     const link=get('story');
-    let href=story;
+    let href=story,atlas='worlds.html#'+id;
     // A still illustration has no adjustable light or crop to carry into the article.
     if(root.classList.contains('db-ready')&&
         /^https?:$/.test(location.protocol)&&!navigator.connection?.saveData){
@@ -162,8 +162,11 @@
         q.set('centre',cx+','+cy);
       }
       href+='?'+q;
+      atlas='worlds.html?study='+id+'.'+phase+(q.has('centre')?'.'+cx+'.'+cy:'')+'#'+id;
     }
     if(link.getAttribute('href')!==href)link.setAttribute('href',href);
+    const plate=get('atlas');
+    if(plate.getAttribute('href')!==atlas)plate.setAttribute('href',atlas);
   }
   function remember(){
     flightLink();studyLink();
@@ -299,7 +302,6 @@
       get('film').setAttribute('aria-label','Film scene, '+label+' in The Long Light');
     }
     get('story').querySelector('span').textContent=tease;
-    get('atlas').href='worlds.html#'+id;
     get('model').textContent=isMoon?label:active>5?'Artist’s model':'Illustrated map';
     get('map-source').hidden=active>5;
     get('drawn-source').hidden=isMoon||active<=5;

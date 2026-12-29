@@ -862,7 +862,7 @@
      $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
      encounterLink(v);
      lightLink(v);
-     $('atlas').href='worlds.html#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
+     $('atlas').href='worlds.html'+(originStudy?'?'+studyFragment.slice(1):'')+'#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
      $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
      $('film').hidden=$('filmCredit').hidden=moon;
      if(!moon)$('film').href='solar.html#'+(active===0?'sun':v.id);
