@@ -39,7 +39,8 @@ article>.context{max-width:744px;padding-inline:24px;margin:auto}
 
 /* Let the art appear with the title. The high-resolution map paints over
    the matching bands and night side without changing the globe's size. */
-.opener:is(.jupiter,.venus,.uranus,.neptune) .art img.atlas-globe{
+.opener:is(.jupiter,.venus,.uranus,.neptune) .art img.atlas-globe,
+.opener:is(.ariel,.callisto,.deimos,.titan,.ganymede,.io,.miranda,.enceladus,.europa,.phobos,.triton) .art img.atlas-globe[src^="meridian/"]{
  font-size:0;color:transparent;border-radius:50%;clip-path:circle(50%);forced-color-adjust:none;
  background:
   var(--planet-map,none) center/100% 100% no-repeat,
@@ -87,4 +88,91 @@ article>.context{max-width:744px;padding-inline:24px;margin:auto}
  .opener.venus .art img.atlas-globe[src="meridian/venus.webp"]{--planet-map:url("../meridian/venus.webp");content:"" / attr(alt)}
  .opener.uranus .art img.atlas-globe[src="meridian/uranus.webp"]{--planet-map:url("../meridian/uranus.webp");content:"" / attr(alt)}
  .opener.neptune .art img.atlas-globe[src="meridian/neptune.webp"]{--planet-map:url("../meridian/neptune.webp");content:"" / attr(alt)}
+}
+
+/* Broad tones behind the moon illustrations. Fine detail comes from the maps. */
+.opener.ariel .art img.atlas-globe{
+ --moon-map:url("../meridian/ariel.webp");
+ --planet-bands:
+  radial-gradient(ellipse 33% 50% at 17% 46%,#d5dee3ae,transparent),
+  radial-gradient(ellipse 32% 30% at 48% 23%,#688ca274,transparent),
+  linear-gradient(115deg,#bac6d0,#9daebd 38%,#85909c 64%,#697889);
+}
+.opener.callisto .art img.atlas-globe{
+ --moon-map:url("../meridian/callisto.webp");
+ --planet-bands:
+  radial-gradient(ellipse 42% 33% at 50% 30%,#98887e52,transparent),
+  radial-gradient(ellipse 30% 50% at 20% 38%,#2e25264a,transparent),
+  linear-gradient(153deg,#706663,#443c3b 37%,#4b413e 58%,#302929);
+}
+.opener.deimos .art img.atlas-globe{
+ --moon-map:url("../meridian/deimos.webp");
+ --planet-bands:
+  radial-gradient(ellipse 34% 35% at 28% 24%,#e2caac7c,transparent),
+  radial-gradient(ellipse 47% 31% at 55% 42%,#46312191,transparent),
+  linear-gradient(145deg,#d6beac,#a6907e 31%,#8b7462 64%,#705e52);
+}
+.opener.titan .art img.atlas-globe{
+ --moon-map:url("../meridian/titan.webp");
+ --planet-bands:
+  radial-gradient(ellipse 54% 25% at 15% 46%,#ffdc888c,transparent),
+  radial-gradient(ellipse 37% 40% at 58% 21%,#9341155c,transparent),
+  linear-gradient(168deg,#b7662e 3%,#e3943a 25%,#fdb951 49%,#d49038 63%,#995322 88%);
+}
+.opener.ganymede .art img.atlas-globe{
+ --moon-map:url("../meridian/ganymede.webp");
+ --planet-bands:
+  radial-gradient(ellipse 36% 47% at 25% 35%,#c0aba489,transparent),
+  radial-gradient(ellipse 43% 50% at 74% 28%,#261f20ac,transparent),
+  linear-gradient(142deg,#746966,#594e50 32%,#524745 68%,#332d31);
+}
+.opener.io .art img.atlas-globe{
+ --moon-map:url("../meridian/io.webp");
+ --planet-bands:
+  radial-gradient(ellipse 22% 29% at 21% 36%,#ffe19acc,transparent),
+  radial-gradient(ellipse 24% 36% at 40% 49%,#756352b3,transparent),
+  radial-gradient(ellipse 29% 25% at 61% 31%,#e09f67a3,transparent),
+  linear-gradient(157deg,#a89073,#ca965e 21%,#b6a266 46%,#93815b 62%,#655242 85%);
+}
+.opener.miranda .art img.atlas-globe{
+ --moon-map:url("../meridian/miranda.webp");
+ --planet-bands:
+  radial-gradient(ellipse 48% 40% at 22% 47%,#ded5ca74,transparent),
+  radial-gradient(ellipse 42% 43% at 64% 54%,#5f6f7e7d,transparent),
+  linear-gradient(145deg,#a4a3a0,#8d9297 36%,#797779 61%,#4e5058);
+}
+.opener.enceladus .art img.atlas-globe{
+ --moon-map:url("../meridian/enceladus.webp");
+ --planet-bands:
+  radial-gradient(ellipse 42% 48% at 26% 33%,#d1c9d554,transparent),
+  radial-gradient(ellipse 47% 45% at 76% 45%,#5c493454,transparent),
+  linear-gradient(134deg,#898787,#a79fa1 35%,#898181 65%,#676670);
+}
+.opener.europa .art img.atlas-globe{
+ --moon-map:url("../meridian/europa.webp");
+ --planet-bands:
+  radial-gradient(ellipse 34% 49% at 41% 14%,#f6d6c580,transparent),
+  radial-gradient(ellipse 33% 42% at 9% 45%,#60341869,transparent),
+  radial-gradient(ellipse 28% 35% at 45% 59%,#79523c66,transparent),
+  linear-gradient(145deg,#966d59 4%,#bd9988 29%,#a07965 57%,#725344 79%);
+}
+.opener.phobos .art img.atlas-globe{
+ --moon-map:url("../meridian/phobos.webp");
+ --planet-bands:
+  radial-gradient(ellipse 22% 45% at 16% 44%,#ffe3c49e,transparent),
+  radial-gradient(ellipse 20% 36% at 31% 40%,#563e307f,transparent),
+  linear-gradient(125deg,#d1baa9,#9d887c 35%,#76675f 65%,#493a35);
+}
+.opener.triton .art img.atlas-globe{
+ --moon-map:url("../meridian/triton.webp");
+ --planet-bands:
+  radial-gradient(ellipse 27% 38% at 24% 42%,#feffddcb,transparent),
+  radial-gradient(ellipse 48% 36% at 53% 23%,#94b3ba79,transparent),
+  radial-gradient(ellipse 28% 16% at 42% 57%,#b6807061,transparent),
+  linear-gradient(160deg,#7f8568 8%,#d8dbbd 22%,#b7bda3 49%,#898c77 71%,#524d40);
+}
+@supports (background-image:-webkit-named-image(i)){
+ .opener:is(.ariel,.callisto,.deimos,.titan,.ganymede,.io,.miranda,.enceladus,.europa,.phobos,.triton) .art img.atlas-globe[src^="meridian/"]{
+  --planet-map:var(--moon-map);content:"" / attr(alt);
+ }
 }
