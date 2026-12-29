@@ -49,7 +49,7 @@ body:has(.workbench) > header nav a { min-width:44px; display:inline-flex; align
 #lunar-challenge .lunar-result:empty{margin:0}
 #lunar-challenge .lunar-result[data-complete]{color:#c3ebc9}
 </style>
-<script defer src="synodic/moon.js?v=pair1"></script><link rel="stylesheet" href="cadence/clock.css"><script defer src="cadence/clock.js"></script><link rel="stylesheet" href="umbra/transit.css?v=stops1"><script defer src="umbra/transit.js?v=stops1"></script><link rel="stylesheet" href="kepler/orbit.css"><script defer src="kepler/orbit.js"></script><link rel="stylesheet" href="prism/spectrum.css"><script defer src="prism/spectrum.js"></script><link rel="stylesheet" href="barycentre/binary.css"><script defer src="barycentre/binary.js"></script><link rel="stylesheet" href="photometry/read.css?v=axis1"><script defer src="photometry/read.js?v=axis1"></script><style>#phase-pair{
+<script defer src="synodic/moon.js?v=pair1"></script><link rel="stylesheet" href="cadence/clock.css?v=studies1"><script defer src="cadence/clock.js?v=studies1"></script><link rel="stylesheet" href="umbra/transit.css?v=stops1"><script defer src="umbra/transit.js?v=stops1"></script><link rel="stylesheet" href="kepler/orbit.css"><script defer src="kepler/orbit.js"></script><link rel="stylesheet" href="prism/spectrum.css"><script defer src="prism/spectrum.js"></script><link rel="stylesheet" href="barycentre/binary.css"><script defer src="barycentre/binary.js"></script><link rel="stylesheet" href="photometry/read.css?v=axis1"><script defer src="photometry/read.js?v=axis1"></script><style>#phase-pair{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr));gap:8px;
   font-size:1rem;margin:.65rem 0 .45rem
 }
@@ -1088,7 +1088,7 @@ body.measuring #parallax .ps-open{display:flex}
 <section class="experiment extra meridian" id="resonance">
 <div class="clock-intro"><small class="lab-line"><a class="lab-menu-link" href="#lab-menu" aria-label="Lab menu · All experiments"><span aria-hidden="true">↑</span> Lab</a><span>Jupiter · Orbital resonance</span></small>
 <h2>Jupiter’s Moon Clock</h2>
-<p id="clock-task">Advance the slider. Find when Io next catches Europa on the same side of Jupiter.</p>
+<p id="clock-task">Slide until Io catches Europa on the same side of Jupiter.</p>
 <p class="clock-model">Simplified orbital model · No live positions</p></div>
 <div class="diagram clock-plate"><svg data-lab-plate viewBox="0 -7 400 330" role="img" aria-label="Looking down on Jupiter’s north pole, Io makes four circuits while Europa makes two and Ganymede makes one.">
 <g fill="none" class="clock-tracks">
@@ -1115,8 +1115,11 @@ body.measuring #parallax .ps-open{display:flex}
 <g id="static-lap1"><circle cx="306" cy="158" r="11" fill="#c7f9ff"/><image href="meridian/europa.webp" x="295" y="147" width="22" height="22"/></g>
 <g id="static-lap2" transform="rotate(-90 200 158)"><circle cx="344" cy="158" r="16" fill="#d9bbff"/><image href="meridian/ganymede.webp" x="328" y="142" width="32" height="32"/></g>
 </svg></noscript>
+<p class="clock-caption">Explore the moons · Illustrated guides</p>
 <ul class="clock-key" aria-label="Orbits from inside to outside">
-<li>Io</li><li>Europa</li><li>Ganymede</li>
+<li><a data-clock-moon="io" href="read-io.html"><img loading="lazy" decoding="async" src="compass/discs/io.webp" width="256" height="256" alt=""><span>Io</span></a></li>
+<li><a data-clock-moon="europa" href="read-europa.html"><img loading="lazy" decoding="async" src="compass/discs/europa.webp" width="256" height="256" alt=""><span>Europa</span></a></li>
+<li><a data-clock-moon="ganymede" href="read-ganymede.html"><img loading="lazy" decoding="async" src="compass/discs/ganymede.webp" width="256" height="256" alt=""><span>Ganymede</span></a></li>
 </ul></div>
 <div class="desk clock-controls">
 <div class="vary"><label for="turnR">Ganymede’s orbit <output id="turnOut" for="turnR">0%</output></label><input type="range" min="0" max="100" value="0" id="turnR" aria-describedby="clock-task">

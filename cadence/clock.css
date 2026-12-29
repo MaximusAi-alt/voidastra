@@ -24,30 +24,78 @@
 #resonance .clock-ticks { stroke: #c4d4ee; stroke-opacity: .7; }
 #resonance .clock-alignment { display: none; fill: none; stroke: #fff1c9; stroke-width: 2.4; stroke-dasharray: 4 4; }
 #resonance[data-halfway] .clock-alignment { display: block; }
+#resonance .clock-caption {
+  margin: 0;
+  padding: .56rem .5rem .3rem;
+  border-top: 1px solid #94b2da38;
+  color: #cedbef;
+  background: #0b1121;
+  text-align: center;
+  font: 550 .74rem/1.35 system-ui, sans-serif;
+  letter-spacing: .04em;
+}
 #resonance .clock-key {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: .2rem clamp(.65rem, 3vw, 1.7rem);
+  gap: 4px;
   margin: 0;
-  padding: .55rem .25rem;
-  border-top: 1px solid #94b2da38;
+  padding: .16rem 6px 7px;
   background: #0b1121;
   list-style: none;
-  color: #e5ecf8;
-  font: 500 .86rem/1.4 system-ui, sans-serif;
+  font: 550 clamp(.77rem, 2vw, .92rem)/1.32 system-ui, sans-serif;
 }
-#resonance .clock-key li::before {
-  content: "";
+#resonance .clock-key li { --track:#ffd485; flex: 1 1 5.25rem; min-width: 0; display: flex; }
+#resonance .clock-key li:nth-child(2) { --track:#92e9f7; }
+#resonance .clock-key li:nth-child(3) { --track:#c6b3ff; }
+#resonance .clock-key a {
+  position:relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 2px 6px;
+  border: 1px solid #a4c4ea32;
+  border-radius: 11px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--track);
+  background: linear-gradient(#19263b, #10192a);
+  background: radial-gradient(ellipse at 50% 26%, color-mix(in srgb, var(--track) 14%, transparent), transparent 75%), #101829;
+  overflow-wrap: anywhere;
+}
+#resonance .clock-key img:not([hidden]) {
+  display: block;
+  width: clamp(40px, 12vw, 68px);
+  height: auto;
+  filter: drop-shadow(0 2px 4px #030819);
+}
+#resonance .clock-key img[hidden] {display: none}
+#resonance .clock-key a:has(img[hidden]) {padding-top:15px}
+#resonance .clock-key span::before {
+  content: '';
   display: inline-block;
-  width: .58rem;
-  height: .58rem;
-  margin-inline-end: .34rem;
-  border-radius: 50%;
-  background: #ffd485;
+  width:.47em;
+  height:.47em;
+  margin: 0 .26em .13em 0;
+  border-radius:50%;
+  background:currentColor;
 }
-#resonance .clock-key li:nth-child(2)::before { background: #92e9f7; }
-#resonance .clock-key li:nth-child(3)::before { background: #c6b3ff; }
+#resonance .clock-key span::after { content: '↗'; position:absolute; right:5px; top:4px; font-size:.76rem; line-height:1; }
+#resonance .clock-key a:hover { border-color: var(--track); }
+#resonance .clock-key a:focus-visible { outline: 3px solid var(--track); outline-offset: -3px; }
+@media(max-width: 440px) and (max-height: 675px) {
+  #resonance { row-gap: .36rem; }
+  #resonance .clock-caption { padding-block: .28rem .15rem; }
+  #resonance .clock-key { padding-bottom: 5px; }
+  #resonance .clock-key img:not([hidden]) { width: 35px; }
+  #resonance .clock-plate svg { width: min(100%, 222px); }
+  #resonance .clock-intro p { margin-top: .42rem; }
+}
 #resonance .clock-controls { grid-area: controls; min-width: 0; }
 #resonance .clock-result { margin: .25rem 0 .6rem; color: #fff1c9; font-size: .92rem; line-height: 1.35; }
 #resonance .clock-result:empty { margin: 0; }
@@ -57,4 +105,40 @@
   #resonance { display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-template-areas: "intro" "plate" "controls"; }
   #resonance .clock-plate { width: min(100%, 460px); justify-self: center; }
   #resonance h2 { margin: .32rem 0; }
+}
+
+/* A sticky plate must have a column of its own, clear of the controls. */
+@media (max-width: 810px) {
+  #resonance .clock-plate { position: relative; top: auto; }
+}
+@media (min-width: 540px) and (max-height: 500px) and (orientation: landscape) {
+  #resonance {
+    display: grid;
+    grid-template-areas: "plate intro" "plate controls";
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: .4rem 16px;
+  }
+  #resonance .clock-plate { position: sticky; top: 6px; align-self: start; width: 100%; }
+  #resonance .clock-plate svg { width: min(100%, 64svh); }
+  #resonance .clock-intro { min-width: 0; overflow-wrap: anywhere; }
+  #resonance h2 { font-size: clamp(1.65rem, 4.7vw, 2rem); margin: .25rem 0; }
+  #resonance .clock-intro p { line-height: 1.36; margin-top: .36rem; }
+  #resonance .clock-key img:not([hidden]) { width: 35px; }
+  #resonance .clock-key { padding-inline: 4px; font-size: .75rem; }
+  #resonance .clock-key li { flex: 1 1 3rem; }
+  #resonance .clock-key li:nth-child(2) { flex-grow: 2; }
+  #resonance .clock-key li:nth-child(3) { flex-grow: 4; }
+  #resonance .clock-key a { padding-inline: 0; }
+  #resonance .clock-caption { font-size: .7rem; letter-spacing: normal; padding-block: .34rem .2rem; }
+}
+@media (min-width: 540px) and (max-height: 500px) and (orientation: landscape) {
+  #resonance { container: clock-panel / inline-size; }
+  @container clock-panel (max-width: 27rem) {
+    #resonance .clock-plate { position: relative; top: auto; }
+    #resonance .clock-key li { flex-basis: 100%; }
+  }
+}
+@media (max-height: 295px) {
+  #resonance .clock-plate { position: relative; top: auto; }
 }
