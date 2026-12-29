@@ -248,7 +248,7 @@ let status='idle',limit=24,matched=[];
 const outerTitle=query=>/^beyond jupiter(?: path| trail| journey)?$/.test(query);
 function getText(){
  const term=norm(q.value);
- if(outerTitle(term)||titleOnly(term))return;
+ if(outerTitle(term)||titleOnly(term)||plutoMoons())return;
  if(status==='ready'||status==='pending')return;
  status='pending';
  const script=document.createElement('script');
@@ -956,8 +956,14 @@ function offerWorld(slot,world,url){
 // "the Moon" still flies to Earth’s Moon. The choices are our featured set.
 const hostOrder=[...new Set(Object.values(hosts))];
 const featuredMoons=host=>worlds.filter(name=>hosts[name.toLowerCase()]===host);
+const moonRequest=()=>q.value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[?!.]+$/,'');
+// Charon has two articles but no Flight destination.
+function plutoMoons(){
+ const raw=moonRequest();
+ return /^(?:show me )?(?:the )?(?:moons? of pluto|pluto(?:[' ]?s)? moons?)$/.test(raw);
+}
 function requestedFamily(){
- const text=q.value.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[?!.]+$/,'');
+ const text=moonRequest();
  if(/^(?:(?:explore|fly around|show me) )?(?:(?:all (?:the )?|the )?(?:13 |thirteen |featured )?|solar system )moons(?: of the solar system)?$/.test(text))return 'Jupiter';
  return hostOrder.find(name=>{
   const planet=name.toLowerCase();
@@ -1592,8 +1598,10 @@ function search(){
  const query=norm(q.value),terms=query.split(/ +/).filter(Boolean),active=!!q.value.trim();
  resultQuery=query;
  const screening=filmFor(query);
+ // The entire Pluto selection is in the page, including when the full index is offline.
+ const plutoGroup=plutoMoons();
  const keys=[...new Set(designations(query))];
- matched=titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(query,rows):[];
+ matched=plutoGroup||titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(query,rows):[];
  if(active&&(!keys.length||onShelf(query))){
   if(readingSets.has(query)){
    matched=readingSets.get(query);
@@ -1643,7 +1651,7 @@ function search(){
  if(activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
- jump(query,observation,keys.length>0||!!exact);
+ jump(query,observation,plutoGroup||keys.length>0||!!exact);
  $('#jump').toggleAttribute('data-timing',!!activity||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
@@ -1651,8 +1659,9 @@ function search(){
  }
  // Put the readers for the displayed moons in the same order as their Flight links.
  const host=$('#jump:not([hidden]) .moon-family')?.dataset.host;
- if(host){
-  const guides=featuredMoons(host).map(name=>rows.find(row=>row.id===name.toLowerCase())).filter(Boolean);
+ if(host||plutoGroup){
+  const ids=host?featuredMoons(host).map(name=>name.toLowerCase()):['world-charon-winter-cap','terrain-charon-serenity','near-sputnik-pluto-orientation'];
+  const guides=ids.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
   matched=[...new Set([...guides,...matched])];
  }
  results.toggleAttribute('data-collection',readingNames.has(query));
@@ -1671,14 +1680,14 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
- if(readingNames.has(query)){
+ if(plutoGroup||readingNames.has(query)){
   const size=document.createElement('small');
   size.className='reading-size';
-  size.textContent=matched.length+' exercises';
-  count.replaceChildren(size,' '+readingNames.get(query));
+  size.textContent=matched.length+(plutoGroup?' questions':' exercises');
+  count.replaceChildren(size,' '+(plutoGroup?'Pluto and Charon':readingNames.get(query)));
  }
  if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='single-size'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
- hint.hidden=!active||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
+ hint.hidden=!active||plutoGroup||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
  if(current===more&&more.hidden){
   count.focus({preventScroll:true});
   count.scrollIntoView({block:'start',behavior:'instant'});
