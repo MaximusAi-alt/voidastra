@@ -22,11 +22,11 @@
  const target='index.html?'+out+'#sky-orbits';
  const link=document.querySelector('a[href="index.html?world='+world+'&light=46#sky-orbits"]');
  if(link)link.setAttribute('href',target);
+ const snapshot=world+'.'+angle+(detail?'.'+centre.replace(',','.'):'');
  // Carry this validated illustration into Flight only for the same world.
  // Mission resume links and the Earthshine article's trip to the Moon stay separate.
  const fly=document.querySelector(':is(.actions,.context) > a[href="planets.html#'+world+'"]:not([hidden])');
  if(fly&&!fly.closest('[hidden]')){
-   const snapshot=world+'.'+angle+(detail?'.'+centre.replace(',','.'):'');
    fly.setAttribute('href','planets.html?study='+snapshot+'#'+world);
    // Compare strips the study from its share URL and keeps it for the flight back.
    const pair='compare.html?a='+world;
@@ -46,6 +46,18 @@
  back.querySelector('span').textContent=angle+'° · '+(detail?'2×':'1×');
  entry.parentElement.classList.add('light-context');
  entry.after(back);
+ // Keep the credit destination fixed by the reader. Its portrait still has
+ // published lighting. The second line describes the separate light study.
+ const atlas=document.querySelector('a[href="worlds.html#'+world+'"]');
+ if(atlas&&!atlas.closest('[hidden]')){
+   atlas.setAttribute('href','worlds.html?study='+snapshot+'#'+world);
+   atlas.classList.add('atlas-return');
+   const caption=document.createElement('span'),study=document.createElement('span');
+   caption.append(...atlas.childNodes);
+   study.className='atlas-light';
+   study.append(back.querySelector('svg').cloneNode(true),'Light study · '+back.querySelector('span').textContent);
+   atlas.append(caption,study);
+ }
  // Some illustrated openers extend under a single-line header. At high text
  // sizes a wrapped navigation row must push the opener down instead.
  const header=entry.parentElement;

@@ -31,3 +31,20 @@
  #light-resume span{font-size:.73rem;letter-spacing:0}
 }
 html body.folio-reader>header.light-context.light-wrap{position:relative}
+/* Place the existing credit first and keep its whole label clickable. */
+body.folio-reader a.atlas-return{
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
+ width:fit-content;max-width:100%;min-height:48px;box-sizing:border-box;
+ gap:.25rem;padding:.65rem .82rem;margin-top:.5rem;line-height:1.38;
+ scroll-margin-block:6rem;overflow-wrap:anywhere;
+ border:1px solid #816d54;border-radius:9px;text-decoration:none;
+ background:linear-gradient(110deg,#221f20,#111b2a 82%);color:#ffe0ab
+}
+body.folio-reader .atlas-return .atlas-light{
+ display:flex;align-items:center;gap:.5em;
+ color:#cde7ff;font:550 .9rem/1.4 system-ui,sans-serif;letter-spacing:0
+}
+.atlas-light svg{width:1.5em;height:1.5em;flex:none;filter:drop-shadow(0 0 5px #ffc77236)}
+body.folio-reader a.atlas-return:hover{border-color:#ffe0ab}
+body.folio-reader a.atlas-return:focus-visible{outline:3px solid #b1f8ff;outline-offset:3px}
+@media(forced-colors:active){body.folio-reader a.atlas-return{border-color:LinkText}.atlas-light svg{filter:none}}
