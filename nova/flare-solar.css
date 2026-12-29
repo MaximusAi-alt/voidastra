@@ -365,3 +365,17 @@ body {--frost:#b2f2ed}
  #cockpit #strip:not(.local) button{font-size:11px;line-height:1.17;padding-bottom:2px}
  #cockpit #strip:not(.local) .icon{height:29px}
 }
+
+/* An open moon list stays with its planet until a destination is chosen. */
+#cockpit[data-moon-pick] #strip.local{
+ background:linear-gradient(90deg,transparent,#73b3e611 20%,#a0d4ff11 78%,transparent);
+ border-radius:14px
+}
+#cockpit[data-moon-pick] #hint[data-choose]{color:#c7e7ff;font-weight:550;letter-spacing:.045em}
+#cockpit[data-moon-pick] #strip.local button:not([aria-current]){color:#eff6ff}
+#cockpit[data-moon-pick] #strip.local button:not([aria-current]):is(:focus-visible,:hover) .icon{
+ filter:drop-shadow(0 0 6px #77bff580)
+}
+@media(orientation:portrait) and (max-width:359px){
+ #cockpit[data-moon-pick] #strip.local{min-height:88px}
+}

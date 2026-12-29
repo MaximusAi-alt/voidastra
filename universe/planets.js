@@ -523,10 +523,18 @@
  function hint(){
    const assist=mode==='orbit'&&(fill||night&&!orbiting&&!canReturn);
    const visible=assist&&!views(active).some(i=>scene.failed(i));
+   const choosing=local&&active<8&&mode==='orbit'&&!orbiting&&!assist&&!scene.failed(active);
+   $('hint').toggleAttribute('data-choose',choosing);
    $('hint').toggleAttribute('data-light',visible);
    $('how').toggleAttribute('data-light',visible);
    if(visible){
      $('hint').textContent=fill?'Simulated fill light · Reset to clear':inCrescent?'Simulated crescent · ? for fill light':'In shadow · Tap ? for fill light';
+     return;
+   }
+   if(choosing){
+     const options=worlds[active].children;
+     const only=options.length===1?worlds[options[0]]:null;
+     $('hint').textContent=only?'Choose '+(only.id==='moon'?'the Moon':only.name)+' for a closer look':'Choose a moon to visit';
      return;
    }
    $('hint').textContent=views(active).some(i=>scene.failed(i))?'Full detail unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':voyageStop<0&&canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
@@ -542,21 +550,30 @@
    if(motion.matches){rotate(PI/6,0);return}
    orbiting=!orbiting;last=0;update();
  }
- function chooseSystem(){
+ function chooseSystem(event){
    const parent=homeOf(active),host=worlds[parent];
    if(!host.children.length)return;
    endVoyage();
-   if(local){
+   if(active!==parent){
+     // A moon's Planets button and a tap on its parent are explicit flights.
      local=false;
      depart(parent);
-   }else{
-     local=true;
-     const favorite=host.children.find(i=>['europa','enceladus'].includes(worlds[i].id));
-     depart(favorite??host.children[0]);
+     return;
    }
+   // Browsing destinations is separate from departing. Keep the current
+   // orbit, lighting, magnification and any deliberately planned leg.
+   local=!local;
+   // Finish only a leg already in progress. A solar tour must never continue
+   // using the new list of moons (or the reverse).
+   remaining=0;
+   if(mode==='hold'||(mode==='pause'&&paused==='hold')){mode='orbit';dwell=0}
+   update();
+   $('announce').textContent=local?host.name+' moon destinations. Choose a moon.':'Planet list. '+host.name+' selected.';
+   if(local&&event?.detail===0)tiles[host.children[0]].focus({preventScroll:true});
  }
  function update(){
    if(mode!=='orbit')fill=false;
+   $('cockpit').toggleAttribute('data-moon-pick',local&&active<8);
    menu();displayOrbit();phaseState();
    if(voyageStop>=0){
      const link=voyageLinks.get(worlds[active].id);
@@ -575,7 +592,7 @@
    $('status').textContent=(mode==='cruise'||mode==='drift'?'Free flight':local?(moon?'Moon of '+home.name:home.name+' system'):remaining?'Solar tour':'Solar System')+(local?'':'  /  '+String(active+1).padStart(2,'0'));
    $('moons').hidden=!home.children.length;
    $('moons').lastElementChild.textContent=local?'Planets':'Moons';
-   $('moons').setAttribute('aria-label',local?'Return to '+home.name+' and the planet list':'Explore moons of '+home.name);
+   $('moons').setAttribute('aria-label',local?(moon?'Planets · Return to '+home.name:'Planets · Show all eight planets'):'Moons · Choose a moon of '+home.name);
    $('startLabel').textContent=mode==='pause'?'Resume':moving?'Pause':motion.matches?(local?'Next stop':'Next planet'):local?'Moon tour':'Tour all eight';
    $('play').hidden=!!boarding&&mode==='orbit';
    if(boarding&&mode==='orbit'){
@@ -704,7 +721,9 @@
      depart(i);return;
    }
    if(motion.matches){reset(nextStop());return}
-   depart(track[0],track.length);scene.prepareTour(track);
+   // From the host, visit each moon once and finish at the host.
+   const tour=local&&active<8?[...track.slice(1),track[0]]:track;
+   depart(tour[0],tour.length);scene.prepareTour(tour);
  }
  function brake(){
    points.clear();held.clear();orbiting=false;tap=null;
@@ -1013,6 +1032,10 @@
        setClearView(false);
        viewButton.focus({preventScroll:true});
      }else if(voyageStop>=0){endVoyage(true)}
+     else if(local&&active<8&&mode==='orbit'&&!orbiting){
+       chooseSystem();
+       $('moons').focus({preventScroll:true});
+     }
      else brake();
    }
    else if(e.key===' '&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();if(['hold','fly','pause'].includes(mode))fly();else if(voyageStop<0)cruise()}
