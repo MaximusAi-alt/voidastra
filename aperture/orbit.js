@@ -114,12 +114,15 @@ function fallback(){
  document.querySelector('.ev-image').setAttribute('aria-label','Illustrated Earth at sunrise above the Mediterranean');
 }
 function signal(){
- const active=!paused&&requested;
+ const loading=requested&&!loaded&&!failed,active=!paused&&loaded;
  top.classList.toggle('ap-still',paused);
  turn.classList.toggle('active',active);
- const label=active?'Pause Earth rotation':'Play Earth rotation';
+ turn.classList.toggle('ap-invite',!loaded);
+ turn.setAttribute('aria-busy',String(loading));
+ turn.setAttribute('aria-disabled',String(loading));
+ const label=loading?'Loading Earth':!loaded?'Orbit Earth':active?'Pause Earth rotation':'Play Earth rotation';
  turn.title=label;turn.setAttribute('aria-label',label);
- guide.textContent=loaded?'Drag Earth':requested?'Loading Earth':'Orbit Earth';
+ if(!loaded)guide.textContent=label;
  guide.hidden=loaded;
  night.hidden=!loaded;
 }
@@ -184,6 +187,7 @@ async function start(){
 }
 function stop(){paused=true;auto=false;signal()}
 turn.onclick=()=>{
+ if(requested&&!loaded)return;
  if(!requested){paused=false;auto=false;start();signal();return}
  auto=false;paused=!paused;signal();sync();
 };

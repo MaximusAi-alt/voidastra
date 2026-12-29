@@ -132,3 +132,29 @@
   .ev-footer .ev-more a{border-top:1px solid #d7ddfc30;padding:.35em 0;gap:.35em;line-height:1.35;text-align:center}
  }
 }
+
+/* The whole invitation accepts a tap. Retain the compact control in orbit. */
+#ap-motion #ap-turn.ap-invite{
+ display:inline-flex;position:relative;isolation:isolate;align-items:center;justify-content:center;
+ gap:9px;min-width:44px;width:auto;min-height:44px;height:auto;padding:7px 12px 7px 16px;
+ border-radius:32px;touch-action:manipulation
+}
+#ap-motion #ap-turn.ap-invite:before{
+ inset:0;width:auto;height:auto;border-radius:inherit;
+ border:1px solid #ffe6bc96;
+ background:linear-gradient(112deg,#071026dd,#111728ed 66%,#3b2d30eb);
+ box-shadow:inset 0 1px 7px #d9eaff14,0 3px 14px #02061650
+}
+#ap-turn.ap-invite #ap-guide{display:block;margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.025em;line-height:1.22}
+#ap-turn.ap-invite svg{flex:none;color:#ffe0ad}
+#ap-turn.ap-invite[aria-busy=true]{cursor:progress}
+#ap-turn.ap-invite[aria-busy=true] svg{opacity:.68}
+#ap-motion #ap-turn.ap-invite:active:before{background:#273650;border-color:#ffdfae}
+#ap-turn:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #041226}
+@media(hover:hover){
+ #ap-motion #ap-turn.ap-invite:hover:before{border-color:#ffe2b1;box-shadow:inset 0 0 15px #ffc87926,0 3px 13px #02061666}
+}
+@media(forced-colors:active){
+ #ap-motion #ap-turn.ap-invite:before{border-color:ButtonText}
+ #ap-turn:focus-visible{outline-color:Highlight}
+}
