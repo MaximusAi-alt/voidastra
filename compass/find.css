@@ -893,3 +893,78 @@
  #jump .eclipse-key svg{forced-color-adjust:none}
  #jump .eclipse-key a{border:1px solid LinkText}
 }
+
+/* A diagram of a transit. The spectrum remains on the credited observation page. */
+#jump .air-view{
+ position:relative;container-type:inline-size;isolation:isolate;overflow:hidden;
+ margin:0 0 20px;border:1px solid #8cbbcb60;border-radius:18px;
+ color:#f6faff;background:linear-gradient(128deg,#152237,#070e1d 72%,#10172a)
+}
+#jump .air-view small{display:block;font:600 .7rem/1.4 system-ui;letter-spacing:.1em;color:#c1ebff}
+#jump .air-view h3{margin:.15em 0 0;font:clamp(1.8rem,6.2cqi,3rem)/1.05 var(--type);letter-spacing:-.03em;text-transform:none}
+#jump .air-view a{
+ display:flex;align-items:center;justify-content:center;gap:.4em;padding:6px 4px;margin:0;
+ background:#0c1424;border:1px solid #bddcff52;border-radius:10px;min-height:46px;
+ color:#f4f8ff;font:600 .96rem/1.32 system-ui;text-align:center;overflow-wrap:anywhere
+}
+#jump .air-view a:before{content:none}
+#jump .air-view a:after{font:1.1em/1 system-ui;color:inherit}
+#jump .air-view a.air-art{
+ display:block;position:relative;margin:0;min-height:110px;padding:18px 0 12px 16px;
+ text-align:left;background:none;border:0;color:#fff;border-radius:0
+}
+#jump .air-view a.air-art:after{content:none}
+#jump .air-art span{display:inline-block;margin-top:.62em;color:#ffda96;font:600 .88rem/1.35 system-ui}
+#jump .air-art span:after{content:' ↗'}
+#jump .air-view a.air-art:focus-visible{outline-offset:-4px}
+#jump .air-art i{
+ position:absolute;z-index:-1;top:0;bottom:0;right:0;width:48%;overflow:hidden;pointer-events:none;
+ mask-image:linear-gradient(0deg,transparent,#000 21%);
+ background:radial-gradient(ellipse at 88% 43%,#972e16,transparent 71%)
+}
+#jump .air-art i:before,#jump .air-art i:after{
+ content:'';position:absolute;top:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%
+}
+#jump .air-art i:before{
+ left:87%;width:134%;top:27%;
+ background:radial-gradient(circle at 62% 47%,#ffffed,#ffecaa 42%,#ffa545 65%,#f04720 80%);
+ box-shadow:inset 0 0 4px #fffbdf,0 0 1px 1px #ffae52,0 0 15px #fd6e12,0 0 48px #c53e14
+}
+#jump .air-art i:after{
+ left:55%;width:clamp(48px,18cqi,84px);
+ background:radial-gradient(circle at 58% 51%,#03050f 47%,#101a33 63%,#437a99 70%);
+ box-shadow:inset 0 0 4px 1px #8edbff,0 0 0 1.5px #c4fdff,0 0 0 3.5px #30bbd8aa,0 0 10px #ffffff
+}
+#jump .air-view p{margin:.48em 16px 1em;max-width:62ch;color:#e6edfb;font-size:.98rem;line-height:1.42;text-wrap:pretty}
+#jump .air-view nav{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 14px 15px}
+#jump .air-view nav a:first-child{color:#071325;background:#c0ebff}
+#jump .air-view a:focus-visible{outline:3px solid #ffdc89;outline-offset:2px}
+#jump .air-view a:is(:hover,:active){text-decoration:underline;text-underline-offset:.2em}
+@container (max-width:22rem){
+ #jump .air-view a.air-art{padding:15px 0 12px 12px;min-height:100px}
+ #jump .air-view small{font-size:.63rem;letter-spacing:.08em}
+ #jump .air-view h3{font-size:1.63rem}
+ #jump .air-view p{margin:.32em 12px 1em;font-size:.9rem}
+ #jump .air-view nav{margin:0 11px 12px}
+ #jump .air-view nav a{font-size:.86rem}
+ #jump .air-view .air-art span{font-size:.84rem}
+}
+@container (max-width:17.3rem){
+ #jump .air-view nav{grid-template-columns:minmax(0,1fr)}
+ #jump .air-view .air-art i{inset:0 0 auto auto;height:92px;width:100%}
+ #jump .air-view .air-art i:before{left:78%;width:80%}
+ #jump .air-view .air-art i:after{left:57%;width:49px}
+ #jump .air-view a.air-art{padding-top:96px}
+ #jump .air-view :is(small,h3,a){overflow-wrap:anywhere}
+}
+@container (min-width:38rem){
+ #jump .air-view a.air-art{position:static;isolation:auto;padding:23px 16px 8px 23px}
+ #jump .air-view .air-art i{width:43%;pointer-events:auto;mask-image:none;top:0;bottom:0}
+ #jump .air-view .air-art i:after{width:36%;top:51%}
+ #jump .air-view p{width:52%;margin-left:23px}
+ #jump .air-view nav{width:51%;margin:0 0 22px 23px}
+}
+@media(forced-colors:active){
+ #jump .air-view .air-art i{forced-color-adjust:none}
+ #jump .air-view a{border:1px solid LinkText}
+}

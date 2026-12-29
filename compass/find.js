@@ -96,7 +96,7 @@ function showSpot(slot){
  const story=slot.querySelector('.spot-story');
  story.setAttribute('href','read-sol-red-spot-depth.html?q='+encodeURIComponent(queryLimit(q.value))+'#soundings');
 }
-const titleOnly=query=>(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const titleOnly=query=>(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -1301,6 +1301,47 @@ function showEclipseLesson(slot){
  const tag=document.createElement('small');tag.textContent='Space Lab · Choose a model';
  key.append(tag,title,choices,text);slot.replaceChildren(key);
 }
+// Only a question about the method gets this example. Leave named worlds,
+// specific instruments, gases other than CO2 and broader chemistry to search.
+function airTopic(q){return /^(?:exoplanet atmospheres?|transit spectroscopy)$/.test(q)}
+function airQuestion(q){
+ if(airTopic(q))return true;
+ const topic=q.replace(/^(?:please )?(?:(?:explain|show me|tell me about) |how (?:do|does|can|did) (?:we|you|scientists|astronomers|webb) )?/,'');
+ return /^(?:(?:find|see|study|probe|measure|detect|analyse|analyze|observe|read) )?(?:(?:an|the) )?(?:exoplanet(?: s)? atmospheres?|atmospheres? (?:of|on|around) (?:an |the )?exoplanet)$/.test(topic)
+  ||/^(?:(?:know|tell|find out) )?what (?:is|s|gases are|molecules are) in (?:an |the )?(?:exoplanet(?: s)? atmospheres?|atmospheres? of (?:an |the )?exoplanet)$/.test(topic)
+  ||/^(?:(?:(?:know|tell) )?what gases are|(?:find|see|detect|identify|look for|measure) (?:gases|carbon dioxide)) (?:on|around|in) (?:an |the )?exoplanet(?: s)?(?: atmospheres?)?$/.test(topic)
+  ||/^carbon dioxide (?:on|in) (?:an )?exoplanet(?: atmospheres?)?$/.test(topic)
+  ||/^(?:(?:what is|how does) )?(?:exoplanet )?transit spectroscopy(?: work)?$/.test(topic)
+  ||/^(?:how (?:does )?transmission spectroscopy works?|how (?:does )?a transmission spectrum works?|use (?:transmission|transit) spectroscopy)$/.test(topic);
+}
+function airExample(q){
+ if(!airQuestion(q))return null;
+ const feature=q.includes('carbon dioxide');
+ return ['Webb · NIRSpec','WASP-39 b',feature?'atmosphere.html#co2':'atmosphere.html#spectrum','wasp','air-view'];
+}
+function showAir(slot,match){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ if(slot.firstElementChild?.dataset.air===match[2])return;
+ const el=(name,label)=>{
+  const e=document.createElement(name);
+  if(label)e.textContent=label;
+  return e;
+ };
+ const card=el('section'),art=el('a'),tools=el('nav');
+ card.className='air-view';card.dataset.air=match[2];
+ art.href='atmosphere.html#transit';art.className='air-art';
+ art.append(el('small',match[0]),el('h3',match[1]),el('span','Transit diagram'),el('i'));
+ const line=el('p','As the planet crosses its star, some starlight filters through its atmosphere. Carbon dioxide absorbs more near 4.3 µm. That’s why the amount of light blocked peaks there.');
+ tools.setAttribute('aria-label','Explore Webb’s observation of WASP-39 b');
+ for(const [id,label] of [['spectrum','Spectrum'],['co2','Trace CO₂']]){
+  const a=el('a',label);
+  a.href='atmosphere.html#'+id;
+  if(match[2]===a.getAttribute('href'))tools.prepend(a);
+  else tools.append(a);
+ }
+ card.append(art,line,tools);slot.replaceChildren(card);
+}
 function jump(query,observation,namedPlanet,satellite){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
@@ -1327,6 +1368,7 @@ function jump(query,observation,namedPlanet,satellite){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ if(match?.[4]==='air-view'){showAir(slot,match);return}
  if(match?.[4]==='eclipse-key'){showEclipseLesson(slot);return}
  if(match?.[4]==='red-spot'){showSpot(slot);return}
  if(match?.[4]==='sunray'){solarDial(slot,match);return}
@@ -1765,8 +1807,8 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
-  spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
+ const activity=airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
+  spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value));
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
  if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
@@ -1827,6 +1869,7 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
  const galilean=host==='Jupiter'&&jovianFamily(moonRequest());
@@ -1997,7 +2040,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key')&&!(a.parentElement===results&&$('#jump .eclipse-key')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.air-view')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
