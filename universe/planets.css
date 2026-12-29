@@ -226,3 +226,52 @@ body[data-solar-clear] #clear-view-note {
             linear-gradient(90deg,#ffdb9caa,#9bdcffaa) center / calc(100% - 10px) 1px no-repeat
 }
 @media (forced-colors:active){#compare[data-pair]{text-decoration:underline}}
+
+/* A single return after a planned flight, in the existing lower rail. */
+#cockpit .moonvoyage-entry.with-return{gap:clamp(5px,1.4vw,16px);min-width:0}
+#cockpit .moonvoyage-entry.with-return:before{display:none}
+#cockpit #return-leg{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:44px;position:relative;isolation:isolate;order:-2;
+ padding:0 10px;border-radius:13px;color:#ffe4bf;white-space:nowrap
+}
+#cockpit #return-leg::before{
+ content:'';position:absolute;z-index:-1;inset:2px 0;border-radius:11px;
+ background:linear-gradient(115deg,#3e2e29eb,#181a29);
+ box-shadow:inset 0 0 0 1px #f6c58b66
+}
+#cockpit #return-leg i{
+ width:24px;height:24px;display:block;flex:none;border-radius:50%;
+ background:radial-gradient(circle at 30% 28%,#fff9,transparent 62%),var(--home-tone);
+ box-shadow:0 0 11px #edb27740,inset -4px -2px 7px #000a
+}
+#cockpit #return-leg img{display:block;width:100%;height:100%;border-radius:50%}
+#cockpit #return-leg span{text-align:left}
+#cockpit #return-leg :is(small,b){display:block;font:660 12px/1.28 system-ui,sans-serif}
+#cockpit #return-leg small{font-size:10.5px;letter-spacing:.03em;font-weight:550;color:#ffd499}
+#cockpit #return-leg:hover::before{box-shadow:inset 0 0 0 1px currentColor}
+#cockpit #return-leg:focus-visible{outline:2px solid #ffdfac;outline-offset:-1px}
+@media(max-width:515px),(orientation:landscape) and (max-height:599px){
+ #cockpit .moonvoyage-entry.with-return{gap:5px}
+ #cockpit .with-return #moonvoyage-start small{display:none}
+ #cockpit .with-return :is(#moonvoyage-start,#phase-jump){padding-inline:3px;gap:4px;font-size:12px}
+ #cockpit #return-leg{padding-inline:7px;gap:5px}
+ #cockpit #return-leg i{width:20px;height:20px}
+}
+@media(max-width:369px),(orientation:landscape) and (max-height:599px){
+ #cockpit .with-return #moonvoyage-start>span{display:none}
+ #cockpit .with-return #moonvoyage-start{max-width:69px;white-space:normal;line-height:1.18}
+ #cockpit .with-return #phase-jump{padding-inline:3px}
+ #cockpit .with-return #phase-jump svg{width:18px}
+ #cockpit #return-leg :is(small,b){text-align:center}
+}
+@media(orientation:landscape) and (max-height:599px){
+ #cockpit .with-return #phase-jump svg{display:none}
+ #cockpit .moonvoyage-entry.with-return{gap:3px}
+ #cockpit #return-leg{padding-inline:4px}
+ #cockpit #return-leg i{display:none}
+}
+@media(forced-colors:active){
+ #cockpit #return-leg{border:1px solid ButtonText}
+ #cockpit #return-leg:focus-visible{outline-color:Highlight}
+}

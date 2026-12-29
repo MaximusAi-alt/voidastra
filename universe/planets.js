@@ -616,7 +616,7 @@
      $('hint').textContent=only?'Choose '+(only.id==='moon'?'the Moon':only.name)+' for a closer look':'Choose a moon to visit';
      return;
    }
-   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Full detail unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':voyageStop<0&&canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+' to return':matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
+   $('hint').textContent=views(active).some(i=>scene.failed(i))?'Full detail unavailable · Guide still works':orbiting?'Orbiting '+worlds[active].name+' · Drag to take control':mode==='fly'?'Flying to '+worlds[active].name:mode==='cruise'?'Drag to steer · Tap Stop to brake':mode==='pause'?'Flight paused':mode==='drift'?'Tap a planet to return to orbit':mode==='hold'?'Tour continues shortly':voyageStop<0&&canReturn&&active>=8?'Drag to orbit · Tap '+worlds[homeOf(active)].name+(canFlyHome()?' to visit':' to return'):matchMedia('(pointer:fine)').matches?'Drag to orbit · Scroll to zoom':'Drag to orbit · Pinch to zoom';
  }
  function displayOrbit(){
    $('orbit').setAttribute('aria-pressed',String(orbiting));
@@ -650,10 +650,46 @@
    $('announce').textContent=local?host.name+' moon destinations. Choose a moon.':'Planet list. '+host.name+' selected.';
    if(local&&event?.detail===0)tiles[host.children[0]].focus({preventScroll:true});
  }
+ // One optional trip home. Keep the ordinary tour independent.
+ const homeButton=$('return-leg');
+ function canFlyHome(){
+   return !!flown&&!flown.returned&&flown.to===active&&mode==='orbit'&&
+     !boarding&&!originStudy&&voyageStop<0&&recapButton.hidden;
+ }
+ function returnControl(){
+   if(!homeButton)return;
+   const visible=canFlyHome();
+   homeButton.hidden=!visible;
+   homeButton.parentElement.classList.toggle('with-return',visible);
+   if(!visible)return;
+   const w=worlds[flown.from],label=w.id==='moon'?'the Moon':w.name;
+   if(homeButton.dataset.origin===w.id)return;
+   homeButton.dataset.origin=w.id;
+   homeButton.querySelector('b').textContent=label;
+   homeButton.setAttribute('aria-label','Fly back to '+label);
+   const icon=homeButton.querySelector('i');
+   icon.style.setProperty('--home-tone',tint[flown.from]);
+   icon.replaceChildren();
+   if(!navigator.connection?.saveData){
+     const img=document.createElement('img');
+     img.alt='';img.width=24;img.height=24;img.decoding='async';
+     img.onerror=()=>img.remove();
+     img.src='compass/discs/'+w.id+'.webp';
+     icon.append(img);
+   }
+ }
+ if(homeButton)homeButton.onclick=()=>{
+   if(!canFlyHome())return;
+   const i=flown.from;
+   flown={from:active,to:i,returned:true};
+   local=i>=8;
+   if(document.activeElement===homeButton)$('tour').focus({preventScroll:true});
+   depart(i);
+ };
  function update(){
    if(mode!=='orbit')fill=false;
    $('cockpit').toggleAttribute('data-moon-pick',local&&active<8);
-   menu();displayOrbit();phaseState();
+   menu();displayOrbit();phaseState();returnControl();
    if(voyageStop>=0){
      const link=voyageLinks.get(worlds[active].id);
      if(link&&!link.hidden)encounterLink(worlds[active],link);
@@ -725,9 +761,11 @@
    else state.voyageWorld=voyageWorld;
    if(flown)state.flownPair=worlds[flown.from].id+'.'+worlds[flown.to].id;
    else delete state.flownPair;
+   if(flown?.returned)state.returnedPair=state.flownPair;
+   else delete state.returnedPair;
    delete state.fileOrbit;
    delete state.circuitView;
-   if(url.href!==location.href||state.flownPair!==previous?.flownPair||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit||previous?.circuitView){
+   if(url.href!==location.href||state.flownPair!==previous?.flownPair||state.returnedPair!==previous?.returnedPair||voyageWorld!==previous?.voyageWorld||previous?.fileOrbit||previous?.circuitView){
      try{history.replaceState(Object.keys(state).length?state:null,'',url)}catch{
        // Some file viewers accept a fragment and entry state but reject query changes.
        // Ending a voyage or rotating out of crescent light may leave the hash unchanged.
@@ -1107,7 +1145,10 @@
    if(!boarding&&!linkedVoyage&&!originStudy&&typeof prior==='string'&&hash>=0){
      const from=worlds.findIndex(w=>w.id===prior.split('.')[0]);
      const pair=directRoute(new URLSearchParams({leg:prior}),from);
-     if(pair?.to===hash)flown=pair;
+     if(pair?.to===hash){
+       flown=pair;
+       if(history.state?.returnedPair===prior)flown.returned=true;
+     }
    }
    const i=linkedVoyage&&!voyage.includes(hash)?voyage[0]:hash;
    const stop=voyage.indexOf(i);

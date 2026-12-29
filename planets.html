@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://www.voidastra.com/planets.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/flight.css?v=clear-view1">
-<link rel="stylesheet" href="universe/planets.css?v=arrive1">
+<link rel="stylesheet" href="universe/planets.css?v=home1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=far1"></script>
-<script defer src="universe/planets.js?v=turn1"></script>
+<script defer src="universe/planets.js?v=home1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -293,6 +293,7 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
    </div>
    <div class="moonvoyage-entry">
     <a id="study-return" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25344b" stroke="#c6d8eb"/><path fill="#ffdfad"/></svg><span><b>↩ Light study</b><small></small></span></a>
+    <button type="button" id="return-leg" hidden><i aria-hidden="true"></i><span><small>↩ Fly back</small><b></b></span></button>
     <button type="button" id="phase-jump" aria-label="Crescent view">
      <svg aria-hidden="true" focusable="false" viewBox="0 0 32 32">
       <defs>
