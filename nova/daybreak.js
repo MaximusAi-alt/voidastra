@@ -299,13 +299,19 @@
     return requested?url.href:'';
   }
   let lessonAddress=readLesson();
-  // The cockpit has its own lighting. Carry only the values needed for the return trip.
+  // Keep the study crop for the return. Only a working light study can board in crescent light.
   function flightLink(){
     const id=worlds[active][0];
     const dynamic=location.protocol!=='file:'&&!root.classList.contains('db-static');
     const state=dynamic?'?study='+id+'.'+phase+(detail?'.'+cx+'.'+cy:''):'';
-    const href='planets.html'+state+'#'+id;
-    if(get('fly').getAttribute('href')!==href)get('fly').setAttribute('href',href);
+    const crescent=dynamic&&phase>90&&root.classList.contains('db-ready');
+    const href='planets.html'+state+(crescent?'&view=crescent':'')+'#'+id;
+    const fly=get('fly');
+    if(fly.getAttribute('href')!==href)fly.setAttribute('href',href);
+    if(crescent){
+      const label='Fly to '+(id==='moon'?'the Moon':worlds[active][1])+' in simulated crescent light';
+      if(fly.getAttribute('aria-label')!==label)fly.setAttribute('aria-label',label);
+    }else fly.removeAttribute('aria-label');
   }
   function studyLink(){
     const [id,,,scene,,story]=worlds[active];

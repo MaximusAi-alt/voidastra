@@ -830,10 +830,22 @@
    if(crescent){
      // Measured against the existing illustrative sunlight, including a moon's host.
      const sun=worlds[i].sun;
-     camera.az=atan2(-sun[0],-sun[2])+2.03;
+     // Match the selected study's ideal phase, not its crop or terrain.
+     // Sun vectors are horizontal. cos(phase) = cos(offset) × cos(elevation).
+     const angle=originStudy?.body.id===worlds[i].id&&originStudy.light>90&&
+       /^https?:$/.test(location.protocol)?originStudy.light:0;
+     let offset=2.03;
      camera.el=.53;
+     if(angle){
+       const phase=angle*PI/180;
+       // Keep the bright limb upper left as in the study, limiting the pole tilt.
+       // Give Saturn's rings a clear opening even in the thinnest crescent.
+       camera.el=worlds[i].id==='saturn'?-.58:-Math.min(.6,atan2(.544*sin(phase),-cos(phase)));
+       offset=-Math.acos(clamp(cos(phase)/cos(camera.el),-1,1));
+     }
+     camera.az=atan2(-sun[0],-sun[2])+offset;
      magnification=(i===5||i===6) ? .8 : i>=8 ? 1.27 : 1.12;
-     $('announce').textContent=worlds[i].name+' in simulated crescent light. Reset for the starting view.';
+     $('announce').textContent=worlds[i].name+' in simulated crescent light'+(angle?' at a phase angle of '+angle+' degrees':'')+'. Reset for the starting view.';
    }
    scene.keep(views(i));place();update();
  }
