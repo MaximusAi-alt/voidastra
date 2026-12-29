@@ -391,7 +391,7 @@ body[data-solar-clear] #clear-view-note {
 }
 #record .mission-options > a[hidden]{display:none}
 #record #article-return,
-#record .mission-options:has(#lab-link[hidden]) #reading{grid-column:1/-1}
+#record .mission-options:has(#lab-link[hidden]):has(#results-return[hidden]) #reading{grid-column:1/-1}
 #record .mission-options > a:not(#article-return,[hidden]){
  display:flex;align-items:center;gap:8px;
  width:100%;min-width:0;min-height:44px;margin:0;padding:5px 0;
@@ -424,3 +424,9 @@ body[data-solar-clear] #clear-view-note {
 @media(forced-colors:active){
  #record .mission-options > a span{text-decoration:underline}
 }
+
+/* The search and the article are separate destinations. Keep DOM and focus order. */
+#record .mission-options #results-return{
+ --accent:#abdcff;color:#bfe3ff;border-bottom:1px solid #9dc9ff2b
+}
+#record .mission-options:has(#lab-link:not([hidden])) #results-return{grid-column:1/-1}
