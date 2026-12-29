@@ -2244,6 +2244,7 @@ function search(){
  draw();
  results.hidden=!active;$('#shelves').hidden=$('#picks').hidden=active;
  $('#filters button').hidden=!active;
+ showSubject(active);
  searchCopy?.show(active);
  // The catalogue is hidden while filtering. Open it in a fresh history entry
  // so Back recovers the query, including in file viewers that block URL edits.
@@ -2260,7 +2261,7 @@ function search(){
  if(shadow)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Lunar eclipse model';
  if(activity?.[4]==='io-key')count.textContent='1 illustration · '+count.textContent;
  if(activity?.[4]==='eclipse-key')count.textContent='1 activity · '+count.textContent;
- if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
+ if(activity?.[4]==='red-spot')count.textContent=editSearch&&query==='great red spot'?'Jupiter · Storm study':'Great Red Spot';
  if(activity?.[4]==='gallery')count.textContent='21 portraits';
  if(activity?.[4]==='atlas')count.textContent=matched.length?'1 portrait · '+count.textContent:'1 portrait';
  const galilean=host==='Jupiter'&&jovianFamily(moonRequest());
@@ -2268,7 +2269,9 @@ function search(){
   const size=document.createElement('small');
   size.className='reading-size';
   size.textContent=matched.length+(plutoGroup||galilean?' questions':' exercises');
-  count.replaceChildren(size,' '+(galilean?'Galilean moons':plutoGroup?'Pluto and Charon':readingNames.get(query)));
+  const title=galilean?'Galilean moons':plutoGroup?'Pluto and Charon':readingNames.get(query);
+  if(editSearch&&norm(title)===query)count.textContent=size.textContent;
+  else count.replaceChildren(size,' '+title);
  }
  if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='single-size'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  if(direct)count.textContent='1 flight · '+(matched.length-promoted+2)+' readings';
@@ -2306,6 +2309,20 @@ function searchPath(submitted){
  const light=io?.dataset.request===norm(value)?'&ioLight='+io.dataset.light:'';
  const time=dial?.dataset.question===value?'&sunMin='+(Number(dial.querySelector('input').value)/10).toFixed(1):'';
  return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow+phase+light:'')+(submitted&&value.trim()?'#chapters':'');
+}
+// One search field owns the value. Editing the result title must not clear
+// a query, create a new history entry or change a shared model setting.
+const editSearch=$('#edit-search');
+if(editSearch)editSearch.onclick=()=>{
+ q.focus({preventScroll:true});
+ q.setSelectionRange(q.value.length,q.value.length);
+ q.scrollIntoView({block:'center',behavior:'instant'});
+};
+function showSubject(active){
+ if(!editSearch)return;
+ const label=editSearch.querySelector('bdi'),value=active?queryLimit(q.value).trim():'';
+ if(label.textContent!==value)label.textContent=value;
+ editSearch.hidden=!active;
 }
 const searchCopy=prepareSearchCopy();
 function prepareSearchCopy(){
