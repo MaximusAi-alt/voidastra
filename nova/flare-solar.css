@@ -379,3 +379,29 @@ body {--frost:#b2f2ed}
 @media(orientation:portrait) and (max-width:359px){
  #cockpit[data-moon-pick] #strip.local{min-height:88px}
 }
+
+/* On short portrait screens, Saturn's bright rings reach the end of
+   Enceladus's name. Feather just the light behind the heading. */
+@media (orientation:portrait) and (max-width:779px) and (max-height:710px) {
+ body:not([data-solar-clear]) #cockpit.local:has(#strip [data-id="enceladus"][aria-current]) .heading::after{
+  content:"";position:absolute;inset:-14px 0 -21px;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 47% 50% at 58% 54%,#020610e8 12%,#020610bd 42%,transparent 100%)
+ }
+}
+/* Let the stop count share a line of its own when the text grows. */
+@media (orientation:portrait) and (max-width:779px) {
+ #cockpit .moonvoyage-entry:not(.with-study):has(#voyage-recap[hidden]){
+  container:flight-entry / inline-size
+ }
+ @container flight-entry (width < 17rem){
+  #cockpit .moonvoyage-entry #moonvoyage-start{
+   display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+   line-height:1.15;gap:1px;padding:3px 2px;text-align:center;
+   font-size:.84rem;white-space:normal
+  }
+  #cockpit #moonvoyage-start>span{display:none}
+  #cockpit #moonvoyage-start small{
+   display:block;font:500 .73em/1.12 system-ui,sans-serif;white-space:nowrap
+  }
+ }
+}
