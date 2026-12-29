@@ -330,6 +330,16 @@
   // Project a sphere's terminator. This small cue shows the same angle as the illustration.
   function phaseDisc(){
     const r=Math.cos(phase*Math.PI/180);
+    // Ideal projected disc, independent of the camera crop or surface brightness.
+    const lit=50*(1+r);
+    const exact=phase===0||phase===90;
+    const almostFull=phase>0&&lit>99;
+    const number=almostFull?99:Math.round(lit);
+    const fraction=get('fraction');
+    if(fraction)fraction.textContent=(almostFull?'>':'')+number+'% lit';
+    const qualifier=almostFull?'over ':exact?'':'about ';
+    const shape=phase===0?', full disc':phase===90?', half lit':phase===145?', crescent':'';
+    range.setAttribute('aria-valuetext',phase+(phase===1?' degree':' degrees')+shape+', '+qualifier+number+' percent of the model disc lit');
     const curve=Math.abs(r)<1e-5?'L12 22':'A'+(10*Math.abs(r)).toFixed(3)+' 10 0 0 '+(r>0?1:0)+' 12 22';
     get('lit').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
   }
@@ -338,7 +348,6 @@
     phase=Math.min(145,Math.max(0,Math.round(n)));
     phaseDisc();flightLink();studyLink();
     range.value=String(phase);
-    range.setAttribute('aria-valuetext',phase+' degrees'+(phase===0?', full disc':phase===90?', half lit':phase===145?', crescent':''));
     range.style.setProperty('--db-stop',phase/1.45+'%');
     get('value').textContent=phase+'°';
     if(!render||frame||!renderer)return;

@@ -584,3 +584,20 @@
  --factor:.89;
  background:linear-gradient(14deg,#163988,#377fd1 36%,#2666b7 45%,#689cd9 53%,#3477d5 60%,#63acf2)
 }
+
+/* Share the existing angle slot, including at the narrowest phone width. */
+#daybreak:not(.db-static) .db-reading {
+  display:inline-grid;grid-template-columns:auto auto;row-gap:2px;
+  justify-content:end;flex:none;align-content:center;min-width:3.36rem;
+}
+#daybreak #db-fraction {
+  grid-column:1/-1;text-align:right;white-space:nowrap;
+  font:600 .75rem/1.16 system-ui,sans-serif;letter-spacing:-.012em;
+  font-variant-numeric:tabular-nums;color:var(--db-ice)
+}
+#daybreak #db-fraction:empty {display:none}
+@container (max-width:18.6rem) {
+ #daybreak .db-caption {column-gap:.18rem}
+ #daybreak #db-cycle {min-width:4.95rem}
+ #daybreak:not(.db-static) .db-reading {min-width:3.24rem}
+}

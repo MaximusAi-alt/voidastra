@@ -220,8 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
-<link rel="stylesheet" href="nova/daybreak.css?v=steady1">
-<script src="nova/daybreak.js?v=pair1" defer></script>
+<link rel="stylesheet" href="nova/daybreak.css?v=disc1">
+<script src="nova/daybreak.js?v=disc1" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -440,7 +440,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2v12l10-6z"/></svg><span>Play cycle</span>
       </button>
       <span class="db-reading"><svg id="db-phase-disc" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path id="db-lit"/></svg>
-      <output for="db-phase" id="db-value" aria-live="off">46°</output></span>
+      <output for="db-phase" id="db-value" aria-live="off">46°</output><small id="db-fraction" aria-hidden="true"></small></span>
      </div>
      <div class="db-scale">
       <button type="button" data-degrees="0" aria-label="Full disc, 0 degrees" title="Full disc">
@@ -519,6 +519,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
     <summary>Model &amp; credits</summary>
     <div class="db-detail">
      <p id="db-help">Imagine moving the Sun around a planet or moon while you stay still. At 0° it’s behind you, so you see a full disc. At 90° you see half the disc in sunlight. Keep going for a crescent.</p>
+     <p>The percentage estimates how much of the whole disc is sunlit, even when you zoom in. The <a href="https://ntrs.nasa.gov/api/citations/20220000666/downloads/22-03.pdf#page=2" rel="noreferrer">calculation in Table 1 ↗</a> treats each world as a sphere. It leaves out rings and their shadows. Surface brightness varies.</p>
      <p>These are illustrative views from space. The worlds are shown at different scales, with ring systems simplified or omitted. The angles are yours to choose and may be impossible to see from Earth.</p>
      <p>See the <a href="https://science.nasa.gov/feature/artemis-ii-preliminary-lunar-science-report/" rel="noreferrer">lunar terminator with Artemis II ↗</a> and <a href="https://science.nasa.gov/resource/shadowlands/" rel="noreferrer">ring shadows with Cassini ↗</a>.</p>
      <p id="db-map-source">Maps by <a href="https://www.solarsystemscope.com/textures/" rel="noreferrer">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. Adapted and lit by VOID.</p>
