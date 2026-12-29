@@ -226,3 +226,24 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  /* Large type may need a second line. Keep the centre of the poster clear. */
  .screen .start{margin-top:calc(28.125vw + 1rem)}
 }
+
+/* Keep the original light study reachable as the viewer moves between chapters. */
+.masthead:has(#study-return:not([hidden])){
+ height:auto;min-height:66px;padding-block:5px 4px;flex-wrap:wrap;gap:2px clamp(10px,3vw,34px)
+}
+#study-return{
+ display:flex;gap:7px;align-items:center;min-height:48px;margin-left:auto;
+ color:#fff0db;line-height:1.25;font-size:.8125rem;border-radius:6px
+}
+#study-return svg{flex:none;filter:drop-shadow(0 0 7px #ffcb8040)}
+#study-return b{font-weight:600}
+#study-return small{display:block;color:#bdccdf;font-size:.75rem;font-variant-numeric:tabular-nums}
+#study-return:is(:hover,:focus-visible) b{color:#ffcf8e;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:620px){
+ .masthead:has(#study-return:not([hidden])){min-height:58px}
+}
+@media(max-width:360px){
+ #study-return{gap:4px}
+ #study-return svg{width:20px;height:20px}
+}
+@media(forced-colors:active){#study-return svg{display:none}}

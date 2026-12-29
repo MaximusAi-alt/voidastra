@@ -275,7 +275,7 @@
     const [id,,,scene,,story]=worlds[active];
     const link=get('story'),compare=get('compare');
     let pair='compare.html?a='+id+(lunar()?'&b='+scene+'&from='+id:'');
-    let href=story,atlas='worlds.html#'+id;
+    let href=story,atlas='worlds.html#'+id,film=scene;
     // A still illustration has no adjustable light or crop to resume.
     if(root.classList.contains('db-ready')&&
         /^https?:$/.test(location.protocol)&&!navigator.connection?.saveData){
@@ -287,11 +287,15 @@
       href+='?'+q;
       const study='study='+id+'.'+phase+(q.has('centre')?'.'+cx+'.'+cy:'');
       atlas='worlds.html?'+study+'#'+id;
+      if(!lunar())film=scene.replace('#','?'+study+'#');
       // Compare moves the fragment into its history entry and shares only the pair.
       pair+='#'+study;
     }
     if(link.getAttribute('href')!==href)link.setAttribute('href',href);
     if(compare.getAttribute('href')!==pair)compare.setAttribute('href',pair);
+    const cue=get('film');
+    if(lunar())cue.removeAttribute('href');
+    else if(cue.getAttribute('href')!==film)cue.setAttribute('href',film);
     const plate=get('atlas');
     if(plate.getAttribute('href')!==atlas)plate.setAttribute('href',atlas);
   }
@@ -461,7 +465,6 @@
     flightLink();
     get('fly').querySelector('span').textContent='Fly to '+(id==='moon'?'the Moon':name);
     if(!isMoon){
-      get('film').href=scene;
       get('film').setAttribute('aria-label','Film scene, '+label+' in The Long Light');
     }
     get('story').querySelector('span').textContent=tease;

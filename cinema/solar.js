@@ -240,7 +240,6 @@ movie.addEventListener('error',()=>{
   else markUnavailable();
 });
 for(const opt of options)opt.addEventListener('click',()=>switchQuality(opt.dataset.quality));
-if(navigator.connection?.saveData) switchQuality('HD');
 
 // Each stop is a frame in the illustration. Times are rounded at average orbital distance.
 const stops = [
@@ -254,6 +253,34 @@ const stops = [
  [53.4,'Neptune','4 h','Find the white streak of cloud. Winds on Neptune can sweep clouds of frozen methane along at over 2,000 km/h.','neptune/neptune-facts'],
  [58.2,'Looking back','4 h','That point of light is the Sun. At Neptune’s average distance, the light reaching you now left the Sun about four hours ago.','neptune/neptune-facts']
 ];
+// A scene is an illustration. The disc points back to the visitor's original
+// lighting model, even after a change of chapter. Never accept a destination URL.
+function offerStudyReturn(){
+  const link=document.querySelector('#study-return');
+  if(!link||!/^https?:$/.test(location.protocol)||navigator.connection?.saveData)return;
+  const input=new URLSearchParams(location.search).getAll('study');
+  if(input.length!==1)return;
+  const match=/^([a-z]{4,7})\.(\d{1,3})(?:\.(-?\d{1,2})\.(-?\d{1,2}))?$/.exec(input[0]);
+  if(!match)return;
+  const [,id,angle,x,y]=match;
+  const stop=stops.slice(0,8).find(row=>row[1].toLowerCase()===id);
+  const light=Number(angle),detail=x!==undefined;
+  if(!stop||light>145||(detail&&Math.hypot(+x,+y)>85))return;
+  const query=new URLSearchParams({world:id,light:String(light)});
+  if(detail){
+    query.set('detail','2');
+    query.set('centre',Number(x)+','+Number(y));
+  }
+  link.href='./?'+query+'#sky-orbits';
+  link.setAttribute('aria-label','Light study, return to '+stop[1]+' at '+light+(light===1?' degree':' degrees')+(detail?', 2× close-up':''));
+  link.querySelector('small').textContent=stop[1]+' · '+light+'°';
+  const r=Math.cos(light*Math.PI/180);
+  const curve=light===90?'L12 22':'A'+(10*Math.abs(r)).toFixed(3)+' 10 0 0 '+(r>0?1:0)+' 12 22';
+  link.querySelector('path').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
+  link.hidden=false;
+}
+offerStudyReturn();
+
 const guide=document.querySelector('#light-tour');
 const tour=document.querySelector('#explore-light');
 const prev=document.querySelector('#previous-world');
@@ -437,3 +464,6 @@ copier.addEventListener('click',async()=>{
     manual.hidden=false;manual.focus();manual.select();
   }
 });
+
+// Switching formats cancels pending reads. Initialise the player first.
+if(navigator.connection?.saveData) switchQuality('HD');
