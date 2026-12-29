@@ -150,8 +150,7 @@
   font-weight:500;border-radius:5px;color:#d7e4f0;
 }
 #daybreak .db-picker [aria-pressed=true] {color:#ffe8be;background:#eec48612;box-shadow:inset 0 -2px #ffdcab}
-.db-picker i {width:10px;height:10px;flex:none;display:block;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fffa,var(--orb) 33%,#071022);box-shadow:0 0 7px color-mix(in srgb,var(--orb) 38%,transparent)}
-.db-picker [aria-pressed=true] i {outline:1px solid var(--db-gold);outline-offset:3px}
+
 #daybreak .db-foot {align-items:start;font-size:.83rem;line-height:1.42;color:#c9deed;flex-wrap:wrap;padding-top:6px}
 #daybreak .db-foot > a,#daybreak summary {display:flex;align-items:center;min-height:44px}
 #daybreak .db-foot > a {color:var(--db-gold)}
@@ -268,25 +267,6 @@
  background:linear-gradient(118deg,#18283d,#0b1323);flex:1 1 auto;
  font:560 .955rem/1.32 system-ui,sans-serif;color:#ebf8ff;padding:.65em .9em
 }
-#daybreak .db-actions #db-homeworld i,
-#daybreak .db-family > span i {
- display:inline-block;position:relative;flex:none;
- width:1.08em;aspect-ratio:1;border-radius:50%;
- background:radial-gradient(circle at 27% 23%,#fff7,transparent 44%),
- radial-gradient(circle at 33% 29%,var(--host) 5%,transparent 68%,#000a 81%),
- linear-gradient(167deg,var(--host),#0c1120);
- box-shadow:0 0 9px color-mix(in srgb,var(--host) 25%,transparent)
-}
-#daybreak :is([data-planet="saturn"],[data-parent="saturn"]) > :is(i,span i),
-#daybreak .db-family[data-parent="saturn"]>span i {transform:rotate(-28deg)}
-#daybreak #db-homeworld[data-planet="saturn"] i::before,
-#daybreak .db-family[data-parent="saturn"]>span i::before {
- content:"";position:absolute;inset:33% -37%;border-radius:50%;border:1px solid #ffe2b4;
- mask-image:linear-gradient(90deg,#000 18%,transparent 26%,transparent 74%,#000 82%),linear-gradient(transparent 40%,#000 55%)
-}
-#daybreak #db-homeworld[data-planet="jupiter"] i,#daybreak .db-family[data-parent="jupiter"]>span i {
- background:radial-gradient(circle at 26% 29%,#fff5,#0001 44%,#090c19b3 73%),linear-gradient(174deg,#eab27b 16%,#ffdebb 28%,#c18760 41%,#ffd7a5 52%,#cc8965 63%,#fbe6c4 80%)
-}
 #daybreak .db-moon-list {
  display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--db-rule)
 }
@@ -302,7 +282,6 @@
 #daybreak .db-family[data-parent="uranus"] {--host:#97f7ff}
 #daybreak .db-family[data-parent="neptune"] {--host:#89a7ff}
 #daybreak .db-family>span {display:flex;gap:8px;align-items:center;font:500 .83rem/1.35 system-ui,sans-serif;color:#b9cde1}
-#daybreak .db-family>span i {width:13px}
 #daybreak .db-family>div {display:flex;gap:2px 0;flex-wrap:wrap;align-items:center;justify-content:flex-start}
 #daybreak .db-family button {
  position:relative;flex:0 1 auto;min-height:44px;min-width:44px;padding:3px clamp(7px,2vw,14px);
@@ -506,4 +485,96 @@
 }
 @media (forced-colors:active) {
   #daybreak #db-half[aria-expanded=true] {outline:2px solid Highlight}
+}
+
+/* The planet key reuses Flight's illustrations. A constant slot keeps names aligned. */
+#daybreak .db-picker button{
+ --db-slot:clamp(15px,calc(48px - 1.16em),26px);gap:5px;line-height:1.16
+}
+#daybreak :where(.db-picker button,#db-homeworld,.db-family>span) i{
+ position:relative;display:block;border-radius:50%;flex:none;
+ --db-diameter:calc(var(--db-slot)*var(--factor,1));
+ width:var(--db-diameter);height:var(--db-diameter);
+ box-shadow:inset -3px -2px 5px #0008,inset 1px .5px 2px #fff8,0 0 0 1px #030713,0 2px 7px #0008
+}
+#daybreak .db-picker i{
+ margin-block:calc((var(--db-slot) - var(--db-diameter)) / 2)
+}
+#daybreak .db-picker button[aria-pressed=true] i{
+ outline:1px solid var(--db-gold);outline-offset:2px
+}
+/* Keep original inline slots so host labels and actions never reflow on a change of art. */
+#daybreak .db-family>span i{
+ width:13px;height:13px;transform:scale(calc(1.32 * var(--factor,1)))
+}
+#daybreak .db-actions #db-homeworld i{
+ width:1.08em;height:1.08em;transform:scale(calc(1.23 * var(--factor,1)))
+}
+@container (min-width:8.7rem) and (max-width:17rem){
+ #daybreak .db-picker button{
+  --db-slot:24px;flex-direction:row;justify-content:flex-start;gap:7px;padding-left:3px
+ }
+ #daybreak .db-picker button i{
+  margin-block:0;margin-inline:calc((var(--db-slot) - var(--db-diameter)) / 2)
+ }
+}
+#daybreak :is(.db-picker [data-pick="saturn"],#db-homeworld[data-planet="saturn"],.db-family[data-parent="saturn"]>span) i::after{
+ content:"";position:absolute;inset:32% -37%;border:1.5px solid #ecd4a4;
+ border-top-color:transparent;box-shadow:0 1px 1px #ffdeab85;transform:rotate(-24deg);border-radius:50%
+}
+@media(min-width:820px){
+ #daybreak .db-picker button{--db-slot:clamp(20px,calc(59px - 1.16em),34px);gap:7px}
+}
+@media(forced-colors:active){
+ #daybreak .db-picker button[aria-pressed=true]{box-shadow:none;text-decoration:underline;text-underline-offset:.2em}
+ #daybreak .db-picker button[aria-pressed=true] i{outline-color:Highlight}
+}
+#daybreak .db-picker [data-pick="mercury"] i{
+ --factor:.77;
+ background:radial-gradient(circle at 68% 34%,#75675f 6%,#e7d6c8 8%,transparent 12%),
+ radial-gradient(circle at 36% 67%,#5e5653 6%,#c9b8aa 10%,transparent 14%),
+ radial-gradient(circle at 24% 36%,#8e7d72 4%,transparent 8%),
+ radial-gradient(circle at 38% 31%,#dfd0bc,#998e86 56%,#554e50)
+}
+#daybreak .db-picker [data-pick="venus"] i{
+ --factor:.9;
+ background:repeating-radial-gradient(ellipse 110% 60% at 7% 0,#ffedc5aa 8%,#feb26122 18%,#ffe5a847 28%),
+ linear-gradient(130deg,#fff7da,#e5a242 55%,#a96035)
+}
+#daybreak :is(.db-picker [data-pick="earth"],#db-homeworld[data-planet="earth"],.db-family[data-parent="earth"]>span) i{
+ --factor:.96;
+ background:radial-gradient(circle at 42% 35%,#81dbff,#126bc6 57%,#062d6a 77%,#63d2ff)
+}
+#daybreak :is(.db-picker [data-pick="earth"],#db-homeworld[data-planet="earth"],.db-family[data-parent="earth"]>span) i::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(145deg,#74975c 20%,#e3c280 48%,#7da465 63%,#46765b);
+ clip-path:polygon(22% 36%,36% 27%,30% 19%,51% 8%,62% 16%,74% 12%,89% 27%,79% 43%,70% 34%,57% 33%,68% 53%,60% 61%,57% 74%,44% 83%,41% 60%,24% 56%,17% 47%)
+}
+#daybreak :is(.db-picker [data-pick="earth"],#db-homeworld[data-planet="earth"],.db-family[data-parent="earth"]>span) i::after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:linear-gradient(162deg,transparent 36%,#e2f8ffab 39%,transparent 46%),
+ radial-gradient(ellipse 57% 12% at 26% 72%,#effaff9c,transparent)
+}
+#daybreak :is(.db-picker [data-pick="mars"],#db-homeworld[data-planet="mars"],.db-family[data-parent="mars"]>span) i{
+ --factor:.83;
+ background:radial-gradient(ellipse 45% 13% at 51% 2%,#ffe5d3 36%,transparent 85%),
+ radial-gradient(ellipse 44% 21% at 66% 62%,#7e3021 12%,transparent 95%),
+ radial-gradient(circle at 22% 45%,#a44128 7%,transparent 19%),
+ linear-gradient(150deg,#ffd1a3,#ec7446 58%,#993922)
+}
+#daybreak :is(.db-picker [data-pick="jupiter"],#db-homeworld[data-planet="jupiter"],.db-family[data-parent="jupiter"]>span) i{
+ background:radial-gradient(ellipse 18% 10% at 41% 67%,#b44726 36%,#efa06c 60%,transparent 93%),
+ linear-gradient(7deg,#693d32,#e9c294 18%,#94614f 21%,#fff0d7 30%,#be794e 37%,#f4cfaa 41%,#fff7de 52%,#ad593a 57%,#eab583 66%,#edd9bb 72%,#9b7764 77%,#e7c99f)
+}
+#daybreak :is(.db-picker [data-pick="saturn"],#db-homeworld[data-planet="saturn"],.db-family[data-parent="saturn"]>span) i{
+ --factor:.7;
+ background:linear-gradient(159deg,#fff7d2,#d3a565 34%,#f7dca3 42%,#ffdba4 58%,#bf9555 67%,#e5c697)
+}
+#daybreak :is(.db-picker [data-pick="uranus"],#db-homeworld[data-planet="uranus"],.db-family[data-parent="uranus"]>span) i{
+ --factor:.91;
+ background:linear-gradient(100deg,#77ced3,#c9fffa 29%,#96e0df 59%,#4f98af)
+}
+#daybreak :is(.db-picker [data-pick="neptune"],#db-homeworld[data-planet="neptune"],.db-family[data-parent="neptune"]>span) i{
+ --factor:.89;
+ background:linear-gradient(14deg,#163988,#377fd1 36%,#2666b7 45%,#689cd9 53%,#3477d5 60%,#63acf2)
 }
