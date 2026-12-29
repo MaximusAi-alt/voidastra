@@ -9,10 +9,10 @@
 <link rel="canonical" href="https://www.voidastra.com/planets.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="universe/flight.css?v=clear-view1">
-<link rel="stylesheet" href="universe/planets.css?v=limelight1">
+<link rel="stylesheet" href="universe/planets.css?v=trail1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=far1"></script>
-<script defer src="universe/planets.js?v=limelight1"></script>
+<script defer src="universe/planets.js?v=trail1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -54,10 +54,6 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
 #record .visit-links .encounter:is(:hover,:focus-visible){border-color:#afe2ff;background:#183451}
 @media(max-width:355px){#record .visit-links .encounter:not([hidden]){gap:8px;padding-inline:9px}}
 #record .visit-links{container:mission / inline-size}
-#record #study-current[data-phase]{gap:.4em;max-width:calc(100% - 16px);overflow-wrap:anywhere}
-#record #study-current[data-phase] svg{width:1.45em;height:1.45em;flex:none;filter:drop-shadow(0 0 5px #edb35952)}
-#record #study-current[data-phase]:focus-visible{outline:2px solid #ffe1a3;outline-offset:2px}
-#record .mission-options{display:contents}
 #record #article-return:not([hidden]){
  display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;flex:0 0 100%;
  width:100%;min-height:48px;margin:6px 0 3px;padding:9px 10px;border-block:1px solid #94ceff42;
@@ -68,12 +64,6 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
 #article-return:is(:focus-visible,:hover) strong{text-decoration:underline;text-underline-offset:.18em}
 #record #article-return:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
 
-#record .visit-links:has(.encounter:not([hidden])) + .mission-options{
- display:flex;flex-wrap:wrap;align-items:center;column-gap:18px
-}
-#record .visit-links:has(.encounter:not([hidden])) + .mission-options :is(#reading,#study-current,#atlas,#lab-link){
- margin-left:0!important;min-width:0;max-width:100%;overflow-wrap:anywhere;text-wrap:balance
-}
 @container mission (max-width:15.9rem){
  #record .visit-links .encounter:not([hidden]){grid-template-columns:minmax(0,1fr) auto}
  #record .visit-links .encounter svg{grid-column:1/-1;justify-self:center;width:100%;max-width:144px;height:48px}
@@ -600,9 +590,24 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
   <svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true"><path d="M5 12V4.5a23 23 0 0 1 9 1.6 23 23 0 0 1 9-1.6v17a23 23 0 0 0-9 1.5V6.1M4 18h6m-3-3-3 3 3 3"/></svg>
   <span><small>Back to article</small><strong></strong></span>
 </a>
-<a id="reading" style="color:var(--gold);display:inline-flex;align-items:center;min-height:44px" href="library.html">Space Library ↗</a>
-  <a id="lab-link" hidden></a>
-  <a id="study-current" hidden></a><a id="atlas" style="display:inline-flex;align-items:center;min-height:44px;color:var(--gold);margin-left:16px" href="worlds.html">4K portrait &amp; credits ↗</a></div><dl><div><dt>Mean radius, approx.</dt><dd id="radius"></dd></div><div><dt id="reference">Mean distance from Sun</dt><dd id="au"></dd></div><div><dt id="duration">One orbit</dt><dd id="year"></dd></div></dl>
+<a id="reading" href="library.html">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 5c3-1.4 6.6-1.2 9.5.7C15 3.8 18.5 3.6 21.5 5v14c-3-1.4-6.5-1-9.5.9C9.1 18 5.5 17.6 2.5 19ZM12 5.7v14.2"/></svg>
+ <span>Space Library</span>
+</a>
+<a id="lab-link" hidden>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8M10 3v6L4 19q-.8 2 1.4 2h13.2q2.2 0 1.4-2L14 9V3M7.2 14q2.5-1.6 5 .1 2 1.3 4.5-.1"/><circle cx="11" cy="17.5" r=".55"/></svg>
+ <span></span>
+</a>
+<a id="study-current" hidden>
+ <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.3 4.3 6.4 6.4m11.2 11.2 2.1 2.1M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/></svg>
+ <svg aria-hidden="true" class="phase-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#25344b" stroke="#c6d8eb"/><path fill="#ffdfad" stroke="none"/></svg>
+ <span></span>
+</a>
+<a id="atlas" href="worlds.html">
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="5.5"/></svg>
+ <span>4K portrait &amp; credits</span>
+</a>
+</div><dl><div><dt>Mean radius, approx.</dt><dd id="radius"></dd></div><div><dt id="reference">Mean distance from Sun</dt><dd id="au"></dd></div><div><dt id="duration">One orbit</dt><dd id="year"></dd></div></dl>
   <p class="credit" id="details">1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.</p>
   <div class="sources"><a id="source">NASA facts ↗</a><a id="radii">JPL sizes ↗</a><a hidden id="periodLink" href="https://ssd.jpl.nasa.gov/sats/elem/sep.html">JPL orbits ↗</a></div>
   <a id="film" class="watch" hidden>
@@ -650,6 +655,6 @@ body.aurora-planets:not([data-solar-clear])>header:has(#how[hidden]){width:100%;
  <p>Our illustrations combine spacecraft mosaics, textured models and simulated light. On Triton, dark hatching marks gaps in Voyager coverage. Surface patterns, ring views and lighting are illustrative. The positions and travel speeds are fictional. Small moons use simplified shapes. Explore opens science guides and sources. <a href="worlds.html">See all portraits and map credits ↗</a></p>
 <p>Earth artwork by VOID. Day, cloud and night maps by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Projected and relit for this illustration. The lighting and weather are illustrative.</p></dialog>
 <script id="records" type="application/json">[{"id":"mercury","name":"Mercury","kind":"Rocky planet","feature":"A cratered world","caption":"Impact craters cover Mercury’s rocky surface.","radius":2439.4,"au":0.4,"year":"88 Earth days","source":"https://science.nasa.gov/mercury/facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"venus","name":"Venus","kind":"Rocky planet","feature":"A backwards spin","caption":"Venus rotates in the opposite direction to most planets.","radius":6051.8,"au":0.72,"year":"225 Earth days","source":"https://science.nasa.gov/venus/venus-facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"earth","name":"Earth","kind":"Rocky planet","feature":"An ocean world","caption":"Liquid water covers much of Earth’s surface.","radius":6371.0084,"au":1,"year":"365.25 Earth days","source":"https://science.nasa.gov/earth/facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"mars","name":"Mars","kind":"Rocky planet","feature":"Seasons on Mars","caption":"Mars has distinct seasons, stretched out by its longer orbit around the Sun.","radius":3389.5,"au":1.5,"year":"687 Earth days","source":"https://science.nasa.gov/mars/facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"jupiter","name":"Jupiter","kind":"Gas giant","feature":"A giant storm","caption":"The Great Red Spot is a vast storm that has lasted for centuries.","radius":69911,"au":5.2,"year":"about 12 Earth years","source":"https://science.nasa.gov/jupiter/jupiter-facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"saturn","name":"Saturn","kind":"Gas giant","feature":"Rings of ice","caption":"Billions of pieces of ice and rock make up Saturn’s rings.","radius":58232,"au":9.5,"year":"about 29.4 Earth years","source":"https://science.nasa.gov/saturn/facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"uranus","name":"Uranus","kind":"Ice giant","feature":"A sideways world","caption":"Uranus spins with its axis tipped almost onto its side.","radius":25362,"au":19,"year":"about 84 Earth years","source":"https://science.nasa.gov/uranus/facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"neptune","name":"Neptune","kind":"Ice giant","feature":"Supersonic winds","caption":"Neptune’s winds drive clouds of frozen methane across its atmosphere.","radius":24622,"au":30,"year":"about 165 Earth years","source":"https://science.nasa.gov/neptune/neptune-facts/","secondary":"https://ssd.jpl.nasa.gov/planets/phys_par.html"},{"id":"moon","name":"The Moon","parent":"earth","feature":"A familiar face","caption":"The Moon turns once as it orbits Earth, keeping the same hemisphere facing us.","radius":1737.4,"period":"27.322 Earth days","source":"https://science.nasa.gov/moon/facts/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"phobos","name":"Phobos","parent":"mars","feature":"A crater almost half its width","caption":"Stickney crater is about 10 kilometres wide, nearly half the width of this small Martian moon.","radius":11.08,"period":"0.3187 Earth days","source":"https://science.nasa.gov/mars/moons/phobos/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"deimos","name":"Deimos","parent":"mars","feature":"A tiny, dusty moon","caption":"Deimos is the smaller and more distant of Mars’s two moons. Loose material softens its cratered surface.","radius":6.2,"period":"1.2625 Earth days","source":"https://science.nasa.gov/mars/moons/deimos/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"io","name":"Io","parent":"jupiter","feature":"A world of volcanoes","caption":"Jupiter and neighbouring moons tug on Io, helping drive extraordinary volcanic activity.","radius":1821.49,"period":"1.762732 Earth days","source":"https://science.nasa.gov/jupiter/jupiter-moons/io/facts/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"europa","name":"Europa","parent":"jupiter","feature":"An ocean beneath the ice","caption":"Evidence suggests a global saltwater ocean lies beneath Europa’s icy shell.","radius":1560.8,"period":"3.525463 Earth days","source":"https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"ganymede","name":"Ganymede","parent":"jupiter","feature":"A moon with a magnetic field","caption":"The solar system’s largest moon generates its own magnetic field and has auroras.","radius":2631.2,"period":"7.155588 Earth days","source":"https://science.nasa.gov/jupiter/jupiter-moons/ganymede/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"callisto","name":"Callisto","parent":"jupiter","feature":"An ancient impact record","caption":"Callisto’s heavily cratered surface preserves a long history of impacts.","radius":2410.3,"period":"16.690440 Earth days","source":"https://science.nasa.gov/jupiter/jupiter-moons/callisto/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"titan","name":"Titan","parent":"saturn","feature":"Lakes under a hazy sky","caption":"Titan has lakes and seas of liquid methane and ethane beneath a thick atmosphere.","radius":2574.76,"period":"15.945448 Earth days","source":"https://science.nasa.gov/saturn/moons/titan/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"enceladus","name":"Enceladus","parent":"saturn","feature":"Ocean spray into space","caption":"Jets of water vapour and ice particles escape Enceladus, offering clues to its hidden ocean.","radius":252.1,"period":"1.370218 Earth days","source":"https://science.nasa.gov/saturn/moons/enceladus/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"mimas","name":"Mimas","parent":"saturn","feature":"A giant impact scar","caption":"Herschel crater stretches about a third of the way across this small icy moon.","radius":198.2,"period":"0.942422 Earth days","source":"https://science.nasa.gov/saturn/moons/mimas/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"miranda","name":"Miranda","parent":"uranus","feature":"A patchwork of canyons","caption":"Miranda’s landscape includes giant fault canyons and terrain of different apparent ages.","radius":235.8,"period":"1.413479 Earth days","source":"https://science.nasa.gov/uranus/moons/miranda/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"ariel","name":"Ariel","parent":"uranus","feature":"Intersecting icy valleys","caption":"Valleys cross Ariel’s bright surface, which has relatively few large craters.","radius":578.9,"period":"2.520379 Earth days","source":"https://science.nasa.gov/uranus/moons/ariel/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"},{"id":"triton","name":"Triton","parent":"neptune","feature":"Orbiting against the spin","caption":"Triton circles Neptune opposite the planet’s rotation, an unusual orbit for a large moon.","radius":1352.6,"period":"5.8792 Earth days","source":"https://science.nasa.gov/neptune/moons/triton/","secondary":"https://ssd.jpl.nasa.gov/sats/phys_par/"}]</script>
-<script src="solstice/flight.js?v=cadence-1" defer></script>
+<script src="solstice/flight.js?v=trail1" defer></script>
 <script defer src="polaris/focus.js"></script></body>
 </html>

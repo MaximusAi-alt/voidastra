@@ -137,7 +137,7 @@
    a.querySelector('path').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
  }
  function lightLink(v){
-   const a=$('study-current'),same=originStudy?.body.id===v.id;
+   const a=$('study-current'),label=a.querySelector('span'),same=originStudy?.body.id===v.id;
    // Match the ideal sphere's phase, independent of zoom, rings and fill.
    // The study has its own map orientation. Explicit study returns take priority.
    const crescent=!same&&inCrescent&&mode==='orbit';
@@ -145,18 +145,17 @@
    const angle=crescent?Math.round(Math.acos(clamp(-dot(forward(camera.az,camera.el),v.sun),-1,1))*180/PI):46;
    const carry=crescent&&!still&&angle>90&&angle<=145;
    a.href=same?originStudy.href:studyHome+'?world='+v.id+'&light='+(carry?angle:46)+'#sky-orbits';
-   a.textContent=same?'Return to light study · '+originStudy.light+'°'+(originStudy.close?' · 2×':'')+' ↗':'Move the light ↗';
+   label.textContent=same?'Return to light study · '+originStudy.light+'°'+(originStudy.close?' · 2×':''):'Move the light';
    a.setAttribute('aria-label',same?$('study-return').getAttribute('aria-label'):'Move the light on '+v.name);
    a.toggleAttribute('data-phase',carry);
    if(carry){
-     const disc=$('study-return').querySelector('svg').cloneNode(true);
+     const disc=a.querySelector('.phase-disc');
      const lit=Math.round(50*(1+cos(angle*PI/180)));
      studyDisc(disc,angle);
-     a.textContent='Move the light · '+lit+'% lit ↗';
-     a.prepend(disc);
+     label.textContent='Move the light · '+lit+'% lit';
      a.setAttribute('aria-label','Move the light on '+lightName()+', model disc about '+lit+' percent lit');
    }else if(crescent&&still){
-     a.textContent='View still portrait ↗';
+     label.textContent='View still portrait';
      a.setAttribute('aria-label','View still portrait of '+lightName()+' with fixed lighting');
    }
    a.hidden=false;
@@ -1197,7 +1196,7 @@
      for(const link of el.querySelectorAll('.visit-links [data-planet]'))link.hidden=link.dataset.planet!==v.id;
      const keepLight=originStudy?.body.id===v.id&&/^https?:$/.test(location.protocol)&&!navigator.connection?.saveData;
      $('reading').href='read-'+v.id+'.html'+(keepLight?originStudy.reader:'');
-     $('reading').textContent='Read about '+v.name+' ↗';
+     $('reading').querySelector('span').textContent='Read about '+v.name;
      showArticleReturn(v.id);
      const days=moon?parseFloat(v.period):0;
      $('year').textContent=moon?(days<1?(days*24).toFixed(1)+' hours':Number(days.toPrecision(2))+' Earth days'):v.year;
@@ -1209,7 +1208,10 @@
      $('details').textContent=moon?'Distances and sizes are compressed for flight. The artwork, lighting and camera paths are illustrative. The orbital period describes the real moon.':'1 AU is the average Earth–Sun distance. The figures are rounded. The flight uses compressed distances and invented planet positions.';
      encounterLink(v);
      lightLink(v);
-     $('atlas').href='worlds.html'+(originStudy?'?'+studyFragment.slice(1):'')+'#'+v.id;$('source').href=v.source;$('radii').href=v.secondary;
+     $('atlas').href='worlds.html'+(originStudy?'?'+studyFragment.slice(1):'')+'#'+v.id;
+     // A return from the Lab needs its link before syncPanel restores focus.
+     $('atlas').dispatchEvent(new Event('flight-target'));
+     $('source').href=v.source;$('radii').href=v.secondary;
      $('radii').textContent='JPL sizes ↗';$('periodLink').hidden=!moon;
      offerScene(v);
    }

@@ -383,3 +383,44 @@ body[data-solar-clear] #clear-view-note {
  #record .record-head .record-scale{grid-column:1;grid-row:2}
  #record .guide .record-head #feature{grid-column:1/-1;grid-row:3;margin:6px 0}
 }
+
+/* Keep the article, experiment, light and atlas in reading order. */
+#record .mission-options{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;
+ margin-top:4px
+}
+#record .mission-options > a[hidden]{display:none}
+#record #article-return,
+#record .mission-options:has(#lab-link[hidden]) #reading{grid-column:1/-1}
+#record .mission-options > a:not(#article-return,[hidden]){
+ display:flex;align-items:center;gap:8px;
+ width:100%;min-width:0;min-height:44px;margin:0;padding:5px 0;
+ color:#edf4ff;
+ font:540 .915rem/1.26 system-ui,sans-serif;text-decoration:none
+}
+#record .mission-options #reading{--accent:#a4d9ff}
+#record .mission-options :is(#reading,#lab-link){border-bottom:1px solid #9dc9ff2b}
+#record .mission-options #lab-link{--accent:#9ce7ce}
+#record .mission-options #study-current{--accent:#ffda9f}
+#record .mission-options #atlas{--accent:#c9bcff}
+#record .mission-options > a:not(#article-return) svg{
+ flex:none;width:20px;height:20px;fill:none;color:var(--accent);
+ stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round
+}
+#record #study-current:not([data-phase]) .phase-disc,
+#record #study-current[data-phase] svg:first-child{display:none}
+#record .mission-options a:not(#article-return) span{
+ overflow-wrap:anywhere;text-wrap:balance;min-width:0
+}
+#record .mission-options > a:is(:hover,:focus-visible,[data-returned]) span{
+ color:var(--accent);text-decoration:underline;text-underline-offset:.2em
+}
+#record .mission-options > a:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#record .mission-options + dl{margin-top:6px}
+@container guide (max-width:16rem){
+ #record .mission-options{grid-template-columns:minmax(0,1fr)}
+ #record .mission-options #study-current{border-bottom:1px solid #9dc9ff2b}
+}
+@media(forced-colors:active){
+ #record .mission-options > a span{text-decoration:underline}
+}

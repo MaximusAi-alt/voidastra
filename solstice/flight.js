@@ -14,12 +14,12 @@
     link.hidden = !route;
     if (route) {
       link.href = 'lab.html?run=' + route[0] + '#' + route[0].split(',')[0];
-      link.textContent = route[1] + ' ↗';
+      link.querySelector('span').textContent = route[1];
     } else {
       link.removeAttribute('href');
-      link.textContent = '';
+      link.querySelector('span').textContent = '';
     }
   }
-  new MutationObserver(update).observe(atlas, {attributes:true, attributeFilter:['href']});
+  atlas.addEventListener('flight-target', update);
   update();
 })();
