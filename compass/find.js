@@ -437,6 +437,50 @@ function boundaryPortrait(link,row,world){
  image.src='compass/discs/'+id+'.webp';
  link.append(image);
 }
+// These portraits identify an article's world, not a feature on its surface.
+// Keep just one portrait per subject in a list. The question stays the link.
+const articleWorlds=new Map();
+for(const [world,articles] of Object.entries({"mercury":"mercury sol-mercury-hollows terrain-mercury-ghost-rims terrain-mercury-magnesium-province terrain-nathair-facula terrain-pantheon-fossae world-caloris-antipode world-mercury-carbon world-mercury-scarps","venus":"venus near-venus-cold-collar near-venus-moving-edge sol-venus-vent terrain-maxwell-radar-line terrain-venus-pancake-domes world-venus-tessera world-venus-vortex","earth":"earth","mars":"mars near-mars-seasonal-streaks near-martian-twilight-clouds sol-jezero-flood sol-mars-dust terrain-bagnold-large-ripples terrain-mars-north-spirals terrain-mars-south-dry-ice terrain-mawrth-clay-stack terrain-nili-carbonates terrain-noctis-mineral-pockets terrain-olympus-aureole world-martian-spiders world-valles-landslides","jupiter":"jupiter sol-red-spot-depth sol-jupiter-dilute terrain-jupiter-fading-belt terrain-jupiter-great-blue-spot terrain-jupiter-great-cold-spot terrain-jupiter-upper-jet world-jupiter-equator-ammonia","saturn":"saturn near-saturn-string-pearls sol-saturn-hexagon sol-saturn-storm terrain-saturn-polar-heat","uranus":"uranus near-uranus-august-storms sol-uranus-polar-cap","neptune":"neptune near-neptune-cloud-cycle sol-neptune-shadows terrain-neptune-southern-warmth terrain-neptune-true-colour world-neptune-infrared-clouds","moon":"moon terrain-aristarchus-mantle terrain-compton-belkovich terrain-hadley-lava terrain-ina-young-or-old terrain-orientale-rings terrain-schrodinger-canyons terrain-tycho-melt world-farside-basalt world-lunar-scarps world-reiner-gamma world-tranquillitatis-pit","phobos":"phobos","deimos":"deimos","io":"io sol-io-hotspots terrain-io-lake-margins","europa":"europa near-europa-salt-colour terrain-europa-ridge-pairs","ganymede":"ganymede near-ganymede-salt-patches terrain-uruk-sulcus","callisto":"callisto sol-callisto-craters","titan":"titan near-titan-detached-haze sol-titan-sand terrain-titan-cold-cloud terrain-titan-magic-island world-kraken-glint","enceladus":"enceladus","mimas":"mimas","miranda":"miranda","ariel":"ariel","triton":"triton terrain-triton-cantaloupe"})){
+ for(const id of articles.split(' '))articleWorlds.set(id,world);
+}
+const portraitObserver=window.IntersectionObserver&&new IntersectionObserver(entries=>{
+ for(const {target:link,isIntersecting} of entries){
+  if(!isIntersecting||!link.isConnected)continue;
+  portraitObserver.unobserve(link);
+  const arrow=link.querySelector('b');
+  if(!arrow||arrow.querySelector('img')||navigator.connection?.saveData)continue;
+  const img=document.createElement('img');
+  img.width=img.height=96;img.alt='';img.decoding='async';img.fetchPriority='low';
+  img.onload=()=>{
+   if(!link.isConnected)return;
+   const tip=document.createElement('i');
+   tip.textContent=arrow.textContent;
+   arrow.replaceChildren(img,tip);
+  };
+  img.src='compass/discs/'+link.dataset.orb+'.webp';
+ }
+},{rootMargin:'90px 0px'});
+let portraitTimer;
+function pictureResults(){
+ if(!portraitObserver)return;
+ clearTimeout(portraitTimer);
+ portraitObserver.disconnect();
+ if(navigator.connection?.saveData||results.matches('[data-moons],[data-boundary],[data-collection]'))return;
+ const seen=new Set(),pending=[];
+ for(const link of results.children){
+  if(!link.matches('.row:not(.exact-activity)'))continue;
+  const id=/^read-([a-z0-9-]+)\.html(?:[?#]|$)/.exec(link.getAttribute('href'))?.[1];
+  const world=articleWorlds.get(id);
+  if(!world||seen.has(world))continue;
+  seen.add(world);
+  link.dataset.orb=world;
+  if(!link.querySelector('b img'))pending.push(link);
+ }
+ // Typing can redraw the entire list several times before a query settles.
+ if(pending.length)portraitTimer=setTimeout(()=>{
+  for(const link of pending)if(link.isConnected)portraitObserver.observe(link);
+ },120);
+}
 function draw(){
  const current=document.activeElement;
  const anchors=matched.slice(promoted,limit).map(row=>{
@@ -477,6 +521,7 @@ function draw(){
   current.before(...anchors.slice(0,at));
   current.after(...anchors.slice(at+1));
  }
+ pictureResults();
  showReadingPlace();
  restoreResultFocus();
  more.hidden=matched.length<=limit;

@@ -1519,3 +1519,51 @@
 @container(min-width:38rem){
  #jump .film-guide{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1.5rem}
 }
+
+/* Reserve the arrow column before a portrait is fetched. */
+#results .row[data-orb]{
+ --orb-size:clamp(56px,5.5vw,66px);
+ grid-template-columns:22% minmax(0,1fr) var(--orb-size);
+ padding-block:9px
+}
+#results .row[data-orb] > b{
+ position:relative;display:grid;place-items:center;isolation:isolate;
+ width:var(--orb-size);height:var(--orb-size);color:#ffdeab;font:550 21px/1 system-ui
+}
+#results .row[data-orb] > b:before{
+ content:"";position:absolute;inset:7%;border-radius:50%;z-index:-1;
+ background:radial-gradient(circle at 34% 28%,#8acbfa25,#131e3300 70%);
+ border:1px solid #96c9ff39;box-shadow:0 0 22px #7baff528
+}
+#results .row[data-orb] > b img{
+ display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #0009)
+}
+#results .row[data-orb] > b i{
+ position:absolute;right:0;bottom:0;display:grid;place-items:center;
+ width:20px;height:20px;background:#111b2cf0;border:1px solid #a1bada62;
+ border-radius:50%;font:600 14px/1 system-ui;color:#ffe3ba
+}
+#results .row[data-orb]:is(:hover,:focus-visible) > b i{
+ background:#ffdfae;color:#13243a;border-color:#ffdfae
+}
+@media(min-width:761px){
+ #results .row[data-orb]:has(.model-note){padding-block:16px;row-gap:8px}
+ #results .row[data-orb]:has(.model-note) > b{grid-area:1/3/3/4}
+ #results .row[data-orb]:has(.model-note) > small{grid-area:1/1/3/2}
+ #results .row[data-orb]:has(.model-note) > span{grid-area:1/2;align-self:end}
+ #results .row[data-orb] > .model-note{grid-area:2/2;align-self:start}
+}
+@media(max-width:760px){
+ #results .row[data-orb]{
+  --orb-size:clamp(48px,16vw,70px);
+  grid-template-columns:minmax(0,1fr) var(--orb-size);column-gap:9px;
+  padding-block:14px
+ }
+}
+@media(forced-colors:active){
+ #results .row[data-orb] > b i{background:Canvas;color:LinkText;border-color:LinkText}
+}
+@media(max-width:355px){
+ #results .row[data-orb]{--orb-size:46px;column-gap:6px;padding-block:13px}
+ #results .row[data-orb] > span{font-size:1.24rem}
+}
