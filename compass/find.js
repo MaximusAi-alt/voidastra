@@ -1765,6 +1765,26 @@ function showAir(slot,match){
  }
  card.append(art,line,tools);slot.replaceChildren(card);
 }
+// A detail from the same five-degree illustration as the crater reader.
+function firstLightCard(link){
+ link.classList.add('first-light');
+ const make=(tag,props)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(props))el.setAttribute(k,v);
+  return el;
+ };
+ const art=make('svg',{viewBox:'0 46 400 134','aria-hidden':'true',focusable:'false'});
+ const path=(d,stroke,width,fill='none')=>make('path',{d,stroke,'stroke-width':width,fill,'stroke-linejoin':'round'});
+ art.append(
+  path('M0 130L80 104 128 156H292L348 104H400V180H0Z','none',0,'#182844'),
+  path('M80 104L128 156H292L324.924 125.428Z','none',0,'#080d1b'),
+  path('M80 104L128 156H292L348 104','#93abc9',3),
+  path('M0 130L80 104M324.924 125.428L348 104H400','#ffda98',4),
+  path('M22.221 98.945L80 104 324.924 125.428','#ffcf81',2),
+  make('circle',{cx:22.221,cy:98.945,r:10,fill:'#fff2b9'})
+ );
+ link.append(art);
+}
 function jump(query,observation,namedPlanet,satellite,family){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
@@ -1832,6 +1852,7 @@ function jump(query,observation,namedPlanet,satellite,family){
  if(webb||observation)link.className=match[3]==='sun'?'webb-view solar-link':'webb-view';
  else if(film){link.className='screening';link.style.setProperty('--preview','url("'+film[4]+'")')}
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
+ if(match[4]==='first-light')firstLightCard(link);
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
  if(match[4]==='study'&&match[5]===90){edgeViews(slot,link,match[6],match[7]);return}
@@ -2174,6 +2195,11 @@ function drawLabPlot(link,model){
  link.insertBefore(prompt,link.lastChild);
 }
 function contextualActivity(words,libraryQuery=''){
+ // Keep the unqualified title and film searches in Cinema.
+ const crater=/^(?:the )?(?:lunar x|(?:moon|lunar) crater (?:light|lighting|shadow|shadows))$/.test(words);
+ const puzzle=/^(?:(?:play|try|start) (?:the )?)?(?:(?:moon |lunar )?first light|lunar x|(?:moon|lunar) crater(?: light| shadow)?|light (?:a|the) crater) (?:puzzle|game|challenge)$/.test(words)
+  ||/^(?:(?:try|start) first light|light (?:a|the) crater|(?:moon|lunar) first light|first light on the moon)$/.test(words);
+ if(crater||puzzle)return ['Moon · Shadow puzzle','Play First light','read-fly-lunar-x.html'+libraryQuery+'&puzzle=first-light#rim','fly-lunar-x','first-light',puzzle];
  const sun=sunlightTime(words,libraryQuery);
  if(sun)return sun;
  const timing=lunarTiming(words,libraryQuery);
@@ -2299,6 +2325,7 @@ function search(){
    :['quest-mars-relay','fly-mars-hover','field-mars-command-pause'];
   matched=related.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
  }
+ if(activity?.[4]==='first-light'&&activity[5])matched=[];
  if(activity?.[4]==='sunray'){
   matched=['sun','near-solar-limb-shade','world-earthshine-crescent'].map(id=>rows.find(row=>row.id===id)).filter(Boolean);
  }
@@ -2368,6 +2395,7 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ if(activity?.[4]==='first-light')count.textContent='1 puzzle · '+count.textContent;
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
  if(cycle!==undefined)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Moon phase model';
  if(shadow)count.textContent=matched.length?'1 model · '+matched.length+(matched.length===1?' match':' matches'):'Lunar eclipse model';
@@ -2576,7 +2604,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{

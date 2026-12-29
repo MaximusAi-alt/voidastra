@@ -1436,3 +1436,24 @@
  #results .row[data-daylight]:has(>img){padding-right:12px}
  #results .row[data-daylight]>img{display:none}
 }
+
+/* The Moon's low Sun in the First light puzzle. */
+#jump:has(.first-light){container-type:inline-size}
+#jump a.first-light{
+ grid-template-columns:minmax(0,1fr) minmax(150px,36%) auto;gap:.4rem 1rem;
+ color:#fff5e3;background:radial-gradient(ellipse at 76% 100%,#3b405e,#13213a 50%,#0c1323);
+ border-color:#91aac865;padding:1rem 1.1rem
+}
+#jump a.first-light:before{display:none}
+#jump a.first-light:after{grid-area:1/3/3/4}
+#jump .first-light small{grid-area:1/1;align-self:end;letter-spacing:.12em;color:#ffda98;overflow-wrap:anywhere}
+#jump .first-light span{grid-area:2/1;align-self:start;font-size:clamp(1.55rem,4vw,2.3rem);line-height:1.1}
+#jump .first-light svg{grid-area:1/2/3/3;width:100%;display:block;overflow:visible}
+#jump .first-light circle{filter:drop-shadow(0 0 8px #ffd981) drop-shadow(0 0 20px #ff9d51)}
+#jump a.first-light:is(:hover,:focus-visible){border-color:#ffda98}
+#jump a.first-light:focus-visible{outline:3px solid #b5e7ff;outline-offset:3px}
+@container(max-width:31rem){
+ #jump a.first-light{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .6rem;padding:.95rem 1rem .7rem}
+ #jump a.first-light:after{grid-area:1/2/3/3}
+ #jump .first-light svg{grid-area:3/1/4/3;max-width:320px;justify-self:center}
+}

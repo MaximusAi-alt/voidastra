@@ -155,6 +155,22 @@
  for(const b of presets)b.onclick=()=>{sun.value=b.dataset.sun;draw()};
  sun.oninput=draw;
  draw();root.querySelector('.rim-input').hidden=false;
+ // Only the explicit puzzle link opts in. An ordinary #rim keeps the presets.
+ const entry=new URL(location.href),args=entry.searchParams;
+ const play=entry.hash==='#rim'&&args.getAll('puzzle').length===1&&args.get('puzzle')==='first-light'&&
+  args.getAll('q').length<=1&&[...args.keys()].every(k=>k==='q'||k==='puzzle');
+ if(play){
+  mode(true);
+  window.addEventListener('pageshow',e=>{
+   if(e.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward')return;
+   if(document.activeElement===document.body&&location.hash==='#rim')sun.focus({preventScroll:true});
+  },{once:true});
+  toggle.addEventListener('click',()=>{
+   const url=new URL(location.href);
+   url.searchParams.delete('puzzle');
+   try{history.replaceState(history.state,'',url)}catch{}
+  },{once:true});
+ }
  get('rim-lab').addEventListener('click',e=>{
   if(e.defaultPrevented||e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;
   try{history.replaceState({...history.state,rimView:[sun.valueAsNumber,!e.detail,active,solved,origin]},'')}catch{}
