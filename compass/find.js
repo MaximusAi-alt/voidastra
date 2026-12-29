@@ -82,7 +82,21 @@ for(const item of ['field sheet','observing sheet','observation sheet','observin
  for(const words of ['saturn '+item,'print saturn '+item,'printable saturn '+item,'saturn printable '+item,'saturn '+item+' printable'])
   printGuides.set(words,'rings');
 }
-const titleOnly=query=>directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const spotTemplate=$('#red-spot-result');
+function spotQuery(term){
+ if(!spotTemplate)return false;
+ if(/^(?:jupiter grs|grs on jupiter|how deep do the roots of jupiter s great red spot reach)$/.test(term))return true;
+ const target=term.replace(/^(?:show me|show|zoom in on|zoom into|how deep is|(?:the )?depth of|map of) /,'').replace(/^the /,'').replace(/ (?:depth|map)$/,'');
+ return /^(?:great red spot|(?:jupiter(?: s|s)?|jovian) (?:great )?red spot|(?:great )?red spot (?:on|of) jupiter)$/.test(target);
+}
+function showSpot(slot){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ if(!slot.querySelector('.spot-result'))slot.replaceChildren(spotTemplate.content.firstElementChild.cloneNode(true));
+ const story=slot.querySelector('.spot-story');
+ story.setAttribute('href','read-sol-red-spot-depth.html?q='+encodeURIComponent(queryLimit(q.value))+'#soundings');
+}
+const titleOnly=query=>spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -1226,6 +1240,7 @@ function jump(query,observation,namedPlanet){
  const preset=lunar?null:presetFor(query,words);
  const webb=webbView(query);
  const match=observation||webb|| (film?film.slice(1):voidStory?['Space Lab','What is a void in space?','cosmic-void.html']:lunar?null:preset?preset:ex?['Space Lab',ex[1],'lab.html#'+ex[0]]:world?[hosts[world.toLowerCase()]?'Moon flight':'Planet flight','Fly around '+(world==='Moon'?'the ':'')+world,'planets.html#'+world.toLowerCase()]:null);
+ if(match?.[4]==='red-spot'){showSpot(slot);return}
  if(match?.[4]==='sunray'){solarDial(slot,match);return}
  if(match?.[4]==='beam'){lunarBeam(slot,match);return}
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
@@ -1620,7 +1635,7 @@ function search(){
   }
  }
  const comparison=modeComparison(query);
- const activity=libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
+ const activity=spotQuery(query)?['Jupiter','Great Red Spot','worlds.html?view=jupiter.4.38800.67200#jupiter',null,'red-spot']:libraryModel(query)||contextualActivity(query,'?q='+encodeURIComponent(queryLimit(q.value)))||lightStudy(query)||worldComparison(q.value)||singleDiameter(q.value)||flightFromSearch(q.value)||flightPlanner(q.value);
  const observation=activity||comparison||transmissionView(query)||(keys.length?null:cometObservation(query)||wobbleModel(query)||lensModel(query));
  // Rank the voyage or its communications separately from stellar transits.
  if(activity?.[4]==='cruise'||(activity?.[4]==='radio'&&activity[6])){
@@ -1680,6 +1695,7 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
  if(plutoGroup||readingNames.has(query)){
   const size=document.createElement('small');
   size.className='reading-size';
@@ -1704,6 +1720,7 @@ function reveal(){
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
 for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+ 'great red spot','jupiter s great red spot','jupiter great red spot','red spot on jupiter','how deep is the great red spot',
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
  for(let i=1;i<name.length;i++)prefixes.add(name.slice(0,i).trim());
@@ -1846,7 +1863,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result'))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{

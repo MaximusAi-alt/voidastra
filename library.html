@@ -2,7 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Space Library · Astronomy, planets and spaceflight | VOID</title><meta name="description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
-<link rel="stylesheet" href="library/style.css"><script defer src="compass/find.js?v=charon2"></script><link rel="canonical" href="https://www.voidastra.com/library.html"><meta property="og:title" content="Space Library · Astronomy, planets and spaceflight"><meta property="og:description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta property="og:url" content="https://www.voidastra.com/library.html"><meta property="og:type" content="website"><meta property="og:image" content="https://www.voidastra.com/atlas/assets/webb.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library · Astronomy, planets and spaceflight","description":"Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries.","inLanguage":"en-GB","image":"https://www.voidastra.com/atlas/assets/webb.webp"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><link rel="stylesheet" href="compass/find.css?v=orbit1"><style>a.beacon-story{box-sizing:border-box;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f8f8fa;background:#080e1c;overflow:hidden;text-decoration:none;text-align:left;padding:clamp(22px,3vw,46px) clamp(18px,3.2vw,48px);border-block:1px solid #abc6fa38}
+<link rel="stylesheet" href="library/style.css"><script defer src="compass/find.js?v=spot1"></script><link rel="canonical" href="https://www.voidastra.com/library.html"><meta property="og:title" content="Space Library · Astronomy, planets and spaceflight"><meta property="og:description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta property="og:url" content="https://www.voidastra.com/library.html"><meta property="og:type" content="website"><meta property="og:image" content="https://www.voidastra.com/atlas/assets/webb.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library · Astronomy, planets and spaceflight","description":"Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries.","inLanguage":"en-GB","image":"https://www.voidastra.com/atlas/assets/webb.webp"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><link rel="stylesheet" href="compass/find.css?v=orbit1"><style>a.beacon-story{box-sizing:border-box;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f8f8fa;background:#080e1c;overflow:hidden;text-decoration:none;text-align:left;padding:clamp(22px,3vw,46px) clamp(18px,3.2vw,48px);border-block:1px solid #abc6fa38}
 a.beacon-story:focus-visible{outline:3px solid #ffdf9c;outline-offset:-4px}
 a.beacon-story img{position:absolute;z-index:-2;max-width:none;width:62%;height:100%;top:0;right:0;object-fit:cover;object-position:50% 37%;opacity:.89}
 a.beacon-story:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080e1c 39%,#080e1c9c 59%,transparent 85%)}
@@ -299,6 +299,30 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 </style><link rel="stylesheet" href="nova/hub.css">
 <link rel="stylesheet" href="nova/lumen-type.css">
 <link rel="stylesheet" href="nova/folio-shelf.css">
+<style>
+#jump .spot-result{display:grid;gap:8px;margin-bottom:24px}
+#jump .spot-result a{margin:0;overflow-wrap:anywhere;padding:14px 16px;gap:5px 10px;min-height:46px;box-sizing:border-box;background:#101925;border-color:#d9eaff42}
+#jump .spot-result a:before{content:none}
+#jump .spot-result a:after{justify-self:end;align-self:end;line-height:1.2}
+#jump .spot-result a:focus-visible{outline:3px solid #b8f6ff;outline-offset:2px}
+#jump .spot-result a:hover{border-color:#ffdfad}
+#jump .spot-result small{font-size:.7rem;line-height:1.4;letter-spacing:.12em;color:#ffdaab}
+#jump .spot-result span{font:clamp(1.36rem,3vw,2rem)/1.12 var(--type);color:#fff7ed}
+#jump .spot-result .spot-map{background:#221117;border-color:#f9bb816e;padding-top:clamp(132px,41vw,205px)}
+#jump .spot-art{position:absolute;inset:0 0 auto;height:clamp(150px,46vw,238px);pointer-events:none;z-index:-1}
+#jump .spot-art svg{display:block;width:100%;height:100%}
+#jump .spot-art:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 52%,#221117 97%)}
+#jump .spot-result .spot-story{background:linear-gradient(110deg,#19283d,#0e1728)}
+#jump .spot-result .spot-story small,#jump .spot-result .spot-story:after{color:#aedbff}
+#jump .spot-result .spot-flight{padding:7px 16px;background:none;color:#e4edff;border-color:transparent}
+#jump .spot-result .spot-flight:after{grid-row:1;align-self:center;font-size:1.1rem;color:#cdd9ee}
+@media(min-width:800px){
+ #jump .spot-result{grid-template-columns:1.4fr 1fr}
+ #jump .spot-result .spot-map{grid-row:span 2}
+ #jump .spot-result .spot-story{align-content:end}
+ #jump .spot-result .spot-flight{align-self:start}
+}
+</style>
 </head>
 <body class="nova-library"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="lab.html">Lab</a><a href="planets.html">Flight</a><a href="discover.html">Discover ↗</a></nav></header><main id="main"><section class="cover"><img class="sky" src="atlas/assets/webb.webp" fetchpriority="high" alt="Webb’s infrared view of the Cosmic Cliffs in Carina.">
 <div class="headline"><button class="plate-retry" type="button" hidden>Webb preview · Retry photo</button>
@@ -692,7 +716,44 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <label id="search-manual" hidden>Copy this search link
  <input type="text" id="search-address" readonly spellcheck="false" autocomplete="off" dir="ltr">
 </label>
-</div><div id="jump" hidden></div><noscript>
+</div><template id="red-spot-result">
+ <div class="spot-result">
+  <a class="spot-map" href="worlds.html?view=jupiter.4.38800.67200#jupiter">
+   <div class="spot-art"><svg aria-hidden="true" viewBox="0 0 256 168" preserveAspectRatio="xMidYMid slice">
+   <defs>
+    <linearGradient id="cloud-belt" x2="0" y2="1"><stop stop-color="#552d2a"/><stop offset=".29" stop-color="#e79960"/><stop offset=".55" stop-color="#ffe1ae"/><stop offset=".78" stop-color="#cb835d"/><stop offset="1" stop-color="#572832"/></linearGradient>
+    <radialGradient id="amber-eye" cx=".46" cy=".46" r=".6"><stop stop-color="#812719"/><stop offset=".42" stop-color="#bd3820"/><stop offset=".69" stop-color="#ef7540"/><stop offset=".86" stop-color="#ffb86d"/><stop offset="1" stop-color="#ffd9a1"/></radialGradient>
+    <linearGradient id="storm-shadow" x1="0" y1="0" x2="1" y2=".18"><stop stop-color="#542221" stop-opacity=".12"/><stop offset=".68" stop-color="#632012" stop-opacity="0"/><stop offset="1" stop-color="#381b20" stop-opacity=".6"/></linearGradient>
+   </defs>
+   <path d="M0 0H256V168H0Z" fill="url(#cloud-belt)"/>
+   <g transform="rotate(-11 125 78)">
+    <path fill="#f9c591" d="M-30-12Q35 23 157 7T285 6V29C231 33 207 3 90 24S5 5-30 16Z"/>
+    <path fill="#724137" d="M-35 40C58 59 97-6 217 27L298 39V50C184 30 133 2 55 47S-21 57-35 40Z"/>
+    <path fill="#944c34" d="M-33 80C6 36 26 118 74 129S208 124 289 68V97C173 172 97 165 20 123S-29 112-33 111Z"/>
+    <path fill="#ffdfad" d="M-33 92C2 45 18 100 52 119S166 172 284 64V57C203 113 113 113 70 87S10 25-33 75Z"/>
+    <path fill="#e1b080" d="M-30 152Q23 106 98 152T291 117L287 128C97 242 90 108-30 168Z"/>
+    <path fill="#ffe9c9" d="M-30 16Q28 43 86 25Q39 52-30 24ZM-30 111Q-10 91 16 109Q-5 104-30 124ZM142 154Q200 140 231 122Q215 150 142 154Z"/>
+    <ellipse cx="123" cy="81" rx="90" ry="52" fill="url(#amber-eye)" stroke="#f7d0a0" stroke-width="3"/>
+    <path d="M72 55C109 23 213 42 193 89C183 115 99 140 61 104C25 71 97 28 158 57C196 76 145 110 107 91C81 77 125 60 143 78C124 68 100 82 129 85C164 90 173 59 122 59C77 59 52 90 93 107C133 122 201 93 176 61C156 36 93 48 72 55Z" fill="#ff9a52" opacity=".65"/>
+    <g fill="none" stroke-linecap="round" stroke="#ffe2ae">
+     <path stroke-width="2.2" d="M-22 51Q13 80 68 42C144-6 257 63 191 115Q165 135 86 137M-28 103Q-2 67 30 100Q88 170 227 102T291 77M66 96C89 137 209 102 163 67M55 72C78 39 165 20 195 79"/>
+     <path stroke-width="1.5" opacity=".8" d="M17 29C126 37 124 8 229 30T290 31M-8 131Q86 115 91 172M76 73C104 57 170 57 127 79M162 96Q143 106 117 102M205 61Q228 116 282 64M54 101Q41 89 46 74M-16 183C58 108 166 217 245 129"/>
+     <path stroke-width="4" opacity=".7" d="M26 68C-6 119-29 46 29 64C53 72 35 87 18 81M111 123Q148 125 178 107M-20 25C14 21 52 44 85 28"/>
+    </g>
+   </g>
+   <path fill="url(#storm-shadow)" d="M0 0H256V168H0Z"/>
+  </svg></div>
+   <small>Jupiter · Illustrated map</small>
+   <span>See the storm at 4×</span>
+  </a>
+  <a class="spot-story" href="read-sol-red-spot-depth.html#soundings">
+   <small>Juno · Depth study</small>
+   <span>How deep does it go?</span>
+  </a>
+  <a class="spot-flight" href="planets.html#jupiter">Fly around Jupiter</a>
+ </div>
+</template>
+<div id="jump" hidden></div><noscript>
 <nav class="lab-reading" aria-label="Space Lab diagrams">
 <strong>Read a Space Lab diagram</strong>
 <a href="lab.html#transit">A planet’s shadow ↗</a>
