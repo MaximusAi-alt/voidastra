@@ -141,9 +141,9 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .screening:has(#light-tour:not([hidden])) .tour-bar{margin-top:0;border-top:none}
 @media(min-width:1024px){
  .screening:has(#light-tour:not([hidden])){grid-template-rows:auto auto auto}
- .screening:has(#light-tour:not([hidden])) .screen video{max-height:max(315px,calc(100svh - 275px))}
+ .screening:has(#light-tour:not([hidden])) .screen video{max-height:max(315px,calc(100svh - 312px))}
 }
-@media(max-height:510px) and (orientation:landscape) and (min-width:650px){
+@media(max-height:510px) and (orientation:landscape) and (min-width:540px){
  .screening:has(#light-tour:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(288px,40%);gap:12px;align-items:start}
  .screening:has(#light-tour:not([hidden])) .film-meta{margin:0}
  .screening:has(#light-tour:not([hidden])) .chapter-panel{grid-column:1/-1;margin:0}
@@ -247,3 +247,49 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
  #study-return svg{width:20px;height:20px}
 }
 @media(forced-colors:active){#study-return svg{display:none}}
+
+/* A nine-stop strip tracks chapters, not distances or elapsed time. */
+#light-tour{
+ --stop:#ffdbab;--shine:color-mix(in srgb,var(--stop) 58%,white);
+ position:relative;container-type:inline-size;border:1px solid #374259;border-radius:12px;
+ padding:14px clamp(12px,2vw,20px) 10px;background:#111926;
+ background:radial-gradient(ellipse at 0 0,color-mix(in srgb,var(--stop) 16%,transparent),transparent 70%),linear-gradient(140deg,#131b27,#0b111b)
+}
+#light-tour::before{
+ content:"";display:block;height:3px;margin:0 -2px 12px;border-radius:2px;
+ background:linear-gradient(to right,var(--stop) var(--progress),#ffffff26 var(--progress));
+ mask:repeating-linear-gradient(to right,#000 0 calc(100% / 9 - 3px),transparent 0 calc(100% / 9))
+}
+#light-tour .number{color:#c6d0df;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+#light-tour .stop-heading{flex-wrap:wrap;gap:1px 7px}
+#light-tour h3{font-size:clamp(1.55rem,3.1vw,2.3rem);line-height:1.12;overflow-wrap:anywhere}
+#light-tour .lag{color:var(--shine,#ffdbab)}
+#light-tour .stop-controls{grid-template-columns:44px minmax(0,1fr) 44px}
+#light-tour .stop-controls button{border-color:#ffffff48;color:var(--shine,#ffdbab)}
+#light-tour .stop-controls button[aria-disabled=false]:hover{background:#ffffff20}
+#world-note{text-wrap:pretty;overflow-wrap:anywhere;font-size:clamp(.875rem,1.45vw,1.06rem);line-height:1.45;padding:11px 0 4px}
+#light-tour small{display:block;line-height:1.4}
+#light-tour .stop-footer{margin-top:11px;padding-top:9px;flex-wrap:wrap}
+#continue-film{font-size:.875rem;line-height:1.25;font-weight:650;padding:8px 14px;border-radius:99px;color:#0c1120;background:#ffe7c7;background:linear-gradient(120deg,#fffaf3,var(--shine))}
+#continue-film:hover{background:#fff}
+#world-source{font-size:.8125rem}
+@container (max-width:17rem){
+ #light-tour h3{font-size:1.375rem}
+}
+@container (max-width:13rem){
+ #light-tour h3{font-size:1.075rem}
+}
+@media(max-height:510px) and (orientation:landscape) and (min-width:540px){
+ .screening:has(#light-tour:not([hidden])) .screen{
+  --inset:clamp(0px,calc(50svh - 15vw),58px);
+  margin-top:var(--inset);top:var(--inset);border-radius:8px;outline:1px solid #ffffff20
+ }
+ #light-tour{padding:9px 11px 6px}
+ #light-tour::before{margin-bottom:7px}
+ #light-tour .stop-footer{margin-top:6px;padding-top:5px}
+ #world-note{line-height:1.38;padding:8px 0 3px}
+}
+@media(forced-colors:active){
+ #light-tour::before{display:none}
+ #light-tour button{border:1px solid ButtonText}
+}

@@ -291,12 +291,18 @@ function inspect(index,changeHash=false) {
   cancelRead();
   dismissEnd();
   const [at,name,delay,text,source]=stops[index];
-  movie.pause();
+  if(requested) movie.pause();
   continueOnLoad=false;
   if(changeHash && location.hash!==chapters[index].hash) history.pushState(null,'',chapters[index].hash);
   showChapter(index);
   guide.querySelector('h3').textContent=name;
-  note.textContent=text;
+  // The first poster shows Mercury against the Sun, before the close flyby.
+  note.textContent=!requested && index===0
+    ? 'Mercury is the dark dot against the Sun. Near its poles, some crater floors stay in shadow and may shelter water ice.'
+    : text;
+  guide.style.setProperty('--stop',chapters[index].style.getPropertyValue('--planet'));
+  guide.style.setProperty('--progress',(index+1)*100/stops.length+'%');
+  document.querySelector('#continue-film').textContent=requested?'▶ Continue film':'▶ Play from here';
   guide.querySelector('.lag').textContent='≈ '+delay;
   sourceLink.href='https://science.nasa.gov/'+source+'/';
   sourceLink.setAttribute('aria-label','NASA source for '+name);
@@ -306,14 +312,22 @@ function inspect(index,changeHash=false) {
   targetTime=at;
   if(recovery.hidden){
     movie.controls=false;
-    screen.classList.add('has-played');
     start.hidden=true;
-    prepare();
+    // Before Play, showChapter has already selected a still. Leave the film
+    // untouched until the visitor decides to play from the inspection point.
+    if(!requested)return;
+    screen.classList.add('has-played');
     applyPendingTime();
   }
 }
-function leaveTour() {
-  if(recovery.hidden) movie.controls=true;
+function leaveTour(resume=false) {
+  if(recovery.hidden){
+    movie.controls=requested||resume;
+    if(!requested&&!resume){
+      targetTime=times[current];
+      start.hidden=false;
+    }
+  }
   guide.hidden=true;
   tour.setAttribute('aria-expanded','false');
   tour.textContent='Explore the planets';
@@ -324,17 +338,19 @@ tour.addEventListener('click',()=>{
   tour.setAttribute('aria-expanded','true');
   tour.textContent='Close explorer';
   inspect(current);
-  if (screen.getBoundingClientRect().top<0 || guide.getBoundingClientRect().bottom>innerHeight)
-    screen.scrollIntoView({block:'start'});
+  const layout=screen.closest('.screening');
+  if (layout.getBoundingClientRect().top<0 || guide.getBoundingClientRect().bottom>innerHeight-40 ||
+      matchMedia('(max-height:510px) and (orientation:landscape)').matches)
+    layout.scrollIntoView({block:'start'});
 });
 prev.addEventListener('click',()=>{if(current>0)inspect(current-1,true)});
 next.addEventListener('click',()=>{if(current<stops.length-1)inspect(current+1,true)});
 document.querySelector('#continue-film').addEventListener('click',()=>{
-  leaveTour();
+  leaveTour(true);
   movie.focus({preventScroll:true});
   play();
 });
-movie.addEventListener('play',()=>{if(!guide.hidden)leaveTour()});
+movie.addEventListener('play',()=>{if(!guide.hidden)leaveTour(true)});
 movie.addEventListener('seeked',()=>{
  if(!guide.hidden && targetTime===null && Math.abs(movie.currentTime-stops[current][0])>.2)leaveTour();
 });
