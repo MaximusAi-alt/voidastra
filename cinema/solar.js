@@ -301,6 +301,22 @@ const prev=document.querySelector('#previous-world');
 const next=document.querySelector('#next-world');
 const note=document.querySelector('#world-note');
 const sourceLink=document.querySelector('#world-source');
+const flight=document.querySelector('#film-flight');
+function offerFlight(index){
+  if(!flight)return;
+  // The opening scene is Mercury. The final glance back has no planet.
+  flight.hidden=index>=8;
+  const label=flight.querySelector('span');
+  if(flight.hidden){
+    flight.removeAttribute('href');
+    label.textContent='';
+    return;
+  }
+  const name=stops[index][1];
+  const study=originStudy?'?study='+encodeURIComponent(originStudy):'';
+  flight.href='planets.html'+study+'#'+name.toLowerCase();
+  label.textContent='Fly around '+name;
+}
 function inspect(index,changeHash=false) {
   cancelRead();
   dismissEnd();
@@ -310,6 +326,7 @@ function inspect(index,changeHash=false) {
   if(changeHash && location.hash!==chapters[index].hash) history.pushState(null,'',chapters[index].hash);
   showChapter(index);
   showReading(index);
+  offerFlight(index);
   guide.querySelector('h3').textContent=name;
   // The first poster shows Mercury against the Sun, before the close flyby.
   note.textContent=!requested && index===0
@@ -376,6 +393,13 @@ document.addEventListener('keydown',e=>{
 tour.hidden=false;
 // A native Back may reload the document. Remember the open stop on this
 // history entry, independently of copied scene links and the playback clock.
+flight?.addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  // Playback can reach a new planet without moving the original scene hash.
+  // Save the open stop on this history entry only, with no extra Back step.
+  const scene=chapters[current].hash;
+  try{history.replaceState({...history.state,filmFlight:scene},'',scene)}catch{}
+});
 reading?.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   try{history.replaceState({...history.state,filmReading:chapters[current].hash},'')}catch{}
@@ -385,15 +409,23 @@ window.addEventListener('pageshow',()=>{
   const flag=url.searchParams.getAll('tour');
   const fromReader=flag.length===1&&flag[0]==='1'&&chapterFromHash()>=0;
   const back=history.state?.filmReading===chapters[current].hash;
-  if(!fromReader&&!back)return;
+  const fromFlight=history.state?.filmFlight===chapters[current].hash;
+  if(!fromReader&&!back&&!fromFlight)return;
   // Consume the request once. Closing the guide and reloading stays closed.
   const state={...history.state};
   delete state.filmReading;
+  delete state.filmFlight;
   if(fromReader)url.searchParams.delete('tour');
   try{history.replaceState(state,'',url.href)}catch{}
   const stop=current;
   requestAnimationFrame(()=>{
-    if(guide.hidden&&!requested&&stop===current)tour.click();
+    if(stop!==current)return;
+    if(guide.hidden&&!requested)tour.click();
+    if(fromFlight&&flight&&!flight.hidden&&!guide.hidden){
+      flight.focus({preventScroll:true});
+      const box=flight.getBoundingClientRect();
+      if(box.top<0||box.bottom>innerHeight)flight.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
   });
 });
 

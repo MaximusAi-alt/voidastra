@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="dark">
   <title>The Long Light · A Solar System flight in 4K · VOID</title>
   <link rel="icon" href="atlas/assets/mark.svg">
-  <link rel="stylesheet" href="cinema/solar.css?v=ask1">
-  <script defer src="cinema/solar.js?v=ask1"></script>
+  <link rel="stylesheet" href="cinema/solar.css?v=fly1">
+  <script defer src="cinema/solar.js?v=fly1"></script>
   <link rel="canonical" href="https://www.voidastra.com/solar.html">
   <meta name="description" content="Fly past the International Space Station, skim the rings of Saturn and look back at the Sun from Neptune. Eight planets in one minute with an original score.">
   <meta property="og:title" content="The Long Light · VOID">
@@ -71,6 +71,19 @@
           </div>
           <p id="world-note"></p>
           <small>Times use the planet’s average distance from the Sun.</small>
+          <a id="film-flight" hidden>
+            <svg aria-hidden="true" width="42" height="34" viewBox="0 0 42 34">
+              <defs><radialGradient id="planet-glow" cx="22%" cy="23%" r="75%"><stop stop-color="#fff"/><stop offset=".45" stop-color="var(--stop)"/><stop offset="1" stop-color="#0a1224"/></radialGradient></defs>
+              <g transform="rotate(-24 21 17)">
+                <ellipse cx="21" cy="17" rx="20" ry="6.6" fill="none" stroke="currentColor" opacity=".46"/>
+                <circle cx="21" cy="17" r="11.4" fill="url(#planet-glow)"/>
+                <path d="M1 17a20 6.6 0 0 0 40 0" fill="none" stroke="currentColor"/>
+                <circle cx="32" cy="22.5" r="2" fill="#fff"/>
+              </g>
+            </svg>
+            <span></span>
+            <b aria-hidden="true">↗</b>
+          </a>
           <div class="stop-footer"><button id="continue-film" type="button">▶ Continue film</button><a id="world-source" href="https://science.nasa.gov/mercury/facts/">NASA facts ↗</a></div>
         </section>
         <p id="film-credit">AI illustration · Upscaled from 720p · Music by VOID Astra</p>
