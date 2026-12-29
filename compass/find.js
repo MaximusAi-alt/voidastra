@@ -976,8 +976,32 @@ function plutoMoons(){
  const raw=moonRequest();
  return /^(?:show me )?(?:the )?(?:moons? of pluto|pluto(?:[' ]?s)? moons?)$/.test(raw);
 }
+// Keep "moon" and "moons" distinct here, before the article index stems them.
+function jovianFamily(text){
+ return /^(?:(?:show me|explore|fly around) )?(?:the )?(?:moons of jupiter|jupiter(?:'s|s)? moons|(?:jupiter(?:'s|s)? )?(?:(?:four|4) )?galilean (?:moons|satellites)(?: of jupiter)?)$/.test(text);
+}
+function namedSatellite(){
+ const text=moonRequest().replace(/[, ]+/g,' ').replace(/^(?:show me|explore|fly around) /,'');
+ const name=text.replace(/^(?:the )?(?:jupiter(?:'s|s)?(?: galilean)?|galilean) moon /,'')
+  .replace(/ (?:(?:a |the )?moon of jupiter|jupiter(?:'s|s)? moon)$/,'');
+ if(name===text)return;
+ return featuredMoons('Jupiter').find(m=>m.toLowerCase()===name);
+}
+function moonClock(panel,host){
+ panel.querySelector('.clock-entry')?.remove();
+ if(host!=='Jupiter')return;
+ const clock=document.createElement('a');
+ clock.className='clock-entry';
+ clock.href='lab.html?run=resonance,0#resonance';
+ clock.innerHTML='<svg aria-hidden="true" viewBox="0 0 64 64" fill="none">'+
+  '<g stroke="#eac396" stroke-width="1" opacity=".71"><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="21"/><circle cx="32" cy="32" r="28"/></g>'+
+  '<circle cx="32" cy="32" r="7" fill="#ffca8c"/><circle cx="32" cy="18" r="3.4" fill="#fff4cb"/><circle cx="53" cy="32" r="3.7" fill="#bcecff"/><circle cx="12.2" cy="51.8" r="4" fill="#f2d3bc"/></svg>'+
+  '<small>Space Lab · Model</small><span>Jupiter’s Moon Clock</span><em>Io, Europa &amp; Ganymede</em>';
+ panel.append(clock);
+}
 function requestedFamily(){
  const text=moonRequest();
+ if(jovianFamily(text))return 'Jupiter';
  if(/^(?:(?:explore|fly around|show me) )?(?:(?:all (?:the )?|the )?(?:13 |thirteen |featured )?|solar system )moons(?: of the solar system)?$/.test(text))return 'Jupiter';
  return hostOrder.find(name=>{
   const planet=name.toLowerCase();
@@ -1010,8 +1034,10 @@ function showFamily(slot,host){
   });
   slot.replaceChildren(panel);
  }
+ panel.querySelector('small').textContent=host==='Jupiter'&&jovianFamily(moonRequest())?'Fly to a featured moon':'Fly to a moon · 13 featured';
  if(panel.dataset.host===host)return;
  panel.dataset.host=host;
+ moonClock(panel,host);
  panel.querySelector('select').value=host;
  const list=panel.querySelector('.moon-list');
  const moons=featuredMoons(host);
@@ -1220,9 +1246,15 @@ function showDiameters(link,pair){
  key.className='pair-key';key.textContent='Illustrated to scale';
  link.append(key,link.querySelector('span'));
 }
-function jump(query,observation,namedPlanet){
+function jump(query,observation,namedPlanet,satellite){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
+ if(satellite&&!observation){
+  const url='planets.html#'+satellite.toLowerCase();
+  slot.hidden=false;
+  if(!previousWorld||slot.firstElementChild?.getAttribute('href')!==url)offerWorld(slot,satellite,url);
+  return;
+ }
  const ex=gravity.some(item=>item.terms.includes(query))?null:experimentFor(words);
  if((namedPlanet&&!observation)||(onShelf(query)&&observation?.[4]!=='signal')){
   slot.classList.remove('world-choice');
@@ -1244,7 +1276,7 @@ function jump(query,observation,namedPlanet){
  if(match?.[4]==='sunray'){solarDial(slot,match);return}
  if(match?.[4]==='beam'){lunarBeam(slot,match);return}
  if(match?.[4]==='planner'){showPlanner(slot,match);return}
- const family=!observation&&!ex&&!preset&&!webb&&!film&&requestedFamily();
+ const family=!observation&&(!ex||ex[0]==='resonance')&&!preset&&!webb&&!film&&requestedFamily();
  if(family){showFamily(slot,family);return}
  const same=match&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('single-size')===(match[4]==='single-size')&&slot.firstChild.classList.contains('cruise')===(match[4]==='cruise')&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
  if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon'||earthMoon)){
@@ -1666,7 +1698,8 @@ function search(){
  if(activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
- jump(query,observation,plutoGroup||keys.length>0||!!exact);
+ const satellite=namedSatellite();
+ jump(query,observation,plutoGroup||keys.length>0||!!exact,satellite);
  $('#jump').toggleAttribute('data-timing',!!activity||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
@@ -1674,8 +1707,8 @@ function search(){
  }
  // Put the readers for the displayed moons in the same order as their Flight links.
  const host=$('#jump:not([hidden]) .moon-family')?.dataset.host;
- if(host||plutoGroup){
-  const ids=host?featuredMoons(host).map(name=>name.toLowerCase()):['world-charon-winter-cap','terrain-charon-serenity','near-sputnik-pluto-orientation'];
+ if(host||plutoGroup||satellite){
+  const ids=satellite?[satellite.toLowerCase()]:host?featuredMoons(host).map(name=>name.toLowerCase()):['world-charon-winter-cap','terrain-charon-serenity','near-sputnik-pluto-orientation'];
   const guides=ids.map(id=>rows.find(row=>row.id===id)).filter(Boolean);
   matched=[...new Set([...guides,...matched])];
  }
@@ -1696,11 +1729,12 @@ function search(){
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Five films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
  if(activity?.[4]==='red-spot')count.textContent='Great Red Spot';
- if(plutoGroup||readingNames.has(query)){
+ const galilean=host==='Jupiter'&&jovianFamily(moonRequest());
+ if(galilean||plutoGroup||readingNames.has(query)){
   const size=document.createElement('small');
   size.className='reading-size';
-  size.textContent=matched.length+(plutoGroup?' questions':' exercises');
-  count.replaceChildren(size,' '+(plutoGroup?'Pluto and Charon':readingNames.get(query)));
+  size.textContent=matched.length+(plutoGroup||galilean?' questions':' exercises');
+  count.replaceChildren(size,' '+(galilean?'Galilean moons':plutoGroup?'Pluto and Charon':readingNames.get(query)));
  }
  if((activity?.[4]==='sunray'||activity?.[4]==='beam'||activity?.[4]==='cruise'||activity?.[4]==='plot'||activity?.[4]==='radio'||activity?.[4]==='planner'||activity?.[4]==='leg'||activity?.[4]==='diameters'||activity?.[4]==='single-size'||activity?.[4]==='preset'||activity?.[4]==='study'||activity?.[4]==='flyby'||activity?.[4]==='signal')&&matched.length)count.textContent='1 activity · '+count.textContent;
  hint.hidden=!active||plutoGroup||!!lookupTimer||status==='ready'||outerTitle(query)||titleOnly(query);hint.textContent=status==='pending'?'Searching inside articles…':'Searching titles and chapters only. Reconnect to search inside articles.';
@@ -1863,7 +1897,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result'))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('.spot-result,.moon-family,#jump.world-choice'))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
