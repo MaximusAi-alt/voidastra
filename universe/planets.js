@@ -547,6 +547,14 @@
    const state=views(active).every(i=>scene.loaded(i))?'ready':views(active).some(i=>scene.failed(i))?'unavailable':'loading';
    if(space.dataset.surface!==state){space.dataset.surface=state;hint()}
  }
+ // On short portrait stages keep Saturn's limb and rings below the title.
+ // Move the starting camera around the moon, preserving its size and the
+ // common projection used for light, occultation and tapping the planet.
+ let compactRings=0;
+ function approach(v){
+   if(!compactRings||voyageStop>=0||(v.id!=='enceladus'&&v.id!=='mimas'))return v;
+   return {az:v.az-.04*compactRings,el:v.el+(v.id==='enceladus'?.17:.055)*compactRings};
+ }
  function size(){
    w=space.clientWidth;h=space.clientHeight;
    if(!w||!h)return;
@@ -574,6 +582,13 @@
    }
    const preferred=h*(w<h?(h<510?.135:.143):.09);
    moonDrop=pilotTop?clamp(pilotTop-8-h*.5-discRadius(8),0,preferred):0;
+   // Reframe only a resting default view. Preserve custom orbits and zoom.
+   const v=worlds[active],prior=approach(v);
+   compactRings=portraitRadius&&pilotTop&&w<h?clamp((600-h)/96,0,1):0;
+   if(mode==='orbit'&&!orbiting&&magnification===1&&camera.az===prior.az&&camera.el===prior.el){
+     const next=approach(v);
+     camera.az=next.az;camera.el=next.el;
+   }
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(w,h));
    for(const c of [dust,sky]){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
    fov=w<h?1.02:.96;focal=h/(2*Math.tan(fov/2));lastSky=[];
@@ -786,7 +801,8 @@
  }
  function reset(i=active,crescent=false){
    setTarget(i,crescent);mode='orbit';leg=null;remaining=0;dwell=0;
-   camera.az=worlds[i].az;camera.el=worlds[i].el;framing=i>=8?1:0;
+   const start=approach(worlds[i]);
+   camera.az=start.az;camera.el=start.el;framing=i>=8?1:0;
    if(crescent){
      // Measured against the existing illustrative sunlight, including a moon's host.
      const sun=worlds[i].sun;
@@ -823,7 +839,8 @@
    const v=worlds[active],phase=clamp(leg.elapsed/leg.duration,0,1);
    const t=leg.nearby?phase:smooth(phase),s=smooth(t);
    framing=leg.framing*(1-s)+(active>=8?s:0);
-   const theta=v.az+(leg.nearby?.38:.83)*(1-s),el=v.el+.19*sin(t*PI);
+   const end=approach(v);
+   const theta=end.az+(leg.nearby?.38:.83)*(1-s),el=end.el+.19*sin(t*PI);
    const to=plus(v.position,forward(theta,el),-distance(active));
    camera.p=leg.from.map((x,j)=>x+(to[j]-x)*s);
    if(leg.nearby){
@@ -839,7 +856,7 @@
    camera.az=leg.az+atan2(sin(az-leg.az),cos(az-leg.az))*q;camera.el=leg.el+(pitch-leg.el)*q;
    $('progress').firstElementChild.style.transform='scaleX('+phase+')';
    if(phase<1)return;
-   camera.az=v.az;camera.el=v.el;place();leg=null;
+   camera.az=end.az;camera.el=end.el;place();leg=null;
    mode=remaining>1?'hold':'orbit';dwell=2.85;
    if(mode==='orbit')remaining=0;
    scene.keep([...new Set([...views(active),...(mode==='hold'?views(nextStop()):[])])]);
