@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="universe/planets.css?v=host1">
 <script defer src="universe/sky.js?v=orbital2"></script>
 <script defer src="universe/spheres.js?v=far1"></script>
-<script defer src="universe/planets.js?v=host1"></script>
+<script defer src="universe/planets.js?v=phase1"></script>
 <link rel="stylesheet" href="solstice/flight.css">
 <link rel="stylesheet" href="moonvoyage/flight.css">
 <style>
@@ -54,6 +54,9 @@ header:has(#how[hidden]){width:100%;gap:12px;background:#03060ef7;padding-bottom
 #record .visit-links .encounter:is(:hover,:focus-visible){border-color:#afe2ff;background:#183451}
 @media(max-width:355px){#record .visit-links .encounter:not([hidden]){gap:8px;padding-inline:9px}}
 #record .visit-links{container:mission / inline-size}
+#record #study-current[data-phase]{gap:.4em;max-width:calc(100% - 16px);overflow-wrap:anywhere}
+#record #study-current[data-phase] svg{width:1.45em;height:1.45em;flex:none;filter:drop-shadow(0 0 5px #edb35952)}
+#record #study-current[data-phase]:focus-visible{outline:2px solid #ffe1a3;outline-offset:2px}
 #record .mission-options{display:contents}
 #record #article-return:not([hidden]){
  display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;flex:0 0 100%;

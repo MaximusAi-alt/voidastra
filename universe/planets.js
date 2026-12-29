@@ -93,9 +93,7 @@
    a.href=href;
    a.setAttribute('aria-label','Return to light study for '+body.name+' at '+light+' degrees'+(close?', 2× close-up':''));
    a.querySelector('small').textContent=body.name+' · '+light+'°';
-   const cos=Math.cos(light*PI/180);
-   const curve=light===90?'L12 22':'A'+Math.abs(10*cos).toFixed(3)+' 10 0 0 '+(cos>0?1:0)+' 12 22';
-   a.querySelector('path').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
+   studyDisc(a,light);
    a.hidden=false;
    a.parentElement.classList.add('with-study');
  }
@@ -133,11 +131,34 @@
    }
    update();
  }
+ function studyDisc(a,light){
+   const cos=Math.cos(light*PI/180);
+   const curve=light===90?'L12 22':'A'+Math.abs(10*cos).toFixed(3)+' 10 0 0 '+(cos>0?1:0)+' 12 22';
+   a.querySelector('path').setAttribute('d','M12 2'+curve+'A10 10 0 0 1 12 2Z');
+ }
  function lightLink(v){
    const a=$('study-current'),same=originStudy?.body.id===v.id;
-   a.href=same?originStudy.href:studyHome+'?world='+v.id+'&light=46#sky-orbits';
+   // Match the ideal sphere's phase, independent of zoom, rings and fill.
+   // The study has its own map orientation. Explicit study returns take priority.
+   const crescent=!same&&inCrescent&&mode==='orbit';
+   const still=location.protocol==='file:'||navigator.connection?.saveData;
+   const angle=crescent?Math.round(Math.acos(clamp(-dot(forward(camera.az,camera.el),v.sun),-1,1))*180/PI):46;
+   const carry=crescent&&!still&&angle>90&&angle<=145;
+   a.href=same?originStudy.href:studyHome+'?world='+v.id+'&light='+(carry?angle:46)+'#sky-orbits';
    a.textContent=same?'Return to light study · '+originStudy.light+'°'+(originStudy.close?' · 2×':'')+' ↗':'Move the light ↗';
    a.setAttribute('aria-label',same?$('study-return').getAttribute('aria-label'):'Move the light on '+v.name);
+   a.toggleAttribute('data-phase',carry);
+   if(carry){
+     const disc=$('study-return').querySelector('svg').cloneNode(true);
+     const lit=Math.round(50*(1+cos(angle*PI/180)));
+     studyDisc(disc,angle);
+     a.textContent='Move the light · '+lit+'% lit ↗';
+     a.prepend(disc);
+     a.setAttribute('aria-label','Move the light on '+lightName()+', model disc about '+lit+' percent lit');
+   }else if(crescent&&still){
+     a.textContent='View still portrait ↗';
+     a.setAttribute('aria-label','View still portrait of '+lightName()+' with fixed lighting');
+   }
    a.hidden=false;
  }
  const homeOf=i=>worlds[i].host??i;
