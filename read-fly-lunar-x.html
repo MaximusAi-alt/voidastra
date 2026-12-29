@@ -23,6 +23,19 @@
 #rim-result{color:#ffe1ac;font-weight:550;font-variant-numeric:tabular-nums}
 #rim .rim-limit{color:#bfcee5;font-size:.92rem}
 #rim-lab{display:inline-flex;align-items:center;min-height:44px;color:#ffda98}
+#rim .rim-line{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+#rim .rim-line label{flex:auto;justify-content:flex-start;gap:.45em}
+#rim #first-light{display:inline-flex;align-items:center;justify-content:center;gap:.38em;padding:.35em .7em;border-radius:2em;font-weight:600;font-size:.91rem}
+#rim #first-light[aria-expanded=false]{border-color:#dcb57599;color:#ffe1ac;background:linear-gradient(120deg,#473344,#202437)}
+#first-light svg{width:1.4em;margin:0;border-radius:0;flex:none}
+#rim .angles[hidden],#rim #dawn-steps[hidden]{display:none}
+#dawn-steps{display:grid;gap:8px;grid-template-columns:minmax(44px,1fr) minmax(76px,1.8fr) minmax(44px,1fr)}
+#rim #dawn-check{background:linear-gradient(120deg,#fff1c0,#ffc17d);color:#171321;font-weight:650;border-color:#ffe3a4}
+#rim #dawn-steps button{font-variant-numeric:tabular-nums;padding:4px}
+#rim #dawn-steps [aria-disabled=true]{color:#9aaaca;border-color:#475970;cursor:default}
+#rim #first-light:active,#rim #dawn-steps button:not([aria-disabled=true]):active{filter:brightness(1.2)}
+#rim #first-light[aria-expanded=true]{color:#111a29;background:#ffda98;border-color:#ffda98}
+#rim #degrees{min-width:2.7ch}
 </style>
 <link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/folio-reading.css"><link rel="stylesheet" href="nova/folio-cover.css"></head>
 <body class="folio-reader folio-object folio-ice folio-brief"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="lab.html">Space Lab</a></nav></header><main id="main"><article><div class="opener moon"><div class="art"><img class="atlas-globe" src="meridian/moon.webp" alt="Illustration of The Moon with simulated sunlight" fetchpriority="high"></div><em class="folio-credit">The Moon · Illustration</em>
@@ -48,10 +61,25 @@
     <path id="rim-ray" d="M22.221 98.945L80 104 324.924 125.428" stroke="#ffd08a" stroke-width="2" fill="none"/>
     <g id="rim-sun" transform="translate(22.221 98.945)"><circle r="46" fill="url(#sun-halo)"/><circle r="10" fill="#fff2b9"/></g>
     <g fill="#f6f7ff" font-size="21" text-anchor="middle"><text x="80" y="36">Rim</text><path d="M80 47V92" stroke="#c7dcff" stroke-width="1.5"/><text x="210" y="197">Floor</text></g>
+    <g id="dawn-mark" visibility="hidden" aria-hidden="true" stroke="#ffe1a0" stroke-width="2" fill="none">
+      <circle r="13"/><path d="M0 -16V-77"/>
+      <text y="-88" text-anchor="middle" fill="#ffedc7" stroke="none" font-size="21">First light</text>
+    </g>
   </svg>
   <div class="rim-input" hidden>
-    <label for="elevation">Sun angle <output id="degrees" for="elevation">5°</output></label>
+    <div class="rim-line">
+      <label for="elevation">Sun angle <output id="degrees" for="elevation">5°</output></label>
+      <button id="first-light" type="button" aria-expanded="false" aria-controls="dawn-steps" aria-describedby="rim-name">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 17h20M7 17a5 5 0 0 1 10 0M12 5v3M4 9l2 2M20 9l-2 2M8 21h8"/></svg>
+        <span id="dawn-label">First light</span>
+      </button>
+    </div>
     <input id="elevation" type="range" min="5" max="45" step="1" value="5" aria-describedby="rim-hint">
+    <div id="dawn-steps" hidden>
+      <button id="dawn-down" type="button" aria-label="Lower Sun by 1 degree">−1°</button>
+      <button id="dawn-check" type="button">Check</button>
+      <button id="dawn-up" type="button" aria-label="Raise Sun by 1 degree">+1°</button>
+    </div>
     <div class="angles"><button type="button" data-sun="5">5°</button><button type="button" data-sun="20">20°</button><button type="button" data-sun="45">45°</button></div>
   </div>
   <p id="rim-result" role="status" aria-atomic="true">At 5°, sunlight catches the far wall but the whole floor stays in shadow.</p>
@@ -65,7 +93,46 @@
 (()=>{
  const root=document.getElementById('rim'),get=id=>document.getElementById(id);
  const sun=get('elevation'),presets=root.querySelectorAll('button[data-sun]');
- function draw(){
+ const toggle=get('first-light'),steps=get('dawn-steps'),check=get('dawn-check');
+ const hint=get('rim-hint'),intro=hint.textContent,result=get('rim-result');
+ const down=get('dawn-down'),up=get('dawn-up'),marker=get('dawn-mark');
+ // The grazing ray must fall 52 drawing units in less than 212 units of run.
+ const first=Math.floor(Math.atan2(52,212)*180/Math.PI)+1;
+ let active=false,solved=false,origin=sun.valueAsNumber;
+ function mode(on,win=false){
+  active=on;solved=on&&win;
+  toggle.setAttribute('aria-expanded',String(on));
+  get('dawn-label').textContent=on?'Exit puzzle':'First light';
+  steps.hidden=!on;root.querySelector('.angles').hidden=on;
+  hint.textContent=on?'Change the Sun angle by one degree at a time. This is a model, not a prediction for the Moon.':intro;
+  draw();
+ }
+ toggle.onclick=()=>{
+  if(active)sun.value=origin;
+  else origin=sun.valueAsNumber;
+  mode(!active);
+ };
+ down.onclick=()=>{sun.stepDown();draw()};
+ up.onclick=()=>{sun.stepUp();draw()};
+ check.onclick=()=>{
+  if(solved)sun.value=sun.valueAsNumber===first?first-1:first;
+  else if(sun.valueAsNumber===first)solved=true;
+  draw(true);
+ };
+ function challenge(angle,checked,x,reading){
+  down.setAttribute('aria-disabled',String(angle===Number(sun.min)));
+  up.setAttribute('aria-disabled',String(angle===Number(sun.max)));
+  check.textContent=solved?'See '+(angle===first?first-1:first)+'°':'Check '+angle+'°';
+  if(solved&&angle===first){
+   marker.setAttribute('transform','translate('+(x+292)/2+' 156)');
+   marker.setAttribute('visibility','visible');
+   return 'First light! At '+first+'°, sunlight reaches about '+Math.round(100*(292-x)/164)+'% of this floor’s width.';
+  }
+  if(solved)return angle<first?'At '+angle+'° the whole floor is dark. Try '+first+'° to see the first sliver.':reading;
+  if(checked)return angle<first?'Still in shadow. Raise the Sun until the ray meets the floor.':'The floor is lit. Lower the Sun to find the first glint.';
+  return 'Find the first whole degree that lights any of this crater floor.';
+ }
+ function draw(checked=false){
   const angle=sun.valueAsNumber,t=angle*Math.PI/180,m=Math.tan(t);
   // Coordinates are drawing units. Rim (80,104), floor x=128..292 at y=156.
   // Stop the grazing ray at the nearer intersection with floor or far slope.
@@ -79,22 +146,26 @@
   get('degrees').textContent=angle+'°';
   sun.setAttribute('aria-valuetext',angle+' degrees above the horizon');
   for(const b of presets)b.setAttribute('aria-pressed',String(Number(b.dataset.sun)===angle));
-  get('rim-result').textContent=hitsFloor
+  marker.setAttribute('visibility','hidden');
+  const reading=hitsFloor
     ?'Sunlight reaches about '+Math.round(100*(292-x)/164)+'% of the floor’s width.'
     :'The far rim is lit. The floor is in shadow.';
+  result.textContent=active?challenge(angle,checked===true,x,reading):reading;
  }
  for(const b of presets)b.onclick=()=>{sun.value=b.dataset.sun;draw()};
  sun.oninput=draw;
  draw();root.querySelector('.rim-input').hidden=false;
  get('rim-lab').addEventListener('click',e=>{
   if(e.defaultPrevented||e.button||e.metaKey||e.shiftKey||e.ctrlKey||e.altKey)return;
-  try{history.replaceState({...history.state,rimView:[sun.valueAsNumber,!e.detail]},'')}catch{}
+  try{history.replaceState({...history.state,rimView:[sun.valueAsNumber,!e.detail,active,solved,origin]},'')}catch{}
  });
  window.addEventListener('pageshow',e=>{
   const saved=history.state?.rimView;
   if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
   if(!Array.isArray(saved)||!Number.isInteger(saved[0])||saved[0]<5||saved[0]>45)return;
-  sun.value=saved[0];draw();
+  sun.value=saved[0];
+  origin=Number.isInteger(saved[4])&&saved[4]>=5&&saved[4]<=45?saved[4]:sun.valueAsNumber;
+  mode(saved[2]===true,saved[3]===true);
   requestAnimationFrame(()=>{
    const link=get('rim-lab');
    if(saved[1]&&document.activeElement===document.body)link.focus({preventScroll:true});
