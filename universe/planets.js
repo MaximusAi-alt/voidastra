@@ -179,6 +179,7 @@
    queuePortraits();
  }
  const points=new Map(),held=new Set();
+ let dragging=false;
  const camera={p:[0,0,0],az:0,el:0};
  let w=0,h=0,dpr,fov,focal,skyDraw,scene,lastSky=[],request=0,last=0;
  let fill=false,night=false;
@@ -539,7 +540,10 @@
        g.beginPath();g.moveTo(midX+u,midY+v);g.lineTo(midX+u*(1-tail),midY+v*(1-tail));g.stroke();
      }
    }
-   g.globalAlpha=1;scene.draw(bodies,w,h,dpr,focal,midX,midY,mode==='fly');
+   // The Canvas fallback draws the full map in strips. Use its fast filter
+   // while turning, then redraw the final pose at full quality.
+   const turning=scene.mode==='canvas'&&(orbiting||held.size>0||dragging);
+   g.globalAlpha=1;scene.draw(bodies,w,h,dpr,focal,midX,midY,mode==='fly'||turning);
    const state=views(active).every(i=>scene.loaded(i))?'ready':views(active).some(i=>scene.failed(i))?'unavailable':'loading';
    if(space.dataset.surface!==state){space.dataset.surface=state;hint()}
  }
@@ -817,7 +821,7 @@
    depart(tour[0],tour.length);scene.prepareTour(tour);
  }
  function brake(){
-   points.clear();held.clear();orbiting=false;tap=null;
+   points.clear();held.clear();orbiting=false;dragging=false;tap=null;
    if(mode==='fly'||mode==='hold'){paused=mode;mode='pause'}
    else if(mode==='cruise')mode='drift';
    update();
@@ -932,17 +936,23 @@
    const p=points.get(e.pointerId);if(!p)return;
    if(tap&&hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<7)return;
    tap=null;
+   dragging=scene.mode==='canvas';
    const d=points.size===2?separation():0;
    points.set(e.pointerId,e);
    if(d)zoom(separation()/d);
    else rotate((p.clientX-e.clientX)*2.9/Math.min(w,h),(e.clientY-p.clientY)*2.4/Math.min(w,h));
  };
+ function releasePoint(e){
+   if(!points.delete(e.pointerId))return;
+   tap=null;
+   if(dragging){dragging=false;wake()}
+ }
  space.onpointerup=e=>{
    const go=tap&&tap.pointerId===e.pointerId&&hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)<7&&hitsParent(e);
-   tap=null;points.delete(e.pointerId);
+   releasePoint(e);
    if(go)chooseSystem();
  };
- space.onlostpointercapture=space.onpointercancel=e=>{tap=null;points.delete(e.pointerId)};
+ space.onlostpointercapture=space.onpointercancel=releasePoint;
  space.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-120,120)*.003))}},{passive:false});
  $('orbit').onclick=circle;$('moons').onclick=chooseSystem;
  $('center').onclick=()=>reset();$('tour').onclick=fly;$('cruise').onclick=cruise;
@@ -1140,7 +1150,9 @@
    }
    else if(e.key===' '&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();if(['hold','fly','pause'].includes(mode))fly();else if(voyageStop<0)cruise()}
  });
- addEventListener('keyup',e=>held.delete(e.key));
+ addEventListener('keyup',e=>{
+   if(held.delete(e.key)&&!held.size&&scene.mode==='canvas')wake();
+ });
  addEventListener('blur',brake);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(request);request=0;last=0;brake()}else wake()});
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
