@@ -166,13 +166,16 @@
    const number=ratio<1.2?fmt((ratio-1)*100,1)+'% wider':fmt(ratioForDisplay,ratio>=100?0:ratio>=10?1:2)+'× as wide';
    $('fact').innerHTML=big.name+' is about <strong>'+number+'</strong> '+(ratio<1.2?'than ':'as ')+name(little)+'.';
    stage.setAttribute('aria-label',pair.map(w=>w.name+', '+width(w)+' mean diameter').join('. ')+'. Drawn at the same scale.'+(ratio<1.2?' Split view shows '+name(pair[0])+' on the left and '+name(pair[1])+' on the right.':''));
+   // Atlas resume controls need an interactive study. Its Share links and
+   // the comparison URL stay independent of this visit's return path.
+   const atlasStudy=study&&/^https?:$/.test(location.protocol)&&!navigator.connection?.saveData?'?'+study:'';
    for(const [i,k] of ['a','b'].entries()){
      const w=pair[i];$(k).value=w.id;
      $('n'+k).textContent=w.name;
      $('k'+k).textContent=w.name;
      $('w'+k).textContent=width(w);
      const map=$('map'+k);
-     map.href='worlds.html#'+w.id;
+     map.href='worlds.html'+atlasStudy+'#'+w.id;
      map.querySelector('b').textContent=w.name+' ↗';
      map.querySelector('small').textContent=w.mapKind;
      map.setAttribute('aria-label',w.name+' · '+w.mapKind+'. Open 4K portrait and map credits');
