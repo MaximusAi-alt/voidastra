@@ -142,7 +142,7 @@
  }
  const homeOf=i=>worlds[i].host??i;
  let local=false,orbiting=false,track=planets,selection='',framing=0;
- let moonDrop=0,portraitDrop=0,portraitRadius=0;
+ let moonDrop=0,portraitDrop=0,portraitRadius=0,voyageRadius=0;
  const phaseJump=$('phase-jump');
  function lightName(){return worlds[active].id==='moon'?'the Moon':worlds[active].name}
  function phaseState(){
@@ -289,7 +289,21 @@
    if(focus)voyageLaunch.focus({preventScroll:true});
  }
  voyageLaunch.onclick=()=>{orderVoyage('');flyVoyage(0);voyageNext.focus({preventScroll:true})};
- voyageNext.onclick=()=>voyageStop+1<voyage.length?flyVoyage(voyageStop+1):finishVoyage();
+ voyageNext.onclick=event=>{
+   if(voyageStop+1>=voyage.length){finishVoyage();return}
+   const next=voyageStop+1;
+   flyVoyage(next);
+   // After a tap, the previous stop’s last line can leave the next heading
+   // above the panel. Keep keyboard focus on Next for sequential travel.
+   if(!event.detail||!matchMedia('(orientation:portrait) and (max-width:779px)').matches)return;
+   requestAnimationFrame(()=>{
+     if(voyageStop!==next)return;
+     const pane=$('solar-controls');
+     if(pane.scrollHeight<=pane.clientHeight+1)return;
+     const start=$('moonvoyage-feature').getBoundingClientRect().top;
+     pane.scrollTop+=start-pane.getBoundingClientRect().top-12;
+   });
+ };
  voyageSkip.onclick=()=>{reset();saveCircuitView();voyageNext.focus({preventScroll:true})};
  voyageResume.onclick=()=>{if(voyageStop>=0&&mode==='pause')fly()};
  $('moonvoyage-exit').onclick=()=>endVoyage(true);
@@ -494,6 +508,14 @@
        portraitDrop=clamp((top+pilotTop-h)*.5,0,h*.14);
      }
    }
+   // Large text can make the guided stage wider than tall on a portrait
+   // phone. Fit the orbit between its heading and pilot controls in that case.
+   voyageRadius=0;
+   if(voyageStop>=0&&pilotTop&&portraitRadius&&w>=h){
+     const heading=space.querySelector('.heading');
+     const room=pilotTop-heading.offsetTop-heading.offsetHeight;
+     voyageRadius=Math.max(36,Math.min(h*.18,(room-20)/2));
+   }
    const preferred=h*(w<h?(h<510?.135:.143):.09);
    moonDrop=pilotTop?clamp(pilotTop-8-h*.5-discRadius(8),0,preferred):0;
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(w,h));
@@ -503,6 +525,7 @@
    wake();
  }
  function discRadius(i){
+   if(voyageStop>=0&&i>=8&&voyageRadius)return voyageRadius;
    if(portraitRadius&&i<8){
      if(i===5)return Math.min(w*.199,portraitRadius*.79);
      if(i===6)return Math.min(w*.217,portraitRadius*.417);
@@ -1046,6 +1069,9 @@
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
  $('cockpit').hidden=false;$('fallback').hidden=true;$('how').hidden=false;
  viewButton.hidden=false;
+ // WebKit can keep Tab on the body when a flight fragment points into the
+ // hidden static guide. The working cockpit owns these routes from here.
+ for(const link of document.querySelectorAll('#fallback nav a[id]'))link.removeAttribute('id');
  // This entry alone owns the last view. Changing stops still starts a fresh camera.
  function saveCircuitView(){
    if(!circuitStart||voyageStop<0||mode!=='orbit'||history.state?.voyageWorld!==worlds[active].id)return;
