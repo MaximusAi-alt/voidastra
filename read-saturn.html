@@ -2,6 +2,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>How do Saturn’s rings give away its hidden core? · VOID</title><meta name="description" content="As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
+<link rel="preload" as="image" href="meridian/saturn.webp" fetchpriority="high">
 <link rel="stylesheet" href="library/style.css"><script defer src="library/app.js?v=ask1" data-film="saturn" data-clock="00:34"></script><link rel="canonical" href="https://www.voidastra.com/read-saturn.html"><meta property="og:title" content="How do Saturn’s rings give away its hidden core?"><meta property="og:description" content="As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet."><meta property="og:url" content="https://www.voidastra.com/read-saturn.html"><meta property="og:type" content="article"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://www.voidastra.com/read-saturn.html","name":"How do Saturn’s rings give away its hidden core?","description":"As a star slid behind Saturn’s rings, Cassini saw its light flicker. Some of those tiny changes recorded movements deep inside the planet.","inLanguage":"en-GB","headline":"How do Saturn’s rings give away its hidden core?","articleSection":"Sun & planets","mainEntityOfPage":"https://www.voidastra.com/read-saturn.html","citation":["https://arxiv.org/abs/1304.3735","https://authors.library.caltech.edu/records/3cfjn-nw512","https://iopscience.iop.org/article/10.3847/PSJ/ac0e2a","https://www.caltech.edu/about/news/saturn-makes-waves-in-its-own-rings"],"isPartOf":{"@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library"}}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VOID","item":"https://www.voidastra.com/"},{"@type":"ListItem","position":2,"name":"Space Library","item":"https://www.voidastra.com/library.html"},{"@type":"ListItem","position":3,"name":"Saturn","item":"https://www.voidastra.com/read-saturn.html"}]}</script><style>#ring-scan{padding:clamp(12px,3vw,26px);margin:0 0 2.1rem;border-radius:18px;border:1px solid #f5cd8c42;overflow-wrap:anywhere;background:radial-gradient(ellipse at 80% -8%,#81482452,transparent 52%),radial-gradient(ellipse at 0 48%,#17396580,transparent 60%),#0a0d16;color:#e6ecf7}
 #ring-scan h2{font-size:clamp(1.55rem,4.1vw,2.6rem);line-height:1.12;margin:.38em 0}
 #ring-scan p{font-size:1rem;margin:8px 0 0;line-height:1.4}
@@ -66,7 +67,18 @@ body>header{position:relative}
 .occult{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;padding:2vw var(--g);gap:0 6%;overflow-wrap:anywhere;background:radial-gradient(ellipse at 22% 24%,#47332680,transparent 45%),linear-gradient(#050814,#0e1526 65%,transparent)}
 .occult .intro{width:auto;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(400px,38vw,700px);position:relative}
 .occult .intro .art{position:absolute;width:109%;height:auto;left:-4%;right:auto;top:30%;transform:translateY(-50%);z-index:-1;pointer-events:none}
-.occult .intro .art img{width:49%;height:49%;position:absolute;top:25.5%;left:25.5%;margin:0;transform:rotate(-18deg)}
+/* Keep the globe between the far and near arcs while the 4K image arrives. */
+.saturn-globe{width:49%;height:49%;position:absolute;top:25.5%;left:25.5%;transform:rotate(-18deg);forced-color-adjust:none}
+.saturn-globe::before,.saturn-globe::after{content:"";position:absolute;inset:0}
+.saturn-globe::before{
+ inset:.6%;border-radius:50%;
+ background:
+  radial-gradient(ellipse 73% 78% at 18% 35%,transparent 24%,#36261f29 54%,#261c1666 77%,#100d0cd9 95%,#0b0a0d 100%),
+  radial-gradient(ellipse 64% 69% at 45% 55%,transparent 56%,#6353402b 71%,#514e46a3 90%,#202021 100%),
+  repeating-linear-gradient(#fff4d20a 0,#ffeed600 1.5%,#9c73400b 2%,#9c734000 3.2%),
+  linear-gradient(#b5b5a2,#edd6a7 16%,#f0d2a6 24%,#f4ddb7 32%,#e8c792 35%,#edd19e 36%,#f4dbb0 38%,#ffedc8 44%,#fffade 50%,#f9edcf 56%,#eed3ad 60%,#e4c490 65%,#ebcb95 67%,#dabf92 76%,#b99d77 91%,#93886c);
+}
+.saturn-globe::after{background:url("meridian/saturn.webp") center/100% 100% no-repeat}
 .occult .intro h1{font-size:clamp(2.4rem,4.35vw,5.7rem);margin:.22em 0 0;letter-spacing:-.04em;text-wrap:balance;text-shadow:0 1px 15px #060815}
 .occult .intro small{text-shadow:0 1px 6px #000}
 .occult .intro:before{content:'';position:absolute;inset:15% -8% 0;background:none;z-index:0;pointer-events:none}
@@ -101,7 +113,7 @@ body>header{position:relative}
  #outer-path li [aria-current]{outline:1px solid #ffd993}
 }
 </style><link rel="stylesheet" href="nova/reader.css"><link rel="stylesheet" href="nova/worlds.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/folio-reading.css"><link rel="stylesheet" href="nova/folio-cover.css"><link rel="stylesheet" href="nova/resume-light.css"><script defer src="nova/resume-light.js?v=reader1"></script></head>
-<body class="aurora-worlds folio-reader folio-instrument folio-gold folio-normal"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="occult saturn"><div class="intro"><div class="art"><img src="meridian/saturn.webp" alt="Illustration of Saturn with simulated sunlight" fetchpriority="high"></div><small>Saturn · Illustration</small><h1 class="lumen-title">How do Saturn’s rings give away its <span class="folio-stress">hidden core?</span></h1></div><section id="ring-scan" aria-labelledby="ring-title">
+<body class="aurora-worlds folio-reader folio-instrument folio-gold folio-normal"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a id="back" href="library.html">← Library</a><a href="library.html#chapters">Index</a></nav></header><main id="main"><article><div class="occult saturn"><div class="intro"><div class="art"><span class="saturn-globe" role="img" aria-label="Illustration of Saturn with simulated sunlight"></span></div><small>Saturn · Illustration</small><h1 class="lumen-title">How do Saturn’s rings give away its <span class="folio-stress">hidden core?</span></h1></div><section id="ring-scan" aria-labelledby="ring-title">
 <small>Saturn’s C ring · Model</small>
 <h2 id="ring-title">A star behind the rings</h2>
 <p id="ring-guide">Gold bands block more starlight.</p>
@@ -248,7 +260,7 @@ body>header{position:relative}
    'At this point '+pct+' of the light gets through. The dips mark denser material.';
  }
  function choose(i){range.value=String(i);update()}
- for(const button of picks)button.addEventListener('click',()=>choose(Number(button.dataset.scan)));
+ for(const button of picks)button.addEventListener('click',()=>{choose(Number(button.dataset.scan));remember()});
  range.addEventListener('input',update);
  function sample(e){
   const rect=chart.getBoundingClientRect();
@@ -271,29 +283,53 @@ body>header{position:relative}
   sample(e);
  });
  chart.addEventListener('pointerup',e=>{
-  if(touch&&e.pointerId===touch.id){sample(e);touch=null}
+  if(touch&&e.pointerId===touch.id){sample(e);touch=null;remember()}
  });
  chart.addEventListener('lostpointercapture',e=>{if(touch&&e.pointerId===touch.id)touch=null});
  // Return from a flight, size comparison or another stop with the scan intact.
  const notes=el('scan').querySelector('details');
- const actions=[...document.querySelectorAll('.occult .actions a,#ring-scan .ring-step')];
+ const actions=[...document.querySelectorAll('.occult .actions a,#ring-scan .ring-step'),document.getElementById('back')];
+ function remember(action=-1){
+  const ringVisit={sample:range.valueAsNumber,notes:notes.open,action};
+  try{history.replaceState({...history.state,ringVisit},'')}catch{}
+ }
+ // Save settled choices only. The chart can emit many samples per drag.
+ // A held arrow fires change at every step. Commit once on release so
+ // a full sweep cannot exhaust WebKit's history write allowance.
+ let stepping=false;
+ range.addEventListener('keydown',event=>{
+  if(/^(Arrow(Left|Right|Down|Up)|Page(Up|Down)|Home|End)$/.test(event.key))stepping=true;
+ });
+ function commitRange(){
+  stepping=false;
+  if(history.state?.ringVisit?.sample!==range.valueAsNumber)remember();
+ }
+ range.addEventListener('change',()=>{if(!stepping)commitRange()});
+ for(const event of ['keyup','blur'])range.addEventListener(event,()=>{if(stepping)commitRange()});
+ // The toggle event can arrive after a rapid Back. Observe the state
+ // change itself, before navigating and without touching a link's focus.
+ new MutationObserver(()=>{
+  if(history.state?.ringVisit?.notes!==notes.open)remember();
+ }).observe(notes,{attributes:true,attributeFilter:['open']});
  document.addEventListener('click',event=>{
   const link=event.target.closest('a[href]');
   if(!link||event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target||link.hasAttribute('download'))return;
   const url=new URL(link.href);
   if(url.origin!==location.origin||url.pathname===location.pathname)return;
-  const ringVisit={sample:range.valueAsNumber,notes:notes.open,action:event.detail===0?actions.indexOf(link):-1};
-  try{history.replaceState({...history.state,ringVisit},'')}catch{}
+  remember(event.detail===0?actions.indexOf(link):-1);
  });
  addEventListener('pageshow',event=>{
   update();
   const visit=history.state?.ringVisit;
   if(!visit)return;
-  try{const state={...history.state};delete state.ringVisit;history.replaceState(state,'')}catch{}
-  if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
-  if(!Number.isInteger(visit.sample)||visit.sample<0||visit.sample>120)return;
+  const traversal=event.persisted||performance.getEntriesByType('navigation')[0]?.type==='back_forward';
+  if(!traversal||!Number.isInteger(visit.sample)||visit.sample<0||visit.sample>120){
+   try{const state={...history.state};delete state.ringVisit;history.replaceState(state,'')}catch{}
+   return;
+  }
   notes.open=visit.notes===true;
   choose(visit.sample);
+  if(visit.action!==-1)remember();
   requestAnimationFrame(()=>{
    update();
    const link=actions[visit.action];
