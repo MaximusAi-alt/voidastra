@@ -8,9 +8,9 @@
 <meta name="description" content="Choose any two of eight planets and thirteen moons. Slide their discs together at a common scale and fly to either world.">
 <link rel="canonical" href="https://www.voidastra.com/compare.html">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="universe/compare.css?v=route1">
+<link rel="stylesheet" href="universe/compare.css?v=recall1">
 <script defer src="universe/globe.js?v=meridian"></script>
-<script defer src="universe/compare.js?v=arrive1"></script>
+<script defer src="universe/compare.js?v=recall1"></script>
 <link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
 </head>
@@ -31,6 +31,12 @@
 </a>
 <button id="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg> Share</button></header>
 <main id="viewer" hidden>
+ <template id="my-pair">
+  <svg aria-hidden="true" width="32" height="17" viewBox="0 0 36 19" fill="none">
+   <circle cx="12" cy="12" r="5" fill="#ffdb9c"/><circle cx="24" cy="13" r="3.5" fill="#9bdcff"/>
+   <path d="M30 10C28-1 9-2 5 7m0-5v5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg><span aria-hidden="true">My pair</span>
+ </template>
  <section class="story" aria-label="Featured comparisons">
   <div class="title">
    <button id="prev" aria-label="Previous featured pair">‹</button>

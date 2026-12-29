@@ -156,6 +156,7 @@
    return m&&entry===m[1]&&worlds.has(m[2])&&m[1]!==m[2]?key:'';
  }
  function sync(state=null){
+   if(myPair)state={...state,customPair:myPair};
    if(pendingLeg)state={...state,pendingLeg};
    if(study)state={...state,lightStudy:study};
    try{history.replaceState(state,'',url())}catch{}
@@ -210,6 +211,8 @@
    if(!worlds.has(b)||b===a)b=suggestions[a]||presets.find(p=>p[0]===a)?.[1]||'earth';
    pair=[worlds.get(a),worlds.get(b)];align=clamp(Math.round(Number(t)||0),0,100);
    index=presets.findIndex(p=>p[0]===a&&p[1]===b);
+   if(index<0)myPair=null;
+   updateArrows();
    $('index').textContent=index<0?'· Custom':'· 0'+(index+1)+' / 0'+presets.length;
    $('headline').textContent=index<0?pair[0].name+' & '+pair[1].name:presets[index][2];
    const [big,little]=[...pair].sort((l,r)=>r.r-l.r),ratio=big.r/little.r;
@@ -241,9 +244,41 @@
    flightLinks(pair[0],pair[1]);
    layout();sync();
  }
+ // A custom comparison sits between the last and first featured pairs
+ // only on this visit. A shared URL describes the visible pair alone.
+ let myPair=null;
+ function readPair(value){
+   if(!Array.isArray(value)||value.length!==3)return null;
+   const [a,b,t]=value;
+   if(a===b||!worlds.has(a)||!worlds.has(b)||!Number.isInteger(t)||t<0||t>100)return null;
+   return presets.some(p=>p[0]===a&&p[1]===b)?null:[a,b,t];
+ }
+ function destination(delta){
+   const count=presets.length;
+   if(index<0)return presets[delta>0?0:count-1];
+   const next=index+delta;
+   if(myPair&&(next<0||next>=count))return myPair;
+   return presets[(next+count)%count];
+ }
+ function updateArrows(){
+   for(const [id,delta] of [['prev',-1],['next',1]]){
+     const button=$(id),target=destination(delta),restore=target===myPair;
+     const label=worlds.get(target[0]).name+' and '+worlds.get(target[1]).name;
+     const text=restore?'Restore my pair, '+label+', slider at '+target[2]+' of 100':
+       (delta<0?'Previous':'Next')+' featured pair, '+label;
+     button.setAttribute('aria-label',text);
+     button.title=text;
+     const badge=$('my-pair');
+     if(!badge||restore===button.classList.contains('recall'))continue;
+     button.classList.toggle('recall',restore);
+     if(restore)button.replaceChildren(badge.content.cloneNode(true));
+     else button.textContent=delta<0?'‹':'›';
+   }
+ }
  function step(delta){
-   const n=presets.length,next=index<0?(delta>0?0:n-1):(index+n+delta)%n;
-   show(...presets[next].slice(0,2));
+   const target=destination(delta);
+   if(index<0)myPair=[pair[0].id,pair[1].id,Math.round(align)];
+   show(target[0],target[1],target===myPair?target[2]:0);
  }
  function slide(value){
    cancelAnimationFrame(animation);
@@ -271,6 +306,7 @@
    const entry=q.get('from')||(!q.has('b')&&q.get('a'));
    origin=worlds.has(entry)?entry:null;
    pendingLeg=readPendingLeg(origin);
+   myPair=readPair(history.state?.customPair);
    show(q.get('a'),q.get('b'),q.get('align'));
    const route=$('pair-flight');
    if(departure&&route&&!route.hidden&&route.getAttribute('href')===departure&&
@@ -299,6 +335,7 @@
    }
  }
  for(const k of ['a','b'])$(k).onchange=()=>{
+   myPair=null;
    const id=$(k).value,other=k==='a'?1:0;
    if(id===pair[other].id)show(pair[1].id,pair[0].id,align);
    else show($('a').value,$('b').value,align);

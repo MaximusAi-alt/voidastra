@@ -368,3 +368,22 @@ header:has(#pair-flight:not([hidden])){container:flight-nav / inline-size;gap:cl
  #pair-flight::before{border-color:LinkText}
  #pair-flight svg circle{fill:LinkText}
 }
+
+/* Keep the return in the existing arrow slot, including on short phones. */
+#viewer .title :is(#prev,#next).recall{
+ container-type:inline-size;flex-direction:column;gap:2px;padding:0;
+ border-radius:14px;border-color:#ffd89991;color:#ffe6b8;
+ background:linear-gradient(135deg,#493324a8,#152b41cf);
+ box-shadow:inset 0 1px 0 #ffefd61a,0 1px 14px #e8ad5b10;
+}
+#viewer .recall svg{width:32px;height:17px}
+#viewer #next.recall svg{transform:scaleX(-1)}
+#viewer .recall span{font:620 .71rem/1.1 system-ui;letter-spacing:-.025em;white-space:nowrap}
+#viewer .title :is(#prev,#next).recall:is(:hover,:focus-visible){border-color:var(--gold);color:white}
+@container(max-width:2.45rem){
+ #viewer .recall span{display:none}
+ #viewer .recall svg{height:21px;width:36px}
+}
+@media(forced-colors:active){
+ #viewer .title :is(#prev,#next).recall{border:2px solid ButtonText}
+}
