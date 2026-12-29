@@ -220,8 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
-<link rel="stylesheet" href="nova/daybreak.css?v=paths1">
-<script src="nova/daybreak.js?v=paths1" defer></script>
+<link rel="stylesheet" href="nova/daybreak.css?v=return1">
+<script src="nova/daybreak.js?v=return1" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -469,8 +469,11 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
         <path d="M40 2v76" stroke="#fff8dc" stroke-width="1.7" stroke-dasharray="3 3"/>
        </g>
       </svg>
-      <strong>The terminator</strong>
-      <button type="button" id="db-restore" aria-label="Restore previous light and framing"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h8a5 5 0 0 1 0 10H8"/></svg>Restore</button>
+      <span id="db-edge-title"><small id="db-edge-world"></small><strong>The terminator</strong></span>
+      <button type="button" id="db-restore" aria-label="Restore previous light and framing">
+       <svg viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="10"/><path id="db-saved-lit"/></svg>
+       <span>Restore<small id="db-saved-view"></small></span>
+      </button>
       <p id="db-boundary">At 90°, the line between day and night crosses the centre of the disc.</p>
       <p id="db-ring-note" hidden>Rings can cast separate shadows.</p>
      </div>

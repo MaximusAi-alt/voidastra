@@ -172,6 +172,19 @@
     half.setAttribute('aria-expanded','false');
     half.removeAttribute('aria-describedby');
   }
+  function previewReturn(){
+    const title=get('edge-world'),saved=get('saved-view');
+    if(!title||!saved)return;
+    const name=worlds[active][1];
+    title.textContent=name;
+    saved.textContent=phase+'° · '+(detail?'2×':'1×');
+    restore.setAttribute('aria-label','Restore '+phase+(phase===1?' degree':' degrees')+
+      (detail?', 2× close-up':', full view')+' of '+name);
+    // Take the same projected disc shown beside the slider, before switching to 90°.
+    const mark=get('saved-lit');
+    mark.setAttribute('d',get('lit').getAttribute('d'));
+    mark.ownerSVGElement.removeAttribute('hidden');
+  }
   function showHalf(){
     if(!half||half.hidden)return;
     stopCycle();
@@ -181,6 +194,7 @@
       half.focus({preventScroll:true});
     }else{
       previousView={phase,detail,cx,cy,aimed};
+      previewReturn();
       detail=false;
       origin();
       phase=90;
@@ -188,7 +202,7 @@
       get('ring-note').hidden=!rings;
       edge.hidden=false;
       half.setAttribute('aria-expanded','true');
-      half.setAttribute('aria-describedby','db-boundary'+(rings?' db-ring-note':''));
+      half.setAttribute('aria-describedby','db-edge-title db-boundary'+(rings?' db-ring-note':''));
     }
     cameraUI();
     setPhase(phase);
