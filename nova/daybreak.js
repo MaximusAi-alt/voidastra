@@ -430,8 +430,7 @@
     }else lastPlanet=active;
     get('planets').setAttribute('aria-pressed',String(!isMoon));
     get('moons').setAttribute('aria-pressed',String(isMoon));
-    get('prev').setAttribute('aria-label',isMoon?'Previous moon':'Previous planet');
-    get('next').setAttribute('aria-label',isMoon?'Next moon':'Next planet');
+    previewDestinations();
     picker.hidden=isMoon;
     get('moon-list').hidden=!isMoon;
     root.classList.toggle('db-lunar',isMoon);
@@ -500,12 +499,34 @@
     loadTimer=setTimeout(useStill,9500);
     document.head.append(script);
   }
-  function enterMoons(){
-    if(lunar())return;
+  function moonDestination(){
     const first=worlds.findIndex((w,i)=>i>=count&&w[3]===worlds[active][0]);
-    // A planet with no known moons opens the last lunar view.
+    // Mercury and Venus open the most recently explored moon.
     const initial=active===4?byId('europa'):first;
-    select(hosts.get(active)??(initial<0?lastMoon:initial));
+    return hosts.get(active)??(initial<0?lastMoon:initial);
+  }
+  function previewStep(control,index,label){
+    const [,name,,parent]=worlds[index];
+    const host=index<count?'':', moon of '+worlds[byId(parent)][1];
+    control.setAttribute('aria-label',label+name+host);
+    control.dataset.destination=name;
+    control.style.setProperty('--db-ahead',palette(index));
+    const hint=control.querySelector('.db-step');
+    if(hint)hint.textContent=name;
+  }
+  function previewDestinations(){
+    const moon=lunar(),kind=moon?'moon':'planet';
+    previewStep(get('prev'),relative(active,-1),'Previous '+kind+', ');
+    previewStep(get('next'),relative(active,1),'Next '+kind+', ');
+    const current=get(moon?'moons':'planets');
+    current.removeAttribute('aria-label');
+    current.removeAttribute('data-destination');
+    current.style.removeProperty('--db-ahead');
+    if(moon)previewStep(get('planets'),lastPlanet,'Planets, open ');
+    else previewStep(get('moons'),moonDestination(),'Moons, open ');
+  }
+  function enterMoons(){
+    if(!lunar())select(moonDestination());
   }
   get('moons').addEventListener('click',enterMoons);
   get('planets').addEventListener('click',()=>{if(lunar())select(lastPlanet)});

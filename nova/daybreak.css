@@ -643,3 +643,59 @@
  #db-locator circle:first-child {fill:Canvas;stroke:CanvasText}
  #db-locator #db-point {fill:CanvasText;stroke:Canvas}
 }
+
+/* Name the adjacent illustration without shifting the image or the controls. */
+#db-portrait{container:portrait / size}
+#daybreak .db-step{display:none}
+@container portrait (min-width:17rem) and (min-height:9.5rem) {
+ #daybreak:not(.db-detail-view) .db-step{
+  display:flex;position:absolute;top:calc(50% + var(--db-reach,37cqh));align-items:center;gap:6px;
+  width:max-content;white-space:nowrap;color:#c5d9ed;
+  font:550 clamp(.75rem,1.06vw,.89rem)/1.2 system-ui,sans-serif;
+  letter-spacing:.01em;text-shadow:0 1px 5px #030611
+ }
+ #db-prev .db-step{left:2px}
+ #db-next .db-step{right:2px;flex-direction:row-reverse}
+ #daybreak .db-step::before{
+  content:"";width:8px;height:8px;flex:none;border-radius:50%;
+  background:radial-gradient(circle at 30% 27%,#ffffff75,transparent 41%),
+             linear-gradient(110deg,transparent 35%,#031222b8),var(--db-ahead);
+  box-shadow:0 0 9px color-mix(in srgb,var(--db-ahead) 54%,transparent)
+ }
+ #daybreak .db-step::after{
+  position:absolute;content:"";bottom:calc(100% + 5px);
+  width:1px;height:max(0px,calc(var(--db-reach,37cqh) - 38px));
+  background:linear-gradient(transparent,var(--db-ahead));opacity:.52
+ }
+ #db-prev .db-step::after{left:19px}
+ #db-next .db-step::after{right:19px}
+ /* Keep the outgoing label on the clear side of Saturn's rings. */
+ #daybreak[data-world="saturn"] #db-next .db-step{
+  top:auto;bottom:calc(50% + var(--db-reach,37cqh))
+ }
+ #daybreak[data-world="saturn"] #db-next .db-step::after{
+  bottom:auto;top:calc(100% + 5px);transform:rotate(180deg)
+ }
+ #daybreak .db-turn:is(:focus-visible,:hover) .db-step{color:#fff6dc}
+}
+@container portrait (min-aspect-ratio:7/5) and (min-width:32rem){
+ #daybreak .db-turn{--db-reach:min(37cqh,90px)}
+}
+@container (min-width:17rem){
+ #daybreak .db-switch button{min-height:max(50px,3.125rem)}
+}
+#daybreak .db-switch [data-destination]::before{
+ content:attr(data-destination);position:absolute;bottom:0;left:50%;
+ transform:translateX(-50%);display:none;width:max-content;white-space:nowrap;
+ font:560 .75rem/1.15 system-ui,sans-serif;letter-spacing:0;color:var(--db-ahead);
+}
+@media (hover:hover){
+ #daybreak .db-switch [data-destination]:hover::before{display:block}
+}
+#daybreak .db-switch [data-destination]:focus-visible::before{display:block}
+@container (max-width:17rem){
+ #daybreak .db-switch [data-destination][aria-pressed]::before{display:none}
+}
+@media (forced-colors:active){
+ #daybreak .db-step::before{outline:1px solid ButtonText}
+}
