@@ -96,6 +96,7 @@
     if(save)remember();
   }
   play.addEventListener('click',()=>{
+    leaveHalf();
     shareView?.reset();
     if(timer){stopCycle(true);return}
     const start=performance.now(),initial=phase;
@@ -160,7 +161,51 @@
     if(detail&&m&&Math.hypot(+m[1],+m[2])<=85){cx=+m[1];cy=+m[2]}
     else origin();
   }
+  // Show the whole disc for the lesson. A previous 2× crop might contain
+  // only daylight or only night, so retain it for an exact return.
+  const half=get('half'),edge=get('edge'),restore=get('restore');
+  let previousView=null;
+  function leaveHalf(){
+    if(!previousView)return;
+    previousView=null;
+    edge.hidden=true;
+    half.setAttribute('aria-expanded','false');
+    half.removeAttribute('aria-describedby');
+  }
+  function showHalf(){
+    if(!half||half.hidden)return;
+    stopCycle();
+    if(previousView){
+      ({phase,detail,cx,cy,aimed}=previousView);
+      leaveHalf();
+      half.focus({preventScroll:true});
+    }else{
+      previousView={phase,detail,cx,cy,aimed};
+      detail=false;
+      origin();
+      phase=90;
+      const rings=['saturn','uranus'].includes(worlds[active][0]);
+      get('ring-note').hidden=!rings;
+      edge.hidden=false;
+      half.setAttribute('aria-expanded','true');
+      half.setAttribute('aria-describedby','db-boundary'+(rings?' db-ring-note':''));
+    }
+    cameraUI();
+    setPhase(phase);
+    remember();
+  }
+  restore?.addEventListener('click',showHalf);
+  root.addEventListener('keydown',e=>{
+    if(previousView&&e.key==='Escape'&&!e.defaultPrevented){
+      e.preventDefault();
+      showHalf();
+    }
+  });
   function cameraUI(){
+    if(half){
+      half.hidden=!root.classList.contains('db-ready');
+      if(half.hidden)leaveHalf();
+    }
     shareView?.update();
     const available=root.classList.contains('db-ready')&&typeof renderer?.radius==='function';
     const open=available&&detail;
@@ -176,6 +221,7 @@
     renderer.set(active,phase,detail?2:1,cx/100,cy/100);
   }
   function inspect(open,x,y){
+    leaveHalf();
     if(!renderer||!root.classList.contains('db-ready'))return;
     detail=open;
     if(open&&Number.isFinite(x)){centre(x,y);aimed=true}else origin();
@@ -474,10 +520,11 @@
     else if(Math.hypot(dx,dy)<8)inspectPoint(e.clientX,e.clientY);
   });
   range.addEventListener('pointerdown',()=>stopCycle(true));
-  range.addEventListener('input',()=>{stopCycle();setPhase(range.valueAsNumber)});
+  range.addEventListener('input',()=>{leaveHalf();stopCycle();setPhase(range.valueAsNumber)});
   range.addEventListener('change',remember);
   root.querySelectorAll('[data-degrees]').forEach(btn=>btn.addEventListener('click',()=>{
-    stopCycle();setPhase(Number(btn.dataset.degrees));remember();
+    if(btn===half){showHalf();return}
+    leaveHalf();stopCycle();setPhase(Number(btn.dataset.degrees));remember();
   }));
   section.classList.add('db-active');
   section.setAttribute('aria-label','Solar System light study');
@@ -494,6 +541,7 @@
   root.addEventListener('focusin',begin,{once:true});
   root.addEventListener('pointerdown',begin,{once:true});
   addEventListener('popstate',()=>{
+    leaveHalf();
     cancelAddress();
     stopCycle();const [i,a]=settings();setPhase(a);readCamera();cameraUI();studyLink();
     if(active!==i)select(i,false);

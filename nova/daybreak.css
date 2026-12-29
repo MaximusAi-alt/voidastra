@@ -457,3 +457,53 @@
 @media (forced-colors:active) {
   #daybreak #db-copy, #daybreak #db-dismiss {border:1px solid ButtonText}
 }
+
+/* Full, half and crescent light on the same world. */
+#daybreak .db-caption {column-gap:.45rem}
+#daybreak #db-half {
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;gap:4px;min-height:44px;min-width:59px;padding:0 5px;
+  color:#bfe5ff;isolation:isolate;font-size:.81rem;border-radius:13px
+}
+#daybreak #db-half::before {
+  content:"";position:absolute;inset:6px 0;border-radius:16px;z-index:-1;
+  background:#172b42cc;border:1px solid #8ec4ec66
+}
+#daybreak #db-half svg {height:16px;width:16px;stroke-width:1.2}
+#daybreak #db-half:hover::before {border-color:currentColor}
+#daybreak #db-half[aria-expanded=true] {color:#131421}
+#daybreak #db-half[aria-expanded=true]::before {
+  background:linear-gradient(115deg,#fff2d1,#f1bd7a);border-color:#ffdfa7
+}
+#daybreak:not(.db-static) .db-scale {margin-top:0;margin-bottom:-6px}
+#daybreak #db-edge {
+  display:grid;grid-template-columns:clamp(48px,16vw,74px) minmax(0,1fr) auto;
+  gap:0 8px;align-items:center;margin:10px 0 6px;padding:4px 10px 11px 9px;
+  border-block:1px solid #accded38;
+  background:radial-gradient(ellipse at left,#4b362b42,transparent 70%),linear-gradient(100deg,#172132ab,#0c1729ab);
+  color:#fff6e8
+}
+#daybreak #db-edge > svg {grid-area:1/1/3/2;width:100%;height:auto;stroke:none}
+#daybreak #db-edge strong {font:500 clamp(1rem,4.5vw,1.3rem)/1.2 Spectral,Georgia,serif;letter-spacing:-.025em}
+#daybreak #db-edge p {grid-column:2/-1;color:#deebff;font-size:.84rem;line-height:1.4;margin:0}
+#daybreak #db-edge #db-ring-note {margin-top:.25rem;color:#ffdfae}
+#daybreak #db-restore {display:flex;align-items:center;justify-content:center;gap:3px;min-width:52px;min-height:44px;color:#ffd696;font-size:.8rem;line-height:1.3}
+#daybreak #db-restore svg {width:1.05em;height:1.05em}
+#daybreak #db-restore:hover {text-decoration:underline}
+@container (max-width:20.8rem) {
+  #daybreak .db-caption {column-gap:.28rem;font-size:.78rem}
+  #daybreak #db-cycle {min-width:5.1rem;font-size:.78rem;gap:3px}
+  #daybreak #db-half {min-width:53px;font-size:.77rem;padding-inline:3px;gap:3px}
+  #daybreak #db-half svg {height:14px;width:14px}
+  #daybreak .db-reading {gap:.06em}
+}
+@container (max-width:17rem) {
+  #daybreak #db-edge {grid-template-columns:minmax(0,1fr);padding-block:12px 6px;row-gap:7px}
+  #daybreak #db-restore {grid-row:5;justify-self:start}
+  #daybreak #db-edge > svg {display:none}
+  #daybreak #db-edge p {grid-column:1/-1}
+  #daybreak #db-half, #daybreak #db-cycle {min-width:44px}
+}
+@media (forced-colors:active) {
+  #daybreak #db-half[aria-expanded=true] {outline:2px solid Highlight}
+}
