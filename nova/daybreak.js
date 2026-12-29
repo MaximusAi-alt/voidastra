@@ -134,7 +134,7 @@
     return [chosen<0?4:chosen,/^\d{1,3}$/.test(value)&&Number(value)<=145?Number(value):46];
   };
   // Offsets are screen-space percentages of the projected radius, never coordinates on the sky.
-  const zoomButton=get('zoom');
+  const zoomButton=get('zoom'),locator=get('locator');
   let detail=false, cx=0, cy=0, aimed=false;
   function centre(x,y){
     const ratio=Math.min(1,84/Math.max(1,Math.hypot(x,y)));
@@ -213,6 +213,17 @@
     zoomButton.setAttribute('aria-pressed',String(open));
     zoomButton.title=open?'Return to full view':'See a 2× close-up';
     root.classList.toggle('db-detail-view',open);
+    // cx and cy are signed percentages of the projected disc radius.
+    // The SVG has a ten-unit radius and the same downward-positive y.
+    if(locator){
+      get('glass').setAttribute('display',open?'none':'inline');
+      locator.setAttribute('display',open?'inline':'none');
+      if(open){
+        const point=get('point');
+        point.setAttribute('cx',(120+cx)/10);
+        point.setAttribute('cy',(120+cy)/10);
+      }
+    }
     get('tip').hidden=!open||aimed;
     const locationText=[cx&&Math.abs(cx)+'% '+(cx<0?'left':'right'),cy&&Math.abs(cy)+'% '+(cy<0?'up':'down')].filter(Boolean).join(', ');
     get('aim').textContent=open?(locationText?'View offset in disc radii, '+locationText:'View centred on disc'):'';

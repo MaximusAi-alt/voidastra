@@ -220,8 +220,8 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <script defer src="nova/sky.js"></script>
 <link rel="stylesheet" href="nova/flare-home.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
-<link rel="stylesheet" href="nova/daybreak.css?v=wide1">
-<script src="nova/daybreak.js?v=disc1" defer></script>
+<link rel="stylesheet" href="nova/daybreak.css?v=pin1">
+<script src="nova/daybreak.js?v=pin1" defer></script>
 </head>
 <body data-aurora="index">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -410,9 +410,14 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
    <div id="db-tools">
     <span id="db-position">05 / 08</span>
     <button type="button" id="db-zoom" aria-label="2× close-up" aria-pressed="false" aria-controls="db-portrait" aria-describedby="db-zoom-help" hidden>
-     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="db-more" d="M10 7v6"/></svg>2×
+     <svg viewBox="0 0 24 24" aria-hidden="true"><g id="db-glass"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="db-more" d="M10 7v6"/></g><g id="db-locator" display="none">
+      <circle cx="12" cy="12" r="10" fill="#0a1930" stroke="#19202b" stroke-width="1"/>
+      <path d="M12 3v18M3 12h18" stroke="#87b8d6" stroke-width=".8" opacity=".59"/>
+      <circle cx="12" cy="12" r="6" stroke="#a0c4e2" stroke-width=".8" opacity=".45"/>
+      <circle id="db-point" cx="12" cy="12" r="2.55" fill="#ffedbd" stroke="#061123" stroke-width="1"/>
+     </g></svg>2×
     </button>
-    <span class="db-assist" id="db-zoom-help">Tap a detail to centre it. When zoomed, use the arrow keys to move the view, Home to centre or Escape to zoom out.</span>
+    <span class="db-assist" id="db-zoom-help">Tap a detail to centre it. At 2× the dot shows the centre of the view on the disc. When zoomed, use the arrow keys to move the view, Home to centre or Escape to zoom out.</span>
     <span class="db-assist" id="db-aim" aria-live="polite" aria-atomic="true"></span>
    </div>
   </header>

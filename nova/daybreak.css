@@ -634,3 +634,12 @@
   #daybreak #db-story {margin-top:6px;padding-block:7px}
  }
 }
+
+/* A disc locator shares the 2× control, outside the picture. */
+#daybreak #db-zoom[aria-pressed=true] svg:has(#db-locator) {
+ width:26px;height:26px;margin-inline:-4px -1px
+}
+@media(forced-colors:active){
+ #db-locator circle:first-child {fill:Canvas;stroke:CanvasText}
+ #db-locator #db-point {fill:CanvasText;stroke:Canvas}
+}
