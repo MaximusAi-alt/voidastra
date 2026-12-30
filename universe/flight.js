@@ -63,15 +63,18 @@
      return {i,depth,x:W/2+a*s,y:H/2-b*s,r:where[3]*s,bearing:atan2(a,b),angle:atan2(delta[0],delta[2]),distance:hypot(...delta)};
    });
    const order=[...objects].sort((a,b)=>b.depth-a.depth);
+   const center=objects[selected],shadow=objects[4];
+   let shadowFade=0;
    for(const o of order){
      const {x,y,r,depth,i,distance}=o;
      if(depth<=.4 || x<-4*r || y<-3*r || x>W+4*r || y>H+3*r)continue;
      const fade=clamp((depth/layout[i][3]-.5)*1.6,0,1);
      if(!fade)continue;
      paintObject(i,x,y,r,o.angle,fade,motion.matches?0:emissionTime);
+     // Match the renderer's visible disc, independently of the destination.
+     if(i===4&&r>=5&&x+r>0&&x-r<W&&y+r>0&&y-r<H)shadowFade=fade;
    }
    const streak=motion.matches?0:Math.min(travel,.95);
-   const center=objects[selected],mask=center.depth>0&&selected===4;
    ctx.lineCap='round';
    for(let j=0;j<stars.length;j+=4){
      const x=wrap(stars[j]-p[0]),y=wrap(stars[j+1]-p[1]),z=wrap(stars[j+2]-p[2]);
@@ -80,16 +83,29 @@
      const m=focal/depth;
      const dx=(x*right[0]+z*right[2])*m,dy=-(x*up[0]+y*up[1]+z*up[2])*m;
      if(Math.abs(dx)>W*.52||Math.abs(dy)>H*.52)continue;
-     // Keep decorative points from shining through the illustrated shadow.
-     if(mask&&(W/2+dx-center.x)**2+(H/2+dy-center.y)**2<center.r*center.r*1.025)continue;
-     const mag=stars[j+3],alpha=clamp((56-hypot(x,y,z))*.065,0,1)*(.26+.74*mag);
+     const mag=stars[j+3];
+     let alpha=clamp((56-hypot(x,y,z))*.065,0,1)*(.26+.74*mag);
      if(alpha<=0)continue;
      const r=Math.min(2.1,(.43+mag)*(.54+9/depth));
      const sx=W/2+dx,sy=H/2+dy;
+     const tail=streak>.015?Math.min(.2,streak/depth):0;
+     if(shadowFade){
+       // The nearest point on the entire trail can be inside the rim even
+       // when its leading point is clear. Include the width of the mark.
+       const ox=sx-shadow.x,oy=sy-shadow.y;
+       const t=tail?clamp((ox*dx+oy*dy)/(dx*dx+dy*dy||1),0,tail):0;
+       const edge=shadow.r*1.012+r*(tail ? .5 : Math.SQRT1_2);
+       const gap=(ox-dx*t)**2+(oy-dy*t)**2-edge*edge;
+       // Ease the last two pixels into the illustrated rim as the camera turns.
+       const band=4*(edge+1);
+       if(gap<band){
+         alpha*=1-shadowFade*clamp(1-gap/band,0,1);
+         if(!alpha)continue;
+       }
+     }
      ctx.globalAlpha=alpha;
      ctx.fillStyle=j%7<2?'#ffe5bd':j%5<2?'#a4c5ff':'#f7faff';
-     if(streak>.015){
-       const tail=Math.min(.2,streak/depth);
+     if(tail){
        ctx.lineWidth=r;ctx.strokeStyle=ctx.fillStyle;ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-dx*tail,sy-dy*tail);ctx.stroke();
      }else ctx.fillRect(sx-r/2,sy-r/2,r,r);
    }
