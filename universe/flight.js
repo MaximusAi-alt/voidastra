@@ -133,6 +133,17 @@
    $('track').hidden=!running&&!paused;
    if(!running&&!paused)$('track').firstElementChild.style.transform='scaleX(0)';
    $('target').textContent=n.name;
+   // Only four of the eight stops have a matching Universe photograph.
+   const exit=$('exit');
+   if(['earthrise','carina','andromeda','cosmos'].includes(n.id)){
+     exit.href='universe.html#'+n.id;
+     exit.setAttribute('aria-label','Exit flight · View '+n.name+' in Universe');
+     exit.title='View '+n.name+' in Universe';
+   }else{
+     exit.href='universe.html';
+     exit.removeAttribute('aria-label');
+     exit.removeAttribute('title');
+   }
    statusText=tour&&running?'Tour':running?'In flight':paused?'Flight paused':free?'Free flight':arrived?'Arrived':'Destination';
    $('status').textContent=statusText+'  ·  0'+(selected+1)+' / 08';
    $('fly').lastElementChild.textContent=running?'Pause':paused?'Resume':arrived?'Next stop':reduced?'Go there':'Fly there';

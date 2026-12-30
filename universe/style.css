@@ -251,3 +251,8 @@ html:has(#lens[open]){overflow:hidden}
   .viewer .carina .scene-info { grid-column: 1; max-width: 47vw; }
   .viewer .carina .scene-info h2 { font-size: clamp(32px, 7.3vw, 68px); }
 }
+
+.voyage-link .fly-here { display: none; }
+@media (min-width: 390px) {
+  .voyage-link[href^="flight.html#"] .fly-here { display: inline; }
+}

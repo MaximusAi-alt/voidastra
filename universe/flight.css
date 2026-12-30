@@ -199,3 +199,15 @@ body[data-clear-view] #space{min-width:0}
 #chart h2{min-width:0}
 @container(max-width:18rem){#chart .bar{position:static}#chart h2{font-size:1.12rem}#chart #choices em{text-align:left}}
 @media(max-height:385px){#chart .bar{position:static}#chart{scroll-padding-top:6px}}
+
+/* A direct link still identifies the observation in the static guide. */
+#fallback [data-flight] { scroll-margin-top: calc(90px + env(safe-area-inset-top)); }
+#fallback [data-flight]:target {
+  color: var(--gold);
+  background: linear-gradient(90deg, #ffd19824, transparent);
+  box-shadow: inset 2px 0 var(--gold);
+}
+#fallback [data-flight]:target .stop-name {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

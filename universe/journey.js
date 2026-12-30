@@ -115,6 +115,15 @@ function show(index, announce = false) {
   previous.setAttribute("aria-disabled", index === 0);
   next.setAttribute("aria-disabled", index === sceneList.length - 1);
   progress.textContent = String(index + 1).padStart(2, "0");
+  // Follow the photograph on screen, even during a slow or failed switch.
+  const fly = document.querySelector(".voyage-link");
+  if (fly) {
+    const scene = sceneList[index];
+    const name = scene.querySelector("h1,h2").textContent;
+    fly.href = "flight.html#" + scene.id;
+    fly.setAttribute("aria-label", "Fly here · " + name);
+    fly.title = "Select " + name + " in illustrated flight";
+  }
 
   if (announce) {
     const title = sceneList[index].querySelector("h1,h2").textContent;
