@@ -328,7 +328,7 @@ body[data-solar-clear] #clear-view-note {
  #film strong{font-size:clamp(1.5rem,4vw,2rem)}
 }
 
-/* One portrait per open record. The numeric radius is the scale cue. */
+/* One portrait per open record. The diameter comparison uses its own scale. */
 #record .record-head{
  display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;gap:0 7px;
  position:relative;isolation:isolate;margin:0 -4px 0 0
@@ -340,10 +340,45 @@ body[data-solar-clear] #clear-view-note {
 }
 #record .record-id #title.long-name{font-size:clamp(1.5rem,19.8cqi,3.25rem)}
 #record .record-scale{
- display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin:5px 0 0;
- font:500 .8rem/1.25 system-ui,sans-serif;color:#c1d0e2;overflow-wrap:anywhere
+ display:inline-flex;max-width:100%;gap:9px;text-align:left;overflow-wrap:anywhere;
+ margin-top:3px;padding:3px 8px;border:1px solid #a9d2fa38;border-radius:11px;
+ background:linear-gradient(115deg,#24426770,#14294738);
+ color:#cbe2fb;font:500 .81rem/1.24 system-ui
 }
-#record .record-scale b{font-weight:620;color:#ffdfae;font-variant-numeric:tabular-nums}
+#record .record-scale b{display:block;color:#ffdfae;font:620 .97rem/1.22 system-ui;font-variant-numeric:tabular-nums}
+#record .record-scale svg{flex:none;color:#ffdfae}
+#record .record-scale[aria-expanded=true]{border-color:#ffda9888}
+#record .record-scale[aria-expanded=true] svg{transform:rotate(180deg)}
+#diameter-pair{
+ --full:min(5rem,29cqi,84px);grid-column:1/-1;
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;
+ margin:10px 0;padding:10px 6px;border-block:1px solid var(--line);
+ text-align:center;font:500 .87rem/1.36 system-ui;overflow-wrap:anywhere;
+ background:radial-gradient(ellipse at 50% 100%,#20395680,transparent 88%)
+}
+#diameter-pair figcaption{grid-column:1/-1;color:#c5dbef}
+#diameter-pair i{
+ display:grid;justify-items:center;align-items:end;height:var(--full);margin-bottom:6px;
+ background:repeating-linear-gradient(0deg,#99bfea29 0 1px,transparent 1px 25%)
+}
+#diameter-pair i::before{
+ content:"";width:calc(var(--full) * var(--ratio));aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 32% 25%,#fff9,transparent 54%),
+ radial-gradient(circle at 40% 39%,transparent 22%,#030920a6 72%),var(--tone);
+ box-shadow:inset 0 0 0 1px var(--tone)
+}
+#diameter-pair strong{display:block;font-weight:600;color:#f5f9ff}
+#diameter-pair span{font-variant-numeric:tabular-nums;color:#ffdfae}
+@media(forced-colors:active){#diameter-pair i::before{outline:1px solid CanvasText;outline-offset:-1px}}
+@media (orientation:landscape) and (max-height:460px){
+ #diameter-pair{--full:min(5rem,29cqi,15dvh);margin-block:6px;padding-block:5px;gap:4px}
+}
+@container guide (max-width:15rem){
+ #diameter-pair{grid-template-columns:1fr;text-align:left;padding-block:5px;gap:4px;margin-block:6px}
+ #diameter-pair div{display:grid;grid-template-columns:32% minmax(0,1fr);column-gap:8px}
+ #diameter-pair i{grid-area:1/1/3/2;align-self:center;margin:0}
+ #diameter-pair strong{align-self:end}
+}
 #record #record-disc{
  width:100%;aspect-ratio:1;position:relative;display:grid;place-items:center;
  isolation:isolate;pointer-events:none
@@ -366,7 +401,7 @@ body[data-solar-clear] #clear-view-note {
 #record .guide{container:guide / inline-size}
 @media(max-width:460px){
  #record .bar{padding-block:6px}
- #record .record-scale{font-size:.84rem;gap:1px 4px}
+ #record .record-scale{gap:6px}
 }
 @media(orientation:landscape) and (max-height:460px){
  #record .record-head{grid-template-columns:minmax(0,1fr) minmax(0,.86fr) 58px}

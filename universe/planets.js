@@ -1199,8 +1199,34 @@
    observer.observe(film);
  }
  // The record and its heading use the same rounded value, including tiny moons.
+ // Match the Library's size comparisons. Flight's camera radii are compressed.
+ const cue=$('diameter-cue'),pair=$('diameter-pair');
+ const peers={earth:'moon',phobos:'deimos',deimos:'phobos',ganymede:'mercury',titan:'mercury',mercury:'ganymede'};
+ function diameter(r){
+   return (2*r).toLocaleString('en-GB',{maximumFractionDigits:r<50?1:0})+' km';
+ }
+ function sizePair(v){
+   const id=peers[v.id]||(v.parent&&v.id!=='moon'?'moon':'earth');
+   const other=worlds.find(w=>w.id===id),largest=Math.max(v.radius,other.radius);
+   const value='≈ '+diameter(v.radius);
+   $('quick-size').textContent=value;
+   cue.setAttribute('aria-label','Mean diameter '+value+' · Compare '+v.name+' with '+other.name);
+   cue.setAttribute('aria-expanded','false');
+   pair.hidden=true;
+   pair.querySelectorAll('div').forEach((cell,i)=>{
+     const body=i?other:v;
+     cell.style.setProperty('--ratio',body.radius/largest);
+     cell.style.setProperty('--tone',tint[body.i]);
+     cell.querySelector('strong').textContent=body.name;
+     cell.querySelector('span').textContent=diameter(body.radius);
+   });
+ }
+ cue.onclick=()=>{
+   pair.hidden=!pair.hidden;
+   cue.setAttribute('aria-expanded',String(!pair.hidden));
+ };
  function recordHeading(v){
-   $('quick-radius').textContent='≈ '+$('radius').textContent;
+   sizePair(v);
    const title=$('title'),slot=$('record-disc');
    title.classList.toggle('long-name',v.name.length>=8);
    slot.style.setProperty('--glow',tint[v.i]);
