@@ -63,16 +63,21 @@
      return {i,depth,x:W/2+a*s,y:H/2-b*s,r:where[3]*s,bearing:atan2(a,b),angle:atan2(delta[0],delta[2]),distance:hypot(...delta)};
    });
    const order=[...objects].sort((a,b)=>b.depth-a.depth);
-   const center=objects[selected],shadow=objects[4];
-   let shadowFade=0;
+   const center=objects[selected],masks=[];
    for(const o of order){
      const {x,y,r,depth,i,distance}=o;
      if(depth<=.4 || x<-4*r || y<-3*r || x>W+4*r || y>H+3*r)continue;
      const fade=clamp((depth/layout[i][3]-.5)*1.6,0,1);
      if(!fade)continue;
-     paintObject(i,x,y,r,o.angle,fade,motion.matches?0:emissionTime);
-     // Match the renderer's visible disc, independently of the destination.
-     if(i===4&&r>=5&&x+r>0&&x-r<W&&y+r>0&&y-r<H)shadowFade=fade;
+     // A halo can reach the screen before its disc. Load Earth only when
+     // the disc itself enters the view, whichever stop is selected.
+     const disc=(i===0||i===4)&&r>=5&&Math.max(0,-x,x-W)**2+Math.max(0,-y,y-H)**2<r*r;
+     paintObject(i,x,y,r,o.angle,fade,motion.matches?0:emissionTime,disc,mode==='flying'||mode==='cruise'||!!turn);
+     if(disc){
+       o.rim=i===4?r*1.012:r;
+       o.fade=fade;
+       masks.push(o);
+     }
    }
    const streak=motion.matches?0:Math.min(travel,.95);
    ctx.lineCap='round';
@@ -89,20 +94,21 @@
      const r=Math.min(2.1,(.43+mag)*(.54+9/depth));
      const sx=W/2+dx,sy=H/2+dy;
      const tail=streak>.015?Math.min(.2,streak/depth):0;
-     if(shadowFade){
+     for(let k=0;k<masks.length;k++){
+       const disc=masks[k];
        // The nearest point on the entire trail can be inside the rim even
        // when its leading point is clear. Include the width of the mark.
-       const ox=sx-shadow.x,oy=sy-shadow.y;
+       const ox=sx-disc.x,oy=sy-disc.y;
        const t=tail?clamp((ox*dx+oy*dy)/(dx*dx+dy*dy||1),0,tail):0;
-       const edge=shadow.r*1.012+r*(tail ? .5 : Math.SQRT1_2);
+       const edge=disc.rim+r*(tail ? .5 : Math.SQRT1_2);
        const gap=(ox-dx*t)**2+(oy-dy*t)**2-edge*edge;
        // Ease the last two pixels into the illustrated rim as the camera turns.
        const band=4*(edge+1);
        if(gap<band){
-         alpha*=1-shadowFade*clamp(1-gap/band,0,1);
-         if(!alpha)continue;
+         alpha*=1-disc.fade*clamp(1-gap/band,0,1);
        }
      }
+     if(!alpha)continue;
      ctx.globalAlpha=alpha;
      ctx.fillStyle=j%7<2?'#ffe5bd':j%5<2?'#a4c5ff':'#f7faff';
      if(tail){

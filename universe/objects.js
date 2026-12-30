@@ -117,10 +117,39 @@ window.makeObjects = function (ctx,redraw) {
   let dark,earth,atlas;
   function earthDisc(){
     if(atlas)return;
+    // Both sizes use the same projected artwork. Never replace the master
+    // with the smaller disc, even if the large one is already in cache.
+    const preview=new Image();
     atlas=new Image();
+    let failures=0;
+    preview.onload=()=>{if(!earth){earth=preview;redraw()}};
     atlas.onload=()=>{earth=atlas;redraw()};
-    atlas.onerror=()=>{earth=planet();redraw()};
+    atlas.onerror=preview.onerror=()=>{
+      if(++failures===2){earth=planet();redraw()}
+    };
+    preview.fetchPriority='high';
+    preview.src='compass/discs/earth.webp';
     atlas.src='horizon/globe.webp';
+  }
+  function drawEarth(r,fade,moving){
+    earthDisc();
+    ctx.globalCompositeOperation='source-over';
+    ctx.globalAlpha=fade;
+    if(earth){
+      // Keep the 4K source in motion and use the costlier filter at rest.
+      ctx.imageSmoothingQuality=moving?'medium':'high';
+      ctx.drawImage(earth,-r,-r,r*2,r*2);
+      return;
+    }
+    // A shaded sphere keeps the limb readable until the first image arrives.
+    const day=ctx.createRadialGradient(-.45*r,-.55*r,.04*r,0,0,r);
+    day.addColorStop(0,'#cce9ff');
+    day.addColorStop(.42,'#397cc3');
+    day.addColorStop(.82,'#0a2044');
+    day.addColorStop(.985,'#050f24');
+    day.addColorStop(1,'#81cfff');
+    ctx.fillStyle=day;
+    ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.fill();
   }
   // Light from stylised streams travels across the near side, then over
   // the projected upper arc. The strokes are illustrative, not observations.
@@ -147,7 +176,7 @@ window.makeObjects = function (ctx,redraw) {
     }
     ctx.restore();
   }
-  return function draw(n,x,y,r,angle,fade,time=0) {
+  return function draw(n,x,y,r,angle,fade,time=0,discVisible=true,moving=false) {
     if(r<.45)return;
     ctx.save();ctx.translate(x,y);
     ctx.globalCompositeOperation='lighter';haze(0,0,r*2.9,colors[n],fade*.32);
@@ -160,8 +189,8 @@ window.makeObjects = function (ctx,redraw) {
       ctx.drawImage(dark,-r*640/151,-r*320/151,r*1280/151,r*640/151);
       streams(r,fade,time);
     }else if(n===0){
-      earthDisc();haze(0,0,r*1.18,'#7cd8ff',fade);
-      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=fade;if(earth)ctx.drawImage(earth,-r,-r,r*2,r*2);
+      haze(0,0,r*1.18,'#7cd8ff',fade);
+      if(discVisible)drawEarth(r,fade,moving);
     }else if(n===6||n===7){
       haze(0,0,r*1.82,colors[n],fade*.7);haze(0,0,.33*r,'#ffeacc',fade);
       ctx.rotate(angle);
