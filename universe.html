@@ -16,9 +16,9 @@
       setTimeout(reveal, 3000);
     })();
   </script>
-  <link rel="stylesheet" href="universe/style.css?v=windows1">
+  <link rel="stylesheet" href="universe/style.css?v=beam1">
   <script defer src="universe/journey.js?v=windows1"></script>
-  <script defer src="universe/lens.js?v=focus1"></script>
+  <script defer src="universe/lens.js?v=beam1"></script>
 <link rel="canonical" href="https://www.voidastra.com/universe.html">
 <meta property="og:site_name" content="VOID Astra">
 <meta property="og:title" content="Into the Universe · VOID Astra">
@@ -147,6 +147,19 @@
   <dialog id="lens" aria-labelledby="lens-title" aria-describedby="lens-note">
     <header class="lens-heading">
       <div><span id="lens-source"></span><h2 id="lens-title"></h2></div>
+      <button type="button" id="lens-copy" aria-label="Copy view link" title="Copy view link" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.5 14.5l5-5m-3.3-3.3 2.2-2.1a4.6 4.6 0 1 1 6.5 6.5l-2.2 2.2m-4.9 5-2.2 2.1a4.6 4.6 0 1 1-6.5-6.5l2.2-2.2"/>
+          <path d="m4 12 5 5L20 6"/>
+        </svg>
+        <span>Copy</span>
+      </button>
+      <span id="lens-status" role="status"></span>
+      <div id="lens-manual" hidden>
+        <label for="lens-link">Select and copy this view link</label>
+        <input id="lens-link" type="text" readonly autocomplete="off" spellcheck="false">
+        <button type="button" id="lens-done">Done</button>
+      </div>
       <button id="lens-close" type="button" autofocus aria-label="Close image viewer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
     </header>
     <div id="lens-field" tabindex="0" role="group" aria-label="Explore image. Use plus or minus to zoom, arrow keys to pan and Home for the full frame.">

@@ -58,6 +58,73 @@
     }
   }
 
+  // Presets reframe on the recipient's screen. Other views use millionths of
+  // the source dimensions and a zoom relative to the full, uncropped image.
+  const copy = get('copy'), manual = get('manual'), address = get('link'), status = get('status');
+  const online = /^https?:$/.test(location.protocol);
+  const unit = 1e6;
+  function viewLink() {
+    const url = new URL(location.origin + location.pathname);
+    const scene = source.closest('.scene').id;
+    const round = n => Math.round(n * unit);
+    const crop = mode !== 'free' ? mode : round(zoom) <= unit ? 'fit' :
+      [round(zoom),round(x),round(y)].join('.');
+    url.searchParams.set('lens', scene + '.' + crop);
+    url.hash = scene;
+    return url.href;
+  }
+  function linkedFrame() {
+    if (!online) return;
+    const url = new URL(location.href), values = url.searchParams.getAll('lens');
+    if (!values.length) return;
+    // Let Back close the lens to its ordinary observation before leaving VOID.
+    url.searchParams.delete('lens');
+    try { history.replaceState(history.state, '', url); } catch { return; }
+    if (values.length !== 1 || history.state?.voidLens) return;
+    const hit = /^([a-z]{1,12})\.(fit|detail|([1-8]\d{6})\.(\d{1,7})\.(\d{1,7}))$/.exec(values[0]);
+    if (!hit || !Object.hasOwn(aims,hit[1]) || url.hash !== '#' + hit[1]) return;
+    const scene = hit[1];
+    if (!hit[3]) return {scene,mode:hit[2]};
+    const [zoom,x,y] = hit.slice(3).map(n => Number(n) / unit);
+    if (zoom > 1 && zoom <= 8 && x <= 1 && y <= 1) return {scene,mode:'free',x,y,zoom};
+  }
+  let link = linkedFrame(), copiedTimer, copyId = 0;
+  function resetCopy() {
+    copyId++;
+    clearTimeout(copiedTimer);
+    manual.hidden = true;
+    status.textContent = '';
+    copy.classList.remove('copied');
+    copy.querySelector('span').textContent = 'Copy';
+  }
+  function dismiss() { resetCopy(); copy.focus({preventScroll:true}); }
+  copy.hidden = !online;
+  copy.onclick = async () => {
+    if (!online || !dialog.open) return;
+    resetCopy();
+    const ticket = copyId, url = viewLink();
+    try {
+      await navigator.clipboard.writeText(url);
+      if (ticket !== copyId) return;
+      status.textContent = 'View link copied';
+      copy.classList.add('copied');
+      copy.querySelector('span').textContent = 'Copied';
+      copiedTimer = setTimeout(resetCopy, 2200);
+    } catch {
+      if (ticket !== copyId) return;
+      address.value = url;
+      manual.hidden = false;
+      address.focus({preventScroll:true});
+      address.select();
+    }
+  };
+  get('done').onclick = dismiss;
+  address.onclick = () => address.select();
+  manual.addEventListener('keydown',e => {
+    if (e.key === 'Escape') { e.preventDefault(); dismiss(); }
+    e.stopPropagation();
+  });
+
   function render(smooth = false) {
     const width = fitW * zoom, height = fitH * zoom;
     const halfW = Math.min(.5, w / (2 * width)), halfH = Math.min(.5, h / (2 * height));
@@ -116,7 +183,7 @@
     mode = zoom === 1 ? 'fit' : 'free';
     render(smooth);
   }
-  function open(scene, push) {
+  function open(scene, push, frame = null) {
     if (dialog.open || scene.hidden) return;
     source = scene.querySelector('.plate');
     if (!source.naturalWidth) return;
@@ -133,8 +200,8 @@
     photo.style.transform = '';
     if (push) {
       interrupted = null;
-      mode = 'detail';
-      history.pushState({...history.state,voidLens:scene.id,voidFrame:null}, '');
+      history.pushState({...history.state,voidLens:scene.id,voidFrame:frame}, '');
+      readFrame(scene.id);
     } else readFrame(scene.id);
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -152,6 +219,7 @@
     settle = 0;
     pointers.clear();
     tap = lastTap = mapId = null;
+    resetCopy();
     animated?.cancel();
     dialog.close();
     const scene = source.closest('.scene');
@@ -174,15 +242,21 @@
     else close();
   }
   addEventListener('popstate',restore);
-  document.addEventListener('scenechange',restore);
-  dialog.oncancel = e => { e.preventDefault(); exit(); };
+  document.addEventListener('scenechange',() => { link = null; restore(); });
+  dialog.oncancel = e => { e.preventDefault(); manual.hidden ? exit() : dismiss(); };
   get('close').onclick = exit;
   for (const scene of document.querySelectorAll('.scene')) {
     const trigger = scene.querySelector('.inspect'), plate = scene.querySelector('.plate');
     trigger.setAttribute('aria-label','Inspect ' + scene.querySelector('h1,h2').textContent);
     const ready = () => {
       trigger.hidden = !plate.naturalWidth;
-      if (!trigger.hidden && history.state?.voidLens === scene.id && !scene.hidden) restore();
+      if (trigger.hidden || scene.hidden) return;
+      if (history.state?.voidLens === scene.id) restore();
+      else if (link?.scene === scene.id && location.hash === '#' + scene.id) {
+        const frame = link;
+        link = null;
+        open(scene,true,frame);
+      }
     };
     plate.addEventListener('load',ready);
     plate.addEventListener('error',ready);

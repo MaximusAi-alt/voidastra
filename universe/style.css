@@ -208,3 +208,31 @@ html:has(#lens[open]){overflow:hidden}
 
 .voyage-link{margin-left:auto}.guide{margin-left:0}.mobile-guide{display:none!important}
 @media(max-width:520px){.top .guide{display:none}.references .mobile-guide{display:flex!important}.voyage-link{padding-inline:13px}}
+
+/* The link lives in the heading so it never takes space from the photograph. */
+#lens .lens-heading{position:relative;z-index:2}
+#lens .lens-heading>div:first-child{min-width:0;overflow-wrap:anywhere}
+#lens #lens-copy{
+ flex:none;flex-direction:column;gap:2px;width:46px;margin-inline-start:auto;
+ padding:0;border-radius:12px;color:var(--accent);font:600 11px/1 system-ui;
+ border:1px solid color-mix(in srgb,currentColor 35%,transparent);
+ background:color-mix(in srgb,currentColor 8%,transparent)
+}
+#lens-copy:not(.copied) path:last-child,#lens-copy.copied path:first-child{display:none}
+#lens-status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#lens-manual{
+ position:absolute;top:100%;inset-inline:8px;display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-items:center;gap:6px;padding:12px;border:1px solid #58687d;border-radius:14px;
+ background:#0b1625;color:#f5f7fb;box-shadow:0 10px 35px #020816bb
+}
+#lens-manual label{grid-column:1/-1;font:550 14px/1.4 system-ui}
+#lens-link{
+ width:100%;min-width:0;height:44px;border-radius:7px;border:1px solid #4b5e76;
+ background:#050c17;color:#eff6ff;font:16px system-ui;padding:0 8px;user-select:text
+}
+#lens #lens-done{color:var(--accent);padding-inline:6px}
+#lens-link:focus-visible{outline:2px solid var(--accent)}
+@media (max-height:500px) and (orientation:landscape){
+ #lens .lens-heading{gap:5px;padding-inline:10px}
+ #lens-source{letter-spacing:.055em}
+}
