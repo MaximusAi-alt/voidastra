@@ -340,6 +340,12 @@
     else if(cue.getAttribute('href')!==film)cue.setAttribute('href',film);
     const plate=get('atlas');
     if(plate.getAttribute('href')!==atlas)plate.setAttribute('href',atlas);
+    const quick=get('open-atlas');
+    if(quick&&quick.getAttribute('href')!==atlas){
+      quick.setAttribute('aria-label','4K portrait and source for '+worlds[active][1]);
+      quick.setAttribute('href',atlas);
+      quick.hidden=false;
+    }
   }
   // WebKit can reject rapid history updates. Keep the image and all links
   // immediate, grouping only bursts of address-bar changes on this entry.

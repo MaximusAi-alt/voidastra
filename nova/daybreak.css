@@ -710,3 +710,34 @@
 @media (forced-colors:active){
  #daybreak .db-step::before{outline:1px solid ButtonText}
 }
+
+/* A separate doorway to the source portrait, beside the in-place crop. */
+#daybreak #db-open-atlas {
+ display:inline-flex;align-items:center;justify-content:center;position:relative;
+ isolation:isolate;min-height:44px;min-width:48px;gap:3px;padding-inline:9px;
+ color:var(--db-gold);font:600 .86rem/1.1 system-ui,sans-serif;letter-spacing:0;text-transform:none
+}
+#daybreak #db-open-atlas::before {
+ content:"";position:absolute;inset:6px 0;z-index:-1;
+ border:1px solid #ffda995e;border-radius:18px;background:linear-gradient(120deg,#a8692d40,#61412538)
+}
+#daybreak #db-open-atlas svg {width:1em;height:1em;stroke-width:2}
+#daybreak #db-tools {max-width:100%;flex-wrap:wrap}
+#daybreak .db-hat {flex-wrap:wrap}
+@container (max-width:29rem) {
+ #daybreak #db-open-atlas span {display:none}
+ #daybreak #db-open-atlas {padding-inline:5px;font-size:.82rem}
+ #daybreak #db-tools,#daybreak .db-hat {gap:6px}
+ #daybreak .db-switch {gap:12px}
+ #daybreak .db-switch button {gap:5px}
+}
+@container (max-width:22rem) {
+ #daybreak .db-switch button {font-size:.875rem}
+ #daybreak #db-zoom {min-width:48px;padding-inline:5px}
+}
+@container (max-width:21rem) {
+ #daybreak .db-hat:has(#db-open-atlas:not([hidden])) .db-switch svg {display:none}
+}
+@media (hover:hover) {
+ #daybreak #db-open-atlas:hover::before {border-color:var(--db-gold)}
+}
