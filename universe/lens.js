@@ -22,6 +22,42 @@
   let lastTap, tap, animated;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // Keep a crop on its own Inspect entry. The centre is in source-image fractions.
+  let settle, interrupted;
+  function framing() {
+    const scene = source.closest('.scene').id;
+    return mode === 'free' ? {scene,mode,x,y,zoom} : {scene,mode};
+  }
+  function saveFrame() {
+    clearTimeout(settle);
+    settle = 0;
+    if (!dialog.open) return;
+    const voidFrame = framing(), scene = voidFrame.scene;
+    const state = history.state;
+    if (state?.voidLens !== scene) return;
+    const last = state.voidFrame;
+    if (last?.scene === scene && last.mode === mode &&
+        (mode !== 'free' || last.x === x && last.y === y && last.zoom === zoom)) return;
+    try { history.replaceState({...state,voidFrame}, ''); } catch {}
+  }
+  // Do not write a history update for every wheel tick or auto-repeated key.
+  function settleFrame() {
+    if (!settle) saveFrame();
+    clearTimeout(settle);
+    settle = setTimeout(saveFrame, 140);
+  }
+  function readFrame(id) {
+    mode = 'detail';
+    const saved = interrupted?.scene === id ? interrupted : history.state?.voidFrame;
+    if (saved?.scene !== id) return;
+    if (saved.mode === 'fit') mode = 'fit';
+    if (saved.mode === 'free' && [saved.x,saved.y,saved.zoom].every(Number.isFinite) &&
+        saved.x >= 0 && saved.x <= 1 && saved.y >= 0 && saved.y <= 1 &&
+        saved.zoom > 1 && saved.zoom <= 8) {
+      ({mode,x,y,zoom} = saved);
+    }
+  }
+
   function render(smooth = false) {
     const width = fitW * zoom, height = fitH * zoom;
     const halfW = Math.min(.5, w / (2 * width)), halfH = Math.min(.5, h / (2 * height));
@@ -95,14 +131,25 @@
     photo.alt = source.alt;
     photo.style.width = source.naturalWidth + 'px';
     photo.style.transform = '';
-    mode = 'detail';
-    if (push) history.pushState({...history.state,voidLens:scene.id}, '');
+    if (push) {
+      interrupted = null;
+      mode = 'detail';
+      history.pushState({...history.state,voidLens:scene.id,voidFrame:null}, '');
+    } else readFrame(scene.id);
     dialog.showModal();
     dialog.scrollTop = 0;
     layout();
+    if (interrupted) {
+      interrupted = null;
+      saveFrame();
+    }
   }
   function close() {
     if (!dialog.open) return;
+    // Back can arrive mid-gesture, after the history entry has already changed.
+    if (settle || pointers.size || mapId != null) interrupted = framing();
+    clearTimeout(settle);
+    settle = 0;
     pointers.clear();
     tap = lastTap = mapId = null;
     animated?.cancel();
@@ -117,6 +164,7 @@
     });
   }
   function exit() {
+    if (settle) saveFrame();
     if (history.state?.voidLens) history.back();
     else close();
   }
@@ -161,6 +209,8 @@
   detail.onclick = () => preset('detail');
   plus.onclick = () => move(1.4,0,0,0,0,true);
   minus.onclick = () => move(1/1.4,0,0,0,0,true);
+  for (const button of [full,detail,plus,minus]) button.addEventListener('click',saveFrame);
+  addEventListener('pagehide', () => { if (settle) saveFrame(); });
   dialog.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     switch(e.key) {
@@ -173,6 +223,8 @@
       case 'ArrowDown': move(1,0,54,0,0); break;
       default: return;
     }
+    if (e.repeat) settleFrame();
+    else saveFrame();
     e.preventDefault();
     e.stopPropagation();
   });
@@ -199,7 +251,7 @@
     if (mapId === e.pointerId) navigate(e);
   };
   map.onpointerup = map.onpointercancel = map.onlostpointercapture = e => {
-    if (mapId === e.pointerId) mapId = null;
+    if (mapId === e.pointerId) { mapId = null; saveFrame(); }
   };
   function gesture() {
     const [a,b] = pointers.values();
@@ -233,10 +285,12 @@
       } else lastTap = {a,b,t};
     }
     tap = null;
+    if (!pointers.size) saveFrame();
   };
   field.addEventListener('wheel',e=>{
     if(e.ctrlKey || e.metaKey) return;
     e.preventDefault();
     move(Math.exp(-clamp(e.deltaY,-150,150)*.0028), ...point(e));
+    settleFrame();
   },{passive:false});
 })();
