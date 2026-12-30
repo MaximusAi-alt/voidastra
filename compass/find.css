@@ -233,22 +233,22 @@
  width:clamp(96px,28vw,145px);aspect-ratio:1;pointer-events:none;
 }
 #jump.world-choice .saturn .art img{width:49%;height:49%;right:25.5%}
-#jump.world-choice .world-detail{
+#jump.world-choice :is(.world-detail,.world-portrait){
  display:flex;gap:8px;align-items:center;
  border-block-start:1px solid #accdec35;border-radius:0 0 16px 16px;
  min-height:46px;padding-block:7px;color:#bce3ff;font:600 .94rem/1.28 system-ui;background:#03091562;
 }
 #jump.world-choice .world-detail svg{order:-1;flex:none;width:25px;height:25px;color:#ffe6ba}
-#jump.world-choice .world-detail:after{margin-inline-start:auto;font-size:1.1rem;color:#bddfff}
+#jump.world-choice :is(.world-detail,.world-portrait):after{margin-inline-start:auto;font-size:1.1rem;color:#bddfff}
 #jump.world-choice a:focus-visible{outline:3px solid #b1eeff;outline-offset:-3px}
 @media (hover:hover){#jump.world-choice a:hover{background-color:#83c4ff12}}
 @media (min-width:540px){
  #jump.world-choice .world-flight{min-height:116px;padding-inline-start:22px}
- #jump.world-choice .world-detail{padding-inline:22px}
+ #jump.world-choice :is(.world-detail,.world-portrait){padding-inline:22px}
 }
 @media (max-width:365px){
  #jump.world-choice .world-flight{padding-inline-start:12px}
- #jump.world-choice .world-detail{padding-inline:12px}
+ #jump.world-choice :is(.world-detail,.world-portrait){padding-inline:12px}
 }
 /* Give the name its own line at large reading sizes. */
 #jump.world-choice{container-type:inline-size}
@@ -363,7 +363,7 @@
  #jump .flight-path i:before,#jump .flight-path i:after{display:none}
 }
 /* Keep the two existing actions first on an exact world search. */
-#jump.world-choice .world-detail{border-radius:0}
+#jump.world-choice :is(.world-detail,.world-portrait){border-radius:0}
 #jump.world-choice .world-plan{display:flex;gap:8px;align-items:center;border-radius:0 0 16px 16px;border-top:1px solid #accdec35;min-height:46px;padding-block:7px;font:600 .94rem/1.28 system-ui;color:#ffdcaa;background:#05091496}
 #jump.world-choice .world-plan:before{content:'➶';position:static;display:inline-grid;place-items:center;width:25px;height:auto;flex:none;background:none;box-shadow:none;font:1.4rem/1 system-ui;z-index:auto}
 #jump.world-choice .world-plan:after{margin-left:auto;font-size:1.1rem;color:#ffdcaa}
@@ -707,7 +707,7 @@
 }
 
 /* On small screens the two short actions share a row. Allow stacked text at high zoom. */
-#jump.world-choice{grid-template-columns:repeat(6,minmax(0,1fr))}
+#jump.world-choice{grid-template-columns:repeat(4,minmax(0,1fr))}
 #jump.world-choice>a{grid-column:1/-1}
 #jump.world-choice .world-plan{border-radius:0}
 #jump.world-choice .world-size{
@@ -719,18 +719,31 @@
 #jump.world-choice .world-size b{grid-area:2/1;font:620 .94rem/1.2 system-ui;font-variant-numeric:tabular-nums}
 #jump.world-choice .world-size:after{align-self:center;font-size:1.05rem;color:#bce0ff}
 @media(hover:hover){#jump.world-choice .world-size:hover{background-color:#31517566}}
-@container (min-width:17rem){
- #jump.world-choice .world-plan{grid-column:1/4;border-radius:0 0 0 16px}
- #jump.world-choice .world-size{grid-column:4/7;border-inline-start:1px solid #accdec35;border-radius:0 0 16px 0}
+/* Open the original portrait separately from the adjustable light model. */
+#jump.world-choice .world-portrait{color:#ffe0ad}
+#jump.world-choice .world-portrait b{
+ flex:none;padding:.16em .26em;border:1px solid #ffd8998c;border-radius:4px;
+ font:700 .76rem/1 system-ui;letter-spacing:.025em;
+ background:linear-gradient(120deg,#ffbf5229,#ffdc9906)
 }
-@container (min-width:17rem) and (max-width:25rem){
- #jump.world-choice .world-plan{padding-inline:12px;gap:6px}
- #jump.world-choice .world-plan:after{content:none}
+#jump.world-choice .world-portrait:after{color:inherit}
+@container (min-width:17rem){
+ #jump.world-choice :is(.world-detail,.world-plan){grid-column:1/3}
+ #jump.world-choice :is(.world-portrait,.world-size){grid-column:3/5;border-inline-start:1px solid #accdec35}
+ #jump.world-choice .world-plan{border-radius:0 0 0 16px}
+ #jump.world-choice .world-size{border-radius:0 0 16px 0}
 }
 @container (min-width:41rem){
- #jump.world-choice .world-detail{grid-column:1/3;border-radius:0 0 0 16px}
- #jump.world-choice .world-plan{grid-column:3/5;border-inline-start:1px solid #accdec35;border-radius:0}
- #jump.world-choice .world-size{grid-column:5/7;padding-inline:22px}
+ #jump.world-choice .world-detail{grid-column:1;border-radius:0 0 0 16px}
+ #jump.world-choice .world-portrait{grid-column:2}
+ #jump.world-choice .world-plan{grid-column:3;border-inline-start:1px solid #accdec35;border-radius:0}
+ #jump.world-choice .world-size{grid-column:4;padding-inline:22px}
+}
+@container ((min-width:17rem) and (max-width:26rem)) or ((min-width:41rem) and (max-width:52rem)){
+ #jump.world-choice .world-plan{padding-inline:12px;gap:6px}
+ #jump.world-choice :is(.world-detail,.world-portrait){padding-inline:8px;gap:5px;font-size:.88rem}
+ #jump.world-choice .world-detail svg{width:20px;height:20px}
+ #jump.world-choice :is(.world-detail,.world-portrait,.world-plan):after{content:none}
 }
 #jump.world-choice .world-outline{
  position:absolute;right:2%;top:50%;transform:translateY(-50%);width:clamp(80px,23vw,108px);

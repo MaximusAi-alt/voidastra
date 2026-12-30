@@ -1396,7 +1396,13 @@ function offerWorld(slot,world,url){
  value.textContent=diameterText(meanRadius[id]);
  size.setAttribute('aria-label','Mean diameter of '+name+', '+value.textContent+'. See the illustration and compare sizes');
  size.append(caption,value);
- slot.replaceChildren(flight,study,plan,size);
+ const portrait=document.createElement('a'),badge=document.createElement('b');
+ portrait.className='world-portrait';
+ portrait.href='worlds.html#'+id;
+ portrait.setAttribute('aria-label','4K portrait and source for '+name);
+ badge.textContent='4K';
+ portrait.append(badge,' portrait');
+ slot.replaceChildren(flight,study,portrait,plan,size);
 }
 // The search index folds plural names. Use the original text here so that
 // "the Moon" still flies to Earth’s Moon. The choices are our featured set.
@@ -2873,7 +2879,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
