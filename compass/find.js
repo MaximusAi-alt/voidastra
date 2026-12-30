@@ -2058,6 +2058,57 @@ function firstLightCard(link){
  );
  link.append(art);
 }
+// Order matches the eight painted cells in universe/route.webp.
+const stopDetails=['From lunar orbit','Rings of dust','Stellar nursery','Supernova remnant','A black hole’s shadow','Spiral galaxy','Einstein ring','A ring of light'];
+const flightStops=[
+ ['earthrise','Earthrise','Apollo 8 · visible light','earthrise'],
+ ['tauri','HL Tauri','ALMA · millimetre','hl tauri|hl tau','tauri.html'],
+ ['carina','Cosmic Cliffs','Webb · infrared','cosmic cliffs'],
+ ['crab','Crab Nebula','Webb · infrared','crab nebula','crab.html#webb'],
+ ['blackhole','Sagittarius A*','EHT · radio','sagittarius a|sagittarius a star','gravity.html#ring'],
+ ['andromeda','Andromeda','WISE · infrared','andromeda|andromeda galaxy|m31|messier 31'],
+ ['euclid','NGC 6505','Euclid · imaging','ngc6505','lens.html'],
+ ['cosmos','COSMOS-Web Ring','Webb · infrared','cosmos web ring|gravity s ring']
+];
+function flightStop(slot,query){
+ const subject=query.replace(/^(?:fly to|inspect|explore|visit) (?:the )?/,'');
+ const index=flightStops.findIndex(row=>row[3].split('|').includes(subject));
+ if(index<0)return false;
+ // Sagittarius A names a wider region. Require the star for the compact source.
+ if(subject==='sagittarius a'&&!/a\s*\*[?.!\s]*$/i.test(q.value))return false;
+ const [id,name,source,,story]=flightStops[index];
+ // The offline file viewer offers Inspect from the photograph itself.
+ const inspect=!story&&location.protocol!=='file:'&&query.startsWith('inspect ');
+ const image=story||'universe.html'+(inspect?'?lens='+id+'.detail':'')+'#'+id;
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ const title=subject===norm(name)?stopDetails[index]:name;
+ if(slot.firstElementChild?.dataset.observation===image){
+  slot.querySelector('strong').textContent=title;
+  return true;
+ }
+ const card=document.createElement('div');
+ card.className='flight-choice';
+ card.dataset.observation=image;
+ card.style.setProperty('--place',index*100/7+'%');
+ const add=(tag,text)=>{
+  const part=document.createElement(tag);
+  part.textContent=text;card.append(part);return part;
+ };
+ add('small','Illustrated flight');
+ const mark=add('i','');
+ mark.setAttribute('aria-hidden','true');
+ add('strong',title);
+ add('p',source);
+ const action=(text,href)=>{
+  const link=add('a',text);
+  link.href=href;link.setAttribute('aria-label',text+' · '+name);
+ };
+ action('Fly here','flight.html#'+id);
+ action(inspect?'Inspect detail':story?'Observation':'View photo',image);
+ slot.replaceChildren(card);
+ return true;
+}
 function jump(query,observation,namedPlanet,satellite,family){
  const slot=$('#jump'),words=meaning(query);
  const previousWorld=slot.classList.contains('world-choice');
@@ -2105,6 +2156,7 @@ function jump(query,observation,namedPlanet,satellite,family){
  if(family&&!observation&&(!ex||ex[0]==='resonance')&&!preset&&!webb&&!film){
   showFamily(slot,family);return;
  }
+ if(!match&&flightStop(slot,query))return;
  const same=match&&!slot.firstElementChild?.dataset.programme&&slot.firstChild?.getAttribute('href')===match[2]&&slot.firstChild.classList.contains('single-size')===(match[4]==='single-size')&&slot.firstChild.classList.contains('cruise')===(match[4]==='cruise')&&slot.firstChild.classList.contains('lab-preview')===(match[4]==='plot');
  if(world&&!/\bmoons\b/i.test(q.value)&&match?.[2]==='planets.html#'+world.toLowerCase()&&(query===world.toLowerCase()||query==='the moon'||earthMoon)){
   slot.hidden=false;
@@ -2622,7 +2674,7 @@ function search(){
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family);
- $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family')||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
@@ -2879,7 +2931,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#results[data-moons] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
