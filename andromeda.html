@@ -15,6 +15,38 @@
 <script defer src="bookmark.js?v=galaxy"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js?v=bootes1"></script><link rel="canonical" href="https://www.voidastra.com/andromeda.html">
 <style>#frame.active .layer{scroll-margin-top:100vh}#frame:not([data-mode])+#modes{display:none}#frame+#modes{margin:8px 0}</style><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
+<style>
+#modes small{display:none}
+@media screen and (max-width:680px) and (orientation:portrait){
+ #experiment figure{container:survey / inline-size}
+ #frame+#modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;border-radius:1.05rem;margin:10px 0 3px;background:#0c1520}
+ #frame+#modes button{display:grid;align-content:center;gap:.18em;border-radius:.82rem;padding:6px 1px;min-height:50px;font-size:clamp(.94rem,4vw,1.1rem);line-height:1.15}
+ #modes button small{display:block;font-size:.735rem;font-weight:400;line-height:1.25;color:var(--dim)}
+ #modes button[aria-pressed=true] small{color:inherit}
+ #modes #both[aria-pressed=true]{background:linear-gradient(115deg,#c5e9f1 0%,#e4eff5 41%,#ffeccd 59%,#f8ce94);color:#10202a}
+ #modes button:focus-visible{outline-offset:1px;position:relative;z-index:1}
+ #experiment figure #fallback{color:#dfebf7;line-height:1.4;margin:.65rem 0 0;padding-left:.75rem;border-inline-start:2px solid var(--sea)}
+ #tour{gap:0 3px;padding-block:3px}
+ #tour button{padding-inline:.53em}
+}
+@media screen and (max-width:680px) and (orientation:portrait) and (max-height:670px){
+ header{min-height:48px}
+ #experiment{margin-top:6px}
+ .intro h1{margin-block:3px}
+ .intro .lead{font-size:1.22rem}
+ #experiment figure{margin-top:8px}
+ #frame+#modes{margin:7px 0 0}
+ #tour{padding-block:2px}
+}
+@container survey (width < 17.5rem){
+ #frame+#modes{grid-template-columns:minmax(0,1fr);border-radius:.8rem}
+ #frame+#modes button{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.1em .2em;padding:6px .28em;border-radius:.6rem}
+ #tour{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tour>span{grid-column:1/-1}
+ #tour button{padding-inline:0}
+}
+@media (forced-colors:active){#modes #both[aria-pressed=true]{background:Highlight;color:HighlightText}}
+</style>
 </head>
 <body class="aurora-field aurora-andromeda">
 <header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" alt="VOID" width="91" height="24"></a><nav aria-label="Explore"><a href="discover.html">Discover</a><a id="obs-trigger" class="obs-open" href="#obs-drawer" aria-label="Observation details"><i aria-hidden="true">i</i><span>Details</span></a></nav></header>
@@ -41,7 +73,7 @@
  <div class="lesson">
   <div id="controls" hidden>
    <div role="group" aria-label="Survey view" id="modes">
-    <button id="infrared" aria-pressed="false">Infrared</button><button id="both" aria-pressed="true">Split</button><button id="optical" aria-pressed="false">Optical</button>
+    <button id="infrared" aria-pressed="false" aria-labelledby="infrared-label" aria-describedby="infrared-survey"><span id="infrared-label">Infrared</span><small id="infrared-survey">AllWISE</small></button><button id="both" aria-pressed="true" aria-labelledby="both-label" aria-describedby="both-survey"><span id="both-label">Split</span><small id="both-survey">Both surveys</small></button><button id="optical" aria-pressed="false" aria-labelledby="optical-label" aria-describedby="optical-survey"><span id="optical-label">Optical</span><small id="optical-survey">Pan-STARRS1</small></button>
    </div>
    <div class="hint"><p id="prompt">Drag the line or use arrow keys.</p><button id="mark" aria-expanded="false" aria-controls="identified companions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg><span>Mark companions</span></button><button id="zoom" aria-controls="frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8"/><path id="plus" d="M10 6v8"/></svg><span>2× centre</span></button></div>
   </div>
@@ -137,14 +169,18 @@
  remember();
  window.addEventListener('popstate',remember);
  window.addEventListener('hashchange',remember);
- // On a short phone, keep the wavelength switch next to the photograph.
+})();
+</script>
+<script>
+(()=>{
+ // Keep the comparison next to the image on every phone arrival.
  const narrow=matchMedia('(max-width:680px) and (orientation:portrait)');
  const frame=document.getElementById('frame'),modes=document.getElementById('modes');
- const controls=modes.parentNode,panorama=document.querySelector('.panorama-entry'),intro=panorama.parentNode;
+ const controls=modes.parentNode,fallback=document.getElementById('fallback'),panorama=document.querySelector('.panorama-entry'),intro=panorama.parentNode;
  function fit(){
   const focused=document.activeElement;
-  if(narrow.matches){frame.after(modes);controls.after(panorama)}
-  else if(modes.parentNode!==controls){controls.prepend(modes);intro.append(panorama)}
+  if(narrow.matches){frame.after(modes,fallback);controls.after(panorama)}
+  else if(modes.parentNode!==controls){controls.prepend(modes);controls.after(fallback);intro.append(panorama)}
   if(modes.contains(focused)||focused===panorama)focused.focus({preventScroll:true});
  }
  fit();
