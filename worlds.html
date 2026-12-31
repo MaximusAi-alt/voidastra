@@ -489,6 +489,28 @@ body:has(#world-panel[open]){overflow:hidden}
  .aurora-worlds .world-guide{color:LinkText;border-color:LinkText}
  .world-guide::before{display:none}
 }
+/* Give Inspect its own row on a landscape phone, including during the 4K handoff. */
+@media (orientation:landscape) and (min-width:520px) and (max-width:950px) and (max-height:500px){
+ .aurora-worlds main section[id]{
+  display:grid;grid-template-columns:46% minmax(0,1fr);align-items:start;
+  gap:3.5%;padding-block:10px 24px;overflow-wrap:anywhere
+ }
+ .aurora-worlds section > :is(.plate,.visual){
+  width:min(100%,max(154px,100svh - 76px - env(safe-area-inset-bottom,0px)));
+  justify-self:center;align-self:start
+ }
+ .aurora-worlds .plate{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(44px,auto);gap:6px}
+ .aurora-worlds .plate button{position:relative;justify-self:center;max-width:100%}
+ .aurora-worlds section[id] h2{margin:.14em 0 0}
+ .aurora-worlds section[id] .measure{margin-block:.32rem .45rem;padding-block:.23rem;column-gap:.4rem}
+ .aurora-worlds section[id] p{margin:.48rem 0 0;line-height:1.45}
+ @container (width < 14rem){
+  .aurora-worlds main section[id] h2,
+  .aurora-worlds main :is(#enceladus,#ganymede,#callisto,#mercury,#neptune,#moon) h2{
+   font-size:clamp(1.42rem,18.5cqi,2.4rem)
+  }
+ }
+}
 </style><noscript><style>
 .spot-frame .waiting~#spot-visit{visibility:visible}
 .aurora-worlds .light-study,.aurora-worlds img[data-portrait]{display:none}
@@ -1163,5 +1185,60 @@ body:has(#world-panel[open]){overflow:hidden}
  addEventListener('popstate',restore);
  addEventListener('pageshow',e=>{if(e.persisted)restore()});
  restore();
+})();
+// A turn can leave a different world at the old reading position.
+// Remember the world in view, which may be far from the original fragment.
+(()=>{
+ const axis=matchMedia('(orientation:landscape)')
+ let landscape=axis.matches,place,turned,frame=0
+ const top=e=>e.getBoundingClientRect().top
+ function remember(){
+  frame=0
+  if(landscape!==(innerWidth>innerHeight)||document.querySelector('dialog[open]'))return
+  place=null
+  if(innerWidth>950)return
+  const mark=innerHeight*.22
+  const section=document.elementFromPoint(innerWidth*.5,mark)?.closest('main section[id]')
+  if(!section)return
+  let item=section
+  if(top(section)<-50){
+   for(const part of section.querySelectorAll('.measure,.light-study,p,nav,.world-guide')){
+    if(part.offsetHeight&&top(part)<=20)item=part
+   }
+  }
+  place={item,url:location.href,offset:item===section?0:Math.max(0,top(item)/innerHeight)}
+ }
+ function schedule(){
+  if(!frame)frame=requestAnimationFrame(remember)
+ }
+ function resize(){
+  if(axis.matches===landscape)return
+  landscape=axis.matches
+  if(innerWidth>950){place=turned=null;return}
+  turned=document.querySelector('dialog[open]')
+  if(!turned&&place&&place.url===location.href){
+   const shift=top(place.item)-innerHeight*place.offset
+   if(Math.abs(shift)>2)scrollBy({top:shift,behavior:'instant'})
+  }
+  schedule()
+ }
+ if(axis.addEventListener)axis.addEventListener('change',resize)
+ else axis.addListener(resize)
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('pageshow',schedule)
+ // Back restores a pixel position from the old layout before focus returns.
+ document.addEventListener('close',event=>{
+  schedule()
+  if(turned!==event.target)return
+  turned=null
+  const url=location.href
+  requestAnimationFrame(()=>{
+   const control=document.activeElement
+   if(location.href!==url||!control?.matches('.plate button,.switch-world'))return
+   control.closest('section')?.scrollIntoView({block:'start',behavior:'instant'})
+   control.scrollIntoView({block:'nearest',behavior:'instant'})
+  })
+ },true)
+ schedule()
 })();
 </script></body></html>
