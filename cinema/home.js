@@ -364,7 +364,10 @@
   if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
   e.preventDefault();recovery.clear();
   quality='1080p';qualityStatus.textContent='';qualityLabel();
-  resetPlayer();modal.showModal();leave.focus();
+  resetPlayer();
+  // A tap in WebKit may leave focus on the fragment. Give the dialog its own return point.
+  watch.focus({preventScroll:true});
+  modal.showModal();leave.focus();
   const file=source()+(coverAt?'#t='+coverAt:'');
   v.preload='none';
   returning=null;

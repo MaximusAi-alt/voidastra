@@ -73,4 +73,5 @@
 @media(orientation:landscape) and (max-height:550px){
  #eventide .ev-image{background-image:linear-gradient(90deg,#020611ef,transparent 80%),url(../horizon/dawn.webp);background-position:center,center 32%}
 }
-html:is([data-cinema-cover="dark"],[data-cinema-cover="first"]) #eventide .ev-image{background-image:none}
+/* The film is known before :target matches. Suppress even the more specific portrait and desktop Earth covers. */
+html:is([data-cinema-cover="dark"],[data-cinema-cover="first"]) #eventide .ev-image{background-image:none!important}
