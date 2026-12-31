@@ -13,7 +13,7 @@
 /* Start only the intended image. WebKit can download a lazy image twice
    when a separate link preload is used. Keep a single image request. */
 (()=>{
- const photos={"picked-cliffs-roman":"atlas/assets/rim.webp","picked-cliffs-webb":"atlas/assets/webb-small.webp","picked-crab-hubble":"plates/weic2326d.jpg","picked-crab-webb":"plates/weic2326e.jpg","picked-m31-ps1":"frames/ps1.jpg","picked-m31-wise":"frames/wise.jpg"};
+ const photos={"picked-cliffs-roman":"atlas/assets/rim.webp","picked-cliffs-webb":"atlas/assets/webb-small.webp","picked-crab-hubble":"plates/weic2326d.jpg","picked-crab-webb":"plates/weic2326e.jpg","picked-m31-ps1":"frames/ps1.jpg","picked-m31-wise":"frames/wise.jpg","picked-cosmos-roman":"guide/cosmos-roman.svg","picked-cosmos-webb":"guide/cosmos-webb.svg","picked-cosmos-ring":"guide/potm2509d.jpg","picked-radio-arc":"plates-radio/apjac449af11_hr.jpg","picked-ngc-6505":"euclid/ring.jpg","picked-hl-tau":"plates-alma/eso1436a.jpg","picked-wasp-39":"spectra/weic2213b.jpg"};
  const key=location.hash.slice(1);
  const first=new Image();
  first.setAttribute('fetchpriority','high');
@@ -30,8 +30,8 @@
  });
 })();
 </script>
-<link rel="stylesheet" href="discover.css?v=prism1">
-<script src="discover.js?v=prism1" defer></script>
+<link rel="stylesheet" href="discover.css?v=meridian1">
+<script src="discover.js?v=meridian1" defer></script>
 <link rel="stylesheet" href="observation.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
 <link rel="stylesheet" href="discover-night.css">
 <style>
@@ -162,9 +162,63 @@
  </section>
  <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
 </div>
-<div class="picked" id="picked-cosmos-webb" data-show="cds-webb"><p>From the guide · Webb</p><h2>COSMOS-Web DR1 colour coverage</h2><p>CDS registry layer CDS/P/COSMOS-Web/DR1/NIRCam/color · associated MOC</p><div><a href="footprints.html#layer=webb&amp;date=all&amp;x=412&amp;y=545" data-start="">Open view →</a><a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FCOSMOS-Web%2FDR1%2FNIRCam%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-cosmos-roman" data-show="st-roman"><p>From the guide · Roman</p><h2>COSMOS · Dataset G</h2><p>MAST per-detector s_region metadata · Dataset G</p><div><a href="footprints.html#layer=roman&amp;date=all&amp;x=412&amp;y=545" data-start="">Open view →</a><a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/image-mosaics-datasets#ImageMosaicsDatasets-DatasetG%E2%80%93RAPIDProcessingTestDataG" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-cosmos-ring" data-show="cds-webb st-roman"><p>From the guide · Ring</p><h2>COSMOS-Web Ring · COSJ100024+015334</h2><p>ESA/Webb image potm2509d</p><div><a href="footprints.html#ring-story" data-start="">Open view →</a><a href="https://esawebb.org/images/potm2509d/" rel="noreferrer">Source record ↗</a></div></div>
+<div class="picked plate study" id="picked-cosmos-webb" data-show="cds-webb" data-tone="ice" data-media="map" tabindex="-1">
+ <a class="exposure" href="footprints.html#layer=webb&amp;date=all&amp;x=412&amp;y=545" data-start="" aria-label="Open map · COSMOS-Web DR1 colour coverage · Webb · NIRCam">
+  <img src="guide/cosmos-webb.svg" width="720" height="720" loading="lazy" alt="Cyan boundary of the three-filter COSMOS-Web colour layer. North up, east left. Dashes trace Roman on the same grid.">
+  <span class="mission">Coverage map · 1.5° across</span>
+  <h2>COSMOS<small class="outline">Roman</small></h2>
+  <span class="depart">Webb · NIRCam <span>Open map <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore COSMOS">
+<nav aria-label="Select sky coverage"><a href="discover.html#picked-cosmos-webb" aria-current="true">Webb<small>NIRCam</small></a><a href="discover.html#picked-cosmos-roman">Roman<small>WFI</small></a></nav>
+  <a class="inspect" href="footprints.html#layer=both&amp;date=all&amp;x=412&amp;y=545" hidden><i aria-hidden="true"></i>Compare both maps<span aria-hidden="true">→</span></a>
+  <p>About 95% of Webb’s footprint falls inside Roman’s dashed outline. Switch to Roman to measure it the other way round.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>CDS registry layer CDS/P/COSMOS-Web/DR1/NIRCam/color · associated MOC</p>
+  <p>No photograph · COSMOS-Web DR1 NIRCam colour coverage from CDS Strasbourg (CNRS/Unistra), based on JWST programme 1727 · Roman outline from NASA/STScI, MAST, Dataset G · Estimated from sampled sky positions. Coverage alone cannot confirm a detection.</p>
+  <a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FCOSMOS-Web%2FDR1%2FNIRCam%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">Webb · ODbL 1.0 ↗</a><a href="footprints.html#method">How we measured it</a><a href="footprints.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a><a href="discover.html#picked-cosmos-ring">Webb ring image →</a></nav>
+</div>
+<div class="picked plate study" id="picked-cosmos-roman" data-show="st-roman" data-tone="amber" data-media="map" tabindex="-1">
+ <a class="exposure" href="footprints.html#layer=roman&amp;date=all&amp;x=412&amp;y=545" data-start="" aria-label="Open map · COSMOS · Dataset G · Roman · WFI">
+  <img src="guide/cosmos-roman.svg" width="720" height="720" loading="lazy" alt="Amber outline of the combined Roman detector footprints for eight visits. North up, east left. Dashes trace Webb on the same grid.">
+  <span class="mission">Coverage map · 1.5° across</span>
+  <h2>COSMOS<small class="outline">Webb</small></h2>
+  <span class="depart">Roman · WFI <span>Open map <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore COSMOS">
+<nav aria-label="Select sky coverage"><a href="discover.html#picked-cosmos-webb">Webb<small>NIRCam</small></a><a href="discover.html#picked-cosmos-roman" aria-current="true">Roman<small>WFI</small></a></nav>
+  <a class="inspect" href="footprints.html#layer=both&amp;date=all&amp;x=412&amp;y=545" hidden><i aria-hidden="true"></i>Compare both maps<span aria-hidden="true">→</span></a>
+  <p>About 66% of Roman’s footprint falls inside Webb’s dashed outline. Switch to Webb to measure it the other way round.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>MAST per-detector s_region metadata · Dataset G</p>
+  <p>No photograph · NASA/STScI, MAST · Webb outline from CDS Strasbourg (CNRS/Unistra), JWST programme 1727 · Estimated from sampled sky positions. Coverage alone cannot confirm a detection.</p>
+  <a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/image-mosaics-datasets#ImageMosaicsDatasets-DatasetG%E2%80%93RAPIDProcessingTestDataG" rel="noreferrer">Source record ↗</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">Webb · ODbL 1.0 ↗</a><a href="footprints.html#method">How we measured it</a><a href="footprints.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a><a href="discover.html#picked-cosmos-ring">Webb ring image →</a></nav>
+</div>
+<div class="picked plate study" id="picked-cosmos-ring" data-show="cds-webb st-roman" data-tone="amber" data-media="photo" tabindex="-1">
+ <a class="exposure" href="footprints.html#ring-story" data-start="" aria-label="Magnify · COSMOS-Web Ring · COSJ100024+015334 · Webb · NIRCam">
+  <img src="guide/potm2509d.jpg" width="1280" height="1280" loading="lazy" alt="An orange and blue ring around a golden galaxy.">
+  <span class="mission">Webb · NIRCam</span>
+  <h2>COSMOS-Web Ring</h2>
+  <span class="depart">Near-infrared <span>Magnify <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore COSMOS-Web Ring">
+
+  <a class="inspect" href="lighttime.html#redshift"><i aria-hidden="true"></i>Follow the light back<span aria-hidden="true">→</span></a>
+  <p>The bright centre is a nearer galaxy. Its gravity bends light from a more distant galaxy into the ring.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>COSJ100024+015334 · ESA/Webb image potm2509d</p>
+  <p>ESA/Webb, NASA &amp; CSA, G. Gozaliasl, A. Koekemoer, M. Franco · Display crop</p>
+  <a href="https://esawebb.org/images/potm2509d/" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="footprints.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a><a href="discover.html#picked-cosmos-webb">Webb coverage map →</a></nav>
+</div>
 <div class="picked plate" id="picked-m31-ps1" data-show="story-m31" data-tone="Visible" tabindex="-1">
  <a class="exposure" href="andromeda.html#ps1" data-start="split=0&amp;zoom=2" aria-label="Open view · Andromeda Galaxy (M31) · Pan-STARRS · Optical">
   <img src="frames/ps1.jpg" width="1200" height="1100" loading="lazy" alt="A bright nucleus inside a patchy dark disc among many stars.">
@@ -203,10 +257,82 @@
  </section>
  <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a><a href="panorama.html">Hubble panorama ↗</a></nav>
 </div>
-<div class="picked" id="picked-radio-arc" data-show="story-radio"><p>From the guide · MeerKAT</p><h2>Radio Arc, Galactic Centre</h2><p>Figure 11 · apjac449af11</p><div><a href="radio.html" data-start="">Open view →</a><a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac449a#apjac449af11" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-ngc-6505" data-show="story-lens"><p>From the guide · Euclid</p><h2>NGC 6505 · Einstein ring</h2><p>ESA image 506346 · gravitational lensing</p><div><a href="lens.html" data-start="">Open view →</a><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-wasp-39" data-show="story-wasp"><p>From the guide · NIRSpec</p><h2>WASP-39 b</h2><p>ESA/Webb weic2213b</p><div><a href="atmosphere.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2213b/" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-hl-tau" data-show="story-hl"><p>From the guide · ALMA</p><h2>HL Tauri · Taurus</h2><p>ESO image eso1436a</p><div><a href="tauri.html" data-start="">Open view →</a><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">Source record ↗</a></div></div>
+<div class="picked plate study" id="picked-radio-arc" data-show="story-radio" data-tone="ice" data-media="photo" tabindex="-1">
+ <a class="exposure" href="radio.html" data-start="" aria-label="Open view · Radio Arc, Galactic Centre · MeerKAT · Radio">
+  <img src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" loading="lazy" alt="A ribbon of fine radio filaments rises from lower left to upper right.">
+  <span class="mission">MeerKAT · Radio</span>
+  <h2>Radio Arc</h2>
+  <span class="depart">1,284 MHz <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Radio Arc">
+
+  <a class="inspect" href="radio.html#arc-50" hidden><i aria-hidden="true"></i>Trace the filaments<span aria-hidden="true">→</span></a>
+  <p>Look for the bright ridge crossing the filaments. The strands appear to meet in this view, but they may be far apart in space. Brightness uses a logarithmic scale.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>Figure 11 · apjac449af11</p>
+  <p>I. Heywood et al., The 1.28 GHz MeerKAT Galactic Center Mosaic, The Astrophysical Journal 925, 165 (2022), Figure 11. © 2022 The Authors. Published by the American Astronomical Society. · Display crop</p>
+  <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac449a#apjac449af11" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="radio.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
+<div class="picked plate study" id="picked-ngc-6505" data-show="story-lens" data-tone="ice" data-media="frame" tabindex="-1">
+ <a class="exposure" href="lens.html" data-start="" aria-label="Open view · NGC 6505 · Einstein ring · Euclid · NGC 6505">
+  <img src="euclid/ring.jpg" width="800" height="800" loading="lazy" alt="Four bright arcs form a thin ring around the bright centre of NGC 6505.">
+  <span class="mission">Euclid · NGC 6505</span>
+  <h2>Einstein ring</h2>
+  <span class="depart">Full image <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Einstein ring">
+
+  <a class="inspect" href="lens.html#paths"><i aria-hidden="true"></i>See the light paths<span aria-hidden="true">→</span></a>
+  <p>Where did the light in the ring start? Follow its path from a background galaxy in a separate diagram.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>ESA image 506346 · gravitational lensing</p>
+  <p>Close-up of the Einstein ring around galaxy NGC 6505 · ESA/Euclid/Euclid Consortium/NASA, image processing by J.-C. Cuillandre, G. Anselmi, T. Li · Full image</p>
+  <a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by-sa/3.0/igo/" rel="noreferrer">CC BY-SA 3.0 IGO ↗</a><a href="lens.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
+<div class="picked plate study" id="picked-wasp-39" data-show="story-wasp" data-tone="mint" data-media="plot" tabindex="-1">
+ <a class="exposure" href="atmosphere.html" data-start="" aria-label="Read graph · WASP-39 b · Webb · NIRSpec">
+  <img src="spectra/weic2213b.jpg" width="1280" height="785" loading="lazy" alt="Published spectrum of WASP-39 b with measurements, error bars and model. The background is an illustration.">
+  <span class="mission">Transmission spectrum</span>
+  <h2>WASP-39 b</h2>
+  <span class="depart">Webb · NIRSpec <span>Read graph <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore WASP-39 b">
+
+  <a class="inspect" href="atmosphere.html#co2"><i aria-hidden="true"></i>Trace the CO₂ signal<span aria-hidden="true">→</span></a>
+  <p>During a transit, the planet blocks more starlight near 4.3 micrometres. See the broad carbon dioxide feature in the measurements.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>ESA/Webb weic2213b</p>
+  <p>NASA, ESA, CSA, and L. Hustak (STScI). Science: The JWST Transiting Exoplanet Community Early Release Science Team · Full graphic with illustrated background</p>
+  <a href="https://esawebb.org/images/weic2213b/" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="atmosphere.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
+<div class="picked plate study" id="picked-hl-tau" data-show="story-hl" data-tone="amber" data-media="photo" tabindex="-1">
+ <a class="exposure" href="tauri.html" data-start="" aria-label="Open view · HL Tauri · Taurus · ALMA · 1.28 mm">
+  <img src="plates-alma/eso1436a.jpg" width="1280" height="1280" loading="lazy" alt="Bright rings alternate with darker gaps in the dust around a young star.">
+  <span class="mission">ALMA · 1.28 mm</span>
+  <h2>HL Tauri</h2>
+  <span class="depart">Millimetre <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore HL Tauri">
+
+  <a class="inspect" href="tauri.html#gap"><i aria-hidden="true"></i>Inspect a dust gap<span aria-hidden="true">→</span></a>
+  <p>The dark gaps show weaker emission from dust. A forming planet could help carve a gap, but this image does not show a planet.</p>
+ </section>
+ <section class="provenance" aria-label="Source and credits">
+  <p>ESO image eso1436a</p>
+  <p>ALMA (ESO/NAOJ/NRAO) · Display crop</p>
+  <a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="tauri.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
 <div id="pulse-match" hidden><a><span><small></small><strong></strong></span><i aria-hidden="true">↗</i></a></div>
 <section id="stories" aria-labelledby="stories-label">
 <h2 id="stories-label">Sky stories <small>Explore offline</small></h2>

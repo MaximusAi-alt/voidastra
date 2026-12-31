@@ -24,7 +24,7 @@
   const picks = Array.from(document.querySelectorAll('.picked'));
   for(const link of document.querySelectorAll('[data-start]')) if(link.dataset.start) link.hash=link.dataset.start;
   let picked=null;
-  // Preserve the exact photograph in shared and offline links. The alternate
+  // Preserve each photograph, map or plot in shared and offline links. The alternate
   // instrument is a regular fragment, so Back still undoes a switch.
   let switching=null;
   for(const plate of document.querySelectorAll('.picked.plate')){
@@ -161,6 +161,8 @@ function contextualActivity(words,libraryQuery=''){
     ].filter(Boolean).join(' · ') || 'No matches';
     byId('stories').hidden = !stories;
     byId('collections').hidden = byId('jump').hidden = !records;
+    // COSMOS pairs the visual record with its original registry rows.
+    document.documentElement.classList.toggle('with-collections',selected&&records>0);
     byId('cosmos').hidden = entries.slice(0,2).every(c => c.node.hidden);
     chart.hidden = entries.slice(0,2).some(c => c.node.hidden);
     chart.open = !chart.hidden && showChart;

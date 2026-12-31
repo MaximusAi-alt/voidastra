@@ -319,3 +319,57 @@ html.on-plate .nova-discover .discover-title h1.lumen-title{font-size:clamp(2.4r
   .picked.plate .provenance,.picked.plate>nav{grid-column:1/-1}
  }
 }
+
+/* Keep coverage outlines and the released graph complete at every width. */
+.picked.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure{
+ min-height:0;justify-content:center;display:grid;grid-template-columns:minmax(0,1fr);
+ align-content:center;gap:6px;background:linear-gradient(155deg,#101e2c,#070e1a);padding:12px var(--pad)
+}
+.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure::after{content:none}
+.study:is([data-media=map],[data-media=frame],[data-media=plot]) .mission{grid-row:1;grid-column:1;color:var(--light);font-size:.73rem;letter-spacing:.09em;margin:0}
+.picked.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure h2{grid-row:2;grid-column:1;margin:0 0 3px;font-size:clamp(1.8rem,7vw,3.4rem)}
+.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure img{
+ position:static;z-index:auto;object-fit:contain;grid-row:3;grid-column:1;height:auto;align-self:center;justify-self:center
+}
+.study[data-media=map] .exposure img{
+ width:min(100%,clamp(180px,35svh,400px));height:auto;aspect-ratio:1;
+ border:1px solid #91b0c753;border-radius:6px
+}
+.study[data-media=plot] .exposure img{max-height:55svh}
+.study .instruments .inspect:first-child{margin-top:0}
+.study .provenance p{overflow-wrap:anywhere}
+.study[data-media=map] .instruments p,.study .provenance p{font-variant-numeric:tabular-nums}
+#picked-cosmos-ring .exposure img{transform:scale(1.78)}
+#picked-ngc-6505 .exposure img{width:min(100%,max(210px,42svh));height:auto;border-radius:5px}
+#picked-radio-arc .exposure img{transform:scale(1.28)}
+#picked-cosmos-ring .exposure h2{font-size:clamp(1.7rem,7.6vw,3.65rem);text-wrap:balance}
+#picked-hl-tau .exposure img{object-position:50% 45%}
+html.on-plate.with-collections #collections:not([hidden]){display:block!important}
+@container (min-width:48rem){
+ .picked.study[data-media=map] .exposure img{width:min(100%,41svh,450px)}
+ .picked.study[data-media=plot] .exposure{padding:16px}
+}
+@media(orientation:landscape) and (max-height:30rem){
+ @container (min-width:31rem){
+  .picked.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure{gap:3px;padding:9px}
+  .picked.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure h2{font-size:1.48rem}
+  .study[data-media=map] .exposure img{width:min(100%,max(142px,48svh))}
+  .study[data-media=map] .depart,.study[data-media=plot] .depart{font-size:.86rem}
+  #picked-cosmos-ring .exposure h2{font-size:clamp(1.5rem,4.8vw,2rem)}
+ }
+}
+@container (width < 17.5rem){
+ .picked.study:is([data-media=map],[data-media=frame],[data-media=plot]) .exposure h2,
+ #picked-cosmos-ring .exposure h2{font-size:min(1.7rem,14cqi)}
+}
+
+.picked.study[data-tone=amber]{--light:#ffdaa0;--hue:#3b2c22}
+.picked.study[data-tone=mint]{--light:#b5f4db;--hue:#13362f}
+.study:is([data-media=map],[data-media=frame],[data-media=plot]) .depart{grid-column:1;grid-row:4}
+@media(orientation:landscape) and (max-height:30rem){
+ #picked-ngc-6505 .exposure img{width:min(100%,max(142px,48svh))}
+}
+.picked.study[data-media=map] .exposure h2{display:flex;align-items:center;justify-content:space-between;gap:3px 12px;flex-wrap:wrap}
+.study .outline{display:flex;align-items:center;gap:6px;color:#ffda95;font:500 .87rem/1.2 system-ui,sans-serif;letter-spacing:normal;text-transform:none}
+#picked-cosmos-roman .outline{color:#8efbff}
+.study .outline::before{content:"";display:inline-block;width:20px;border-top:2px dashed currentColor}
