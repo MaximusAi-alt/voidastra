@@ -109,6 +109,7 @@
   input.value=url;by('ex-message').textContent='';copy.hidden=false;input.focus();input.select();
  };
  function follow(){
+  if(location.hash==='#spectrum'){load();return}
   const n=routeIndex();
   if(n===-1)return;
   display(n);load();

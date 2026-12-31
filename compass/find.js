@@ -335,6 +335,8 @@ const reachTemplate=$('#reach-template'),reachTerms=new Map();
 const wideReach=new Set(['deep field','deep fields','cosmic microwave background','cosmic microwave background radiation','cmb']);
 const earlyGalaxy='beyond-momz14-bright';
 const reachViews={
+ evidence:['NIRCam · F150W / F200W crops','Compare seven views of MoM-z14',[earlyGalaxy]],
+ spectrum:['Webb · NIRSpec prism','Read the spectrum of MoM-z14',[earlyGalaxy]],
  field:['Webb · NIRCam crop','Open the Deep Field Telescope',[earlyGalaxy,'cosmos','field-moon-ruler']],
  galaxy:['Webb · NIRCam crop','Find MoM-z14',[earlyGalaxy,'cosmos']],
  closeup:['Webb · Inset crop','See MoM-z14 up close',[earlyGalaxy]],
@@ -345,6 +347,9 @@ if(reachTemplate){
  terms('field',['deep field','deep fields','deepfield','deep field telescope','void telescope','web telescope','webb deep field','deep field telescope webb','webb deep field telescope','webb cosmos deep field','james webb deep field','james webb space telescope deep field','how far can we see','how far can webb see','edge of the universe','edge of the observable universe']);
  for(const name of ['mom z14','mom z 14','momz14','momz 14']){
   terms('galaxy',[name,'find '+name,'webb '+name,...['galaxy','image','locator','location'].map(word=>name+' '+word)]);
+  const about=words=>words.flatMap(word=>[name+' '+word,word+' '+name,word+' of '+name,'webb '+name+' '+word]);
+  terms('evidence',about(['filter','filters','seven filters','7 filters','nircam','nircam filters','photometry','evidence','filter comparison','F150W','F200W','F150W F200W']));
+  terms('spectrum',about(['spectrum','spectra','prism spectrum','redshift','nirspec','nirspec spectrum','spectroscopy','lyman break']));
   terms('closeup',['close up of '+name,...['closeup','close up','inset','zoom'].map(word=>name+' '+word)]);
  }
  terms('oldest',['wmap','wmap map','wmap sky','wmap cmb','wilkinson microwave anisotropy probe','cmb','cmb map','cosmic microwave background','cosmic microwave background radiation','cosmic microwave background map','oldest light','the oldest light','oldest light in the universe','the oldest light in the universe','earliest light','microwave sky','how far back can we see']);
@@ -363,10 +368,15 @@ function reachOffer(slot,key){
   source.href=map?'https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html':inset?'https://esawebb.org/images/weic2603a/':'https://esawebb.org/images/weic2603c/';
   source.textContent=map?'NASA / WMAP Science Team':'NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)';
   if(map)terms.remove();
+  const print=key==='evidence'||key==='spectrum';
+  if(print){
+   source.href='https://arxiv.org/html/2505.11263v2#S1.F1';
+   source.textContent='Rohan P. Naidu et al. (2026), Figure 1';
+  }
   const photo=document.createElement('img');
-  photo.alt='';photo.width=map?720:1280;photo.height=map?360:533;
+  photo.alt='';photo.width=print?1177:map?720:1280;photo.height=print?820:map?360:533;
   photo.onerror=()=>{photo.remove();art.querySelector('.reach-failed').hidden=false};
-  photo.src='depth/'+(map?'map':inset?'guide':'field')+'-preview.jpg';
+  photo.src=print?'depth/mom-z14-figure1.png':'depth/'+(map?'map':inset?'guide':'field')+'-preview.jpg';
   art.querySelector('i').append(photo);
   slot.replaceChildren(card);
  }

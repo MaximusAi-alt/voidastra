@@ -3,15 +3,21 @@
  const $=id=>document.getElementById(id),canvas=$('glass'),ctx=canvas.getContext('2d');
  // The Library supplies a phrase, never a destination. Shared views omit it.
  const via=new URLSearchParams(location.search),term=via.get('q'),back=$('depth-return');
- if(back&&[...via].length===1){
-  const timed=via.get('from')==='time';
-  if(timed||(term?.trim()&&term.length<=100&&!/[\u0000-\u001f\u007f]/.test(term))){
-   back.href=timed?'library.html#time-journey':'library.html?q='+encodeURIComponent(term)+'#chapters';
-   back.textContent=timed?'← Times':'← Search';
-   back.setAttribute('aria-label',timed?'Return to light and flight times':'Return to Library search');
-   back.hidden=false;
-   document.querySelector('header .logo').hidden=true;
-   $('depth-home').hidden=false;
+ const origin=via.get('from'),valid=term?.trim()&&term.length<=100&&!/[\u0000-\u001f\u007f]/.test(term);
+ const reader=origin==='glow'?'read-cmb.html':origin==='bright'?'read-beyond-momz14-bright.html':null;
+ const query=valid?'?q='+encodeURIComponent(term):'';
+ const article=reader&&[...via].length===(term===null?1:2)&&(term===null||valid);
+ const timed=origin==='time'&&[...via].length===1,search=valid&&[...via].length===1;
+ if(back&&(article||timed||search)){
+  back.href=article?reader+query+'#sky-view':timed?'library.html#time-journey':'library.html'+query+'#chapters';
+  back.textContent=article?'← Article':timed?'← Times':'← Search';
+  back.setAttribute('aria-label',article?'Return to the Library article':timed?'Return to light and flight times':'Return to Library search');
+  back.hidden=false;
+  document.querySelector('header .logo').hidden=true;
+  $('depth-home').hidden=false;
+  for(const link of document.querySelectorAll('[data-depth-return]')){
+   link.href=back.href;link.textContent=back.textContent;
+   link.setAttribute('aria-label',back.getAttribute('aria-label'));link.hidden=false;
   }
  }
  if(!ctx||!window.PointerEvent)return;
@@ -144,7 +150,7 @@
   }
   ctx.drawImage(img,left,top,sw,sh);
   const px=left+spot[0]*scale,py=top+spot[1]*scale;
-  if(scale*pixel>.19&&px>-550*scale&&px<w+550*scale&&py>-550*scale&&py<h+550*scale){
+  if(!pendingField&&scale*pixel>.19&&px>-550*scale&&px<w+550*scale&&py>-550*scale&&py<h+550*scale){
    if(!patch)fine();
    else for(const cell of patch){
     const x0=Math.round((left+cell.x*scale)*pixel),x1=Math.round((left+(cell.x+256)*scale)*pixel);
@@ -176,7 +182,7 @@
   flight=requestAnimationFrame(step);
  }
  const nav=[...$('stops').querySelectorAll('a')];
- function select(next,manual=null,animate=false){
+ function select(next,manual=null,animate=false,previewOnly=false){
   const from=pose,previous=layer;
   stop();points.clear();show($('error'),false);show($('copy'),false);
   layer=next==='oldest'?'oldest':next==='closeup'?'portrait':'field';
@@ -193,7 +199,8 @@
   $('locate').querySelector('span').textContent=layer==='oldest'?'See the whole sky':'Find MoM-z14';
   canvas.setAttribute('aria-label',labels[next]+'. '+$('help').textContent);
   $('status').textContent=labels[next];
-  request(layer);if(next==='galaxy')fine();
+  if(!previewOnly){pendingField=false;request(layer)}
+  if(next==='galaxy')fine();
   pose=manual||null;size();
   if(next==='galaxy'&&animate&&previous==='field'&&from&&!motion.matches)fly(from,pose);
   drawSoon();
@@ -320,5 +327,20 @@
  if(window.ResizeObserver){const watcher=new ResizeObserver(size);watcher.observe(stage);watcher.observe(caption);watcher.observe(stage.querySelector('.readout'))}
  window.addEventListener('hashchange',route);
  const initial=parse();
- select(...(initial||['field']));
+ // A filters or spectrum link opens below the telescope. Let the anchor
+ // settle before deciding whether the 4K field is actually on screen.
+ const entry=$(location.hash.slice(1));
+ let pendingField=!!(entry&&$('evidence')?.contains(entry)&&'IntersectionObserver' in window);
+ if(pendingField)select('field',null,false,true);
+ else select(...(initial||['field']));
+ if(pendingField){
+  const appearance=new IntersectionObserver(entries=>{
+   if(!entries.some(e=>e.isIntersecting))return;
+   appearance.disconnect();
+   if(!pendingField)return;
+   pendingField=false;
+   if(layer==='field'){request(layer);drawSoon()}
+  },{rootMargin:'100px 0px'});
+  window.addEventListener('pageshow',()=>requestAnimationFrame(()=>appearance.observe(stage)),{once:true});
+ }
 })();
