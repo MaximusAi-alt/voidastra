@@ -25,12 +25,42 @@
    const movie=/^\.\/#film=(2[4-9]\d|3[01]\d)&mute=([01])$/.exec(href);
    return movie?'film'+movie[1]+movie[2]:'sky';
  }
+ // Follow the marker on the shared 1200 × 1100 grid, not the dominant
+ // colour of the whole frame. A drawer selection can override the lens.
+ const companion=id('pin-m110'),inspect=id('inspect-m110');
+ const more=document.querySelector('#explain a[href^="telescope"]');
+ more.textContent='Find M110 through the telescope ↗';
+ function sample({badge,instrument}){
+   const img=id(instrument).querySelector('img');
+   const ctx=badge.getContext('2d');
+   badge.hidden=!(ctx&&img.complete&&img.naturalWidth===1200&&img.naturalHeight===1100);
+   if(badge.hidden||badge.dataset.plate===instrument)return;
+   const side=1200*.19;
+   ctx.drawImage(img,companion.dataset.x-side/2,companion.dataset.y-side/2,side,side,0,0,badge.width,badge.height);
+   badge.dataset.plate=instrument;
+ }
+ frame.addEventListener('m31-sample',e=>sample(e.detail));
+ function connectLens(route){
+   const instrument=position>=parseFloat(companion.style.left)?'wise':'ps1';
+   const changed=frame.dataset.m110Lens!==instrument;
+   frame.dataset.m110Lens=instrument;
+   frame.dataset.survey=route;
+   inspect.href=more.href='telescope.html?field=m31&focus=m110&lens='+instrument+'&story=m31.'+route;
+   inspect.hidden=target!=='m110';
+   if(changed){
+     inspect.dataset.m110=instrument;
+     inspect.querySelector('strong').textContent=instrument==='wise'?'WISE · Infrared':'PS1 · Optical';
+   }
+   if(!inspect.hidden)sample({badge:inspect.querySelector('canvas'),instrument});
+   if(document.querySelector('#obs-drawer[open]'))frame.dispatchEvent(new Event('m31-frame'));
+ }
  function connectPanorama(){
    if(!frame.dataset.mode)return;
    const hubble=document.querySelector('.panorama-entry');
    if(!hubble)return;
    const island=target==='m32';
    const route=[position,zoom,target||'core',Number(marked),origin()].join('.');
+   connectLens(route);
    hubble.href='panorama.html#'+(island?'island&':'')+'survey='+route;
    const title=hubble.querySelector('span'),text=island?'M32 in detail':'Into Andromeda';
    if(title.textContent!==text)title.textContent=text;
@@ -64,7 +94,7 @@
    for(const choice of id('tour').querySelectorAll('button')){
      choice.setAttribute('aria-pressed',String(choice.dataset.target===target));
    }
-   const description=target==='m32'?'M32 · Centred on the companion below Andromeda’s nucleus. Switch surveys to compare its outline.':target==='m110'?'M110 · Centred on the companion above and to the right of Andromeda’s nucleus. Follow its oval outline across the two surveys.':'';
+   const description=target==='m32'?'M32 · Centred on the companion below Andromeda’s nucleus. Switch surveys to compare its outline.':target==='m110'?'M110 · Follow the faint oval at the centre as you move the divider.':'';
    const tourNote=id('tour-note');
    tourNote.hidden=!description;
    if(tourNote.textContent!==description)tourNote.textContent=description;
@@ -110,7 +140,12 @@
    const requested=location.hash==='#wise'?images[0]:location.hash==='#ps1'?images[1]:null;
    const first=requested&&!images.every(el=>el.complete)?(ready(requested)?requested:null):images.find(ready);
    for(const el of images)el.parentElement.hidden=el!==first;
-   if(first)frame.style.setProperty('--p',first===images[0]?'100%':'0%');
+   if(first){
+     const plate=first.parentElement.id,split=plate==='wise'?100:0;
+     frame.style.setProperty('--p',split+'%');
+     frame.dataset.preview=plate;
+     more.href='telescope.html?field=m31&focus=m110&lens='+plate;
+   }
  }
  function setup(){
    if(!images.every(ready)){
@@ -120,6 +155,12 @@
      id('reading').hidden=true;
      id('controls').hidden=true;
      frame.hidden=!images.some(ready);
+     if(!frame.hidden){
+       // Restore just the full field that actually made it to the screen.
+       frame.dataset.survey=[frame.dataset.preview==='wise'?100:0,1,'core',0,origin()].join('.');
+       more.href+='&story=m31.'+frame.dataset.survey;
+       frame.dispatchEvent(new Event('m31-frame'));
+     }
      frame.style.setProperty('--zoom',1);
      return;
    }

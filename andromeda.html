@@ -9,9 +9,9 @@
 <title>Andromeda · VOID</title>
 <meta name="description" content="Slide between optical and infrared images of Andromeda from Pan-STARRS and AllWISE. Find the galaxy’s core and its two companions, M32 and M110.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="m31.css?v=neighbours">
-<script defer src="m31.js?v=pair1"></script>
-<link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
+<link rel="stylesheet" href="m31.css?v=halo1">
+<script defer src="m31.js?v=halo1"></script>
+<link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=halo1"></script>
 <script defer src="bookmark.js?v=galaxy"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js?v=bootes1"></script><link rel="canonical" href="https://www.voidastra.com/andromeda.html">
 <style>#frame.active .layer{scroll-margin-top:100vh}#frame:not([data-mode])+#modes{display:none}#frame+#modes{margin:8px 0}</style><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
@@ -68,6 +68,7 @@
   </div>
   <div id="tour" hidden role="group" aria-label="Centre the survey images"><span>Point to</span><button data-target="" aria-pressed="true">Core</button><button data-target="m32" aria-pressed="false">M32</button><button data-target="m110" aria-pressed="false">M110</button></div>
   <p id="tour-note" role="status" hidden></p>
+  <a id="inspect-m110" data-m110 hidden href="telescope.html?field=m31&amp;focus=m110"><canvas width="144" height="144" aria-hidden="true" hidden></canvas><span><strong></strong>Compare M110 in the lens</span><span aria-hidden="true">→</span></a>
   <figcaption><a href="#wise-source">AllWISE · IPAC/NASA</a><a href="#ps-source">PS1 Science Consortium</a><span>HiPS © CNRS/Unistra · <a href="#sources">CDS</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></span></figcaption>
  </figure>
  <div class="lesson">
@@ -91,7 +92,7 @@
   <p>The turquoise comes from assigning blue and green to two infrared bands. In the optical composite, each filter had its own sky estimate. Removing too much background can change both colour and brightness across the galaxy.</p>
   <p>These are processed images from different instruments and observation dates. Use them to compare shapes and positions. You cannot measure fading or the amount of dust from the difference between these JPEGs.</p>
   <a class="more" href="panorama.html#island">Find M32 in the Hubble panorama →</a>
-  <a class="more" href="telescope.html?field=m31&amp;focus=m110">Find M110 through the telescope ↗</a>
+  <a class="more" href="telescope.html?field=m31&amp;focus=m110#andromeda">M110 · Telescope notes ↗</a>
   <a class="more" href="https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812205/PS1%2BFAQ%2B-%2BFrequently%2Basked%2Bquestions">See MAST’s example of M31 sky subtraction ↗</a>
  </div>
 </section>
@@ -132,6 +133,7 @@
 <div class="obs-hero"><div class="obs-kind">WISE · infrared</div><h3 id="title-m31-wise">Andromeda Galaxy (M31)</h3><p>Infrared light reveals a broad glow stretching far beyond Andromeda’s core.</p></div>
 <div class="obs-links"><a class="obs-discover" href="discover.html#picked-m31-wise">In Discover →</a><a class="obs-primary" href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div>
 <dl><div><dt>Instrument</dt><dd>WISE · instrument unknown</dd></div><div><dt>Bands</dt><dd>W4, W2, W1 · 22, 4.6, 3.4 µm (red, green, blue)</dd></div><div><dt>Data</dt><dd>Processed observation · CDS colour cutout. The IRSA Atlas release is unknown.</dd></div><div><dt>Date</dt><dd>Unknown</dd></div><div><dt>Observation ID</dt><dd>Unknown</dd></div><div><dt>Product ID</dt><dd>CDS/P/allWISE/color</dd></div><div><dt>Image credit</dt><dd>IPAC/NASA</dd></div><div><dt>Processing</dt><dd>CDS HiPS, T. Boch, CNRS/Université de Strasbourg · IPAC/IRSA, NASA, WISE and NEOWISE</dd></div></dl></article></div>
+<a class="obs-telescope" data-m110 href="telescope.html?field=m31&amp;focus=m110#andromeda">M110 · Telescope notes →</a>
 <a class="obs-rights" href="#sources">Full sources and rights ↓</a>
 <a class="scene-card" href="scenes.html#andromeda" data-slot="header nav a:first-child" aria-label="First Light, Andromeda scene at 00:24, WISE · AllWISE">
  <img loading="lazy" src="cinema/thumbs/andromeda.jpg" width="384" height="216" alt="">

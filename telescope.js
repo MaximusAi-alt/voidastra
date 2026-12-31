@@ -581,14 +581,16 @@
  const query=new URLSearchParams(location.search);
  const startField=query.get('field');
  // The selected record opens in the lens. A story restores only a named
- // photograph or an integer Cliffs divider position, never an arbitrary URL.
+ // photograph, Cliffs divider or M31 survey view, never an arbitrary URL.
  const one=k=>query.getAll(k).length===1?query.get(k):null;
  const source=one('story');
  const crabView=['hubble','webb','hubble-detail','webb-detail'].includes(source);
  const cliffsView=source==='cliffs'||/^star-(?:0|[1-9]\d?|100)$/.test(source);
- const returnView=crabView||cliffsView?source:null;
- const storyField=crabView?'crab':cliffsView?'carina':null;
- const lensKeys={crab:['hubble','webb'],carina:['roman','webb']};
+ const surveyView=/^m31\.(0|[1-9]\d?|100)\.([12])\.(core|m32|m110)\.([01])\.(sky|scene|read|cinema|stars|article|film(?:2[4-9]\d|3[01]\d)[01])$/.exec(source);
+ const survey=surveyView&&(surveyView[2]==='2'||surveyView[3]==='core');
+ const returnView=crabView||cliffsView||survey?source:null;
+ const storyField=crabView?'crab':cliffsView?'carina':survey?'m31':null;
+ const lensKeys={crab:['hubble','webb'],carina:['roman','webb'],m31:['ps1','wise']};
  const entry=one('field');
  const startLens=Object.hasOwn(lensKeys,entry)&&one('focus')===fields[entry].feature&&lensKeys[entry].includes(one('lens'))?one('lens'):null;
  const lensField=storyField||(startLens?entry:null);
@@ -604,6 +606,18 @@
    back.setAttribute('aria-label','Crab story · Return to '+label);
    back.querySelector('img').replaceWith('Crab story');
    record.textContent='Return to '+label+' →';
+  }else if(surveyView){
+   const [,split,zoom,target,marks,origin]=surveyView;
+   const origins={sky:'',scene:'?from=first-light',read:'?from=reader',cinema:'?from=encore',article:'?from=question',stars:'?from=question&trail=stars'};
+   const from=origin.startsWith('film')?'?from=first-light&tick='+origin.slice(4,7)+'&mute='+origin[7]:origins[origin];
+   const hash='#split='+split+'&zoom='+zoom+(target==='core'?'':'&target='+target)+(marks==='1'?'&marks=1':'');
+   const name=target==='core'?'Andromeda':target.toUpperCase();
+   const label=split==='100'?'infrared':split==='0'?'optical':split+'% infrared and '+(100-Number(split))+'% optical';
+   const record=id('andromeda').querySelector('.story');
+   back.href=record.href='andromeda.html'+from+hash;
+   back.setAttribute('aria-label','Survey · Return to '+name+' · '+label);
+   back.querySelector('img').replaceWith('Survey');
+   record.textContent='Return to '+name+' survey →';
   }else{
    const wide=source==='cliffs',n=Number(source.slice(5));
    const label=wide?'Webb wide view':n===0?'Webb close-up':n===100?'Roman close-up':n+'% Roman and '+(100-n)+'% Webb';

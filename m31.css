@@ -152,3 +152,27 @@ h1{font-size:min(18.8cqi,6.6rem)}
 .panorama-entry span{font-size:1.1rem;line-height:1.25}
 .panorama-entry small{line-height:1.25}
 #frame[data-target="m110"] #pin-m32,#frame[data-target="m32"] #pin-m110{visibility:hidden}
+
+/* A detail from the selected survey, sampled on the same grid as M110. */
+#inspect-m110:not([hidden]),#obs-drawer a.obs-telescope[data-m110]{
+ --halo:#b5dfff;display:flex;align-items:center;gap:12px;padding:10px 14px;
+ text-align:left;margin:10px 0 14px;border-radius:15px;border:1px solid #91baff68;
+ background:linear-gradient(115deg,#162641,#0c1424);color:var(--halo);
+ text-decoration:none;overflow-wrap:anywhere;line-height:1.4;min-height:48px
+}
+#inspect-m110[data-m110=wise],#obs-drawer a.obs-telescope[data-m110=wise]{
+ --halo:#9cf0dc;background:linear-gradient(115deg,#103831,#0a1720);border-color:#91ffde5c
+}
+.aurora-andromeda [data-m110] canvas{
+ flex:none;width:clamp(40px,13vw,54px);height:auto;border-radius:50%;
+ box-shadow:0 0 0 2px #070e16,0 0 0 3px var(--halo)
+}
+.aurora-andromeda [data-m110] span:first-of-type{flex:auto;font-size:.875rem}
+.aurora-andromeda [data-m110] strong{display:block;font-weight:600;font-size:1rem;color:#fff}
+.aurora-andromeda [data-m110] span:last-child{flex:none;font:500 1.3rem/1 sans-serif}
+.aurora-andromeda a[data-m110]:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:22rem){
+ #inspect-m110:not([hidden]),#obs-drawer a.obs-telescope[data-m110]{gap:10px;padding:9px 10px}
+ .aurora-andromeda [data-m110] span:last-child{display:none}
+}
+@media(max-width:16rem){.aurora-andromeda [data-m110] canvas{display:none}}
