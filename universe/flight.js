@@ -300,10 +300,64 @@
    stop();Object.assign(camera,{p:[0,0,0],yaw:0,pitch:0});selected=4;speed=1;history.replaceState(null,'',location.pathname+location.search);
    ui();wake();announce('Back at the starting view');
  }
+ // Keep this observation with its own history entry. Opening a copied
+ // destination URL still starts from the chart, without a fabricated visit.
+ function flightView(){
+   return {id:records[selected].id,p:camera.p,yaw:camera.yaw,pitch:camera.pitch,
+     reached:[...visited],arrived,speed,emissionTime,leg,tour,dwell};
+ }
+ function restoreView(view){
+   const vector=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite);
+   const validStop=i=>Number.isInteger(i)&&i>=0&&i<records.length;
+   if(!view||view.id!==records[selected].id||!vector(view.p,3)||
+      !Number.isFinite(view.yaw)||!Number.isFinite(view.pitch)||
+      !Array.isArray(view.reached)||!view.reached.every(validStop))return;
+   stop();
+   camera.p=view.p.slice();camera.yaw=view.yaw;camera.pitch=view.pitch;
+   for(const i of view.reached)visited.add(i);
+   arrived=view.arrived===true&&view.reached.includes(selected);
+   speed=[1,3,6].includes(view.speed)?view.speed:1;
+   if(Number.isFinite(view.emissionTime))emissionTime=view.emissionTime;
+   // An interrupted approach stays paused. Never auto-start a tour on Back.
+   const l=view.leg;
+   if(!motion.matches&&l&&vector(l.from,3)&&vector(l.to,3)&&vector(l.arc,3)&&vector(l.startAngle,2)&&
+      Number.isFinite(l.duration)&&l.duration>0&&Number.isFinite(l.elapsed)&&l.elapsed>=0&&l.elapsed<=l.duration+.06){
+     leg={...l,elapsed:Math.min(l.elapsed,l.duration)};mode='paused';
+     tour=Number.isInteger(view.tour)?clamp(view.tour,0,records.length):0;
+     dwell=Number.isFinite(view.dwell)?clamp(view.dwell,0,2.7):0;
+     $('track').firstElementChild.style.transform='scaleX('+(leg.elapsed/leg.duration)+')';
+   }
+   ui();wake();
+ }
+ function focusRecord(){
+   const panel=$('record');
+   if(!panel.open)return;
+   const story=history.state?.fromStory,link=story?$('story'):panel.querySelector('.close');
+   link.focus({preventScroll:true});
+   if(story){
+     const box=link.getBoundingClientRect();
+     if(box.bottom>panel.getBoundingClientRect().bottom-5||box.top<panel.querySelector('.bar').getBoundingClientRect().bottom+5)
+       link.scrollIntoView({block:'center',behavior:'instant'});
+   }
+ }
+ $('story').addEventListener('click',e=>{
+   if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+   if(history.state?.flightPanel==='record')history.replaceState({...history.state,fromStory:true},'');
+ });
+ // WebKit can restore document focus after the dialog has already opened.
+ window.addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+   if($('record').open&&(document.activeElement===document.body||document.activeElement===$('story')))focusRecord();
+ }));
  function openDialog(id){
    brake();const panel=$(id);
-   if(!history.state?.flightPanel)history.pushState({flightPanel:id},'');
-   panel.showModal();panel.scrollTop=0;panel.querySelector('.close').focus({preventScroll:true});
+   if(!history.state?.flightPanel){
+     const state={flightPanel:id};
+     if(id==='record')state.view=flightView();
+     history.pushState(state,'');
+   }
+   panel.showModal();panel.scrollTop=0;
+   if(id==='record')focusRecord();
+   else panel.querySelector('.close').focus({preventScroll:true});
  }
  function closeDialog(then){
    afterClose=typeof then==='function'?then:null;
@@ -311,14 +365,16 @@
    else dismiss();
  }
  function dismiss(){
-   document.querySelector('dialog[open]')?.close();
+   const panel=document.querySelector('dialog[open]');
+   panel?.close();
+   if(panel===$('record'))$('observe').focus({preventScroll:true});
    const fn=afterClose;afterClose=null;fn?.();
  }
  for(const panel of document.querySelectorAll('dialog'))panel.oncancel=e=>{e.preventDefault();closeDialog()};
  window.addEventListener('popstate',()=>{
    const id=history.state?.flightPanel;
    if(!id)dismiss();
-   else if(id==='record')observe();
+   else if(id==='record'){restoreView(history.state.view);observe()}
    else if(id==='chart')$('route').click();
    else if(id==='manual')openDialog(id);
  });
