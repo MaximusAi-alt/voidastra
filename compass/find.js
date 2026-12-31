@@ -154,7 +154,29 @@ function atlasPreview(link,match){
 }
 
 const arcSubject=words=>/^(?:(?:the )?(?:meerkat )?radio arc|meerkat|(?:galactic cent(?:re|er) )?radio filaments?|meerkat (?:radio )?filaments?|(?:follow|trace|explore) (?:the )?radio arc)$/.test(words);
-const titleOnly=query=>arcSubject(query)||filmOnly(query)||!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+// Resolve complete designations before splitting the number into unrelated words.
+const catalogueFields=[
+ ['87',['sky-m87-polarisation'],['m87 s black hole','m87 black hole','black hole in m87','messier 87 black hole']],
+ ['101',['far-m101-plume','deep-sn2023ixf-flash'],['pinwheel','pinwheel galaxy','the pinwheel galaxy']],
+ ['104',['far-sombrero-clumps'],['sombrero','sombrero galaxy','the sombrero galaxy']]
+];
+const catalogueIndex=new Map();
+for(const entry of catalogueFields){
+ const [number,,aliases]=entry;
+ for(const name of ['m'+number,'messier '+number,'messier'+number,...aliases])catalogueIndex.set(name,entry);
+}
+function catalogueView(query){
+ const record=catalogueIndex.get(query);
+ return record&&document.getElementById('portrait-'+record[0])?record:null;
+}
+function offerPortrait(slot,record){
+ slot.classList.remove('world-choice');
+ slot.hidden=false;
+ if(slot.firstElementChild?.dataset.messier===record[0])return;
+ const frame=document.getElementById('portrait-'+record[0]).content.firstElementChild.cloneNode(true);
+ slot.replaceChildren(frame);
+}
+const titleOnly=query=>!!catalogueView(query)||arcSubject(query)||filmOnly(query)||!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -2204,6 +2226,8 @@ function flightStop(slot,query,target){
 }
 function jump(query,observation,namedPlanet,satellite,family,destination){
  const slot=$('#jump'),words=meaning(query);
+ const field=catalogueView(query);
+ if(field){offerPortrait(slot,field);return}
  const previousWorld=slot.classList.contains('world-choice');
  // A named satellite in eclipse is not Earth's solar eclipse exercise.
  const eclipseQuery=!observation&&/\beclips(?:e|es|ed)\b/.test(words);
@@ -2728,7 +2752,8 @@ function search(){
  const readingQuery=satellite?satellite.toLowerCase():group?'moon of '+group.toLowerCase():query;
  const keys=[...new Set(designations(query))];
  const destination=flightTarget(query);
- matched=destination?forDestination(destination.id):plutoGroup||pair||titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(readingQuery==='solar eclipses'?'solar eclipse':readingQuery,rows):[];
+ const field=catalogueView(query);
+ matched=field?field[1].map(id=>rows.find(row=>row.id===id)).filter(Boolean):destination?forDestination(destination.id):plutoGroup||pair||titleOnly(query)?[]:keys.length?planetReadings(keys):active&&terms.length&&(!screening||screening[0]===query&&screening[3]!=='discover.html#cinema')?rankMatches(readingQuery==='solar eclipses'?'solar eclipse':readingQuery,rows):[];
  if(active&&(!keys.length||onShelf(query))){
   if(readingSets.has(query)){
    matched=readingSets.get(query);
@@ -2868,7 +2893,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of ['crab nebula','crab nebula hubble detail','crab nebula webb detail','hubble crab nebula detail','webb crab nebula detail','hubble crab detail','webb crab detail','jwst','inspect the crab nebula','crab in infrared','crab in visible light','crab nebula in visible light','crab nebula in infrared','compare the crab nebula','m1','messier 1','crab visible light','crab infrared','radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...catalogueIndex.keys(),'crab nebula','crab nebula hubble detail','crab nebula webb detail','hubble crab nebula detail','webb crab nebula detail','hubble crab detail','webb crab detail','jwst','inspect the crab nebula','crab in infrared','crab in visible light','crab nebula in visible light','crab nebula in infrared','compare the crab nebula','m1','messier 1','crab visible light','crab infrared','radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'great red spot','jupiter s great red spot','jupiter great red spot','red spot on jupiter','how deep is the great red spot',
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
