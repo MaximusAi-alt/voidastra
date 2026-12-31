@@ -45,13 +45,32 @@
       });
     }
   }
-  function showPlate(){
+  // A fragment traversal can hide the focused link before hashchange fires.
+  // Remember only a keyboard switch within this pair, never a saved page visit.
+  let instrumentOwner=null;
+  const dropOwner=()=>{instrumentOwner=null;};
+  document.addEventListener('pointerdown',dropOwner,true);
+  document.addEventListener('focusin',event=>{
+    if(instrumentOwner && event.target!==instrumentOwner && !event.target.matches('.picked:target'))dropOwner();
+  });
+  window.addEventListener('pagehide',dropOwner);
+  function showPlate(previous){
+    const owner=instrumentOwner;
+    dropOwner();
     if(!picked?.classList.contains('plate'))return;
     const next=switching?.hash===location.hash?switching:null;
-    if(next?.keyboard)picked.querySelector('[aria-current]').focus({preventScroll:true});
-    // A native fragment jump can run before the destination is unhidden.
+    const active=picked.querySelector('.instruments nav a[aria-current]');
+    const linksTo=(plate,id)=>Array.from(plate.querySelectorAll('.instruments nav a')).some(a=>a.hash==='#'+id);
+    const back=!switching && owner && previous?.contains(owner) && active &&
+      linksTo(previous,picked.id) && linksTo(picked,previous.id);
     const bounds=picked.getBoundingClientRect();
     if(next||bounds.top>innerHeight-48||bounds.bottom<48)picked.scrollIntoView({block:'start'});
+    if(active && (next?.keyboard || back)){
+      instrumentOwner=active;
+      active.focus({preventScroll:true});
+      const r=active.getBoundingClientRect();
+      if(r.top<6||r.bottom>innerHeight-6)active.scrollIntoView({block:'center'});
+    }
   }
 
   function remember() {
@@ -229,7 +248,8 @@ function contextualActivity(words,libraryQuery=''){
   restore();
   window.addEventListener('pageshow',restore);
   window.addEventListener('hashchange',()=>{
-    restore();showPlate();switching=null;
+    const previous=picked;
+    restore();showPlate(previous);switching=null;
   });
 document.addEventListener('click',e=>{
  const a=e.target.closest?.('#pulse-match a,.plate .inspect,.plate .exposure');

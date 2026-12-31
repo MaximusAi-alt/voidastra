@@ -12,15 +12,48 @@
     const ra = ra0 + (bins/2-x-.5)*1.5/bins/cosd, dec = dec0 + (bins/2-y-.5)*1.5/bins;
     return 'RA '+ra.toFixed(3)+'° Dec +'+dec.toFixed(3)+'°';
   }
+  // All three viewports sample the exact same map position. Keep each
+  // date's outline independent of the layer selected for the large map.
+  const visits=Array.from(id('dates').querySelectorAll('label'),label=>({
+    mask:{all:30,oct:6,nov:24}[label.querySelector('input').value],
+    detail:label.querySelector('svg'),answer:label.querySelector('small')
+  }));
+  function magnify(sample){
+    const view=[x+.5-24,y+.5-24,48,48].join(' ');
+    for(const {mask,detail,answer} of visits){
+      const webb=!!(sample&1),roman=!!(sample&mask);
+      detail.setAttribute('viewBox',view);
+      detail.querySelector('.aim').setAttribute('transform','translate('+(x+.5)+' '+(y+.5)+')');
+      answer.textContent=webb?(roman?'Both':'Webb only'):(roman?'Roman only':'Neither');
+    }
+  }
+  function revealPoint(showDates){
+    // Reflow the selected position into view, leaving room to compare visits.
+    const box=name=>id(name).getBoundingClientRect();
+    const target=box('probe'),reading=box('reading'),edge=box('edge'),dates=box('dates');
+    const h=innerHeight-20;
+    let top=Math.min(target.top,reading.top);
+    let bottom=Math.max(target.bottom,showDates?edge.bottom:reading.bottom);
+    if(showDates && reading.left>=map.getBoundingClientRect().right && dates.bottom-reading.top<=h){
+      top=reading.top;bottom=dates.bottom;
+    }else if(showDates&&Math.max(bottom,dates.bottom)-top<=h)bottom=Math.max(bottom,dates.bottom);
+    if(bottom-top>h){
+      top=reading.top;bottom=showDates?edge.bottom:reading.bottom;
+      if(bottom-top>h)return;
+    }
+    const dy=top<10?top-10:bottom>innerHeight-10?bottom-innerHeight+10:0;
+    if(dy)window.scrollBy({top:dy,behavior:'instant'});
+  }
   function read() {
     const row=data.grid[y], sample=row.find(item => (item>>5)>=x)&31;
     const webb=!!(sample&1), roman=!!(sample&({all:30,oct:6,nov:24})[date]);
     const state=webb ? (roman ? 'Both footprints' : 'Webb only') : (roman ? 'Roman only' : 'Outside both');
     const pos=position();
+    magnify(sample);
     const onEdge=x===data.edge[0]&&y===data.edge[1];
     const oct=!!(sample&6), nov=!!(sample&24);
-    id('edge').textContent=!onEdge?'Try a point near the edge →':date==='oct'?'Check 12 Nov at this point →':'Check 24 Oct at this point →';
-    id('explain').textContent=onEdge&&oct&&!nov?'This sample lies inside Webb’s map on the edge of Roman’s coverage. Roman includes it on 24 October only. The telescope’s framing changed.':'';
+    id('edge').textContent=!onEdge?'Test the survey edge →':date==='oct'?'Check 12 Nov at this point →':'Check 24 Oct at this point →';
+    id('explain').textContent=onEdge&&oct&&!nov?'Same position, different framing. Roman covered this point on 24 October and missed it on 12 November. It stays inside Webb’s map.':'';
     id('state').textContent=state; id('position').textContent=pos;
     map.setAttribute('aria-label','Sky position, '+state+', '+pos);
     id('probe').setAttribute('transform','translate('+(x+.5)+' '+(y+.5)+')');
@@ -75,14 +108,12 @@
   function next(){
     index=(index+1)%data.pins.length;[x,y]=data.pins[index];read();save();
   }
-  id('next').addEventListener('click',next);
+  id('next').addEventListener('click',()=>{next();revealPoint(false);});
   id('edge').addEventListener('click',()=>{
     const onEdge=x===data.edge[0]&&y===data.edge[1];
     date=onEdge&&date==='oct'?'nov':'oct';layer='both';index=-1;
     [x,y]=data.edge;update();save();
-    // Keep the control and position visible during repeated date switches.
-    const rect=map.getBoundingClientRect(),bottom=id('edge').getBoundingClientRect().bottom;
-    if(innerWidth<=930 && rect.top<0 && bottom-rect.top<innerHeight-8)map.scrollIntoView({block:'start'});
+    revealPoint(true);
   });
   for(const detail of document.querySelectorAll('details'))detail.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&detail.open){e.preventDefault();detail.open=false;detail.querySelector('summary').focus();}
@@ -102,7 +133,7 @@
   });
   map.tabIndex=0; map.setAttribute('role','group');
   map.setAttribute('aria-keyshortcuts','ArrowUp ArrowDown ArrowLeft ArrowRight Home Enter');
-  for(const name of ['layers','dates','reading','help','edge-guide'])id(name).hidden=false;
+  for(const name of ['layers','dates','reading','help','edge-guide','invitation'])id(name).hidden=false;
   restore();
   window.addEventListener('hashchange',restore);
   window.addEventListener('pageshow',restore);

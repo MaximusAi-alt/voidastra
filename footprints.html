@@ -9,8 +9,8 @@
 <title>COSMOS · Observation footprints · VOID</title>
 <meta name="description" content="Compare Roman and Webb coverage of the COSMOS field. Switch between their footprints to see why a visit centred inside one map can extend beyond it.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="footprints.css?v=field2">
-<script defer src="footprints.js"></script>
+<link rel="stylesheet" href="footprints.css?v=relay1">
+<script defer src="footprints.js?v=relay1"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=ring1"></script>
 <script defer src="bookmark.js?v=field2"></script><link rel="canonical" href="https://www.voidastra.com/footprints.html">
@@ -22,9 +22,9 @@
 <main>
 <article id="viewer" data-layer="both" data-date="all">
 <div class="heading">
-<div class="label">Observation footprints</div>
+<div class="label">Survey footprints</div>
 <h1>COSMOS</h1>
-<p>All eight Roman visit centres lie inside Webb’s map. About a third of Roman’s footprint lies outside.</p>
+<p id="invitation" hidden>Pick a point to test coverage.</p>
 </div>
 <figure>
 <div id="map" aria-label="Explore sky positions" aria-describedby="help readout">
@@ -78,27 +78,74 @@
 </svg>
 
 </div>
-<figcaption><span><b class="web-key"></b>Webb · NIRCam</span><span><b class="roman-key"></b>Roman · WFI</span></figcaption>
+<figcaption>
+ <a href="discover.html#picked-cosmos-webb"><b class="web-key"></b>Webb · NIRCam <span aria-hidden="true">↗</span></a>
+ <a href="discover.html#picked-cosmos-roman"><b class="roman-key"></b>Roman · WFI <span aria-hidden="true">↗</span></a>
+</figcaption>
 </figure>
 <div class="tools">
+<div id="reading" hidden>
+<div id="readout" role="status" aria-live="polite" aria-atomic="true"><strong id="state">Both footprints</strong><span id="position"></span></div>
+<button type="button" id="next" aria-label="Next sample">Next<small>sample</small> <span aria-hidden="true">→</span></button>
+</div>
+<div id="edge-guide" hidden><button type="button" id="edge">Test the edge →</button></div>
+<fieldset id="dates" hidden><legend>Roman visits · 2026 <em title="Each view spans six arcminutes">6′ across</em></legend>
+<label><input type="radio" name="date" value="all" checked><span>
+ <b>All visits</b>
+ <svg width="96" height="96" aria-hidden="true" focusable="false" viewBox="377.5 364.5 48 48">
+  <rect width="720" height="720" fill="#102034"/>
+  <use href="#webb-shape" fill="#1389bf" fill-opacity=".61" stroke="#7ff4ff" stroke-width=".72"/>
+  <use href="#all-shape" fill="#f69a3f" fill-rule="evenodd" fill-opacity=".24" stroke="#ffd187" stroke-width=".85"/>
+  <use href="#oct-lines" fill="none" stroke="#ffce8d" stroke-width=".4" opacity=".81"/><use href="#nov-lines" fill="none" stroke="#ffce8d" stroke-width=".4" opacity=".81"/>
+  <g class="aim" fill="none" transform="translate(401.5 388.5)">
+   <circle r="2.5" stroke="#011022" stroke-width="1.9"/><circle r="2.5" stroke="white" stroke-width=".75"/>
+   <path d="M-7 0h3M4 0h3M0 -7v3M0 4v3" stroke="#fff" stroke-width=".8"/>
+   <circle r=".67" fill="#fff"/>
+  </g>
+ </svg>
+ <small></small>
+</span></label>
+<label><input type="radio" name="date" value="oct"><span>
+ <b>24 Oct</b>
+ <svg width="96" height="96" aria-hidden="true" focusable="false" viewBox="377.5 364.5 48 48">
+  <rect width="720" height="720" fill="#102034"/>
+  <use href="#webb-shape" fill="#1389bf" fill-opacity=".61" stroke="#7ff4ff" stroke-width=".72"/>
+  <use href="#oct-shape" fill="#f69a3f" fill-rule="evenodd" fill-opacity=".24" stroke="#ffd187" stroke-width=".85"/>
+  <use href="#oct-lines" fill="none" stroke="#ffce8d" stroke-width=".4" opacity=".81"/>
+  <g class="aim" fill="none" transform="translate(401.5 388.5)">
+   <circle r="2.5" stroke="#011022" stroke-width="1.9"/><circle r="2.5" stroke="white" stroke-width=".75"/>
+   <path d="M-7 0h3M4 0h3M0 -7v3M0 4v3" stroke="#fff" stroke-width=".8"/>
+   <circle r=".67" fill="#fff"/>
+  </g>
+ </svg>
+ <small></small>
+</span></label>
+<label><input type="radio" name="date" value="nov"><span>
+ <b>12 Nov</b>
+ <svg width="96" height="96" aria-hidden="true" focusable="false" viewBox="377.5 364.5 48 48">
+  <rect width="720" height="720" fill="#102034"/>
+  <use href="#webb-shape" fill="#1389bf" fill-opacity=".61" stroke="#7ff4ff" stroke-width=".72"/>
+  <use href="#nov-shape" fill="#f69a3f" fill-rule="evenodd" fill-opacity=".24" stroke="#ffd187" stroke-width=".85"/>
+  <use href="#nov-lines" fill="none" stroke="#ffce8d" stroke-width=".4" opacity=".81"/>
+  <g class="aim" fill="none" transform="translate(401.5 388.5)">
+   <circle r="2.5" stroke="#011022" stroke-width="1.9"/><circle r="2.5" stroke="white" stroke-width=".75"/>
+   <path d="M-7 0h3M4 0h3M0 -7v3M0 4v3" stroke="#fff" stroke-width=".8"/>
+   <circle r=".67" fill="#fff"/>
+  </g>
+ </svg>
+ <small></small>
+</span></label>
+</fieldset>
+<p id="explain" class="note" role="status"></p>
 <fieldset id="layers" hidden><legend class="sr">Visible footprints</legend>
 <label><input type="radio" name="layer" value="both" checked><span>Both</span></label>
 <label><input type="radio" name="layer" value="webb"><span>Webb</span></label>
 <label><input type="radio" name="layer" value="roman"><span>Roman</span></label>
 <label><input type="radio" name="layer" value="shared"><span>Overlap</span></label>
 </fieldset>
-<div id="reading" hidden>
-<div id="readout" role="status" aria-live="polite" aria-atomic="true"><strong id="state">Both footprints</strong><span id="position"></span></div>
-<button type="button" id="next">Next sample <span aria-hidden="true">→</span></button>
-</div>
-<p id="lens-position" role="status" hidden>Near the <a href="#ring-story">COSMOS-Web Ring photo</a> centre. Coverage alone cannot confirm a detection.</p><p id="help" hidden>Tap the map or use arrow keys to test both footprints, even when one layer is hidden.</p>
+<p id="lens-position" role="status" hidden>Near the <a href="#ring-story">COSMOS-Web Ring photo</a> centre. Coverage alone cannot confirm a detection.</p><p id="help" hidden>Tap the map or use the arrow keys. Each close-up spans six arcminutes around the crosshair and checks both surveys, even when one layer is hidden.</p>
 <noscript><p>The crosshair marks a sample inside both footprints. Cyan shows Webb. The amber grid traces Roman’s detectors. North is up, east is left.</p></noscript>
-<fieldset id="dates" hidden><legend>Roman visits · 2026</legend>
-<label><input type="radio" name="date" value="all" checked><span>All visits</span></label>
-<label><input type="radio" name="date" value="oct"><span>24 Oct</span></label>
-<label><input type="radio" name="date" value="nov"><span>12 Nov</span></label>
-</fieldset>
-<div id="edge-guide" hidden><button type="button" id="edge">Try a point near the edge →</button><p id="explain" class="note" role="status"></p></div>
+<p class="note" id="visit-centres">All eight Roman visit centres lie inside Webb’s map. About a third of the combined Roman footprint lies outside.</p>
 <div class="fractions" aria-live="polite" aria-atomic="true">
 <div><strong id="web-percent">95%</strong>of Webb’s footprint falls within Roman’s</div>
 <div><strong id="roman-percent">66%</strong>of Roman’s footprint falls within Webb’s</div>
