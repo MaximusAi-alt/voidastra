@@ -10,8 +10,15 @@ librarySky.fetchPriority='high';
 librarySky.dataset.src='atlas/assets/webb.webp';
 // Start the original cover immediately except on an anchored search.
 if(!(location.hash==='#chapters'&&new URLSearchParams(location.search).get('q')?.trim()&&window.IntersectionObserver))librarySky.src=librarySky.dataset.src;
+else{
+ // Skip hidden browsing artwork during initial search layout. Release it even if search cannot start.
+ const root=document.documentElement;
+ root.classList.add('opening-query');
+ document.addEventListener('DOMContentLoaded',()=>root.classList.remove('opening-query'),{once:true});
+}
 </script>
-<link rel="stylesheet" href="library/style.css"><script defer src="compass/find.js?v=wind1"></script><link rel="canonical" href="https://www.voidastra.com/library.html"><meta property="og:title" content="Space Library · Astronomy, planets and spaceflight"><meta property="og:description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta property="og:url" content="https://www.voidastra.com/library.html"><meta property="og:type" content="website"><meta property="og:image" content="https://www.voidastra.com/atlas/assets/webb.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library · Astronomy, planets and spaceflight","description":"Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries.","inLanguage":"en-GB","image":"https://www.voidastra.com/atlas/assets/webb.webp"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><link rel="stylesheet" href="compass/find.css?v=wind1"><style>a.beacon-story{box-sizing:border-box;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f8f8fa;background:#080e1c;overflow:hidden;text-decoration:none;text-align:left;padding:clamp(22px,3vw,46px) clamp(18px,3.2vw,48px);border-block:1px solid #abc6fa38}
+<style>html.opening-query #picks{display:none!important}</style>
+<link rel="stylesheet" href="library/style.css"><script defer src="compass/find.js?v=iris1"></script><link rel="canonical" href="https://www.voidastra.com/library.html"><meta property="og:title" content="Space Library · Astronomy, planets and spaceflight"><meta property="og:description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta property="og:url" content="https://www.voidastra.com/library.html"><meta property="og:type" content="website"><meta property="og:image" content="https://www.voidastra.com/atlas/assets/webb.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library · Astronomy, planets and spaceflight","description":"Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries.","inLanguage":"en-GB","image":"https://www.voidastra.com/atlas/assets/webb.webp"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><link rel="stylesheet" href="compass/find.css?v=iris1"><style>a.beacon-story{box-sizing:border-box;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f8f8fa;background:#080e1c;overflow:hidden;text-decoration:none;text-align:left;padding:clamp(22px,3vw,46px) clamp(18px,3.2vw,48px);border-block:1px solid #abc6fa38}
 a.beacon-story:focus-visible{outline:3px solid #ffdf9c;outline-offset:-4px}
 a.beacon-story img{position:absolute;z-index:-2;max-width:none;width:62%;height:100%;top:0;right:0;object-fit:cover;object-position:50% 37%;opacity:.89}
 a.beacon-story:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080e1c 39%,#080e1c9c 59%,transparent 85%)}
@@ -878,7 +885,7 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 <div class="threads"><a href="read-field-planisphere-window.html?trail=stargaze#night-window"><i class="mini plate" style="background-image:url(parallax/luna.svg)"></i><span>Tonight’s sky<em>4 reads + Lab →</em></span></a><a href="read-field-moon-ruler.html?trail=depth"><i class="mini plate" style="background-image:url(library/stars.svg)"></i><span>How far away?<em>3 reads + Lab →</em></span></a><a href="read-near-solar-yellow-line.html?trail=motion"><i class="mini plate" style="background-image:url(library/signal.svg)"></i><span>Hidden motion<em>3 reads + Lab →</em></span></a><a href="read-field-aperture-edges.html?trail=light"><i class="mini plate" style="background-image:url(library/telescope.svg)"></i><span>Counting light<em>3 reads + Lab →</em></span></a><a href="read-europa.html?trail=ice"><i class="mini" style="background-image:radial-gradient(circle at 28% 25%,transparent 25%,#01020bea 78%),url(parallax/icy.svg)"></i><span>Beneath the ice<em>6 stops →</em></span></a><a href="read-horizon.html?trail=gravity"><i class="mini plate" style="background-image:url(gravity/eso2208-eht-mwa.jpg)"></i><span>Invisible gravity<em>5 stops →</em></span></a><a href="read-cliffs.html?trail=stars"><i class="mini plate" style="background-image:var(--carina-mini,var(--carina-preview))"></i><span>The lives of stars<em>5 stops →</em></span></a><div class="outer-thread">
 <a href="read-assist.html?trail=voyager"><div class="outer-worlds" aria-hidden="true"><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="15" fill="#f3c799"/><path d="M11 12q10 5 25 2M9 18q12 6 29 3M10 27q12 6 26 2" stroke="#a45739" stroke-width="3"/><ellipse cx="29" cy="26" rx="4" ry="2.2" fill="#9a4339"/></svg><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><g transform="rotate(-24 23 21)"><ellipse cx="23" cy="21" rx="21" ry="6" stroke="#d9b07c" stroke-width="2.6"/><circle cx="23" cy="21" r="12" fill="#ebc992"/><path d="M2 21a21 6 0 0 0 42 0" stroke="#fff0c9" stroke-width="2.6"/></g></svg><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><ellipse cx="23" cy="21" rx="7" ry="20" transform="rotate(22 23 21)" stroke="#8cdeeb"/><circle cx="23" cy="21" r="12" fill="#8bdadd"/><path d="M15 27q11 0 14-15" stroke="#cef9ff" stroke-opacity=".68" stroke-width="2"/></svg><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="12" fill="#6d9df3"/><g transform="rotate(-15 23 21)"><ellipse cx="27" cy="19" rx="4.6" ry="2.9" fill="#193a78"/><path d="M13 26q7 2 18 0m-16-2h4" stroke="#e1efff" stroke-width="1.5"/></g></svg><svg viewBox="0 0 46 42" fill="none" aria-hidden="true" focusable="false"><circle cx="23" cy="21" r="10" fill="#debdba"/><path d="M14 19l5 2 5-3 3-6q6 4 5 10l-8 4-1 5q-8-1-9-12" fill="#c5dff2"/><path d="M17 25l6-4 5 2" stroke="#937788" stroke-width="1.6"/></svg></div><span>Beyond Jupiter</span><em>5 stops · Flyby →</em></a>
 <a class="outer-rings" href="read-saturn.html?trail=voyager#ring-scan">Scan Saturn’s rings <b aria-hidden="true">↗</b></a>
-</div></div></section><a href="read-sky-l1527-hourglass.html?trail=webb" class="webbtrail"><img src="library/telescope.svg" alt=""><span>Through Webb<em>Inspect five infrared images</em></span><b aria-hidden="true">↗</b></a></div><section id="chapters"><h2 id="count" tabindex="-1" aria-live="polite">Browse the Library</h2><button type="button" id="edit-search" hidden aria-controls="q">
+</div></div></section><a href="read-sky-l1527-hourglass.html?trail=webb" class="webbtrail"><img src="library/telescope.svg" alt=""><span>Through Webb<em>Inspect five infrared images</em></span><b aria-hidden="true">↗</b></a><a class="iris-preview" href="library.html?q=Through%20Webb#chapters" hidden>Preview all five images →</a></div><section id="chapters"><h2 id="count" tabindex="-1" aria-live="polite">Browse the Library</h2><button type="button" id="edit-search" hidden aria-controls="q">
  <bdi dir="auto"></bdi>
  <span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 16 12-12a2.83 2.83 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/></svg>Edit<span class="sr"> search</span></span>
 </button>
@@ -936,6 +943,21 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
   </a>
   <a class="spot-flight" href="planets.html#jupiter">Fly around Jupiter</a>
  </div>
+</template>
+<template id="portrait-iris">
+ <section class="iris-card" aria-label="Through Webb">
+  <a class="iris-art">
+   <span class="iris-missing" hidden>Image unavailable</span>
+   <small></small><strong></strong>
+  </a>
+  <div class="iris-steps" hidden>
+   <button type="button" aria-label="Previous Webb image">←</button>
+   <span aria-live="polite" aria-atomic="true"></span>
+   <button type="button" aria-label="Next Webb image">→</button>
+  </div>
+  <a class="iris-read" hidden>Read the story</a>
+  <footer><a class="iris-credit"></a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+ </section>
 </template>
 <template id="portrait-82">
  <div class="m82-route">

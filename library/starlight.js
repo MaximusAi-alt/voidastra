@@ -21,6 +21,26 @@
  if(badge&&trail){
   trail.querySelector('small').replaceWith(badge);
   trail.hidden=false;
+  const raw=new URLSearchParams(location.search).get('q');
+  if(raw){
+   const text=raw.slice(0,100).replace(/[\uD800-\uDBFF]$/,'');
+   const context=encodeURIComponent(text);
+   for(const a of document.querySelectorAll('.st-trail a,[data-path="webb"] a')){
+    const href=a.getAttribute('href');
+    if(href?.endsWith('?trail=webb'))a.setAttribute('href',href+'&q='+context);
+   }
+   const step=trail.dataset.step;
+   if(/^[1-5]$/.test(step)&&/^(?:through webb(?: path| tour)?|(?:webb|jwst) (?:tour|path|trail|photo tour|images tour))$/.test(text.trim().toLowerCase().replace(/[^a-z0-9]+/g,' ').trim())){
+    const back='library.html?q='+context+'&webbStep='+step+'#chapters';
+    $('back').setAttribute('href',back);
+    for(const a of document.querySelectorAll('.st-trail a[href="library.html#paths"],[data-path="webb"] a.complete')){
+     a.setAttribute('href',back);
+     if(a.classList.contains('complete'))a.textContent='Path complete · Return to your search →';
+     else a.setAttribute('aria-label','Return to your Webb search');
+    }
+   }
+  }
+
  }
  if(!dialog?.showModal||!window.PointerEvent)return;
  let image=$('frame'),loading=false,full=false;

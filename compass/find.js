@@ -212,6 +212,111 @@ function offerM82(slot,query){
  const tail='?q='+encodeURIComponent(queryLimit(q.value));
  for(const a of card.querySelectorAll('[data-story]'))a.href='read-'+a.dataset.story+'.html'+tail;
 }
+// Only exact subjects bypass the large article index. Reuse the established Webb viewer routes.
+const irisStops=[{"id":"sky-l1527-hourglass","name":"L1527","terms":["l1527","l 1527","hourglass protostar","webb hourglass","protostar l1527"],"key":"weic2219a","instrument":"NIRCam","credit":"NASA, ESA, CSA, and STScI, J. DePasquale (STScI)","img":"plates/weic2219a.jpg","width":1280,"height":1306},{"id":"sky-ic348-low-mass","name":"IC 348","terms":["ic 348","ic348","ic 348 cluster","ic348 cluster","star cluster ic 348"],"key":"weic2331a","instrument":"NIRCam","credit":"NASA, ESA, CSA, STScI, and K. Luhman (Penn State University) and C. Alves de Oliveira (European Space Agency)","img":"plates/weic2331a.jpg","width":1280,"height":1716},{"id":"sky-southern-ring-shapers","name":"Southern Ring Nebula","terms":["southern ring","southern ring nebula","ngc3132"],"key":"weic2207b","instrument":"NIRCam","credit":"NASA, ESA, CSA, STScI, and the Webb ERO Production Team","img":"plates/weic2207b.jpg","width":1280,"height":1192},{"id":"sky-m82-wind","name":"M82","terms":["m82","messier 82","messier82","cigar galaxy","the cigar galaxy","ngc3034"],"key":"potm2506a","instrument":"NIRCam","credit":"ESA/Webb, NASA & CSA, A. Bolatto","img":"plates/potm2506a.jpg","width":1280,"height":541},{"id":"sky-stephan-quintet-shock","name":"Stephan’s Quintet","terms":["stephan s quintet","stephan quintet","stephans quintet","hcg 92","hcg92"],"key":"weic2208b","instrument":"MIRI","credit":"NASA, ESA, CSA, and STScI","img":"plates/weic2208b.jpg","width":1280,"height":1073}];
+const irisVariants={"hourglass-miri":{"key":"L1527-1","instrument":"MIRI","credit":"NASA, ESA, CSA, STScI","img":"plates/L1527-1.jpg","width":1280,"height":1019},"southern-ring-miri":{"key":"weic2207c","instrument":"MIRI","credit":"NASA, ESA, CSA, STScI, and the Webb ERO Production Team","img":"library/weic2207c.jpg","width":1306,"height":1133},"quintet-composite":{"key":"weic2208a","instrument":"NIRCam + MIRI","credit":"NASA, ESA, CSA, and STScI","img":"plates/weic2208a.jpg","width":1280,"height":1227}};
+const irisTours=new Set(["through webb","through webb tour","through webb path","webb tour","jwst tour","webb trail","webb photo tour","webb images tour","webb path"]);
+const irisTerms=new Map();
+const irisIds=irisStops.map(s=>s.id);
+const irisTemplate=$('#portrait-iris');
+const irisIndex=term=>irisTerms.get(term);
+const irisStep=value=>/^[1-5]$/.test(value)?Number(value)-1:0;
+let irisPosition=0;
+if(irisTemplate){
+ const preview=$('.iris-preview');
+ if(preview)preview.hidden=false;
+ for(const term of irisTours)irisTerms.set(norm(term),['iris',irisIds,-1]);
+ const modifiers=[
+  ['nircam','near infrared','miri','mid infrared','disc','disk','waist','dust disc'],
+  ['nircam','near infrared'],
+  ['nircam','near infrared','miri','mid infrared','pair','central stars','white dwarf','rays','spokes'],
+  [],
+  ['miri','mid infrared','shock','shockwave','composite','foreground','nircam miri','miri nircam']
+ ];
+ for(const [i,stop] of irisStops.entries()){
+  const record=['iris',[stop.id],i];
+  for(const key of stop.terms){
+   irisTerms.set(norm('through webb '+key),record);
+   if(i===3)continue;
+   irisTerms.set(norm(key),record);
+   for(const mod of ['webb',...modifiers[i]]){
+    irisTerms.set(norm(mod+' '+key),record);
+    irisTerms.set(norm(key+' '+mod),record);
+   }
+  }
+  if(i===0)for(const mod of ['nircam','miri'])irisTerms.set('hourglass '+mod,record);
+ }
+}
+function irisHref(id){
+ return 'read-'+id+'.html?q='+encodeURIComponent(queryLimit(q.value))+'&trail=webb';
+}
+function irisOffer(slot,record){
+ const tour=record[2]===-1;
+ const index=tour?irisPosition:record[2],stop=irisStops[index];
+ const inspect=tour?null:webbView(resultQuery);
+ const scene=inspect?.[2].split('#webb=')[1]?.split(',')[0];
+ const variant=irisVariants[scene];
+ const photo=variant||stop;
+ let card=slot.querySelector('.iris-card');
+ if(!card){
+  card=irisTemplate.content.firstElementChild.cloneNode(true);
+  const buttons=card.querySelectorAll('button');
+  const move=amount=>{
+   if(!card.isConnected||!irisTours.has(resultQuery))return;
+   irisPosition=(irisPosition+amount+irisStops.length)%irisStops.length;
+   irisOffer(slot,irisIndex(resultQuery));
+   searchCopy?.reset();
+   const href=searchPath(location.hash==='#chapters');
+   try{history.replaceState({...history.state,irisPosition},'',href)}
+   catch{try{history.replaceState({...history.state,irisPosition},'')}catch{}}
+  };
+  buttons[0].onclick=()=>move(-1);
+  buttons[1].onclick=()=>move(1);
+  card.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey||!irisTours.has(resultQuery))return;
+   e.preventDefault();move(e.key==='ArrowLeft'?-1:1);
+  };
+  const art=card.querySelector('.iris-art');
+  let start;
+  art.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  art.addEventListener('touchcancel',()=>{start=null});
+  art.addEventListener('touchend',e=>{
+   if(!start||e.touches.length||!irisTours.has(resultQuery))return;
+   const end=e.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+   start=null;
+   if(Math.abs(dx)>=46&&Math.abs(dx)>2*Math.abs(dy)){
+    if(e.cancelable)e.preventDefault();
+    move(dx<0?1:-1);
+   }
+  },{passive:false});
+  slot.replaceChildren(card);
+ }
+ const art=card.querySelector('.iris-art'),link=card.querySelector('.iris-read'),credit=card.querySelector('.iris-credit'),steps=card.querySelector('.iris-steps');
+ const story='read-'+stop.id+'.html?q='+encodeURIComponent(queryLimit(q.value));
+ const target=tour?irisHref(stop.id):story+(variant?'#rp-title':'');
+ art.href=inspect?inspect[2]:target;
+ art.querySelector('small').textContent=(inspect?'Inspect':tour?'Explore':'Read')+' · '+photo.instrument+' crop';
+ art.querySelector('strong').textContent=stop.name;
+ art.setAttribute('aria-label',inspect?'Inspect '+stop.name+' with Webb · '+inspect[1]:stop.name+' · Open the '+photo.instrument+' story');
+ link.hidden=tour;
+ link.href=variant?target:irisHref(stop.id);
+ link.textContent=variant?'Read about this view':'Join the tour · '+(index+1)+' of 5';
+ steps.hidden=!tour;
+ steps.querySelector('span').textContent='Through Webb · '+(index+1)+' / 5';
+ credit.href='https://esawebb.org/images/'+photo.key+'/';
+ credit.textContent=photo.credit;
+ if(card.dataset.key!==photo.key){
+  card.dataset.key=photo.key;
+  const missing=art.querySelector('.iris-missing');
+  missing.hidden=true;
+  art.querySelector('img')?.remove();
+  const img=document.createElement('img');
+  img.alt='';img.width=photo.width;img.height=photo.height;
+  img.onerror=()=>{if(img.parentNode===art){img.remove();missing.hidden=false}};
+  img.src=photo.img;
+  art.prepend(img);
+ }
+}
 const catalogueFields=[
  ['82',m82Fields,[...m82Routes.keys()]],
  ['51',['far-m51-streaming','path-herschel-petals'],whirlAliases],
@@ -225,12 +330,13 @@ for(const entry of catalogueFields){
  for(const name of ['m'+number,'messier '+number,'messier'+number,...aliases])catalogueIndex.set(name,entry);
 }
 function catalogueView(query){
- const record=catalogueIndex.get(query);
+ const record=irisIndex(query)||catalogueIndex.get(query);
  return record&&document.getElementById('portrait-'+record[0])?record:null;
 }
 function offerPortrait(slot,record){
  slot.classList.remove('world-choice');
  slot.hidden=false;
+ if(record[0]==='iris'){irisOffer(slot,record);return}
  if(record[0]==='82'){offerM82(slot,resultQuery);return}
  if(record[0]==='51'){spiralEntry(slot);return}
  if(slot.firstElementChild?.dataset.messier===record[0])return;
@@ -386,6 +492,7 @@ function resultHref(row){
  if(row.id==='ring-study')return row.el.getAttribute('href');
  const query=resultQuery;
  const context='?q='+encodeURIComponent(queryLimit(q.value));
+ if(irisIndex(query)?.[2]===-1&&irisIds.includes(row.id))return irisHref(row.id);
  if(row.id==='far-m51-streaming'&&catalogueView(query)?.[0]==='51'){
   const band=spiralBand(query);
   return row.el.getAttribute('href')+context+(band==='mix'?'':'#'+band);
@@ -2875,7 +2982,7 @@ function search(){
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family,destination);
  results.toggleAttribute('data-destination',!!destination);
- $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro,#jump .m82-route')||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro,#jump .m82-route,#jump .iris-card')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
@@ -2960,7 +3067,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...catalogueIndex.keys(),'crab nebula','crab nebula hubble detail','crab nebula webb detail','hubble crab nebula detail','webb crab nebula detail','hubble crab detail','webb crab detail','jwst','inspect the crab nebula','crab in infrared','crab in visible light','crab nebula in visible light','crab nebula in infrared','compare the crab nebula','m1','messier 1','crab visible light','crab infrared','radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...irisTerms.keys(),...catalogueIndex.keys(),'crab nebula','crab nebula hubble detail','crab nebula webb detail','hubble crab nebula detail','webb crab nebula detail','hubble crab detail','webb crab detail','jwst','inspect the crab nebula','crab in infrared','crab in visible light','crab nebula in visible light','crab nebula in infrared','compare the crab nebula','m1','messier 1','crab visible light','crab infrared','radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'great red spot','jupiter s great red spot','jupiter great red spot','red spot on jupiter','how deep is the great red spot',
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
@@ -2969,6 +3076,7 @@ for(const name of [...catalogueIndex.keys(),'crab nebula','crab nebula hubble de
 // A submitted search opens at its results. Editing the query leaves scroll alone.
 function searchPath(submitted){
  const value=queryLimit(q.value);
+ const step=irisIndex(norm(value))?.[2]===-1&&irisPosition?'&webbStep='+(irisPosition+1):'';
  const dial=$('#jump:not([hidden]) .solar-dial[data-selected]');
  const model=$('#jump:not([hidden]) .lunar-key');
  const shadow=model?.dataset.request===norm(value)?'&shadow='+model.dataset.shadow:'';
@@ -2977,7 +3085,7 @@ function searchPath(submitted){
  const io=$('#jump:not([hidden]) .io-key');
  const light=io?.dataset.request===norm(value)?'&ioLight='+io.dataset.light:'';
  const time=dial?.dataset.question===value?'&sunMin='+(Number(dial.querySelector('input').value)/10).toFixed(1):'';
- return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow+phase+light:'')+(submitted&&value.trim()?'#chapters':'');
+ return location.pathname+(value?'?q='+encodeURIComponent(value)+time+shadow+phase+light+step:'')+(submitted&&value.trim()?'#chapters':'');
 }
 // One search field owns the value. Editing the result title must not clear
 // a query, create a new history entry or change a shared model setting.
@@ -3045,6 +3153,7 @@ function savePlan(){
  saveSearch(false);
 }
 function update(event){
+ if(event?.type==='input'||!q.value)irisPosition=0;
  searchCopy?.reset();
  clearTimeout(planTimer);planTimer=0;
  if(event?.type==='plan'){
@@ -3120,6 +3229,9 @@ function restore(){
  clearTimeout(lookupTimer);lookupTimer=0;
  const saved=location.protocol==='file:'?history.state?.libraryQuery:null;
  q.value=queryLimit(typeof saved==='string'?saved:new URLSearchParams(location.search).get('q')||'');
+ const activeTour=irisIndex(norm(q.value))?.[2]===-1;
+ const cached=location.protocol==='file:'?history.state?.irisPosition:null;
+ irisPosition=activeTour?(Number.isInteger(cached)&&cached>=0&&cached<5?cached:irisStep(new URLSearchParams(location.search).get('webbStep'))):0;
  if(q.value.trim())getText();search();reveal();
 }
 $('form').hidden=false;
@@ -3133,7 +3245,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a,#next-destination');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,.m82-route,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,.m82-route,.iris-card,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
