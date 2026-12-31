@@ -230,7 +230,12 @@ document.addEventListener('visibilitychange',sync);
 for(const e of ['hashchange','pageshow'])addEventListener(e,sync);
 addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;prev=0});
 function watch(){
- new IntersectionObserver(rows=>{visible=rows[0].isIntersecting;sync()},{threshold:0}).observe(top);
+ // An edge touching the viewport has no visible pixels. Avoid starting the
+ // Earth renderer and its texture downloads on the adjoining light study.
+ new IntersectionObserver(rows=>{
+  visible=rows[rows.length-1].intersectionRatio>=.01;
+  sync();
+ },{threshold:.01}).observe(top);
 }
 if(document.readyState==='complete')watch();else addEventListener('load',watch,{once:true});
 })();
