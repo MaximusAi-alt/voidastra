@@ -4,9 +4,18 @@
  const photos=[...root.querySelectorAll('picture:not([data-load-on-entry])')];
  function load(pic){pic.querySelector('source')?.remove()}
  if(!('IntersectionObserver' in window)){photos.forEach(load);return}
+ // Hidden chapters should not download multi-megabyte photographs behind a shared view.
+ const viewer=document.getElementById('lt');
+ const paused=new Set();
+ viewer?.addEventListener('close',()=>{
+  if(viewer.open)return;
+  for(const scene of paused)loading.observe(scene);
+  paused.clear();
+ });
  const loading=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    loading.unobserve(entry.target);
+   if(viewer?.open){paused.add(entry.target);continue}
    load(entry.target.querySelector('picture'));
   }
  },{rootMargin:Math.round(innerHeight*.91)+'px 0px'});

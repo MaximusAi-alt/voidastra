@@ -1,13 +1,13 @@
 /* A contained image lens. Coordinates are the visible centre in image space. */
 (function () {
   'use strict';
-  window.voidLens = function (viewport, img, onChange) {
+  window.voidLens = function (viewport, img, onChange, source = img) {
     var z = 1, x = .5, y = .5, points = new Map(), gesture = null, lastTap = 0, tapped = null, multi = false;
     var dead = false, ro;
     function geometry() {
       var w = viewport.clientWidth, h = viewport.clientHeight;
-      var base = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-      return { w: w, h: h, base: base, iw: img.naturalWidth * base, ih: img.naturalHeight * base };
+      var base = Math.min(w / source.naturalWidth, h / source.naturalHeight);
+      return { w: w, h: h, base: base, iw: source.naturalWidth * base, ih: source.naturalHeight * base };
     }
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function maxZoom(g) { return Math.min(16, Math.max(8, 1 / g.base)); }
@@ -95,6 +95,12 @@
     render();
     return {
       set: set,
+      replace: function (next) {
+        if (dead) return;
+        img.replaceWith(next);
+        img = next;
+        render();
+      },
       zoom: function (factor) { var g = geometry(); if (Number.isFinite(factor) && factor > 0) zoomAt(factor, { x: g.w / 2, y: g.h / 2 }); },
       reset: function () { set(1, .5, .5); },
       get: get,

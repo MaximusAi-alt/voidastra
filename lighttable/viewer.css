@@ -149,3 +149,7 @@ html:has(#lt[open]),body:has(#lt[open]){overflow:hidden;overscroll-behavior:none
 #kv-dialog #kv-list li a{display:block;align-content:center}
 #kv-dialog #kv-list small{display:block;color:#bbc4da;font-size:.79rem;line-height:1.5}
 @media(max-width:420px){#kv-dialog li{gap:8px;flex-wrap:wrap}#kv-dialog li a{flex:1 1 130px}}
+
+/* Keep the preview usable when detail cannot load. */
+#lt #lt-retry:not([hidden]){position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);padding:.5rem .88rem;border-radius:22px;background:#070914ed;border:1px solid #ffdea978;color:var(--lt-gold);font-size:.89rem}
+#lt #lt-retry[hidden]{display:none}

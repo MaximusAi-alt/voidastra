@@ -10,6 +10,24 @@
 <title>VOID · Interactive astronomy, space films and planet flights</title>
 <meta name="description" content="Fly around eight planets and 13 moons, watch space films in 4K and explore 800 illustrated astronomy questions in the VOID Space Library.">
 <style>
+/* The shared photograph stays in sight while the controls initialise. */
+html[data-first-plate]::before,html[data-first-plate]::after{
+ --frame-h:min(calc(100vw / var(--webb-ratio)),max(1px,100dvh - 10rem));
+ --edge:calc((100dvh - var(--frame-h)) / 2);
+ position:fixed;inset:0;z-index:2147483600;box-sizing:border-box;text-align:center;text-wrap:balance;
+ color:#ffe1a6;letter-spacing:.055em;font:600 .84rem/1.45 system-ui,sans-serif;
+}
+html[data-first-plate]::before{
+ content:attr(data-first-plate);padding:1.5rem 1rem;
+ padding-top:max(env(safe-area-inset-top),calc(var(--edge) - 3.2rem));
+ background:var(--webb-frame) center/contain no-repeat,radial-gradient(ellipse at center,#121829,#04050c 80%);
+ background-size:auto var(--frame-h),cover;
+}
+html[data-first-plate]::after{
+ content:attr(data-first-credit);color:#c2c9da;letter-spacing:normal;font:400 .76rem/1.4 system-ui,sans-serif;
+ padding:0 max(1rem,env(safe-area-inset-right)) 0 max(1rem,env(safe-area-inset-left));
+ padding-top:calc(100dvh - var(--edge) + 1.3rem);pointer-events:none;
+}
 /* A quiet horizon on a quick swipe home, until the original Earth is ready. */
 html[data-dawn-held] #eventide .ev-image {
  background-image:
@@ -19,7 +37,35 @@ html[data-dawn-held] #eventide .ev-image {
 }
 </style>
 <script>
-if(location.hash==='#sky-orbits'&&location.protocol!=='file:'&&typeof IntersectionObserver==='function'){
+// A shared photograph gets first use of the connection.
+const webbPlate=(()=>{
+    const match=/^#webb=([a-z-]+)(?:,(\d{1,2}(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?))?$/.exec(location.hash);
+    if(!match||match[2]!==undefined&&(+match[2]<1||+match[2]>16||+match[3]>1||+match[4]>1))return;
+    const [path,label,credit,ratio]=new Map([["hourglass",["plates/weic2219a.jpg","L1527 \u00b7 Webb NIRCam","NASA, ESA, CSA, and STScI, J. DePasquale (STScI) \u00b7 CC BY 4.0",0.98005]],["hourglass-miri",["plates/L1527-1.jpg","L1527 \u00b7 Webb MIRI","NASA, ESA, CSA, STScI \u00b7 CC BY 4.0",1.25654]],["southern-ring",["plates/weic2207b.jpg","Southern Ring Nebula \u00b7 Webb NIRCam","NASA, ESA, CSA, STScI, and the Webb ERO Production Team \u00b7 CC BY 4.0",1.07376]],["southern-ring-miri",["library/weic2207c.jpg","Southern Ring Nebula \u00b7 Webb MIRI","NASA, ESA, CSA, STScI, and the Webb ERO Production Team \u00b7 CC BY 4.0",1.15269]],["quintet",["plates/weic2208b.jpg","Stephan\u2019s Quintet \u00b7 Webb MIRI","NASA, ESA, CSA, and STScI \u00b7 CC BY 4.0",1.19278]],["quintet-composite",["plates/weic2208a.jpg","Stephan\u2019s Quintet \u00b7 Webb NIRCam + MIRI","NASA, ESA, CSA, and STScI \u00b7 CC BY 4.0",1.04302]]]).get(match[1])||[];
+    if(!path||!window.HTMLDialogElement?.prototype.showModal||!window.PointerEvent)return;
+    // Match the viewer's image request even when HTTP caching is disabled.
+    const first=new Image();
+    first.fetchPriority='high';
+    first.src=path;
+    const root=document.documentElement;
+    root.style.setProperty('--webb-frame','url("'+path+'")');
+    root.style.setProperty('--webb-ratio',ratio);
+    root.dataset.firstCredit=credit;
+    root.dataset.firstPlate=label;
+    const clear=()=>{
+        clearTimeout(timeout);
+        delete root.dataset.firstPlate;
+        delete root.dataset.firstCredit;
+        root.style.removeProperty('--webb-frame');
+        root.style.removeProperty('--webb-ratio');
+        for(const name of events)removeEventListener(name,clear,true);
+    };
+    const events=['DOMContentLoaded','pagehide','hashchange','keydown','pointerdown'];
+    const timeout=setTimeout(clear,3500);
+    for(const name of events)addEventListener(name,clear,true);
+    return path;
+})();
+if((webbPlate||location.hash==='#sky-orbits')&&location.protocol!=='file:'&&typeof IntersectionObserver==='function'){
     const root=document.documentElement;
     root.dataset.dawnHeld='';
     const horizon='Illustrated sunrise above a blue horizon';
@@ -31,7 +77,7 @@ if(location.hash==='#sky-orbits'&&location.protocol!=='file:'&&typeof Intersecti
         earth.setAttribute('aria-label',horizon);
     },{once:true});
     function wake(){
-        if(loading||location.hash==='#dark-star'||location.hash==='#first-light')return;
+        if(loading||document.getElementById('lt')?.open||location.hash==='#dark-star'||location.hash==='#first-light')return;
         loading=true;
         const poster=new Image();
         poster.fetchPriority='high';
@@ -55,7 +101,7 @@ if(location.hash==='#sky-orbits'&&location.protocol!=='file:'&&typeof Intersecti
         },{threshold:.01});
         observer.observe(document.getElementById('top'));
     },{once:true});
-}else if (location.hash !== '#dark-star' && location.hash !== '#first-light') {
+}else if (!webbPlate && location.hash !== '#dark-star' && location.hash !== '#first-light') {
     for (const [orientation, image] of [['portrait', 'dawn-tall.webp'], ['landscape', 'dawn.webp']]) {
         const preload = document.createElement('link');
         preload.rel = 'preload';
@@ -117,7 +163,7 @@ a.beacon-story:hover strong{text-decoration:underline;text-decoration-thickness:
 #picks a.beacon-story,.labtop a.beacon-story{border-radius:12px;margin:16px 0}
 main>a.beacon-story{padding-inline:var(--space,5vw)}
 @media(max-width:640px){a.beacon-story{padding:22px 16px;gap:6px}a.beacon-story img{width:82%;right:-16%;object-position:40% 40%}a.beacon-story:before{background:linear-gradient(90deg,#080e1c 32%,#080e1ca8 66%,#080e1c15)}a.beacon-story small{font-size:.65rem;letter-spacing:.12em}a.beacon-story strong{max-width:12ch;font-size:1.87rem}a.beacon-story em{display:block;font-size:.91rem;max-width:21ch}}
-</style><link rel="stylesheet" href="aperture/orbit.css?v=invite1"><script defer src="aperture/orbit.js?v=lift1"></script><link rel="stylesheet" href="descent/vistas.css"><script defer src="descent/vistas.js?v=entry2"></script><link rel="stylesheet" href="waypoints/chapters.css?v=key1"><script defer src="waypoints/chapters.js?v=key1"></script><link rel="stylesheet" href="lighttable/viewer.css?v=save1"><script defer src="lighttable/lens.js"></script><script defer src="lighttable/viewer.js?v=save2"></script><style>#library-journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:clamp(24px,3vw,52px) var(--space);background:linear-gradient(108deg,#151226,#0a0e19 48%,#09192c)}
+</style><link rel="stylesheet" href="aperture/orbit.css?v=invite1"><script defer src="aperture/orbit.js?v=lift1"></script><link rel="stylesheet" href="descent/vistas.css"><script defer src="descent/vistas.js?v=prism1"></script><link rel="stylesheet" href="waypoints/chapters.css?v=key1"><script defer src="waypoints/chapters.js?v=key1"></script><link rel="stylesheet" href="lighttable/viewer.css?v=prism1"><script defer src="lighttable/lens.js?v=prism1"></script><script defer src="lighttable/viewer.js?v=prism1"></script><style>#library-journeys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);padding:clamp(24px,3vw,52px) var(--space);background:linear-gradient(108deg,#151226,#0a0e19 48%,#09192c)}
 .g-intro{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.3em 1em;padding-bottom:12px;color:#c5c8dd;font-size:.8rem;border-bottom:1px solid #c5dbff30}
 .g-intro span{font-weight:600;color:#ffdcaa;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem}
 .g-trail{--tone:#d9c9ff;display:grid;grid-template-rows:auto 1fr;align-content:start;min-width:0;padding:18px 2vw 0;outline-offset:3px}
@@ -936,6 +982,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div id="lt-map" hidden aria-hidden="true"><img alt="" draggable="false"><i></i></div>
   <div id="lt-state" role="status"></div>
+  <button id="lt-retry" hidden>Preview only · Retry detail</button>
  </div>
  <div class="lt-controls">
   <div class="lt-zoom">
