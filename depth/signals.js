@@ -44,6 +44,7 @@
   catch{location.hash=route(key)}
  }
  function follow(){
+  if(id('mw-dialog')?.open)return;
   const key=keys.find(k=>location.hash===route(k));
   if(key||location.hash==='#signals'||location.hash==='#limit')choose(key||'combined');
  }
@@ -98,4 +99,234 @@
  choose(keys.find(k=>location.hash===route(k))||'combined');
  window.addEventListener('hashchange',follow);
  window.addEventListener('pageshow',event=>{if(event.persisted)follow()});
+// Inspect the published sky map without handing navigation to the image viewer.
+function inspection(){
+ const box=id('mw-dialog'),glass=id('mw-glass'),overview=id('mw-index'),openButton=id('signal-inspect');
+ if(!box?.showModal||!window.PointerEvent||!glass.getContext('2d')||!overview.getContext('2d'))return;
+ const controls=[...box.querySelectorAll('[data-mw]')],minus=id('mw-minus'),plus=id('mw-plus'),fit=id('mw-fit'),total=id('mw-ratio');
+ const waiting=id('mw-wait'),repeat=waiting.querySelector('button'),note=id('mw-note');
+ const [credit,original]=box.querySelectorAll('#mw-credit a');
+ const full=id('mw-full'),bounds=(n,a,b)=>Math.min(b,Math.max(a,n)),touches=new Map();
+ const guide={
+  '23':['K band','The broad red stripe is microwave emission from the Milky Way.'],
+  '94':['W band','The Milky Way appears narrower here. Its signal is still present.'],
+  combined:['Five bands','Less Galactic glow reveals the oldest light. Detail varies by band.']
+ };
+ // Reserve the tallest caption so a new band never nudges the view.
+ const captions=keys.map(k=>{
+  const line=document.createElement('span'),label=document.createElement('strong');
+  label.textContent=guide[k][0]+'. ';line.append(label,guide[k][1]);note.append(line);return line;
+ });
+ let pos,frame=0,opening,owner,picture,gesture,moved,navEntry=false,leaving=false;
+ const active=()=>originals[keys.indexOf(current)];
+ const start=()=>({x:.5,y:.5,z:1});
+ function present(){
+  if(frame||!box.open)return;
+  frame=requestAnimationFrame(render);
+ }
+ function view(){
+  const rect=glass.getBoundingClientRect();
+  const w=rect.width,h=rect.height,base=Math.min(w,h*2),sw=base*pos.z,sh=sw/2;
+  return {w,h,base,sw,sh,rect};
+ }
+ function limit(){
+  const {w,h,sw,sh}=view();
+  if(!sw)return;
+  // Keep the centre in the published oval, even near the map corners.
+  const x=Math.min(.5,w/(2*sw)),y=Math.min(.5,h/(2*sh));
+  pos.x=bounds(pos.x,x,1-x);pos.y=bounds(pos.y,y,1-y);
+  const r=2*Math.hypot(pos.x-.5,pos.y-.5);
+  if(r>1){pos.x=(pos.x-.5)/r+.5;pos.y=(pos.y-.5)/r+.5}
+ }
+ function draw(target,w,h,x,y,sw,sh){
+  const pixel=Math.min(devicePixelRatio||1,3,4096/w,4096/h);
+  const pw=Math.max(2,Math.round(w*pixel/2)*2),ph=target===overview?pw/2:Math.max(1,Math.round(h*pixel));
+  if(target.width!==pw)target.width=pw;
+  if(target.height!==ph)target.height=ph;
+  const ctx=target.getContext('2d');
+  ctx.setTransform(pw/w,0,0,ph/h,0,0);
+  ctx.clearRect(0,0,w,h);
+  if(picture?.naturalWidth&&picture.complete){
+   // Mask only the paper outside the sky, as on the main telescope.
+   ctx.save();ctx.beginPath();ctx.ellipse(x+sw/2,y+sh/2,sw*.4995,sh*.4995,0,0,Math.PI*2);ctx.clip();
+   ctx.drawImage(picture,x,y,sw,sh);ctx.restore();
+  }
+  return ctx;
+ }
+ function render(){
+  frame=0;if(!box.open)return;
+  const {w,h,base,sw,sh}=view();if(!base)return;
+  limit();
+  const left=w/2-pos.x*sw,top=h/2-pos.y*sh;
+  draw(glass,w,h,left,top,sw,sh);
+  const mw=overview.clientWidth,mh=mw/2;
+  if(mw){
+   const ctx=draw(overview,mw,mh,0,0,mw,mh);
+   if(picture?.naturalWidth){
+    const rect=[Math.max(1,-left/sw*mw),Math.max(1,-top/sh*mh),Math.min(mw-2,w/sw*mw),Math.min(mh-2,h/sh*mh)];
+    ctx.strokeStyle='#020715';ctx.lineWidth=3.5;ctx.strokeRect(...rect);
+    ctx.strokeStyle='#fff2ce';ctx.lineWidth=1.6;ctx.strokeRect(...rect);
+   }
+  }
+  const z=Number(pos.z.toFixed(1))+'×';
+  total.textContent=z;
+  glass.setAttribute('aria-label','WMAP '+guide[current][0]+', '+z+' relative to the fitted map');
+  minus.disabled=pos.z<=1;plus.disabled=pos.z>=15;
+ }
+ function status(){
+  if(!box.open)return;
+  const ok=picture.complete&&picture.naturalWidth>0,failed=picture.complete&&!ok;
+  box.dataset.ready=ok?'full':failed?'failed':'loading';
+  glass.setAttribute('aria-busy',String(!picture.complete));
+  waiting.hidden=ok;repeat.hidden=!failed;
+  waiting.querySelector('span').textContent=ok?'':failed?'Map unavailable':'Loading 4K map…';
+  present();
+ }
+ function select(key,again=false){
+  if(!keys.includes(key))return;
+  touches.clear();gesture=null;
+  if(picture){picture.removeEventListener('load',status);picture.removeEventListener('error',status)}
+  choose(key,false,again&&key!=='combined');
+  const combined=key==='combined';
+  picture=combined?full:active().querySelector('img');
+  picture.addEventListener('load',status);picture.addEventListener('error',status);
+  if(combined&&(!full.hasAttribute('src')||again||full.complete&&!full.naturalWidth)){
+   full.src=active().getAttribute('href')+(full.hasAttribute('src')?'?retry='+Date.now():'');
+  }
+  const author=panel.querySelector('[data-source="'+(combined?'combined':'band')+'"] a');
+  credit.href=author.href;credit.textContent=author.textContent;
+  original.href=active().href;
+  original.setAttribute('aria-label','Original 4K map · '+guide[key][0]);
+  captions.forEach((line,i)=>{line.style.visibility=keys[i]===key?'visible':'hidden'});
+  controls.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mw===key)));
+  if(navEntry&&history.state?.mwInspect!==key)try{history.replaceState({...history.state,mwInspect:key},'')}catch{}
+  status();
+ }
+ function show(trigger,key=current,reopen=false){
+  if(box.open)return;
+  owner=trigger;opening=current;leaving=false;
+  box.showModal();document.documentElement.classList.add('mw-active');
+  navEntry=reopen;
+  if(!reopen)try{history.pushState({...history.state,mwInspect:key,mwButton:trigger===openButton},'');navEntry=true}catch{}
+  pos=start();select(key);
+  const {base,h}=view();
+  pos.z=bounds(1.93*h/Math.max(1,base),1.65,2.55);
+  present();id('mw-done').focus({preventScroll:true});
+ }
+ function hide(){
+  if(!box.open)return;
+  leaving=false;navEntry=false;touches.clear();gesture=null;
+  box.close();document.documentElement.classList.remove('mw-active');
+  if(frame)cancelAnimationFrame(frame);frame=0;
+  // Free the large backing store while retaining the already loaded originals.
+  glass.width=1;glass.height=1;
+  if(current!==opening)try{history.replaceState(history.state,'',route(current))}catch{}
+  const focus=owner===openButton?openButton:active();
+  // Some browsers clear focus after completing same-document history traversal.
+  requestAnimationFrame(()=>{
+   if(!box.open&&[document.body,panel].includes(document.activeElement)&&focus.getClientRects().length)focus.focus({preventScroll:true});
+  });
+  focus.focus({preventScroll:true});
+  const r=focus.getBoundingClientRect();
+  if(r.bottom<4||r.top>=innerHeight)focus.scrollIntoView({block:'center',behavior:'instant'});
+ }
+ function exit(){
+  if(leaving||!box.open)return;
+  if(navEntry&&history.state?.mwInspect){
+   leaving=true;
+   try{history.back();return}catch{}
+  }
+  hide();
+ }
+ function checkHistory(){
+  const key=history.state?.mwInspect;
+  if(keys.includes(key)){if(!box.open)show(history.state.mwButton?openButton:active(),key,true)}
+  else if(box.open)hide();
+ }
+ box.addEventListener('cancel',e=>{e.preventDefault();exit()});
+ id('mw-done').onclick=exit;
+ window.addEventListener('popstate',checkHistory);
+ window.addEventListener('pageshow',checkHistory);
+ window.addEventListener('resize',present);
+ if(window.ResizeObserver){const size=new ResizeObserver(present);size.observe(glass);size.observe(overview)}
+ if(matchMedia('(pointer:fine)').matches)id('mw-help').firstChild.textContent='Drag to pan · Click or use + and − to zoom';
+ openButton.hidden=false;openButton.onclick=()=>show(openButton);
+ originals.forEach((link,i)=>{
+  link.setAttribute('aria-haspopup','dialog');
+  link.setAttribute('aria-label','Inspect the '+guide[keys[i]][0]+' map in 4K');
+  link.onclick=e=>{
+   if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+   e.preventDefault();show(link);
+  };
+ });
+ controls.forEach((el,i)=>{
+  el.onclick=()=>select(keys[i]);
+  el.onkeydown=e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey)return;
+   const n={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+   if(!Number.isInteger(n))return;
+   e.preventDefault();controls[n].focus();select(keys[n]);
+  };
+ });
+ repeat.onclick=()=>{select(current,true);controls[keys.indexOf(current)].focus()};
+ function shift(x,y,z){
+  pos={x,y,z};limit();present();
+ }
+ function magnify(mult,x=0,y=0){
+  const {sw,sh}=view(),z=bounds(pos.z*mult,1,15);
+  if(sw)shift(pos.x+x/sw*(1-pos.z/z),pos.y+y/sh*(1-pos.z/z),z);
+ }
+ minus.onclick=()=>magnify(1/1.65);
+ plus.onclick=()=>magnify(1.65);
+ fit.onclick=()=>shift(.5,.5,1);
+ glass.onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},step=arrows[e.key];
+  if(step){
+   const {w,h,sw,sh}=view();shift(pos.x+.16*step[0]*w/sw,pos.y+.16*step[1]*h/sh,pos.z);
+  }else if(['+','='].includes(e.key))plus.click();
+  else if(['-','_'].includes(e.key))minus.click();
+  else if(e.key==='Home'||e.key==='0')fit.click();
+  else return;
+  e.preventDefault();
+ };
+ const point=e=>{const r=glass.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]};
+ function pair(){
+  const [a,b]=touches.values();
+  return !b?{x:a[0],y:a[1],d:1}:{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))};
+ }
+ function begin(){gesture=touches.size?{...pos,pt:pair(),sw:view().sw}:null}
+ glass.onpointerdown=e=>{
+  if(e.button||touches.size>=2)return;
+  touches.set(e.pointerId,point(e));moved=touches.size>1;
+  try{glass.setPointerCapture(e.pointerId)}catch{}
+  begin();
+ };
+ glass.onpointermove=e=>{
+  if(!gesture||!touches.has(e.pointerId))return;
+  touches.set(e.pointerId,point(e));
+  const p=pair(),{pt,x,y,z,sw}=gesture;
+  if(!moved&&Math.hypot(p.x-pt.x,p.y-pt.y)<4)return;
+  moved=true;
+  const zoom=bounds(z*p.d/pt.d,1,15);
+  shift(x+(pt.x-p.x*z/zoom)/sw,y+2*(pt.y-p.y*z/zoom)/sw,zoom);
+ };
+ function end(e){
+  if(!touches.delete(e.pointerId))return;
+  if(!moved&&e.type==='pointerup')magnify(1.85,...point(e));
+  begin();
+ }
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])glass.addEventListener(type,end);
+ glass.addEventListener('wheel',e=>{
+  if(!e.ctrlKey&&!e.metaKey&&document.activeElement!==glass)return;
+  e.preventDefault();magnify(Math.exp(bounds(-e.deltaY*.004,-.5,.5)),...point(e));
+ },{passive:false});
+ function locate(e){
+  const r=overview.getBoundingClientRect(),w=Math.min(r.width,2*r.height);
+  if(w)shift(.5+(e.clientX-r.left-r.width/2)/w,.5+2*(e.clientY-r.top-r.height/2)/w,Math.max(pos.z,2.5));
+ }
+ overview.onpointerdown=e=>{if(e.button)return;try{overview.setPointerCapture(e.pointerId)}catch{}locate(e)};
+ overview.onpointermove=e=>{if(overview.hasPointerCapture(e.pointerId))locate(e)};
+}
+inspection();
 })();

@@ -65,16 +65,25 @@
   if(images[kind]||busy.has(kind))return;
   if(kind==='oldest')mapFailed=false;
   busy.add(kind);
-  const img=new Image();
+  const img=kind==='oldest'?$('mw-full'):new Image();
   img.decoding='async';
-  img.onload=()=>{busy.delete(kind);images[kind]=img;drawSoon()};
+  img.onload=()=>{
+   if(kind==='oldest'){
+    mapFailed=false;
+    if($('error').dataset.key==='oldest')show($('error'),false);
+   }
+   busy.delete(kind);images[kind]=img;drawSoon();
+  };
   img.onerror=()=>{
    busy.delete(kind);
    if(kind==='oldest')mapFailed=true;
    if(kind===layer)issue(kind,kind==='field'?'Field preview only.':kind==='oldest'&&quick.naturalWidth?'Microwave preview only.':'Observation unavailable.');
    drawSoon();
   };
-  img.src='depth/'+files[kind];
+  // Share the original combined map with the WMAP inspector.
+  if(!img.hasAttribute('src'))img.src='depth/'+files[kind];
+  else if(img.complete&&!img.naturalWidth)img.src='depth/'+files[kind]+'?retry='+Date.now();
+  else if(img.complete)img.onload();
  }
  function tile(x,y){
   return new Promise((resolve,reject)=>{

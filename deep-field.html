@@ -15,10 +15,10 @@
 <meta property="og:image" content="https://www.voidastra.com/depth/weic2603c.jpg">
 <meta property="og:image:alt" content="Webb’s COSMOS field. NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="depth/field.css?v=glow1">
+<link rel="stylesheet" href="depth/field.css?v=inspect1">
 <noscript><style>#evidence .ex-photo{background-image:url(depth/mom-z14-figure1.png)}#ex-print{display:none}</style></noscript>
-<script defer src="depth/field.js?v=glow1"></script>
-<script defer src="depth/signals.js?v=1"></script>
+<script defer src="depth/field.js?v=inspect1"></script>
+<script defer src="depth/signals.js?v=inspect1"></script>
 <script defer src="depth/trace.js?v=2"></script>
 </head>
 <body data-mode="field">
@@ -213,7 +213,7 @@
     <p data-note="94"><strong>W band · 94 GHz</strong>The stripe looks thinner here. The Milky Way contributes less to this view, but its signal is still there. Try Combined.</p>
     <p data-note="combined"><strong>Five bands combined</strong>The team combined five maps to reduce our galaxy’s signal. What remains reveals tiny temperature differences in the oldest light.</p>
    </div>
-   <div class="signal-actions"><a data-file="23" href="depth/k_9yr_temp_4096.png">Full K map ↗</a><a data-file="94" href="depth/w_9yr_temp_4096.png">Full W map ↗</a><a data-file="combined" href="depth/wmap.png">Full map ↗</a><button id="signal-share" type="button" hidden>Share view</button></div>
+   <div class="signal-actions"><button type="button" id="signal-inspect" hidden aria-haspopup="dialog" aria-label="Inspect the selected map in 4K"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Inspect</button><a data-file="23" href="depth/k_9yr_temp_4096.png">Full K map ↗</a><a data-file="94" href="depth/w_9yr_temp_4096.png">Full W map ↗</a><a data-file="combined" href="depth/wmap.png">Full map ↗</a><button id="signal-share" type="button" hidden>Share view</button></div>
    <form id="signal-copy" hidden><label for="signal-url">Link to this view</label><input id="signal-url" type="text" readonly spellcheck="false"><button type="submit">Copy</button><button id="signal-close" type="button">Done</button><span role="status"></span></form>
    <div class="signal-source">
     <p data-source="band"><a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#tmap9yr">NASA / LAMBDA Archive Team</a> · WMAP nine-year temperature maps</p>
@@ -232,5 +232,37 @@
 </article>
 </main>
 <footer><a id="depth-home" href="./" hidden>VOID home</a><a href="#instrument">↑ Telescope</a><a href="telescope.html">Compare fields</a><a href="library.html">Space Library</a></footer>
+<img id="mw-full" hidden alt="">
+<dialog id="mw-dialog" aria-labelledby="mw-title">
+ <div class="mw-deck">
+  <div class="mw-head">
+   <div><p>WMAP · Nine years</p><h2 id="mw-title">Microwave <em>sky</em></h2></div>
+   <button id="mw-done" type="button" autofocus>Done</button>
+  </div>
+  <div class="mw-window">
+   <canvas id="mw-glass" width="1" height="1" tabindex="0" role="img" aria-label="Microwave sky detail" aria-describedby="mw-help mw-note"></canvas>
+   <div id="mw-wait" role="status" hidden><span></span><button type="button" hidden>Retry</button></div>
+  </div>
+  <div id="mw-rail">
+   <div id="mw-tabs" role="group" aria-label="Compare WMAP views">
+    <button type="button" data-mw="23">23 GHz</button>
+    <button type="button" data-mw="94">94 GHz</button>
+    <button type="button" data-mw="combined">Combined</button>
+   </div>
+   <div class="mw-wheel">
+    <canvas id="mw-index" width="192" height="96" role="img" aria-label="Whole sky with a box marking the enlarged area"></canvas>
+    <div class="mw-controls">
+     <button id="mw-minus" type="button" aria-label="Zoom out">−</button>
+     <span id="mw-ratio"></span>
+     <button id="mw-plus" type="button" aria-label="Zoom in">+</button>
+     <button id="mw-fit" aria-label="Fit the whole sky" type="button">Fit</button>
+    </div>
+   </div>
+   <p id="mw-help">Drag to pan · Pinch or tap to zoom<span class="sr">. Use the arrow keys to pan, plus or minus to zoom and Home to fit the sky.</span></p>
+   <p id="mw-note" aria-live="polite" aria-atomic="true"></p>
+   <div id="mw-credit"><a rel="noreferrer"></a><a>Original ↗</a></div>
+  </div>
+ </div>
+</dialog>
 </body>
 </html>
