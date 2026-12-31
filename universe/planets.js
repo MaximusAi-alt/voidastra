@@ -1441,6 +1441,7 @@
  addEventListener('blur',brake);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(request);request=0;last=0;brake()}else wake()});
  motion.addEventListener('change',()=>{brake();if(motion.matches)reset()});
+ const guideLink=document.activeElement?.closest('#fallback a,#fallback summary'),guideChoice=guideLink?.id;
  $('cockpit').hidden=false;$('fallback').hidden=true;$('how').hidden=false;
  viewButton.hidden=false;
  // WebKit can keep Tab on the body when a flight fragment points into the
@@ -1470,6 +1471,14 @@
  const arrival=new URLSearchParams(location.search);
  const lastView=history.state?.circuitView;
  size();restore();
+ // A guide link can have focus while the deferred scripts are loading.
+ if(guideLink)document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>{
+   if(history.state?.orbitPanel||(document.activeElement!==document.body&&document.activeElement!==guideLink)||document.querySelector('dialog[open]'))return;
+   const tile=tiles.find(t=>t.dataset.id===guideChoice&&t.getClientRects().length);
+   const control=guideLink.closest('details')?voyageLaunch:guideChoice===worlds[active].id?$('explore'):tile;
+   (control?.getClientRects().length?control:space).focus({preventScroll:true});
+ }),{once:true});
+
  if(circuitStart&&lastView?.first===circuitStart&&encounterView(lastView.value,worlds[active].id))
    resumeEncounter(new URLSearchParams({orbit:lastView.value}));
  else resumeEncounter(arrival);
