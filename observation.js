@@ -16,9 +16,54 @@
   const address = query('textarea');
   const marker = 'voidObservation';
   let owner = triggers[0], selected, tracked = false, closing = false;
+  // The record in front and the photograph behind it are independent choices.
+  // Only the two instrument names and the four reproducible views travel.
+  let updateLens;
+  const lens = panel.dataset.field==='crab' && query('.obs-telescope[data-wisps]');
+  if (lens) {
+    const badge = document.createElement('canvas');
+    badge.width = badge.height = 144;
+    badge.setAttribute('aria-hidden','true');
+    const title = document.createElement('strong'), caption = document.createElement('span');
+    const step = document.createElement('span');
+    step.textContent = '→';
+    step.setAttribute('aria-hidden','true');
+    caption.append(title,document.createTextNode('Compare the wisps'));
+    lens.replaceChildren(badge,caption,step);
+    query('.obs-choices').after(lens);
+    const view = document.getElementById('observation');
+    const plates = [...view.querySelectorAll('figure .print > img:first-child')];
+    updateLens = () => {
+      const webb = selected==='crab-webb';
+      const origin = view.dataset.band==='webb' ? 'webb' : 'hubble';
+      const story = origin+(view.classList.contains('detail')?'-detail':'');
+      lens.href = 'telescope.html?field=crab&focus=wisps&lens='+(webb?'webb':'hubble')+'&story='+story;
+      lens.dataset.wisps = webb?'webb':'hubble';
+      title.textContent = (webb?'Webb':'Hubble')+' in the lens';
+      const img = plates[+webb];
+      const ctx = badge.getContext('2d');
+      badge.hidden = !(ctx && img?.complete && img.naturalWidth);
+      if(!badge.hidden) {
+        const side = img.naturalWidth*.36;
+        ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,144,144);
+      }
+    };
+    lens.addEventListener('click',e=>{
+      if(!tracked||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      const saved=history.state?.[marker];
+      if(saved?.field!=='crab')return;
+      try{history.replaceState({...history.state,[marker]:{...saved,lensFocus:e.detail===0}},'')}catch{}
+    });
+    for (const img of plates) {
+      const refresh = () => {if(panel.open)updateLens()};
+      img.addEventListener('load',refresh);
+      img.addEventListener('error',refresh);
+    }
+  }
   function choose(key) {
     const next = articles.find(a => a.dataset.key === key) || articles[0];
     selected = next.dataset.key;
+    if (lens) updateLens();
     for (const a of articles) a.hidden = a !== next;
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.choice === selected));
     offline.hidden = true;
@@ -77,6 +122,7 @@
         if (core.getAttribute('aria-pressed')!==saved.crab.detail) core.click();
       }
       show(saved.key,triggers[saved.from],true);
+      if (lens && saved.lensFocus) lens.focus();
     }
     else if (panel.open) hide();
   }

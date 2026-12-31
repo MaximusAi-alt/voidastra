@@ -144,6 +144,10 @@
   url.searchParams.set('field',active);
   if(focused)url.searchParams.set('focus',fields[active].feature);
   else url.searchParams.delete('focus');
+  if(withLens){
+   if(focused&&active==='crab')url.searchParams.set('lens',swap?'hubble':'webb');
+   else url.searchParams.delete('lens');
+  }
   if(url.href!==location.href){
    try{history.replaceState(history.state,'',url)}
    catch{/* Some file readers forbid query changes. Keep the viewer usable. */}
@@ -319,14 +323,17 @@
  hdButton.onclick=()=>{if(hdButton.getAttribute('aria-disabled')==='false')select('crab',{detail:true})};
  const flip=id('swap');
  let peek=null,suppressClick=false;
- function exchange(){swap=!swap;mount()}
+ function exchange(temporary=false){
+  swap=!swap;mount();
+  if(!temporary&&withLens&&guided&&active==='crab')address(true);
+ }
  function endPeek(e){
   if(!peek||e?.pointerId!=null&&peek.id!==e.pointerId)return;
   const old=peek;peek=null;clearTimeout(old.timer);
   if(old.showing){
    suppressClick=true;
    flip.removeAttribute('data-peeking');
-   if(active===old.field&&swap!==old.before)exchange();
+   if(active===old.field&&swap!==old.before)exchange(true);
   }
  }
  // A brief press remains a regular button click. A sustained press borrows
@@ -338,7 +345,7 @@
   try{flip.setPointerCapture(e.pointerId)}catch{return}
   peek={id:e.pointerId,before:swap,field:active,showing:false};
   peek.timer=setTimeout(()=>{
-   peek.showing=true;flip.setAttribute('data-peeking','');exchange();
+   peek.showing=true;flip.setAttribute('data-peeking','');exchange(true);
   },340);
  });
  for(const name of ['pointerup','pointercancel','lostpointercapture'])flip.addEventListener(name,endPeek);
@@ -375,7 +382,11 @@
   }
   cancelFlight();
   const field=fields[active],u=field.u,v=field.ratio*field.v;
-  guided=true;full=false;swap=false;mount();
+  const arrival=immediate===true&&active==='crab';
+  guided=true;full=false;
+  if(arrival)swap=startLens==='hubble';
+  else if(active!=='crab'||!withLens)swap=false;
+  mount();
   const x=restingX,y=restingY;
   const a=[cx,cy,zoom,lx,ly],z=hd?2.1:field.z;
   const b=[u-(x-width/2)/(base*z),v-(y-height/2)/(base*z),z,x,y];
@@ -517,6 +528,8 @@
   const link=id('visit-feature');
   link.querySelector('span').textContent=data.action;
   link.href='telescope.html?field='+active+'&focus='+field.feature;
+  if(withLens&&active==='crab')link.href+='&lens='+(swap?'hubble':'webb');
+  if(returnView)link.href+='&story='+returnView;
   intro.hidden=false;
  }
  const fragment=document.getElementById(location.hash.slice(1));
@@ -568,5 +581,21 @@
  window.addEventListener('resize',()=>layout());
  const query=new URLSearchParams(location.search);
  const startField=query.get('field');
+ // The selected record opens inside the lens. The story link restores the
+ // underlying photograph and crop even if a different record was selected.
+ const one=k=>query.getAll(k).length===1?query.get(k):null;
+ const source=one('story');
+ const returnView=['hubble','webb','hubble-detail','webb-detail'].includes(source)?source:null;
+ const startLens=one('field')==='crab'&&one('focus')==='wisps'?one('lens'):null;
+ const withLens=returnView||startLens==='hubble'||startLens==='webb';
+ if(returnView){
+  const name=returnView.startsWith('webb')?'Webb':'Hubble';
+  const label=name+(returnView.endsWith('-detail')?' close-up':' full field');
+  const back=main.querySelector('header .brand'),record=id('m1').querySelector('.story');
+  back.href=record.href='crab.html#'+returnView;
+  back.setAttribute('aria-label','Crab story · Return to '+label);
+  back.querySelector('img').replaceWith('Crab story');
+  record.textContent='Return to '+label+' →';
+ }
  select(Object.hasOwn(fields,startField)?startField:'crab',{focus:query.get('focus')});
 })();
