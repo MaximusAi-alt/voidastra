@@ -9,8 +9,29 @@
 <meta name="description" content="Explore telescope images, space cinema and 800 questions about the Universe. Find the missions behind the observations.">
 <link rel="icon" href="atlas/assets/mark.svg">
 <title>Discover · VOID</title>
-<link rel="stylesheet" href="discover.css?v=pulse1">
-<script src="discover.js?v=moon1" defer></script>
+<script>
+/* Start only the intended image. WebKit can download a lazy image twice
+   when a separate link preload is used. Keep a single image request. */
+(()=>{
+ const photos={"picked-cliffs-roman":"atlas/assets/rim.webp","picked-cliffs-webb":"atlas/assets/webb-small.webp","picked-crab-hubble":"plates/weic2326d.jpg","picked-crab-webb":"plates/weic2326e.jpg","picked-m31-ps1":"frames/ps1.jpg","picked-m31-wise":"frames/wise.jpg"};
+ const key=location.hash.slice(1);
+ const first=new Image();
+ first.setAttribute('fetchpriority','high');
+ if(Object.hasOwn(photos,key)){
+   document.documentElement.classList.add('on-plate');
+   first.src=photos[key];
+ }else{
+   first.sizes='(max-width: 600px) 600px, 100vw';
+   first.srcset='atlas/assets/webb-small.webp 1800w, atlas/assets/webb.webp 3000w';
+   first.src='atlas/assets/webb-small.webp';
+ }
+ window.addEventListener('hashchange',()=>{
+   if(!Object.hasOwn(photos,location.hash.slice(1)))document.documentElement.classList.remove('on-plate');
+ });
+})();
+</script>
+<link rel="stylesheet" href="discover.css?v=prism1">
+<script src="discover.js?v=prism1" defer></script>
 <link rel="stylesheet" href="observation.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
 <link rel="stylesheet" href="discover-night.css">
 <style>
@@ -34,7 +55,7 @@
    <div class="sky-scene">
     <div class="discover-title"><p>Through the telescope</p><h1 class="lumen-title">Discover</h1></div>
     <div class="sky-row object" role="radiogroup" aria-label="Photograph"><label><input type="radio" name="object" value="carina" checked><span>Cliffs</span></label><label><input type="radio" name="object" value="crab"><span>Crab</span></label><label><input type="radio" name="object" value="m31"><span>Andromeda</span></label></div>
-    <div class="sky-photo in-carina" style="--x:40.57%;--y:19.6%;--ratio:1.72612198"><img srcset="atlas/assets/webb-small.webp 1800w, atlas/assets/webb.webp 3000w" sizes="(max-width: 600px) 600px, 100vw" src="atlas/assets/webb-small.webp" alt="Webb’s infrared view of a steep amber cloud edge with young stars scattered across it" fetchpriority="high"></div>
+    <div class="sky-photo in-carina" style="--x:40.57%;--y:19.6%;--ratio:1.72612198"><img loading="lazy" srcset="atlas/assets/webb-small.webp 1800w, atlas/assets/webb.webp 3000w" sizes="(max-width: 600px) 600px, 100vw" src="atlas/assets/webb-small.webp" alt="Webb’s infrared view of a steep amber cloud edge with young stars scattered across it" fetchpriority="high"></div>
 <div class="sky-photo in-crab" style="--x:50%;--y:50%;--ratio:1.14798206"><img loading="lazy" src="plates/weic2326e.jpg" alt="Webb’s infrared view of the Crab Nebula, with pale wisps inside a ragged shell"></div>
 <div class="sky-photo in-m31" style="--x:62.293917%;--y:37.331455%;--ratio:1.09090909"><img loading="lazy" src="frames/wise.jpg" alt="Andromeda’s infrared disc, with its faint companion M110 above and to the right of the core"></div>
 
@@ -65,15 +86,123 @@
   </nav>
 </div>
 <p id="count" role="status">9 stories · 6 films · 15 collections</p>
-<div class="picked" id="picked-cliffs-webb" data-show="story-cliffs"><p>From the guide · Webb</p><h2>Cosmic Cliffs · NGC 3324</h2><p>ESA/Webb image weic2205a</p><div><a href="cliffs.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2205a/" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-cliffs-roman" data-show="story-cliffs"><p>From the guide · Roman</p><h2>Carina Nebula · Gum 31</h2><p>STScI image 01M8PNH1R695ME1QFH6XFKF164</p><div><a href="cliffs.html#star-100" data-start="">Open view →</a><a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-crab-hubble" data-show="story-crab"><p>From the guide · Hubble</p><h2>Crab Nebula · M1</h2><p>ESA/Webb comparison image weic2326d</p><div><a href="crab.html#hubble" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2326d/" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-crab-webb" data-show="story-crab"><p>From the guide · Webb</p><h2>Crab Nebula · M1</h2><p>ESA/Webb image weic2326e</p><div><a href="crab.html#webb" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2326e/" rel="noreferrer">Source record ↗</a></div></div>
+<div class="picked plate" id="picked-cliffs-webb" data-show="story-cliffs" data-tone="Infrared" tabindex="-1">
+ <a class="exposure" href="cliffs.html" data-start="" aria-label="Open view · Cosmic Cliffs · NGC 3324 · Webb · Near-infrared">
+  <img src="atlas/assets/webb-small.webp" width="1800" height="1043" loading="lazy" alt="Young stars scattered across a steep amber cloud edge.">
+  <span class="mission">Webb · NIRCam</span>
+  <h2>Cosmic Cliffs</h2>
+  <span class="depart">NGC 3324 <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Cosmic Cliffs">
+  <nav aria-label="Choose a photograph"><a href="discover.html#picked-cliffs-roman">Roman<small>Visible + near-IR</small></a><a href="discover.html#picked-cliffs-webb" aria-current="true">Webb<small>Near-infrared</small></a></nav>
+  <a class="inspect" href="telescope.html?field=carina&amp;focus=star&amp;lens=webb&amp;story=cliffs" hidden><i aria-hidden="true"></i>Compare the spikes<span aria-hidden="true">→</span></a>
+  <p>Follow a bright star above the ridge. Compare the spikes around it in Roman’s view.</p>
+ </section>
+ <section class="provenance" aria-label="Image source">
+  <p>ESA/Webb image weic2205a</p>
+  <p>NASA, ESA, CSA, and STScI · Display crop</p>
+  <a href="https://esawebb.org/images/weic2205a/" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="cliffs.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
+<div class="picked plate" id="picked-cliffs-roman" data-show="story-cliffs" data-tone="Wide" tabindex="-1">
+ <a class="exposure" href="cliffs.html#star-100" data-start="" aria-label="Open view · Carina Nebula · Gum 31 · Roman · Visible + near-IR">
+  <img src="atlas/assets/rim.webp" width="2560" height="2560" loading="lazy" alt="Stars in a detail from the Roman mosaic of the Carina Nebula.">
+  <span class="mission">Roman · WFI</span>
+  <h2>Carina Nebula</h2>
+  <span class="depart">Gum 31 <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Carina Nebula">
+  <nav aria-label="Choose a photograph"><a href="discover.html#picked-cliffs-roman" aria-current="true">Roman<small>Visible + near-IR</small></a><a href="discover.html#picked-cliffs-webb">Webb<small>Near-infrared</small></a></nav>
+  <a class="inspect" href="telescope.html?field=carina&amp;focus=star&amp;lens=roman&amp;story=star-100" hidden><i aria-hidden="true"></i>Compare the spikes<span aria-hidden="true">→</span></a>
+  <p>Look at the spikes around one bright star. How does their pattern change in Webb’s view?</p>
+ </section>
+ <section class="provenance" aria-label="Image source">
+  <p>STScI image 01M8PNH1R695ME1QFH6XFKF164</p>
+  <p>NASA, STScI, Caltech/IPAC. Processing · Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert L. Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC) · Display crop</p>
+  <a href="https://www.stsci.edu/contents/media/images/01M8PNH1R695ME1QFH6XFKF164" rel="noreferrer">Source record ↗</a><a href="https://www.stsci.edu/copyright" rel="noreferrer">STScI terms ↗</a><a href="cliffs.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
+<div class="picked plate" id="picked-crab-hubble" data-show="story-crab" data-tone="Visible" tabindex="-1">
+ <a class="exposure" href="crab.html#hubble" data-start="" aria-label="Open view · Crab Nebula · M1 · Hubble · Visible light">
+  <img src="plates/weic2326d.jpg" width="1280" height="1115" loading="lazy" alt="Orange and green filaments around a blue centre.">
+  <span class="mission">Hubble · WFPC2</span>
+  <h2>Crab Nebula</h2>
+  <span class="depart">M1 <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Crab Nebula">
+  <nav aria-label="Choose a photograph"><a href="discover.html#picked-crab-hubble" aria-current="true">Hubble<small>Visible light</small></a><a href="discover.html#picked-crab-webb">Webb<small>Infrared</small></a></nav>
+  <a class="inspect" href="telescope.html?field=crab&amp;focus=wisps&amp;lens=hubble&amp;story=hubble" hidden><i aria-hidden="true"></i>Compare the wisps<span aria-hidden="true">→</span></a>
+  <p>Look for fine strands near the pulsar. Do they stand out more clearly in infrared light?</p>
+ </section>
+ <section class="provenance" aria-label="Image source">
+  <p>ESA/Webb comparison image weic2326d</p>
+  <p>NASA, ESA, A. Loll/J. Hester (Arizona State University) · Display crop</p>
+  <a href="https://esawebb.org/images/weic2326d/" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="crab.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
+<div class="picked plate" id="picked-crab-webb" data-show="story-crab" data-tone="Infrared" tabindex="-1">
+ <a class="exposure" href="crab.html#webb" data-start="" aria-label="Open view · Crab Nebula · M1 · Webb · Infrared">
+  <img src="plates/weic2326e.jpg" width="1280" height="1115" loading="lazy" alt="Pale wisps curl across a blue centre surrounded by pink and amber strands.">
+  <span class="mission">Webb · NIRCam + MIRI</span>
+  <h2>Crab Nebula</h2>
+  <span class="depart">M1 <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Crab Nebula">
+  <nav aria-label="Choose a photograph"><a href="discover.html#picked-crab-hubble">Hubble<small>Visible light</small></a><a href="discover.html#picked-crab-webb" aria-current="true">Webb<small>Infrared</small></a></nav>
+  <a class="inspect" href="telescope.html?field=crab&amp;focus=wisps&amp;lens=webb&amp;story=webb" hidden><i aria-hidden="true"></i>Compare the wisps<span aria-hidden="true">→</span></a>
+  <p>Trace the curved wisps near the centre. Can you pick them out in Hubble’s visible light?</p>
+ </section>
+ <section class="provenance" aria-label="Image source">
+  <p>ESA/Webb image weic2326e</p>
+  <p>NASA, ESA, CSA, STScI, T. Temim (Princeton University) · Display crop</p>
+  <a href="https://esawebb.org/images/weic2326e/" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="crab.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
+</div>
 <div class="picked" id="picked-cosmos-webb" data-show="cds-webb"><p>From the guide · Webb</p><h2>COSMOS-Web DR1 colour coverage</h2><p>CDS registry layer CDS/P/COSMOS-Web/DR1/NIRCam/color · associated MOC</p><div><a href="footprints.html#layer=webb&amp;date=all&amp;x=412&amp;y=545" data-start="">Open view →</a><a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FCOSMOS-Web%2FDR1%2FNIRCam%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-cosmos-roman" data-show="st-roman"><p>From the guide · Roman</p><h2>COSMOS · Dataset G</h2><p>MAST per-detector s_region metadata · Dataset G</p><div><a href="footprints.html#layer=roman&amp;date=all&amp;x=412&amp;y=545" data-start="">Open view →</a><a href="https://roman-docs.stsci.edu/roman-news-hub/roman-commissioning-datasets/image-mosaics-datasets#ImageMosaicsDatasets-DatasetG%E2%80%93RAPIDProcessingTestDataG" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-cosmos-ring" data-show="cds-webb st-roman"><p>From the guide · Ring</p><h2>COSMOS-Web Ring · COSJ100024+015334</h2><p>ESA/Webb image potm2509d</p><div><a href="footprints.html#ring-story" data-start="">Open view →</a><a href="https://esawebb.org/images/potm2509d/" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-m31-ps1" data-show="story-m31"><p>From the guide · Pan-STARRS</p><h2>Andromeda Galaxy (M31)</h2><p>CDS/P/PanSTARRS/DR1/color-i-r-g</p><div><a href="andromeda.html#ps1" data-start="split=0&amp;zoom=2">Open view →</a><a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div></div>
-<div class="picked" id="picked-m31-wise" data-show="story-m31"><p>From the guide · AllWISE</p><h2>Andromeda Galaxy (M31)</h2><p>CDS/P/allWISE/color</p><div><a href="andromeda.html#wise" data-start="split=100&amp;zoom=2">Open view →</a><a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a></div></div>
+<div class="picked plate" id="picked-m31-ps1" data-show="story-m31" data-tone="Visible" tabindex="-1">
+ <a class="exposure" href="andromeda.html#ps1" data-start="split=0&amp;zoom=2" aria-label="Open view · Andromeda Galaxy (M31) · Pan-STARRS · Optical">
+  <img src="frames/ps1.jpg" width="1200" height="1100" loading="lazy" alt="A bright nucleus inside a patchy dark disc among many stars.">
+  <span class="mission">Pan-STARRS · PS1</span>
+  <h2>Andromeda</h2>
+  <span class="depart">M31 <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Andromeda">
+  <nav aria-label="Choose a photograph"><a href="discover.html#picked-m31-ps1" aria-current="true">Pan-STARRS<small>Optical</small></a><a href="discover.html#picked-m31-wise">AllWISE<small>Infrared</small></a></nav>
+  <a class="inspect" href="telescope.html?field=m31&amp;focus=m110&amp;lens=ps1&amp;story=m31.0.2.core.0.sky" hidden><i aria-hidden="true"></i>Find M110 in the lens<span aria-hidden="true">→</span></a>
+  <p>Look above and to the right of the core for M110. Processing removed some of Andromeda’s diffuse glow.</p>
+ </section>
+ <section class="provenance" aria-label="Image source">
+  <p>CDS/P/PanSTARRS/DR1/color-i-r-g</p>
+  <p>PS1 Science Consortium · Institute for Astronomy, University of Hawaiʻi. Processing · CDS HiPS, T. Boch, CNRS/Université de Strasbourg. Retrieved by CDS from MAST at STScI with assistance from Clara Brasseur. · HiPS © CNRS/Unistra · Display crop</p>
+  <a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">ODbL 1.0 ↗</a><a href="andromeda.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a><a href="panorama.html">Hubble panorama ↗</a></nav>
+</div>
+<div class="picked plate" id="picked-m31-wise" data-show="story-m31" data-tone="Infrared" tabindex="-1">
+ <a class="exposure" href="andromeda.html#wise" data-start="split=100&amp;zoom=2" aria-label="Open view · Andromeda Galaxy (M31) · AllWISE · Infrared">
+  <img src="frames/wise.jpg" width="1200" height="1100" loading="lazy" alt="A turquoise disc with a faint oval companion above and to the right of its core.">
+  <span class="mission">AllWISE · WISE</span>
+  <h2>Andromeda</h2>
+  <span class="depart">M31 <span>Open view <b aria-hidden="true">↗</b></span></span>
+ </a>
+ <section class="instruments" aria-label="Explore Andromeda">
+  <nav aria-label="Choose a photograph"><a href="discover.html#picked-m31-ps1">Pan-STARRS<small>Optical</small></a><a href="discover.html#picked-m31-wise" aria-current="true">AllWISE<small>Infrared</small></a></nav>
+  <a class="inspect" href="telescope.html?field=m31&amp;focus=m110&amp;lens=wise&amp;story=m31.100.2.core.0.sky" hidden><i aria-hidden="true"></i>Find M110 in the lens<span aria-hidden="true">→</span></a>
+  <p>Find the faint oval of M110 above and to the right of Andromeda’s core. The turquoise is an assigned colour.</p>
+ </section>
+ <section class="provenance" aria-label="Image source">
+  <p>CDS/P/allWISE/color</p>
+  <p>IPAC/NASA. Processing · CDS HiPS, T. Boch, CNRS/Université de Strasbourg · IPAC/IRSA, NASA, WISE and NEOWISE · HiPS © CNRS/Unistra · Display crop</p>
+  <a href="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&amp;fmt=html&amp;get=record" rel="noreferrer">Source record ↗</a><a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noreferrer">ODbL 1.0 ↗</a><a href="andromeda.html#sources">Full credits</a>
+ </section>
+ <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a><a href="panorama.html">Hubble panorama ↗</a></nav>
+</div>
 <div class="picked" id="picked-radio-arc" data-show="story-radio"><p>From the guide · MeerKAT</p><h2>Radio Arc, Galactic Centre</h2><p>Figure 11 · apjac449af11</p><div><a href="radio.html" data-start="">Open view →</a><a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac449a#apjac449af11" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-ngc-6505" data-show="story-lens"><p>From the guide · Euclid</p><h2>NGC 6505 · Einstein ring</h2><p>ESA image 506346 · gravitational lensing</p><div><a href="lens.html" data-start="">Open view →</a><a href="https://www.esa.int/media/close-up-of-the-einstein-ring-around-galaxy-ngc-6505" rel="noreferrer">Source record ↗</a></div></div>
 <div class="picked" id="picked-wasp-39" data-show="story-wasp"><p>From the guide · NIRSpec</p><h2>WASP-39 b</h2><p>ESA/Webb weic2213b</p><div><a href="atmosphere.html" data-start="">Open view →</a><a href="https://esawebb.org/images/weic2213b/" rel="noreferrer">Source record ↗</a></div></div>

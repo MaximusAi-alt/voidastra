@@ -24,6 +24,36 @@
   const picks = Array.from(document.querySelectorAll('.picked'));
   for(const link of document.querySelectorAll('[data-start]')) if(link.dataset.start) link.hash=link.dataset.start;
   let picked=null;
+  // Preserve the exact photograph in shared and offline links. The alternate
+  // instrument is a regular fragment, so Back still undoes a switch.
+  let switching=null;
+  for(const plate of document.querySelectorAll('.picked.plate')){
+    plate.querySelector('.inspect').hidden=false;
+    const img=plate.querySelector('img');
+    const unavailable=()=>{
+      const label=plate.querySelector('.mission');
+      if(!img.hidden)label.append(' · Preview unavailable');
+      img.hidden=true;
+    };
+    img.addEventListener('error',unavailable);
+    if(img.complete&&!img.naturalWidth)unavailable();
+    for(const tab of plate.querySelectorAll('.instruments nav a')){
+      tab.addEventListener('click',event=>{
+        if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        if(location.hash===tab.hash){event.preventDefault();return}
+        switching={hash:tab.hash,keyboard:event.detail===0};
+      });
+    }
+  }
+  function showPlate(){
+    if(!picked?.classList.contains('plate'))return;
+    const next=switching?.hash===location.hash?switching:null;
+    if(next?.keyboard)picked.querySelector('[aria-current]').focus({preventScroll:true});
+    // A native fragment jump can run before the destination is unhidden.
+    const bounds=picked.getBoundingClientRect();
+    if(next||bounds.top>innerHeight-48||bounds.bottom<48)picked.scrollIntoView({block:'start'});
+  }
+
   function remember() {
     if (picked) return;
     const state = new URLSearchParams();
@@ -55,6 +85,12 @@ function contextualActivity(words,libraryQuery=''){
   return ['Space Lab · Simulation','Align the timing markers','lab.html#pulsar',null];
 }
   function filter(open = [], showChart = false) {
+    const selected=!!picked?.classList.contains('plate');
+    const anchor=document.activeElement;
+    const hold=!selected&&document.documentElement.classList.contains('on-plate')&&byId('filters').contains(anchor);
+    const top=hold?anchor.getBoundingClientRect().top:0;
+    document.documentElement.classList.toggle('on-plate',selected);
+    if(hold)window.scrollBy(0,anchor.getBoundingClientRect().top-top);
     for(const item of picks) item.hidden = item !== picked;
     byId('stories-label').firstChild.nodeValue=picked?'Related story ':'Sky stories ';
     byId('collections-label').firstChild.nodeValue=picked?'Related collections ':'Collections ';
@@ -167,7 +203,7 @@ function contextualActivity(words,libraryQuery=''){
     const exactFilm=films.find(({node})=>!node.hidden && fold(node.querySelector('.cut-main strong').textContent)===fold(query.value));
     const sceneNames=films.filter(({node})=>!node.hidden).flatMap(({scenes})=>scenes.filter(({words})=>words.split(' ').includes(fold(query.value))).map(({a})=>a));
     const uniqueScene=sceneNames.length===1&&byId('stories').hidden?sceneNames[0]:null;
-    const row=document.querySelector("#pulse-match:not([hidden]) a") || uniqueScene || exactFilm?.node.querySelector('.cut-main') || (hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
+    const row=picked?.querySelector(".exposure") || document.querySelector("#pulse-match:not([hidden]) a") || uniqueScene || exactFilm?.node.querySelector('.cut-main') || (hits.length===1 && byId('stories').hidden && hits[0]) || document.querySelector('#stories:not([hidden]) .local-story:not([hidden]) a.photo, #cinema:not([hidden]) .cut:not([hidden]) .cut-main, #collections:not([hidden]) .collection:not([hidden]) summary')||byId('reset');
     row.focus({preventScroll:true});
     row.scrollIntoView({block:'center'});
   });
@@ -190,9 +226,11 @@ function contextualActivity(words,libraryQuery=''){
   byId('filters').hidden = false;
   restore();
   window.addEventListener('pageshow',restore);
-  window.addEventListener('hashchange',restore);
+  window.addEventListener('hashchange',()=>{
+    restore();showPlate();switching=null;
+  });
 document.addEventListener('click',e=>{
- const a=e.target.closest?.('#pulse-match a');
+ const a=e.target.closest?.('#pulse-match a,.plate .inspect,.plate .exposure');
  if(!a||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
@@ -202,8 +240,13 @@ window.addEventListener('pageshow',e=>{
  try{const state={...history.state};delete state.pulseLink;history.replaceState(state,'')}catch{}
  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
  requestAnimationFrame(()=>{
-  const a=document.querySelector('#pulse-match a');
-  if(a?.getAttribute('href')===link&&a.offsetWidth&&document.activeElement===document.body)a.focus({preventScroll:true});
+  const a=[...document.querySelectorAll('#pulse-match a,.plate .inspect,.plate .exposure')]
+    .find(el=>el.offsetWidth&&el.getAttribute('href')===link);
+  if(a&&(document.activeElement===document.body||document.activeElement===picked)){
+    a.focus({preventScroll:true});
+    const box=a.getBoundingClientRect();
+    if(box.bottom<0||box.top>innerHeight)a.scrollIntoView({block:'nearest'});
+  }
  });
 });
 

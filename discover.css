@@ -223,3 +223,99 @@ h4{font-size:1em;font-weight:500;margin:8px 0 3px}
 #pulse-match strong{display:block;font:500 clamp(1.42rem,3.7vw,2.1rem)/1.15 Spectral,Georgia,serif;margin-top:6px;text-wrap:balance}
 #pulse-match i{color:#ffdcab;font-size:1.5rem;font-style:normal}
 #pulse-match a:hover{border-color:#bdebf5}
+
+/* From observation details, keep one record and its own photograph in view. */
+.picked.plate:target:not([hidden])~#stories{display:none}
+.picked.plate:target{
+ --light:#abe4ff;--hue:#183349;--pad:clamp(14px,4vw,25px);
+ display:grid;grid-template-columns:minmax(0,1fr);position:relative;
+ padding:0;overflow:visible;border:1px solid #97c7f442;border-radius:17px;
+ background:linear-gradient(135deg,#111d2c,#070f1b 80%);color:var(--ink);
+ box-shadow:0 18px 65px #0005;scroll-margin-top:12px
+}
+.picked.plate[data-tone=Infrared]{--light:#ffdaa0;--hue:#3b2c22}
+.picked.plate[data-tone=Wide]{--light:#b5f4db;--hue:#13362f}
+.picked.plate .exposure{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;
+ isolation:isolate;position:relative;overflow:hidden;text-shadow:0 2px 10px #0008;
+ min-height:clamp(226px,72vw,334px);border-radius:16px 16px 0 0;
+ padding:var(--pad);color:white;background:#0b1321
+}
+.plate .exposure img,.plate .exposure::after{
+ position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;color:#ccc
+}
+.plate .exposure::after{
+ content:"";z-index:-1;background:linear-gradient(0deg,#030914fa 0%,#030916bb 17%,transparent 49%,transparent 72%,#020814d9)
+}
+.plate .mission{margin-bottom:auto;font-size:.75rem;font-weight:680;text-transform:uppercase;letter-spacing:.115em;color:#fff;text-shadow:0 1px 4px #000}
+.picked.plate .exposure h2{display:block;line-height:1.02;font-size:clamp(2rem,10.5vw,4.5rem);font-weight:500;margin:1.7em 0 .15em;text-align:left}
+.plate .depart{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;align-items:center;color:#d4dfed;font-size:.92rem}
+.plate .depart span{color:var(--light);font-weight:600}
+.plate .depart b{padding-left:4px}
+.plate .instruments,.plate .provenance{padding:var(--pad)}
+.plate .instruments nav{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr));
+ gap:4px;border:1px solid #b2c4d843;border-radius:15px;padding:3px;background:#030914
+}
+.picked.plate .instruments nav a{
+ display:grid;gap:2px;align-content:center;justify-items:center;padding:8px 4px;
+ border:1px solid transparent;font-weight:600;color:#d0d9e6;text-align:center;line-height:1.29;border-radius:11px
+}
+.plate .instruments small{font-size:.8rem;font-weight:440;color:#ced7e2}
+.picked.plate .instruments [aria-current]{
+ border-color:var(--light);color:var(--light);background:linear-gradient(120deg,var(--hue),#111a26)
+}
+.picked.plate .inspect{
+ display:flex;gap:.65em;align-items:center;min-height:50px;
+ margin:12px 0 10px;background:#f9f0dc;border:1px solid #ffe4b4;color:#171c26;
+ padding:9px 13px;border-radius:13px;line-height:1.2;font-weight:650
+}
+.plate .inspect span{margin-left:auto;font-size:1.22rem}
+.plate .inspect i{position:relative;flex:none;width:1.1rem;height:1.1rem;border-radius:50%;border:1.5px solid;box-shadow:inset 0 0 0 3px #f9f0dc,inset 0 0 0 4px #34363a}
+.plate .inspect i::after{content:"";width:7px;height:7px;background:#f9f0dc;position:absolute;top:-3px;right:-2px;border:1.5px solid;border-radius:50%}
+.picked.plate .instruments p{color:#e3e9ec;line-height:1.46}
+.plate .provenance,.plate>nav{border-top:1px solid #a3c8db38}
+.picked.plate .provenance p{margin:0 0 5px;color:#bfccda;max-width:65ch;font-size:.875rem}
+.picked.plate .provenance p:first-child{color:var(--light);font-weight:550}
+.picked.plate .provenance a,.picked.plate>nav a{font-size:.93rem;margin-right:14px;color:var(--light)}
+.picked.plate>nav{padding:4px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap}
+.picked.plate a:hover{text-decoration:underline}
+.picked.plate a:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+@media(max-width:380px){.plate .instruments nav a{font-size:.93rem}}
+@container (min-width:48rem){
+ .picked.plate:target{grid-template-columns:1.25fr minmax(20rem,1fr);min-height:28rem}
+ .picked.plate .exposure{grid-row:1/4;border-radius:16px 0 0 16px;min-height:480px}
+ .picked.plate .exposure h2{font-size:clamp(2.8rem,5vw,4.3rem)}
+ .picked.plate .instruments{align-self:center}
+ .picked.plate>nav{align-self:end}
+}
+@media(forced-colors:active){
+ .plate .exposure::after{background:none}
+ .plate .exposure :is(h2,span){background:Canvas;color:CanvasText;text-shadow:none}
+ .picked.plate .instruments [aria-current]{outline:2px solid Highlight;text-decoration:underline}
+}
+.picked.plate :is(.instruments,.provenance){margin-block:0}
+html.on-plate .discover-field>:not(.sky-scene),html.on-plate .sky-scene>:not(.discover-title),
+html.on-plate :is(#stories,#collections,#cinema){display:none!important}
+html.on-plate .nova-discover .sky-scene{min-height:0}
+html.on-plate .nova-discover .discover-title{padding:14px 18px}
+html.on-plate .nova-discover .discover-title h1.lumen-title{font-size:clamp(2.4rem,11vw,3.8rem)}
+.picked.plate:focus{outline:none}
+@container (width < 17.5rem){
+ .nova-discover .discover-opening>nav{grid-template-columns:1fr}
+ .nova-discover .discover-opening>nav a{font-size:.85rem}
+ .nova-discover .picked.plate .exposure h2{font-size:min(2rem,15cqi)}
+ .picked.plate .exposure::after{background:linear-gradient(0deg,#030914fa,#030916bb 38%,transparent 66%,#020814d9)}
+ .plate .instruments nav{grid-template-columns:minmax(0,1fr)}
+}
+@media(orientation:landscape) and (max-height:30rem){
+ @container (min-width:31rem){
+  .picked.plate:target{grid-template-columns:minmax(0,1fr) minmax(16.5rem,1fr);--pad:12px;min-height:0}
+  .picked.plate .exposure{grid-row:1;border-radius:16px 0 0;min-height:14rem}
+  .picked.plate .exposure h2{font-size:clamp(1.7rem,5.2vw,2.5rem);margin-top:1.15em}
+  .picked.plate .instruments{align-self:center}
+  .picked.plate .instruments nav a{font-size:.875rem}
+  .picked.plate .instruments p{font-size:.938rem;line-height:1.35}
+  .picked.plate .provenance,.picked.plate>nav{grid-column:1/-1}
+ }
+}
