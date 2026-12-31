@@ -177,7 +177,43 @@ function spiralEntry(slot){
  link.prepend(img);
  slot.replaceChildren(box);
 }
+const m82Fields=['sky-m82-wind','sky-m82-magnetar-flare','beyond-sn2014j-cobalt'];
+const m82Names=['m82','messier 82','messier82','ngc3034','cigar galaxy','the cigar galaxy'];
+const m82Routes=new Map(m82Names.map(key=>[key,m82Fields]));
+for(const [terms,ids] of [
+ [['wind','outflow','galactic wind','starburst','webb','nircam','xrism'],[0]],
+ [['flare','pulse','giant flare','magnetar','magnetar flare','gamma ray burst'],[1]],
+ [['supernova','sn 2014j','sn2014j','cobalt'],[2]],
+ [['gamma ray','gamma rays','integral'],[1,2]]
+]){
+ const selected=ids.map(i=>m82Fields[i]);
+ for(const name of m82Names)for(const term of terms){
+  m82Routes.set(name+' '+term,selected);
+  m82Routes.set(term+' '+name,selected);
+ }
+}
+for(const key of ['sn 2014j','sn2014j'])m82Routes.set(key,[m82Fields[2]]);
+function offerM82(slot,query){
+ const selection=m82Routes.get(query);
+ if(!selection)return;
+ const key=selection.join('.');
+ let card=slot.querySelector('.m82-route');
+ if(card?.dataset.route!==key){
+  card=$('#portrait-82').content.firstElementChild.cloneNode(true);
+  card.dataset.route=key;
+  for(const a of card.querySelectorAll('[data-story]'))if(!selection.includes(a.dataset.story))a.remove();
+  const image=card.querySelector('img');
+  if(image){
+   image.onerror=()=>image.remove();
+   image.src='plates/potm2506a.jpg';
+  }else card.querySelector('footer').remove();
+  slot.replaceChildren(card);
+ }
+ const tail='?q='+encodeURIComponent(queryLimit(q.value));
+ for(const a of card.querySelectorAll('[data-story]'))a.href='read-'+a.dataset.story+'.html'+tail;
+}
 const catalogueFields=[
+ ['82',m82Fields,[...m82Routes.keys()]],
  ['51',['far-m51-streaming','path-herschel-petals'],whirlAliases],
  ['87',['sky-m87-polarisation'],['m87 s black hole','m87 black hole','black hole in m87','messier 87 black hole']],
  ['101',['far-m101-plume','deep-sn2023ixf-flash'],['pinwheel','pinwheel galaxy','the pinwheel galaxy']],
@@ -195,6 +231,7 @@ function catalogueView(query){
 function offerPortrait(slot,record){
  slot.classList.remove('world-choice');
  slot.hidden=false;
+ if(record[0]==='82'){offerM82(slot,resultQuery);return}
  if(record[0]==='51'){spiralEntry(slot);return}
  if(slot.firstElementChild?.dataset.messier===record[0])return;
  const frame=document.getElementById('portrait-'+record[0]).content.firstElementChild.cloneNode(true);
@@ -2800,6 +2837,7 @@ function search(){
   }
  }
  if(field?.[0]==='51'&&/(?:^| )(nircam|miri|webb|compare)(?: |$)/.test(query))matched=matched.filter(row=>row.id==='far-m51-streaming');
+ if(field?.[0]==='82')matched=matched.filter(row=>m82Routes.get(query).includes(row.id));
  const comparison=modeComparison(query);
  const shadow=lunarView(query),cycle=phaseChoice(query);
  const activity=ioEclipse(query)?['Io','In Jupiter’s shadow',null,'terrain-io-eclipse-air','io-key']:cycle!==undefined?['Moon','Moon phases',null,null,'phase-wheel',cycle]:shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
@@ -2837,7 +2875,7 @@ function search(){
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family,destination);
  results.toggleAttribute('data-destination',!!destination);
- $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro')||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro,#jump .m82-route')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
@@ -3095,7 +3133,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a,#next-destination');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,.m82-route,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{

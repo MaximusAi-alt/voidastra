@@ -1807,3 +1807,22 @@
 #jump .whirl-intro footer a:last-child{flex:0 0 auto}
 #jump .whirl-intro footer a:before,#jump .whirl-intro footer a:after{display:none}
 #jump .whirl-intro a:focus-visible{outline:3px solid #ffdca7;outline-offset:-3px}
+
+#jump .m82-route{background:#101627;border:1px solid #4a607a;border-radius:16px;overflow:hidden;margin:0 0 12px}
+#jump .m82-route .m82-link{margin:0;border:0;border-radius:0;background:#0d1321;padding:11px 15px;gap:2px 8px;min-height:70px;box-shadow:none;align-content:center}
+#jump .m82-route .m82-webb{min-height:clamp(158px,29svh,310px);align-content:end;padding-bottom:15px}
+#jump .m82-webb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:49% 58%;z-index:-2}
+#jump .m82-route .m82-link:before{inset:0;width:auto;height:auto;box-shadow:none;border:0;z-index:-1;border-radius:0}
+#jump .m82-route .m82-webb:before{background:linear-gradient(0deg,#090e19,#0b0e1ad9 2.9rem,transparent 76%)}
+#jump .m82-link small{font:650 .69rem/1.35 system-ui,sans-serif;letter-spacing:.095em;color:#ffddaf;overflow-wrap:anywhere}
+#jump .m82-link strong{font:500 clamp(1.2rem,4.7vw,1.7rem)/1.12 var(--type);color:white;overflow-wrap:anywhere}
+#jump .m82-webb strong{font-size:clamp(1.37rem,5vw,2.25rem);text-wrap:balance}
+#jump .m82-route .m82-link+.m82-link{border-top:1px solid #9fb9d144}
+#jump .m82-route .m82-flare small{color:#b5ecff}
+#jump .m82-route .m82-flare:before{background:linear-gradient(116deg,#101625 49%,#173449 76%,#29698c 77%,#18314d 78%,#0c1323)}
+#jump .m82-route .m82-sn:before{background:linear-gradient(116deg,#111524 48%,#342339 74%,#a57679 74.4%,#39253a 75%,#36223b 80%,#b18983 80.4%,#271d30 81%,#101425)}
+#jump .m82-route a:focus-visible{outline:3px solid #ffe2ad;outline-offset:-3px}
+#jump .m82-route footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 14px;padding:6px 14px;min-height:0;background:none;border:0;margin:0}
+#jump .m82-route footer a{display:flex;align-items:center;flex:1 1 190px;overflow-wrap:anywhere;min-width:0;min-height:44px;background:none;border:none;border-radius:0;padding:4px 0;gap:0;margin:0;color:#d6e4f4;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#697789;font:450 .79rem/1.33 system-ui,sans-serif}
+#jump .m82-route footer a:last-child{flex:0 0 auto}
+#jump .m82-route footer a:before,#jump .m82-route footer a:after{display:none}
