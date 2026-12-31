@@ -2,6 +2,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Space Library · Astronomy, planets and spaceflight | VOID</title><meta name="description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta name="theme-color" content="#06080e">
 <link rel="icon" href="atlas/assets/mark.svg"><link rel="preload" as="font" type="font/woff" href="atlas/assets/Spectral-Medium.woff" crossorigin>
+<script>
+const librarySky=new Image();
+librarySky.className='sky';
+librarySky.alt='Webb’s infrared view of the Cosmic Cliffs in Carina.';
+librarySky.fetchPriority='high';
+librarySky.dataset.src='atlas/assets/webb.webp';
+// Start the original cover immediately except on an anchored search.
+if(!(location.hash==='#chapters'&&new URLSearchParams(location.search).get('q')?.trim()&&window.IntersectionObserver))librarySky.src=librarySky.dataset.src;
+</script>
 <link rel="stylesheet" href="library/style.css"><script defer src="compass/find.js?v=focus2"></script><link rel="canonical" href="https://www.voidastra.com/library.html"><meta property="og:title" content="Space Library · Astronomy, planets and spaceflight"><meta property="og:description" content="Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries."><meta property="og:url" content="https://www.voidastra.com/library.html"><meta property="og:type" content="website"><meta property="og:image" content="https://www.voidastra.com/atlas/assets/webb.webp"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","url":"https://www.voidastra.com/library.html","name":"Space Library · Astronomy, planets and spaceflight","description":"Explore 800 questions about planets, stars, galaxies and the early Universe, from the measurements to the mysteries.","inLanguage":"en-GB","image":"https://www.voidastra.com/atlas/assets/webb.webp"}</script><link rel="stylesheet" href="library/expanse.css"><link rel="stylesheet" href="horizon/read.css"><link rel="stylesheet" href="parallax/reader.css"><link rel="stylesheet" href="compass/find.css?v=focus2"><style>a.beacon-story{box-sizing:border-box;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f8f8fa;background:#080e1c;overflow:hidden;text-decoration:none;text-align:left;padding:clamp(22px,3vw,46px) clamp(18px,3.2vw,48px);border-block:1px solid #abc6fa38}
 a.beacon-story:focus-visible{outline:3px solid #ffdf9c;outline-offset:-4px}
 a.beacon-story img{position:absolute;z-index:-2;max-width:none;width:62%;height:100%;top:0;right:0;object-fit:cover;object-position:50% 37%;opacity:.89}
@@ -453,13 +462,13 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
 #results[data-moons]:not(:has(.parent-world img))~#name-sources p:first-child{display:none}
 </style>
 </head>
-<body class="nova-library"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="lab.html">Lab</a><a href="planets.html">Flight</a><a href="discover.html">Discover ↗</a></nav></header><main id="main"><section class="cover"><img class="sky" src="atlas/assets/webb.webp" fetchpriority="high" alt="Webb’s infrared view of the Cosmic Cliffs in Carina.">
+<body class="nova-library"><a class="skip" href="#main">Skip to content</a><header><a href="./" aria-label="VOID home"><img src="atlas/assets/void.svg" width="80" height="22" alt="VOID"></a><nav><a href="lab.html">Lab</a><a href="planets.html">Flight</a><a href="discover.html">Discover ↗</a></nav></header><main id="main"><section class="cover"><noscript><img class="sky" src="atlas/assets/webb.webp" fetchpriority="high" alt="Webb’s infrared view of the Cosmic Cliffs in Carina."></noscript>
 <div class="headline"><button class="plate-retry" type="button" hidden>Webb preview · Retry photo</button>
 <span class="sr" role="status" id="plate-status"></span>
 <script>
 (()=>{
- const cover=document.currentScript.closest('.cover'),photo=cover.querySelector('.sky'),retry=cover.querySelector('.plate-retry'),status=cover.querySelector('#plate-status');
- const source=photo.getAttribute('src');
+ const cover=document.currentScript.closest('.cover'),photo=librarySky,retry=cover.querySelector('.plate-retry'),status=cover.querySelector('#plate-status');
+ const source=photo.dataset.src;
  let pending=false,tries=0,observer;
  function fit(){
   if(retry.hidden)return;
@@ -500,8 +509,35 @@ main>a.beacon-story{padding-inline:var(--space,5vw)}
  }
  photo.addEventListener('error',failed);
  photo.addEventListener('load',loaded);
- if(photo.complete&&!photo.naturalWidth)failed();
- else if(photo.complete)loaded();
+ // The embedded preview remains in place until the original image decodes.
+ let entry;
+ function revealCover(){
+  if(photo.isConnected)return;
+  entry?.disconnect();
+  cover.removeEventListener('focusin',revealCover);
+  if(!photo.hasAttribute('src'))photo.src=source;
+  cover.prepend(photo);
+ }
+ if(photo.hasAttribute('src')){
+  revealCover();
+  if(photo.complete)photo.naturalWidth?loaded():failed();
+ }
+ else{
+  cover.addEventListener('focusin',revealCover);
+  document.addEventListener('DOMContentLoaded',()=>{
+   if(photo.isConnected)return;
+   if(cover.querySelector('form').hidden){revealCover();return}
+   // Wait until the browser has positioned the results fragment. Fractional
+   // scroll rounding can leave a sliver of the preceding section onscreen.
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(photo.isConnected)return;
+    entry=new IntersectionObserver(entries=>{
+     if(entries.some(e=>e.isIntersecting))revealCover();
+    },{rootMargin:'-2px 0px 0px'});
+    entry.observe(cover);
+   }));
+  },{once:true});
+ }
  window.addEventListener('resize',fit,{passive:true});
  retry.addEventListener('click',()=>{
   if(pending)return;
