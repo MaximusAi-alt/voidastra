@@ -31,6 +31,8 @@
     plate.querySelector('.inspect').hidden=false;
     const img=plate.querySelector('img');
     const unavailable=()=>{
+      const alternate=img.parentElement.querySelector('source[data-figure]');
+      if(alternate){alternate.remove();return}
       const label=plate.querySelector('.mission');
       if(!img.hidden)label.append(' · Preview unavailable');
       img.hidden=true;

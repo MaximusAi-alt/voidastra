@@ -13,7 +13,7 @@
 /* Start only the intended image. WebKit can download a lazy image twice
    when a separate link preload is used. Keep a single image request. */
 (()=>{
- const photos={"picked-cliffs-roman":"atlas/assets/rim.webp","picked-cliffs-webb":"atlas/assets/webb-small.webp","picked-crab-hubble":"plates/weic2326d.jpg","picked-crab-webb":"plates/weic2326e.jpg","picked-m31-ps1":"frames/ps1.jpg","picked-m31-wise":"frames/wise.jpg","picked-cosmos-roman":"guide/cosmos-roman.svg","picked-cosmos-webb":"guide/cosmos-webb.svg","picked-cosmos-ring":"guide/potm2509d.jpg","picked-radio-arc":"plates-radio/apjac449af11_hr.jpg","picked-ngc-6505":"euclid/ring.jpg","picked-hl-tau":"plates-alma/eso1436a.jpg","picked-wasp-39":"spectra/weic2213b.jpg"};
+ const photos={"picked-cliffs-roman":"atlas/assets/rim.webp","picked-cliffs-webb":"atlas/assets/webb-small.webp","picked-crab-hubble":"plates/weic2326d.jpg","picked-crab-webb":"plates/weic2326e.jpg","picked-m31-ps1":"frames/ps1.jpg","picked-m31-wise":"frames/wise.jpg","picked-cosmos-roman":"guide/cosmos-roman.svg","picked-cosmos-webb":"guide/cosmos-webb.svg","picked-cosmos-ring":"guide/potm2509d.jpg","picked-radio-arc":"plates-radio/figure11.webp","picked-ngc-6505":"euclid/ring.jpg","picked-hl-tau":"plates-alma/eso1436a.jpg","picked-wasp-39":"spectra/weic2213b.jpg"};
  const key=location.hash.slice(1);
  const first=new Image();
  first.setAttribute('fetchpriority','high');
@@ -31,7 +31,7 @@
 })();
 </script>
 <link rel="stylesheet" href="discover.css?v=meridian1">
-<script src="discover.js?v=relay1" defer></script>
+<script src="discover.js?v=signal1" defer></script>
 <link rel="stylesheet" href="observation.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
 <link rel="stylesheet" href="discover-night.css">
 <style>
@@ -259,7 +259,7 @@
 </div>
 <div class="picked plate study" id="picked-radio-arc" data-show="story-radio" data-tone="ice" data-media="photo" tabindex="-1">
  <a class="exposure" href="radio.html" data-start="" aria-label="Open view · Radio Arc, Galactic Centre · MeerKAT · Radio">
-  <img src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" loading="lazy" alt="A ribbon of fine radio filaments rises from lower left to upper right.">
+  <picture><source type="image/webp" srcset="plates-radio/figure11.webp" data-figure><img src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" loading="lazy" alt="A ribbon of fine radio filaments rises from lower left to upper right."></picture>
   <span class="mission">MeerKAT · Radio</span>
   <h2>Radio Arc</h2>
   <span class="depart">1,284 MHz <span>Open view <b aria-hidden="true">↗</b></span></span>
@@ -270,8 +270,8 @@
   <p>Look for the bright ridge crossing the filaments. The strands appear to meet in this view, but they may be far apart in space. Brightness uses a logarithmic scale.</p>
  </section>
  <section class="provenance" aria-label="Source and credits">
-  <p>Figure 11 · apjac449af11</p>
-  <p>I. Heywood et al., The 1.28 GHz MeerKAT Galactic Center Mosaic, The Astrophysical Journal 925, 165 (2022), Figure 11. © 2022 The Authors. Published by the American Astronomical Society. · Display crop</p>
+  <p>Figure 11 · apjac449af11 · Web preview</p>
+  <p>I. Heywood et al., The 1.28 GHz MeerKAT Galactic Center Mosaic, The Astrophysical Journal 925, 165 (2022), Figure 11. © 2022 The Authors. Published by the American Astronomical Society. · Compressed preview, display crop</p>
   <a href="https://iopscience.iop.org/article/10.3847/1538-4357/ac449a#apjac449af11" rel="noreferrer">Source record ↗</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0 ↗</a><a href="radio.html#sources">Full credits</a>
  </section>
  <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
@@ -347,7 +347,7 @@
 <a class="photo" id="story-gravity" href="gravity.html"><img loading="lazy" alt="" src="gravity/eso2208-eht-mwa.jpg"><span><b>Milky Way · EHT</b>Sagittarius A*</span><i aria-hidden="true">→</i></a>
 <a class="ear" href="gravity.html#orbit">Follow S2’s orbit <span aria-hidden="true">↗</span></a>
 <figcaption><a href="https://www.eso.org/public/images/eso2208-eht-mwa/">EHT Collaboration</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Radio" data-search="The Radio Arc Galactic Centre Galactic Center Milky Way MeerKAT SARAO Sagittarius A Sgr A 1284 MHz 1.28 GHz filaments synchrotron nonthermal magnetic field Heywood">
-<a class="photo" id="story-radio" href="radio.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-radio/apjac449af11_hr.jpg" loading="lazy" alt=""></picture><span><b>Milky Way · MeerKAT</b>The Radio Arc</span><i aria-hidden="true">→</i></a>
+<a class="photo" id="story-radio" href="radio.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><source type="image/webp" srcset="plates-radio/figure11.webp" data-figure><img src="plates-radio/apjac449af11_hr.jpg" loading="lazy" alt=""></picture><span><b>Milky Way · MeerKAT</b>The Radio Arc</span><i aria-hidden="true">→</i></a>
 <figcaption><a href="radio.html#sources">I. Heywood et al. · Fig. 11 · crop</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure><figure class="local-story" data-kind="Story" data-bands="Millimetre" data-search="HL Tauri HL Tau Taurus A Planetary System in the Making ALMA ESO NAOJ NRAO eso1436a dust rings gaps protoplanetary disc disk 1.28 mm millimeter sound sonification hearing hear the glow audio listen">
 <a class="photo" id="story-hl" href="tauri.html"><picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="plates-alma/eso1436a.jpg" alt="" loading="lazy"></picture><span><b>Taurus · ALMA</b>HL Tauri</span><i aria-hidden="true">→</i></a><a class="ear" href="tauri.html#hear-glow">Hear the glow <span aria-hidden="true">↗</span></a>
 <figcaption><a href="https://www.eso.org/public/images/eso1436a/" rel="noreferrer">ALMA (ESO/NAOJ/NRAO)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a> · Crop</figcaption></figure>
@@ -496,6 +496,8 @@
 (function(){
  const rows=document.querySelectorAll('picture[data-row] img');
  function reveal(image){
+  const alternate=image.parentElement.querySelector('source[data-figure]');
+  if(alternate)image.addEventListener('error',()=>alternate.remove(),{once:true});
   image.loading='eager';
   image.closest('picture').querySelector('source')?.remove();
  }

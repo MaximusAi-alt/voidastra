@@ -9,8 +9,8 @@
 <title>The Radio Arc · Galactic Centre · VOID</title>
 <meta name="description" content="Follow the Radio Arc near the centre of the Milky Way in a MeerKAT image at 1,284 MHz. Pan along the filaments or step through three details.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="radio.css">
-<script defer src="radio.js"></script>
+<link rel="stylesheet" href="radio.css?v=signal1">
+<script defer src="radio.js?v=signal1"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
 <script defer src="bookmark.js"></script><link rel="canonical" href="https://www.voidastra.com/radio.html">
 <link rel="stylesheet" href="nova/aurora-base.css">
@@ -27,18 +27,19 @@
   <p class="instrument">Radio continuum <i></i> 1,284 MHz <i></i> 4″ resolution</p>
  </div>
  <figure class="picture">
-  <div id="window"><img id="plate" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" fetchpriority="high" alt="A gold ribbon of radio filaments rises from lower left towards upper right above the bright Sagittarius A region."></div>
+  <div id="window"><img id="plate" draggable="false" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" fetchpriority="high" alt="A gold ribbon of radio filaments rises from lower left towards upper right above the bright Sagittarius A region."></div>
+  <p id="plate-state" hidden role="status">Loading the MeerKAT image…</p>
   <figcaption><a href="#sources">I. Heywood et al. · Fig. 11 · crop</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
  </figure>
  <div class="controls">
   <div id="trace" hidden>
-   <div class="trace-title"><label for="along">Along the arc</label><button id="wide"><span aria-hidden="true">↙</span> Wide view</button></div>
+   <div class="trace-title"><label for="along"><span class="track-label">Along the arc</span><span class="touch-label">Swipe to pan</span> <span id="progress" aria-hidden="true"></span></label><button id="wide"><span aria-hidden="true">↙</span> Wide view</button></div>
    <input id="along" type="range" min="0" max="100" value="0" step="1" aria-describedby="hint">
    <div class="stops"><button data-pos="0">Lower left</button><button data-pos="50">Crossing</button><button data-pos="100">Upper right</button></div>
-   <p id="hint">Drag the slider or use arrow keys to pan.</p>
+   <p id="hint">Swipe the image or use the slider.<span class="keys-only"> Use arrow keys to pan one step at a time.</span></p>
   </div>
-  <div id="reading" role="status" aria-live="polite" aria-atomic="true"><p>Look above the bright glow of Sagittarius A. What looks like one gold ribbon splits into nearly parallel strands.</p></div>
   <div class="actions"><button id="follow" hidden aria-expanded="false" aria-controls="trace">Follow the arc <span aria-hidden="true">↗</span></button><a href="#scale">Read the scale ↓</a></div>
+  <div id="reading" role="status" aria-live="polite" aria-atomic="true"><p>Look above the bright glow of Sagittarius A. What looks like one gold ribbon splits into nearly parallel strands.</p></div>
   <p class="key">North is up. East is left. Brighter colours show stronger radio emission.</p>
  </div>
 </article>

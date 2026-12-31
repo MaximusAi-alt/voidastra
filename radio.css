@@ -138,3 +138,113 @@ textarea{width:100%;font:inherit;padding:10px;margin-top:12px}
  #wide{font-size:.92rem}
 }
 @media(max-width:365px){#values button{padding-inline:16px}}
+
+/* The three stops use the same registered MeerKAT frame as the viewer. */
+.picture:has(#plate-state:not([hidden])){position:relative}
+#window[data-view="arc"]{touch-action:pan-y pinch-zoom;cursor:grab}
+#window.panning{cursor:grabbing}
+#window img,.stops img{pointer-events:none;user-select:none;-webkit-user-drag:none}
+#plate-state{position:absolute;top:42%;left:6%;right:6%;text-align:center;font-size:.94rem;color:var(--cream)}
+.failed #window{display:none}
+.failed #plate-state{position:static;margin:12px 0;text-align:left}
+#observation .picture figcaption{padding:0}
+#observation .picture figcaption a{display:inline-flex;align-items:center;min-height:44px;color:#ecd9c9;text-underline-offset:3px}
+#observation .actions{margin:0 0 14px}
+#observation .controls{margin-top:18px}
+#observation.tracing .actions{margin:14px 0 6px}
+#observation.tracing .controls{display:flex;flex-direction:column}
+#observation.tracing #reading{order:1}
+#observation.tracing .actions{order:2}
+#observation.tracing .key{order:3}
+#progress{font-size:.82em;font-variant-numeric:tabular-nums;color:#ffd4a6;padding-left:.24em}
+#along::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--gold) var(--progress,0%),#aa8271 var(--progress,0%))}
+#along::-moz-range-track{height:4px;background:#aa8271}
+.stops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.95rem),1fr));gap:8px;margin:4px 0 11px}
+#trace .stops button{display:grid;align-content:start;justify-items:stretch;justify-content:stretch;height:100%;gap:5px;padding:4px 4px 6px;border:1px solid #e6b4934d;border-radius:12px;line-height:1.3;font-weight:500;text-decoration:none;background:#1b1314;color:#f2e3d6}
+.stops button span{display:block;position:relative;overflow:hidden;border-radius:7px;aspect-ratio:2/1;isolation:isolate}
+.stops button img{position:absolute;max-width:none;display:block}
+#trace .stops button[aria-current=true]{border-color:var(--gold);background:#ffcf9e;color:#311106}
+#trace .stops button:hover{border-color:var(--cream)}
+#hint{font-size:.92rem;color:#d5bfba}
+#trace{padding:0 0 12px;margin-bottom:12px;border-top:none}
+@media(max-width:700px){
+ #observation .controls{margin-top:0}
+ #observation .actions{gap:4px 14px;margin-bottom:10px}
+ #follow{border-radius:14px;padding:8px 16px}
+ #trace .stops button{font-size:.9rem}
+ #trace{margin-bottom:8px}
+}
+@media(max-width:365px){
+ #observation{margin-top:4px}
+ .intro h1{margin:2px 0 4px}
+ .picture{margin-top:9px}
+ #observation .actions{gap:5px 10px}
+ #observation #follow{font-size:.91rem;gap:8px;min-height:46px;padding:7px 13px}
+ #observation .actions a{font-size:.91rem}
+ #trace .stops button{font-size:.835rem}
+ .stops{gap:6px}
+ .trace-title{gap:4px}
+ #observation #wide{font-size:.88rem}
+ #hint{font-size:.86rem}
+}
+@media(max-width:700px) and (max-height:685px) and (orientation:portrait){
+ #observation.tracing .intro .tag{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #observation.tracing .intro h1{font-size:min(10.8cqi,2.4rem);margin:0}
+ #observation.tracing .intro{margin-bottom:5px}
+ #observation.tracing .picture{margin:0}
+ #observation.tracing #window{margin-inline:auto;width:min(100%,max(188px,calc(100svh - 334px)));border-radius:11px}
+ #observation.tracing .instrument{font-size:.8rem}
+}
+@media(min-width:540px) and (max-height:560px) and (orientation:landscape){
+ #observation .controls{margin-top:5px}
+ #trace .stops button{font-size:.79rem;padding:3px 2px 5px}
+ .stops{gap:5px}
+ #observation .actions{margin:0 0 5px}
+ #progress{font-size:.78em}
+ #trace label,#observation #wide{font-size:.85rem}
+ #hint{font-size:.84rem}
+ #trace{padding:0}
+}
+@media(forced-colors:active){
+ #trace .stops button{border:1px solid ButtonText}
+ #trace .stops button[aria-current=true]{outline:3px solid Highlight;outline-offset:-3px}
+ #trace .stops button:focus-visible{outline:3px double ButtonText;outline-offset:2px}
+}
+#trace #hint{position:static;clip-path:none;width:auto;height:auto;overflow:visible;font-size:.86rem}
+.keys-only{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+@media (pointer:fine){
+ .keys-only{position:static;clip-path:none;white-space:normal;width:auto;height:auto}
+}
+@media(max-width:450px) and (max-height:685px) and (orientation:portrait){
+ #observation:not(.tracing) #window{width:min(calc(100% + 16px),max(184px,calc(100svh - 260px)));margin-inline:50%;transform:translateX(-50%);border-radius:10px}
+}
+@media(min-width:366px) and (max-width:450px) and (max-height:685px) and (orientation:portrait){
+ #observation.tracing #window{width:min(100%,max(188px,calc(100svh - 352px)))}
+}
+@media(min-width:540px) and (max-height:560px) and (orientation:landscape){
+ #observation .picture{position:sticky;top:5px}
+ #observation #window{max-width:calc(100svh - 58px);margin-inline:auto;border-radius:9px}
+ #observation .picture figcaption{gap:0 8px}
+ #observation .picture figcaption a{font-size:.78rem;min-height:44px}
+ #observation .picture figcaption a:first-child{max-width:calc(100% - 80px);line-height:1.15}
+}
+@media(min-width:701px) and (max-width:960px) and (orientation:portrait){
+ #observation .picture #window{width:min(100%,calc(100svh - 382px));margin-inline:auto;border-radius:14px}
+ #observation .controls{margin-top:0}
+ #observation .stops button span{max-height:86px}
+}
+@media(min-width:961px) and (min-height:561px){
+ #observation .picture{position:sticky;align-self:start;top:8px;max-width:calc(100svh - 64px);width:100%;margin-inline:auto}
+ #observation .picture #window{border-radius:14px}
+}
+.touch-label{display:none}
+@media(pointer:coarse){
+ .track-label{display:none}
+ .touch-label{display:inline}
+}
+#observation #trace{container-type:inline-size}
+@container(max-width:14rem){
+ #trace .stops{display:grid;grid-template-columns:1fr;gap:7px}
+ #trace .stops button{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);align-items:center;gap:10px;padding:6px;text-align:left}
+ #trace .stops button span{aspect-ratio:1.8/1;align-self:center}
+}
