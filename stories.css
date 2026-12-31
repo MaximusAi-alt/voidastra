@@ -287,3 +287,34 @@ html[data-first-plate=webb] .crab .observatory:not(.enhanced) .plates figure{mar
  .crab #switches label input:checked+span{outline:2px solid Highlight;outline-offset:-4px;font-weight:700}
  .crab #switches label:focus-within{outline:2px solid ButtonText;outline-offset:1px}
 }
+
+/* Both sizes share the printed field, transformation and clipping window. */
+.crab .print img.fine{position:absolute;inset:0;height:100%;pointer-events:none}
+.crab #resolution{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ width:100%;gap:.25rem .6rem;min-height:46px;
+ background:linear-gradient(100deg,#132337,#0b131e);color:#cae9fc;
+ border:1px solid #7da7c663;border-radius:10px;padding:7px 12px;
+ cursor:pointer;font:500 .9rem/1.35 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif
+}
+.crab #resolution span{display:flex;align-items:center;gap:.55em;min-width:0}
+.crab #resolution svg{flex:none}
+.crab #resolution b{font-weight:600}
+.crab #resolution small{color:#d3deeb;font-size:.82rem;font-variant-numeric:tabular-nums}
+.crab #resolution[data-mode=fine]{background:#102624;border-color:#94d8be96;color:#adf0d7}
+.crab #resolution[data-mode=fine] small{color:inherit}
+.crab #resolution[data-mode=retry]{color:#ffe1b4;border-color:#e7be8355}
+.crab #resolution:focus-visible{outline:3px solid #c7edff;outline-offset:2px}
+.crab #resolution-note{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(hover:hover){.crab #resolution:hover{border-color:#b1dbf5}}
+@media(forced-colors:active){.crab #resolution:focus-visible{outline-color:Highlight}}
+.crab #resolution{grid-area:4/2;margin:14px 0 0;min-width:0;justify-self:center;max-width:32rem;overflow-wrap:anywhere}
+@media(max-width:930px){
+ .crab #resolution{grid-area:auto;max-width:none;margin-top:10px}
+}
+@media(orientation:landscape) and (max-height:570px) and (min-width:525px){
+ .crab #resolution{grid-area:3/1;margin-top:10px}
+ .crab .observatory.detail .guide{grid-area:4/1}
+ .crab .observatory.detail .plates{grid-area:1/2/5/3}
+ .crab .observatory.detail{grid-template-rows:auto auto auto 1fr}
+}

@@ -19,8 +19,8 @@
  if(webb)document.documentElement.dataset.firstPlate='webb';
 })();
 </script>
-<link rel="stylesheet" href="stories.css?v=pulse1">
-<script defer src="stories.js?v=pulse1"></script>
+<link rel="stylesheet" href="stories.css?v=filament1">
+<script defer src="stories.js?v=filament1"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
 <link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=crab2"></script>
 <script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js?v=bootes1"></script><link rel="canonical" href="https://www.voidastra.com/crab.html">
@@ -46,6 +46,11 @@
    </fieldset>
    <button id="core" type="button" hidden aria-pressed="false" aria-controls="hubble webb"><b aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="vertical" d="M10 7v6"/></svg><strong>1×</strong></b><span>Look closer</span></button>
   </div>
+   <button id="resolution" type="button" hidden aria-controls="hubble webb">
+    <span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/><path d="M7 10h6m-3-3v6"/></svg><b></b></span>
+    <small></small>
+   </button>
+   <span id="resolution-note" role="status"></span>
   <div class="plates">
    <figure id="hubble">
     <div class="print" id="hubble-detail"><img width="1280" height="1115" src="plates/weic2326d.jpg" alt="Hubble’s visible-light view. A lattice of orange and green gas surrounds a blue centre with fine strands stretching across it."></div>

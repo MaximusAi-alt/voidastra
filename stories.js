@@ -38,6 +38,75 @@
   const hash=views[band+(zoom?2:0)];
   if(hash!==location.hash)try{history.replaceState(history.state,'',hash)}catch{}
  }
+ // Compare two sizes of the same release. The small image stays underneath
+ // during transfer, on cancellation and when a larger file cannot be decoded.
+ const detail=q('#resolution'),message=q('#resolution-note');
+ const editions=[
+  {name:'Hubble',url:'optics/weic2326d.jpg',size:'5.7 MB'},
+  {name:'Webb',url:'optics/weic2326e.jpg',size:'4.0 MB'}
+ ];
+ let pending=null;
+ function cancel(){
+  if(!pending)return;
+  const old=pending;
+  pending=null;
+  old.image.removeAttribute('src');
+ }
+ function resolution(){
+  if(!detail)return;
+  const available=zoom&&!core.disabled&&field.classList.contains('enhanced');
+  if(!available&&document.activeElement===detail)core.focus({preventScroll:true});
+  detail.hidden=!available;
+  if(pending&&(!available||pending.band!==band))cancel();
+  editions.forEach((e,i)=>{if(e.image)e.image.hidden=!available||!e.on||i!==band});
+  if(!available){message.textContent='';return}
+  const e=editions[band];
+  const [state,label,info,spoken]=pending
+   ?['loading','Cancel load','Loading · '+e.size,'Loading the larger photograph.']
+   :e.image&&e.on
+   ?['fine','Show standard','4,000 px wide','Showing the 4,000 pixel photograph.']
+   :e.image
+   ?['standard','Show fine detail','1,280 px wide','Showing the 1,280 pixel photograph.']
+   :e.failed
+   ?['retry','Retry detail','Failed · '+e.size,'Could not load the larger photograph. The standard view is still visible.']
+   :['offer','Load 4,000 px',e.name+' · '+e.size,''];
+  detail.dataset.mode=state;
+  detail.querySelector('b').textContent=label;
+  detail.querySelector('small').textContent=info;
+  message.textContent=spoken?e.name+'. '+spoken:'';
+ }
+ if(detail)detail.onclick=async()=>{
+  if(!zoom||core.disabled)return;
+  const e=editions[band];
+  revealPlate(detail);
+  if(pending){cancel();resolution();message.textContent='Load cancelled. Standard view retained.';return}
+  if(e.image){e.on=!e.on;resolution();return}
+  const image=new Image();
+  image.alt='';
+  image.draggable=false;
+  image.className='fine';
+  image.decoding='async';
+  const request={band,image};
+  pending=request;
+  e.failed=false;
+  resolution();
+  try{
+   // A failed response can be a cached JPEG of the wrong size.
+   image.src=e.retries&&location.protocol!=='file:'?e.url+'?retry='+e.retries:e.url;
+   await image.decode();
+   if(pending!==request)return;
+   if(image.naturalWidth!==4000||image.naturalHeight!==3483)throw new Error('Unexpected dimensions');
+   prints[band].append(image);
+   e.image=image;
+   e.on=true;
+  }catch{
+   if(pending!==request)return;
+   e.retries=(e.retries||0)+1;
+   e.failed=true;
+  }
+  pending=null;
+  resolution();
+ };
  const lesson=q('#pulse-lesson');
  if(lesson){
   const link=q('#interval-lab'),choices=q('#interval-choices'),answer=q('#interval-answer');
@@ -96,18 +165,19 @@
   if(scale)scale.textContent=core.disabled?'…':current;
   core.querySelector('span').textContent=action;
   core.setAttribute('aria-label',core.disabled?'Loading photograph':action+' · Current view '+current+(zoom?' · Return to 1×':' · Enlarge to 2.2×'));
+  resolution();
   const [title,description]=words[n+(zoom?2:0)];
   lead.textContent=title;
   prompt.textContent=n===0&&images[1].complete&&!images[1].naturalWidth
    ?'Follow the bright strands of gas towards the blue glow around the pulsar.'
    :description;
  }
- function revealPlate(){
+ function revealPlate(anchor=tools){
   // Fragment entry leaves room for the header. When a visitor has scrolled
   // to the controls, keep the photo and those controls together instead.
   const viewport=window.visualViewport;
   if(viewport&&viewport.scale>1.05)return;
-  const b=prints[band].getBoundingClientRect(),c=tools.getBoundingClientRect();
+  const b=prints[band].getBoundingClientRect(),c=anchor.getBoundingClientRect();
   const top=viewport?.offsetTop||0,height=viewport?.height||innerHeight;
   const first=Math.min(b.top,c.top),last=Math.max(b.bottom,c.bottom);
   if(first>=top&&last<=top+height)return;
@@ -171,6 +241,7 @@
   if(failed.every(Boolean)){
    field.classList.remove('enhanced','detail');
    tools.hidden=core.hidden=true;
+   resolution();
    figures.forEach(f=>f.hidden=true);
    lead.textContent='The Crab pulsar';
    prompt.textContent='A spinning neutron star powers the glow inside the expanding shell.';
