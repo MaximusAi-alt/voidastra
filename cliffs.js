@@ -74,6 +74,21 @@
  const mix=(x,y,t)=>x+(y-x)*t, ease=t=>t*t*t*(10+t*(-15+6*t));
  let w,h,wide,near,z=0,part=0,ready=false,decoded=false,frame=0,active=false,busy=false;
  let drag=null,press=null,mode='',request=0,original='follow',hint='';
+ // Share the existing registration with the observation drawer. A preview
+ // can only use an image the visitor has already opened.
+ scene.addEventListener('cliffs-sample',event=>{
+  const {badge,instrument}=event.detail;
+  const isRoman=instrument==='roman',img=isRoman?roman:webb;
+  if(!img.complete||!img.naturalWidth)return;
+  const ctx=badge.getContext('2d');
+  if(!ctx)return;
+  const half=badge.width/2,k=badge.width/.135;
+  const [a,b,c,d]=isRoman?[D*k/(det*2560),-B*k*ratio/(det*2560),-C*k/(det*2560),A*k*ratio/(det*2560)]:[k/img.naturalWidth,0,0,k*ratio/img.naturalHeight];
+  const x=isRoman?tx*2560:u*img.naturalWidth,y=isRoman?ty*2560:v*img.naturalHeight;
+  ctx.setTransform(a,b,c,d,half-a*x-c*y,half-b*x-d*y);
+  ctx.drawImage(img,0,0);
+  badge.hidden=false;
+ });
  function geometry(){
   const large=parseFloat(getComputedStyle($('#by')).fontSize)>15;
   scene.classList.toggle('reader',large);
@@ -92,6 +107,7 @@
   near={x,y,width:size*1.025};
   star.style.left=wide.x+'px';star.style.top=wide.y+'px';
   draw(z);
+  if(active)reveal(part);
  }
  function draw(t){
   z=t;
@@ -121,6 +137,8 @@
   range.value=n;
   range.setAttribute('aria-valuetext',n+'% Roman on the left, '+(100-n)+'% Webb on the right');
   const onRight=part/100<near.x/w;
+  const instrument=onRight?'webb':'roman';
+  if(scene.dataset.starBand!==instrument)scene.dataset.starBand=instrument;
   const tip=part===0?'Webb’s mirror gives this star six long spikes.':part===100?'Roman sees the star in visible and near-infrared light.':
    onRight?'Swipe right to draw Roman’s view over Webb’s six long spikes.':'Swipe left to reveal the six long spikes made by Webb’s mirror.';
   if(tip!==hint){$('#hint').textContent=tip;hint=tip}
@@ -149,7 +167,10 @@
  }
  function move(value,ms=480){
   const start=part;
-  animate(ms,t=>reveal(mix(start,value,ease(t))),()=>reveal(value));
+  animate(ms,t=>reveal(mix(start,value,ease(t))),()=>{reveal(value);updateRecord()});
+ }
+ function updateRecord(){
+  scene.dispatchEvent(new Event('cliffs-frame'));
  }
  function setClose(on){
   active=on;busy=false;scene.classList.toggle('close',on);scene.classList.remove('moving');
@@ -157,11 +178,14 @@
  }
  function finish(n,keyboard){
   draw(1);setClose(true);reveal(n);
+  delete range.dataset.destination;
+  updateRecord();
   if(keyboard)range.focus({preventScroll:true});
  }
  function retreat(){
   if(!busy&&!active)return;
   ++request;still();notify('');
+  delete range.dataset.destination;
   const returnFocus=compare.contains(document.activeElement)||document.activeElement===back;
   const start=z,amount=part;
   busy=true;active=false;
@@ -170,7 +194,7 @@
    reveal(amount*(1-ease(clamp(t/.27))));
    draw(start*(1-ease(clamp((t-.27)/.73))));
   },()=>{
-   reveal(0);draw(0);setClose(false);
+   reveal(0);draw(0);setClose(false);updateRecord();
    if(returnFocus)$('#'+original).focus({preventScroll:true});
   });
  }
@@ -185,6 +209,14 @@
   if(!ready)return;
   ev?.preventDefault();
   if(active||busy)return;
+  // Keep the requested split through a slow response, a failed decode
+  // and a retry from either the star or the main action.
+  if(ev&&range.dataset.destination!==undefined){
+   n=+range.dataset.destination;
+   instant=true;
+  }
+  range.dataset.destination=String(n);
+  updateRecord();
   const keyboard=ev?.detail===0, run=++request;
   original=ev?.currentTarget===star?'star':'follow';
   busy=true;notify('');
@@ -196,7 +228,7 @@
   }finally{clearTimeout(slow)}
   if(run!==request)return;
   notify('');
-  if(instant){finish(n,false);return}
+  if(instant){finish(n,keyboard);return}
   intro.inert=star.inert=true;
   if(scene.classList.contains('reader'))stage.scrollIntoView({block:'nearest'});
   scene.classList.add('moving');back.hidden=false;
@@ -332,10 +364,15 @@
   setupMap(saved);
   if(saved){
    if(Number.isInteger(saved.split)&&saved.split>=0&&saved.split<=100)followStar(null,saved.split,true);
-  }else if(deep&&+deep[1]<=100)followStar(null,+deep[1]);
+  }else if(deep&&+deep[1]<=100){
+   // Return to the saved split without replaying the introductory sweep.
+   const instant=location.search==='?from=telescope';
+   if(instant)try{history.replaceState(history.state,'',location.pathname+location.hash)}catch{}
+   followStar(null,+deep[1],instant);
+  }
   document.addEventListener('click',ev=>{
    if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey||!ev.target.closest('a[href]'))return;
-   const cliffs={split:active?+range.value:null,wide:mapWide};
+   const cliffs={split:active?+range.value:range.dataset.destination!==undefined?+range.dataset.destination:null,wide:mapWide};
    try{history.replaceState({...history.state,cliffs},'')}catch{}
   });
  }

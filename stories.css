@@ -320,30 +320,34 @@ html[data-first-plate=webb] .crab .observatory:not(.enhanced) .plates figure{mar
 }
 
 /* A sample of the selected observation, drawn from the existing plate. */
-.crab dialog#obs-drawer .obs-telescope[data-wisps]{
+:is(.crab,.aurora-cliffs) dialog#obs-drawer .obs-telescope:is([data-wisps],[data-star]){
  gap:13px;margin:12px 0 16px;padding:10px 14px;border-radius:14px;
  border:1px solid #82c2de65;background:linear-gradient(110deg,#122b3e,#0a1624);
  text-align:left;overflow-wrap:anywhere
 }
-.crab dialog#obs-drawer .obs-telescope[data-wisps=webb]{
+:is(.crab,.aurora-cliffs) dialog#obs-drawer .obs-telescope[data-wisps=webb]{
  --accent:#ffdaaa;background:linear-gradient(115deg,#302130,#18141e);border-color:#fac99263
 }
-.crab #obs-drawer .obs-telescope canvas{
+:is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope canvas{
  flex:none;width:clamp(40px,13vw,54px);height:auto;border-radius:50%;
  box-shadow:0 0 0 2px #080f19,0 0 0 3px currentColor
 }
-.crab #obs-drawer .obs-telescope strong{display:block;font-size:1rem;font-weight:620;color:#fff8ee}
-.crab #obs-drawer .obs-telescope span:first-of-type{flex:auto;font-size:.875rem;line-height:1.4}
-.crab #obs-drawer .obs-telescope span:last-child{font:500 1.35rem/1 sans-serif}
-.crab dialog#obs-drawer .obs-telescope[data-wisps]:focus-visible{outline-offset:3px}
+:is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope strong{display:block;font-size:1rem;font-weight:620;color:#fff8ee}
+:is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope span:first-of-type{flex:auto;font-size:.875rem;line-height:1.4}
+:is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope span:last-child{font:500 1.35rem/1 sans-serif}
+:is(.crab,.aurora-cliffs) dialog#obs-drawer .obs-telescope:is([data-wisps],[data-star]):focus-visible{outline-offset:3px}
 @media(max-width:22rem){
- .crab dialog#obs-drawer .obs-telescope[data-wisps]{gap:10px;padding:9px 10px}
+ :is(.crab,.aurora-cliffs) dialog#obs-drawer .obs-telescope:is([data-wisps],[data-star]){gap:10px;padding:9px 10px}
 }
 @media(max-width:15rem){
- .crab #obs-drawer .obs-telescope :is(canvas,span:last-child){display:none}
+ :is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope :is(canvas,span:last-child){display:none}
 }
-.crab dialog#obs-drawer .obs-telescope[data-wisps]{container:wisps / inline-size}
-.crab #obs-drawer .obs-telescope span:last-child{flex:none}
+:is(.crab,.aurora-cliffs) dialog#obs-drawer .obs-telescope:is([data-wisps],[data-star]){container:wisps / inline-size}
+:is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope span:last-child{flex:none}
 @container wisps (max-width:13rem){
- .crab #obs-drawer .obs-telescope span:last-child{display:none}
+ :is(.crab,.aurora-cliffs) #obs-drawer .obs-telescope span:last-child{display:none}
 }
+.aurora-cliffs dialog#obs-drawer .obs-telescope[data-star=roman]{
+ --accent:#ffda9d;background:linear-gradient(115deg,#302126,#151722);border-color:#eac18c75
+}
+.aurora-cliffs #obs-drawer .obs-telescope[data-star] canvas[hidden]+span{padding-left:2px}

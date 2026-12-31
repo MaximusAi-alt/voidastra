@@ -144,8 +144,8 @@
   url.searchParams.set('field',active);
   if(focused)url.searchParams.set('focus',fields[active].feature);
   else url.searchParams.delete('focus');
-  if(withLens){
-   if(focused&&active==='crab')url.searchParams.set('lens',swap?'hubble':'webb');
+  if(lensField){
+   if(focused&&hasLens())url.searchParams.set('lens',currentLens());
    else url.searchParams.delete('lens');
   }
   if(url.href!==location.href){
@@ -325,7 +325,7 @@
  let peek=null,suppressClick=false;
  function exchange(temporary=false){
   swap=!swap;mount();
-  if(!temporary&&withLens&&guided&&active==='crab')address(true);
+  if(!temporary&&guided&&hasLens())address(true);
  }
  function endPeek(e){
   if(!peek||e?.pointerId!=null&&peek.id!==e.pointerId)return;
@@ -382,10 +382,9 @@
   }
   cancelFlight();
   const field=fields[active],u=field.u,v=field.ratio*field.v;
-  const arrival=immediate===true&&active==='crab';
   guided=true;full=false;
-  if(arrival)swap=startLens==='hubble';
-  else if(active!=='crab'||!withLens)swap=false;
+  if(immediate===true)swap=hasLens()&&startLens===lensKeys[active][0];
+  else if(!hasLens())swap=false;
   mount();
   const x=restingX,y=restingY;
   const a=[cx,cy,zoom,lx,ly],z=hd?2.1:field.z;
@@ -528,7 +527,7 @@
   const link=id('visit-feature');
   link.querySelector('span').textContent=data.action;
   link.href='telescope.html?field='+active+'&focus='+field.feature;
-  if(withLens&&active==='crab')link.href+='&lens='+(swap?'hubble':'webb');
+  if(hasLens())link.href+='&lens='+currentLens();
   if(returnView)link.href+='&story='+returnView;
   intro.hidden=false;
  }
@@ -581,21 +580,44 @@
  window.addEventListener('resize',()=>layout());
  const query=new URLSearchParams(location.search);
  const startField=query.get('field');
- // The selected record opens inside the lens. The story link restores the
- // underlying photograph and crop even if a different record was selected.
+ // The selected record opens in the lens. A story restores only a named
+ // photograph or an integer Cliffs divider position, never an arbitrary URL.
  const one=k=>query.getAll(k).length===1?query.get(k):null;
  const source=one('story');
- const returnView=['hubble','webb','hubble-detail','webb-detail'].includes(source)?source:null;
- const startLens=one('field')==='crab'&&one('focus')==='wisps'?one('lens'):null;
- const withLens=returnView||startLens==='hubble'||startLens==='webb';
+ const crabView=['hubble','webb','hubble-detail','webb-detail'].includes(source);
+ const cliffsView=source==='cliffs'||/^star-(?:0|[1-9]\d?|100)$/.test(source);
+ const returnView=crabView||cliffsView?source:null;
+ const storyField=crabView?'crab':cliffsView?'carina':null;
+ const lensKeys={crab:['hubble','webb'],carina:['roman','webb']};
+ const entry=one('field');
+ const startLens=Object.hasOwn(lensKeys,entry)&&one('focus')===fields[entry].feature&&lensKeys[entry].includes(one('lens'))?one('lens'):null;
+ const lensField=storyField||(startLens?entry:null);
+ const hasLens=()=>active===lensField;
+ const currentLens=()=>lensKeys[active][+!swap];
  if(returnView){
-  const name=returnView.startsWith('webb')?'Webb':'Hubble';
-  const label=name+(returnView.endsWith('-detail')?' close-up':' full field');
-  const back=main.querySelector('header .brand'),record=id('m1').querySelector('.story');
-  back.href=record.href='crab.html#'+returnView;
-  back.setAttribute('aria-label','Crab story · Return to '+label);
-  back.querySelector('img').replaceWith('Crab story');
-  record.textContent='Return to '+label+' →';
+  const back=main.querySelector('header .brand');
+  if(crabView){
+   const name=source.startsWith('webb')?'Webb':'Hubble';
+   const label=name+(source.endsWith('-detail')?' close-up':' full field');
+   const record=id('m1').querySelector('.story');
+   back.href=record.href='crab.html#'+source;
+   back.setAttribute('aria-label','Crab story · Return to '+label);
+   back.querySelector('img').replaceWith('Crab story');
+   record.textContent='Return to '+label+' →';
+  }else{
+   const wide=source==='cliffs',n=Number(source.slice(5));
+   const label=wide?'Webb wide view':n===0?'Webb close-up':n===100?'Roman close-up':n+'% Roman and '+(100-n)+'% Webb';
+   back.href=wide?'cliffs.html':'cliffs.html?from=telescope#'+source;
+   back.setAttribute('aria-label','Cliffs · Return to '+label);
+   back.querySelector('img').replaceWith('Cliffs');
+   const original=id('ngc3324').querySelector('.story');
+   const link=document.createElement('a');
+   link.className='story';
+   link.setAttribute('href',back.getAttribute('href'));
+   original.classList.remove('story');
+   link.textContent='Return to '+(wide?'the Cliffs':n===0?'Webb’s star':n===100?'Roman’s star':'your split')+' →';
+   original.before(link);
+  }
  }
  select(Object.hasOwn(fields,startField)?startField:'crab',{focus:query.get('focus')});
 })();

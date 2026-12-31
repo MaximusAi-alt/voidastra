@@ -17,9 +17,10 @@
   const marker = 'voidObservation';
   let owner = triggers[0], selected, tracked = false, closing = false;
   // The record in front and the photograph behind it are independent choices.
-  // Only the two instrument names and the four reproducible views travel.
+  // Only named instruments and the original story view travel.
   let updateLens;
-  const lens = panel.dataset.field==='crab' && query('.obs-telescope[data-wisps]');
+  const ridge = panel.dataset.field==='cliffs';
+  const lens = ridge?query('.obs-telescope[data-star]'):panel.dataset.field==='crab'&&query('.obs-telescope[data-wisps]');
   if (lens) {
     const badge = document.createElement('canvas');
     badge.width = badge.height = 144;
@@ -28,18 +29,29 @@
     const step = document.createElement('span');
     step.textContent = '→';
     step.setAttribute('aria-hidden','true');
-    caption.append(title,document.createTextNode('Compare the wisps'));
+    caption.append(title,document.createTextNode(ridge?'Compare the spikes':'Compare the wisps'));
     lens.replaceChildren(badge,caption,step);
     query('.obs-choices').after(lens);
-    const view = document.getElementById('observation');
-    const plates = [...view.querySelectorAll('figure .print > img:first-child')];
+    const view = document.getElementById(ridge?'cliffs':'observation');
+    const plates = ridge?[document.getElementById('roman'),document.getElementById('webb')]:[...view.querySelectorAll('figure .print > img:first-child')];
     updateLens = () => {
-      const webb = selected==='crab-webb';
+      const webb=selected.endsWith('-webb');
+      const instrument=webb?'webb':ridge?'roman':'hubble';
+      title.textContent=(webb?'Webb':ridge?'Roman':'Hubble')+' in the lens';
+      if(ridge){
+        const slider=document.getElementById('divide');
+        const split=slider.dataset.destination??(view.classList.contains('close')?slider.value:null);
+        const story=split===null?'cliffs':'star-'+split;
+        lens.href='telescope.html?field=carina&focus=star&lens='+instrument+'&story='+story;
+        lens.dataset.star=instrument;
+        badge.hidden=true;
+        view.dispatchEvent(new CustomEvent('cliffs-sample',{detail:{badge,instrument}}));
+        return;
+      }
       const origin = view.dataset.band==='webb' ? 'webb' : 'hubble';
       const story = origin+(view.classList.contains('detail')?'-detail':'');
-      lens.href = 'telescope.html?field=crab&focus=wisps&lens='+(webb?'webb':'hubble')+'&story='+story;
-      lens.dataset.wisps = webb?'webb':'hubble';
-      title.textContent = (webb?'Webb':'Hubble')+' in the lens';
+      lens.href = 'telescope.html?field=crab&focus=wisps&lens='+instrument+'&story='+story;
+      lens.dataset.wisps = instrument;
       const img = plates[+webb];
       const ctx = badge.getContext('2d');
       badge.hidden = !(ctx && img?.complete && img.naturalWidth);
@@ -51,11 +63,12 @@
     lens.addEventListener('click',e=>{
       if(!tracked||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
       const saved=history.state?.[marker];
-      if(saved?.field!=='crab')return;
+      if(saved?.field!==panel.dataset.field)return;
       try{history.replaceState({...history.state,[marker]:{...saved,lensFocus:e.detail===0}},'')}catch{}
     });
-    for (const img of plates) {
-      const refresh = () => {if(panel.open)updateLens()};
+    const refresh = () => {if(panel.open)updateLens()};
+    if(ridge)view.addEventListener('cliffs-frame',refresh);
+    for(const img of plates){
       img.addEventListener('load',refresh);
       img.addEventListener('error',refresh);
     }
@@ -73,7 +86,7 @@
     switch (panel.dataset.field) {
       case 'crab': return document.getElementById('infrared').checked ? 'crab-webb' : 'crab-hubble';
       case 'cosmos': return document.getElementById('viewer').dataset.layer === 'roman' ? 'cosmos-roman' : 'cosmos-webb';
-      case 'cliffs': return document.querySelector('.scene.close') && +document.getElementById('divide').value > 50 ? 'cliffs-roman' : 'cliffs-webb';
+      case 'cliffs': return document.querySelector('#cliffs.close[data-star-band=roman]') ? 'cliffs-roman' : 'cliffs-webb';
       case 'm31': return +document.getElementById('split').value > 50 ? 'm31-wise' : 'm31-ps1';
       default: return articles[0].dataset.key;
     }
@@ -144,7 +157,7 @@
   close.addEventListener('click',e=>{e.preventDefault();dismiss();});
   close.addEventListener('keydown',e=>{if (e.key===' ') {e.preventDefault();dismiss();}});
   // Returning to a COSMOS or Crab fragment can clear focus after popstate has restored it.
-  if (panel.dataset.field==='cosmos' || panel.dataset.field==='crab') panel.addEventListener('close',()=>{
+  if (ridge || panel.dataset.field==='cosmos' || panel.dataset.field==='crab') panel.addEventListener('close',()=>{
     if (!panel.open && document.activeElement===document.body && owner.isConnected) {
       owner.focus({preventScroll:true});
     }
