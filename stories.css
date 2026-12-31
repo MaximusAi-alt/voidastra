@@ -240,3 +240,50 @@ html[data-first-plate=webb] .crab .observatory:not(.enhanced) .plates figure{mar
  #pulse-lesson #interval-answer:not(:empty){margin-top:9px}
 }
 #pulse-lesson :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+/* Keep magnification next to the two telescope choices, clear of the data. */
+.crab #switches{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.crab #switches fieldset{flex:1 1 11.4rem;gap:6px}
+.crab #switches label>span{padding-inline:clamp(7px,2.15vw,14px)}
+.crab #switches #core{
+ flex:0 1 clamp(5rem,28%,8.5rem);max-width:100%;min-height:46px;
+ flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ margin:0;padding:4px;line-height:1.3;font-size:.8125rem;
+ color:#dcecff;background:linear-gradient(150deg,#1a3148,#0b1320 75%);
+ border:1px solid #86c9ff73;border-radius:12px;
+ box-shadow:inset 0 1px 0 #fff1;
+}
+.crab #core b{display:flex;align-items:center;justify-content:center;gap:.32em;color:#bee7ff}
+.crab #core strong{font:600 1.03rem/1.3 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;font-variant-numeric:tabular-nums}
+.crab #core svg{height:1.17rem;width:1.17rem}
+.crab #switches #core[aria-pressed=true]{background:linear-gradient(145deg,#243b55,#102039);border-color:#a7defb}
+.crab #switches #core:focus-visible{outline:3px solid #c7edff;outline-offset:2px}
+.crab #switches #core:active{background:#1d3b54}
+@media(hover:hover){.crab #switches #core:enabled:hover{border-color:#c7edff}}
+@media(max-width:370px),(orientation:landscape) and (max-height:570px){
+ .crab #switches #core{font-size:.75rem}
+ .crab #switches #core strong{font-size:.95rem}
+ .crab #switches label>span{padding-inline:7px}
+}
+@media(forced-colors:active){
+ .crab #switches #core{color:ButtonText;border-color:ButtonText}
+ .crab #core b{color:ButtonText}
+ .crab #switches #core:focus-visible{outline-color:Highlight}
+}
+.crab #switches{container:crab-tools / inline-size}
+.crab #switches label b{font-size:1.0625rem}
+.crab #switches label small{font-size:.8125rem}
+@media(orientation:landscape) and (max-height:570px) and (min-width:525px){
+ .crab #switches label b{font-size:.9375rem}
+ .crab #switches label small{font-size:.75rem}
+}
+@container crab-tools (max-width:17rem){
+ .crab #switches fieldset,.crab #switches #core{flex:1 1 100%}
+ .crab #switches #core{flex-direction:row;gap:.65em;flex-wrap:wrap;min-height:max(46px,2.3rem)}
+ .crab #switches label b{font-size:.96rem}
+ .crab #switches label small{font-size:.75rem}
+}
+@media(forced-colors:active){
+ .crab #switches label input:checked+span{outline:2px solid Highlight;outline-offset:-4px;font-weight:700}
+ .crab #switches label:focus-within{outline:2px solid ButtonText;outline-offset:1px}
+}

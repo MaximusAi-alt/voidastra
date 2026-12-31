@@ -90,7 +90,12 @@
   field.dataset.band=radios[n].value;
   field.classList.toggle('detail',zoom);
   core.setAttribute('aria-pressed',String(zoom));
-  core.querySelector('span').textContent=zoom?'Full field':'Look closer';
+  const scale=core.querySelector('strong');
+  const action=core.disabled?'Loading':zoom?'Full field':'Look closer';
+  const current=zoom?'2.2×':'1×';
+  if(scale)scale.textContent=core.disabled?'…':current;
+  core.querySelector('span').textContent=action;
+  core.setAttribute('aria-label',core.disabled?'Loading photograph':action+' · Current view '+current+(zoom?' · Return to 1×':' · Enlarge to 2.2×'));
   const [title,description]=words[n+(zoom?2:0)];
   lead.textContent=title;
   prompt.textContent=n===0&&images[1].complete&&!images[1].naturalWidth
@@ -98,8 +103,24 @@
    :description;
  }
  function revealPlate(){
-  const b=prints[band].getBoundingClientRect();
-  if(b.top<0||b.bottom>innerHeight)prints[band].scrollIntoView({block:b.height>innerHeight?'center':'nearest'});
+  // Fragment entry leaves room for the header. When a visitor has scrolled
+  // to the controls, keep the photo and those controls together instead.
+  const viewport=window.visualViewport;
+  if(viewport&&viewport.scale>1.05)return;
+  const b=prints[band].getBoundingClientRect(),c=tools.getBoundingClientRect();
+  const top=viewport?.offsetTop||0,height=viewport?.height||innerHeight;
+  const first=Math.min(b.top,c.top),last=Math.max(b.bottom,c.bottom);
+  if(first>=top&&last<=top+height)return;
+  if(last-first<=height){
+   const edge=Math.min(5,(height-last+first)/2);
+   window.scrollBy(0,first<top?first-top-edge:last-top-height+edge);
+  }else if(c.top>=b.bottom-1){
+   // In a short portrait window align the controls with the lower edge.
+   // Centring the photo alone would scroll the focused button offscreen.
+   window.scrollBy(0,c.bottom-top-height+5);
+  }else if(c.top<top||c.bottom>top+height){
+   window.scrollBy(0,c.top<top?c.top-top-5:c.bottom-top-height+5);
+  }
  }
  function choose(n){
   if(radios[n].disabled||n===band)return;
