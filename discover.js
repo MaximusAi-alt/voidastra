@@ -77,10 +77,42 @@
 
   // One guide, two separate observations. Never add a catalogue entry.
   const timeGuide=byId('deep-time'),timeSwitch=byId('dt-switch');
+  // The thumbnail is the existing five-band sky. Only the telescope opens a full band.
+  const skyViews={
+   oldest:['Explore the oldest light','Full sky'],
+   'signal-23':['Open K band (23 GHz)','23 GHz'],
+   'signal-94':['Open W band (94 GHz)','94 GHz'],
+   'signal-combined':['See the combined map','Combined']
+  };
+  function addSkyTerms(terms){
+   for(const [letter,freq] of [['k','23'],['w','94']]){
+    const units=[freq+' ghz',freq+'ghz',freq+' gigahertz'];
+    const names=[...units,letter+' band',letter+' band map',letter+' map',letter];
+    terms('signal-'+freq,[...units,...names.flatMap(n=>['wmap '+n,n+' wmap']),...units.flatMap(n=>['wmap '+n+' map','wmap '+letter+' band '+n,'microwave sky '+n])]);
+   }
+   terms('signal-23',['galactic foreground','galactic foregrounds','microwave foreground','microwave foregrounds','milky way microwaves','behind the milky way','milky way microwave emission','wmap foreground','wmap foregrounds','wmap frequencies','wmap bands','compare wmap bands','wmap comparison','wmap frequency comparison','wmap 23 vs 94 ghz','23 ghz vs 94 ghz']);
+   terms('signal-combined',['wmap ilc','wmap ilc map','wmap combined','wmap combined map','wmap five bands combined','wmap internal linear combination']);
+  }
+  function tuneSky(row,key,send){
+   const choices=['signal-23','signal-94','oldest'].filter(k=>k!==key).slice(0,2);
+   if(row.dataset.main!==key){
+    row.dataset.main=key;
+    const label=document.createElement('span');
+    label.textContent=key==='oldest'?'Compare':'Explore';
+    row.replaceChildren(label,...choices.map(k=>{
+     const link=document.createElement('a');
+     link.textContent=skyViews[k][1];
+     link.setAttribute('aria-label',skyViews[k][1]+(k==='oldest'?' · Explore the oldest light':' · Open the WMAP frequency comparison'));
+     return link;
+    }));
+   }
+   row.querySelectorAll('a').forEach((link,i)=>send(link,choices[i]));
+  }
   const scopes=new Map();
   {
     // Exact Deep Field Telescope phrases from the Space Library.
     const terms=(view,names)=>{for(const name of names)scopes.set(fold(name),view)};
+    addSkyTerms(terms);
     terms('field',['deep field','deep fields','deepfield','deep field telescope','void telescope','web telescope','webb deep field','deep field telescope webb','webb deep field telescope','webb cosmos deep field','james webb deep field','james webb space telescope deep field','how far can we see','how far can webb see','edge of the universe','edge of the observable universe']);
     for(const name of ['mom z14','mom z 14','momz14','momz 14']){
      terms('galaxy',[name,'find '+name,'webb '+name,...['galaxy','image','locator','location'].map(word=>name+' '+word)]);
@@ -107,7 +139,7 @@
   function deepTime(normal,view){
     const route=normal?scopes.get(normal.replace(/\bjwst\b/g,'webb')):'field';
     const tone=band.value==='Infrared'?'webb':band.value==='Microwave'?'wmap':'';
-    const side=route==='oldest'?'wmap':'webb';
+    const side=Object.prototype.hasOwnProperty.call(skyViews,route)?'wmap':'webb';
     timeGuide.hidden=!!(picked||!route||(kind.value&&kind.value!=='Guide')||
       (band.value&&(!tone||normal&&tone!==side)));
     if(timeGuide.hidden)return false;
@@ -129,7 +161,11 @@
       link.href='deep-field.html?'+params+'#'+target;
     };
     send(go,'webb',main);
-    send(timeGuide.querySelector('.dt-wmap .dt-go'),'wmap','oldest');
+    const skyMain=side==='wmap'?route:'oldest';
+    const mapGo=timeGuide.querySelector('.dt-wmap .dt-go');
+    mapGo.querySelector('span').textContent=skyViews[skyMain][0];
+    send(mapGo,'wmap',skyMain);
+    tuneSky(timeGuide.querySelector('.dt-wmap .sky-tools'),skyMain,(link,target)=>send(link,'wmap',target));
     links.forEach((link,i)=>{
       link.textContent=brief[others[i]];
       send(link,'webb',others[i]);

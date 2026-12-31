@@ -331,8 +331,39 @@ for(const entry of catalogueFields){
 }
 // Exact routes have their own reading list. Broader searches keep the other
 // matches from the full text index, with a route into the observation first.
+// The thumbnail is the existing five-band sky. Only the telescope opens a full band.
+const skyViews={
+ oldest:['Explore the oldest light','Full sky'],
+ 'signal-23':['Open K band (23 GHz)','23 GHz'],
+ 'signal-94':['Open W band (94 GHz)','94 GHz'],
+ 'signal-combined':['See the combined map','Combined']
+};
+function addSkyTerms(terms){
+ for(const [letter,freq] of [['k','23'],['w','94']]){
+  const units=[freq+' ghz',freq+'ghz',freq+' gigahertz'];
+  const names=[...units,letter+' band',letter+' band map',letter+' map',letter];
+  terms('signal-'+freq,[...units,...names.flatMap(n=>['wmap '+n,n+' wmap']),...units.flatMap(n=>['wmap '+n+' map','wmap '+letter+' band '+n,'microwave sky '+n])]);
+ }
+ terms('signal-23',['galactic foreground','galactic foregrounds','microwave foreground','microwave foregrounds','milky way microwaves','behind the milky way','milky way microwave emission','wmap foreground','wmap foregrounds','wmap frequencies','wmap bands','compare wmap bands','wmap comparison','wmap frequency comparison','wmap 23 vs 94 ghz','23 ghz vs 94 ghz']);
+ terms('signal-combined',['wmap ilc','wmap ilc map','wmap combined','wmap combined map','wmap five bands combined','wmap internal linear combination']);
+}
+function tuneSky(row,key,send){
+ const choices=['signal-23','signal-94','oldest'].filter(k=>k!==key).slice(0,2);
+ if(row.dataset.main!==key){
+  row.dataset.main=key;
+  const label=document.createElement('span');
+  label.textContent=key==='oldest'?'Compare':'Explore';
+  row.replaceChildren(label,...choices.map(k=>{
+   const link=document.createElement('a');
+   link.textContent=skyViews[k][1];
+   link.setAttribute('aria-label',skyViews[k][1]+(k==='oldest'?' · Explore the oldest light':' · Open the WMAP frequency comparison'));
+   return link;
+  }));
+ }
+ row.querySelectorAll('a').forEach((link,i)=>send(link,choices[i]));
+}
 const reachTemplate=$('#reach-template'),reachTerms=new Map();
-const wideReach=new Set(['deep field','deep fields','cosmic microwave background','cosmic microwave background radiation','cmb']);
+const wideReach=new Set(['23 ghz','23ghz','23 gigahertz','94 ghz','94ghz','94 gigahertz','galactic foreground','galactic foregrounds','microwave foreground','microwave foregrounds','milky way microwaves','behind the milky way','milky way microwave emission','deep field','deep fields','cosmic microwave background','cosmic microwave background radiation','cmb']);
 const earlyGalaxy='beyond-momz14-bright';
 const reachViews={
  evidence:['NIRCam · F150W / F200W crops','Compare seven views of MoM-z14',[earlyGalaxy]],
@@ -343,7 +374,9 @@ const reachViews={
  oldest:['WMAP · Microwave sky','Explore the oldest light',['cmb','deep-firas-temperature','deep-dasi-polarisation','sky-planck-ionised-fog']]
 };
 if(reachTemplate){
+ for(const key of Object.keys(skyViews))reachViews[key]=['WMAP · Five bands combined',skyViews[key][0],reachViews.oldest[2]];
  const terms=(view,names)=>{for(const name of names)reachTerms.set(norm(name),view)};
+ addSkyTerms(terms);
  terms('field',['deep field','deep fields','deepfield','deep field telescope','void telescope','web telescope','webb deep field','deep field telescope webb','webb deep field telescope','webb cosmos deep field','james webb deep field','james webb space telescope deep field','how far can we see','how far can webb see','edge of the universe','edge of the observable universe']);
  for(const name of ['mom z14','mom z 14','momz14','momz 14']){
   terms('galaxy',[name,'find '+name,'webb '+name,...['galaxy','image','locator','location'].map(word=>name+' '+word)]);
@@ -357,17 +390,23 @@ if(reachTemplate){
 function reachOffer(slot,key){
  slot.hidden=false;
  slot.classList.remove('world-choice');
- const [instrument,title]=reachViews[key],map=key==='oldest',inset=key==='closeup';
+ const [instrument,title]=reachViews[key],map=Object.prototype.hasOwnProperty.call(skyViews,key),inset=key==='closeup';
  let card=slot.querySelector('.reach');
- if(card?.dataset.view!==key){
+ const plate=map?'oldest':key;
+ if(card?.dataset.view!==plate){
   card=reachTemplate.content.firstElementChild.cloneNode(true);
-  card.dataset.view=key;
+  card.dataset.view=plate;
   const art=card.querySelector('.reach-go'),[source,terms]=card.querySelectorAll('footer a');
   art.querySelector('small').textContent=instrument;
   art.querySelector('strong').textContent=title;
   source.href=map?'https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html':inset?'https://esawebb.org/images/weic2603a/':'https://esawebb.org/images/weic2603c/';
   source.textContent=map?'NASA / WMAP Science Team':'NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)';
-  if(map)terms.remove();
+  if(map){
+   terms.remove();
+   const tools=document.createElement('div');
+   tools.className='sky-tools';
+   art.after(tools);
+  }
   const print=key==='evidence'||key==='spectrum';
   if(print){
    source.href='https://arxiv.org/html/2505.11263v2#S1.F1';
@@ -380,7 +419,12 @@ function reachOffer(slot,key){
   art.querySelector('i').append(photo);
   slot.replaceChildren(card);
  }
- card.querySelector('.reach-go').href='deep-field.html?q='+encodeURIComponent(queryLimit(q.value))+'#'+key;
+ const base='deep-field.html?q='+encodeURIComponent(queryLimit(q.value))+'#';
+ card.querySelector('.reach-go').href=base+key;
+ if(map){
+  card.querySelector('strong').textContent=title;
+  tuneSky(card.querySelector('.sky-tools'),key,(link,target)=>link.href=base+target);
+ }
 }
 function catalogueView(query){
  const record=irisIndex(query)||catalogueIndex.get(query);
