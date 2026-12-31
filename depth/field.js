@@ -1,6 +1,19 @@
 'use strict';
 (()=>{
  const $=id=>document.getElementById(id),canvas=$('glass'),ctx=canvas.getContext('2d');
+ // The Library supplies a phrase, never a destination. Shared views omit it.
+ const via=new URLSearchParams(location.search),term=via.get('q'),back=$('depth-return');
+ if(back&&[...via].length===1){
+  const timed=via.get('from')==='time';
+  if(timed||(term?.trim()&&term.length<=100&&!/[\u0000-\u001f\u007f]/.test(term))){
+   back.href=timed?'library.html#time-journey':'library.html?q='+encodeURIComponent(term)+'#chapters';
+   back.textContent=timed?'← Times':'← Search';
+   back.setAttribute('aria-label',timed?'Return to light and flight times':'Return to Library search');
+   back.hidden=false;
+   document.querySelector('header .logo').hidden=true;
+   $('depth-home').hidden=false;
+  }
+ }
  if(!ctx||!window.PointerEvent)return;
  const stage=canvas.parentElement,body=document.body,caption=$('caption'),tools=$('tools');
  const sky=[24568,10240],spot=[14815.5,6367.5],motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -92,7 +105,8 @@
   }
   if(!focal().wide){
    const available=mode==='free'?h-102:h-caption.offsetHeight+25;
-   tools.style.top=clamp(available*.55,118,Math.max(118,available-tools.offsetHeight/2-8))+'px';
+   const scaleText=$('span'),showBelow=scaleText.offsetTop+scaleText.offsetHeight+tools.offsetHeight/2+7;
+   tools.style.top=Math.max(showBelow,clamp(available*.55,118,Math.max(118,available-tools.offsetHeight/2-8)))+'px';
   }else tools.style.removeProperty('top');
   if(mode!=='free'&&!flight)pose=preset();
   if(pose){clampPose();drawSoon()}
@@ -303,7 +317,7 @@
  for(const el of [canvas,$('send'),$('stops'),stage.querySelector('.readout')])show(el,true);
  show($('still'),false);
  for(const event of ['resize','pageshow'])window.addEventListener(event,size);
- if(window.ResizeObserver){const watcher=new ResizeObserver(size);watcher.observe(stage);watcher.observe(caption)}
+ if(window.ResizeObserver){const watcher=new ResizeObserver(size);watcher.observe(stage);watcher.observe(caption);watcher.observe(stage.querySelector('.readout'))}
  window.addEventListener('hashchange',route);
  const initial=parse();
  select(...(initial||['field']));

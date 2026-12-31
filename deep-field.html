@@ -15,8 +15,8 @@
 <meta property="og:image" content="https://www.voidastra.com/depth/weic2603c.jpg">
 <meta property="og:image:alt" content="Webb’s COSMOS field. NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="depth/field.css">
-<script defer src="depth/field.js"></script>
+<link rel="stylesheet" href="depth/field.css?v=reach1">
+<script defer src="depth/field.js?v=reach1"></script>
 </head>
 <body data-mode="field">
 <a class="skip" href="#observations">Read the observations</a>
@@ -28,7 +28,7 @@
 </defs></svg>
 <main>
 <section class="observatory" id="instrument" aria-label="Deep Field Telescope">
- <header><a class="logo" href="./" aria-label="VOID homepage"><img src="atlas/assets/void.svg" width="84" height="23" alt="VOID"></a><h1>Deep Field Telescope</h1>
+ <header><a id="depth-return" hidden></a><a class="logo" href="./" aria-label="VOID homepage"><img src="atlas/assets/void.svg" width="84" height="23" alt="VOID"></a><h1>Deep Field Telescope</h1>
  <button id="send" aria-label="Share this view" title="Share this view" hidden><svg aria-hidden="true"><use href="#share"/></svg></button>
  </header>
  <nav id="stops" aria-label="Choose an observation" hidden>
@@ -112,6 +112,6 @@
  </section>
 </article>
 </main>
-<footer><a href="#instrument">↑ Telescope</a><a href="telescope.html">Compare fields</a><a href="library.html">Space Library</a></footer>
+<footer><a id="depth-home" href="./" hidden>VOID home</a><a href="#instrument">↑ Telescope</a><a href="telescope.html">Compare fields</a><a href="library.html">Space Library</a></footer>
 </body>
 </html>

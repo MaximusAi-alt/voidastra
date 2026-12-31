@@ -329,6 +329,49 @@ for(const entry of catalogueFields){
  const [number,,aliases]=entry;
  for(const name of ['m'+number,'messier '+number,'messier'+number,...aliases])catalogueIndex.set(name,entry);
 }
+// Exact routes have their own reading list. Broader searches keep the other
+// matches from the full text index, with a route into the observation first.
+const reachTemplate=$('#reach-template'),reachTerms=new Map();
+const wideReach=new Set(['deep field','deep fields','cosmic microwave background','cosmic microwave background radiation','cmb']);
+const earlyGalaxy='beyond-momz14-bright';
+const reachViews={
+ field:['Webb · NIRCam crop','Open the Deep Field Telescope',[earlyGalaxy,'cosmos','field-moon-ruler']],
+ galaxy:['Webb · NIRCam crop','Find MoM-z14',[earlyGalaxy,'cosmos']],
+ closeup:['Webb · Inset crop','See MoM-z14 up close',[earlyGalaxy]],
+ oldest:['WMAP · Microwave sky','Explore the oldest light',['cmb','deep-firas-temperature','deep-dasi-polarisation','sky-planck-ionised-fog']]
+};
+if(reachTemplate){
+ const terms=(view,names)=>{for(const name of names)reachTerms.set(norm(name),view)};
+ terms('field',['deep field','deep fields','deepfield','deep field telescope','void telescope','web telescope','webb deep field','deep field telescope webb','webb deep field telescope','webb cosmos deep field','james webb deep field','james webb space telescope deep field','how far can we see','how far can webb see','edge of the universe','edge of the observable universe']);
+ for(const name of ['mom z14','mom z 14','momz14','momz 14']){
+  terms('galaxy',[name,'find '+name,'webb '+name,...['galaxy','image','locator','location'].map(word=>name+' '+word)]);
+  terms('closeup',['close up of '+name,...['closeup','close up','inset','zoom'].map(word=>name+' '+word)]);
+ }
+ terms('oldest',['wmap','wmap map','wmap sky','wmap cmb','wilkinson microwave anisotropy probe','cmb','cmb map','cosmic microwave background','cosmic microwave background radiation','cosmic microwave background map','oldest light','the oldest light','oldest light in the universe','the oldest light in the universe','earliest light','microwave sky','how far back can we see']);
+}
+function reachOffer(slot,key){
+ slot.hidden=false;
+ slot.classList.remove('world-choice');
+ const [instrument,title]=reachViews[key],map=key==='oldest',inset=key==='closeup';
+ let card=slot.querySelector('.reach');
+ if(card?.dataset.view!==key){
+  card=reachTemplate.content.firstElementChild.cloneNode(true);
+  card.dataset.view=key;
+  const art=card.querySelector('.reach-go'),[source,terms]=card.querySelectorAll('footer a');
+  art.querySelector('small').textContent=instrument;
+  art.querySelector('strong').textContent=title;
+  source.href=map?'https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html':inset?'https://esawebb.org/images/weic2603a/':'https://esawebb.org/images/weic2603c/';
+  source.textContent=map?'NASA / WMAP Science Team':'NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)';
+  if(map)terms.remove();
+  const photo=document.createElement('img');
+  photo.alt='';photo.width=map?720:1280;photo.height=map?360:533;
+  photo.onerror=()=>{photo.remove();art.querySelector('.reach-failed').hidden=false};
+  photo.src='depth/'+(map?'map':inset?'guide':'field')+'-preview.jpg';
+  art.querySelector('i').append(photo);
+  slot.replaceChildren(card);
+ }
+ card.querySelector('.reach-go').href='deep-field.html?q='+encodeURIComponent(queryLimit(q.value))+'#'+key;
+}
 function catalogueView(query){
  const record=irisIndex(query)||catalogueIndex.get(query);
  return record&&document.getElementById('portrait-'+record[0])?record:null;
@@ -343,7 +386,7 @@ function offerPortrait(slot,record){
  const frame=document.getElementById('portrait-'+record[0]).content.firstElementChild.cloneNode(true);
  slot.replaceChildren(frame);
 }
-const titleOnly=query=>!!catalogueView(query)||arcSubject(query)||filmOnly(query)||!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const titleOnly=query=>(reachTerms.has(query)&&!wideReach.has(query))||!!catalogueView(query)||arcSubject(query)||filmOnly(query)||!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -2399,6 +2442,8 @@ function flightStop(slot,query,target){
 function jump(query,observation,namedPlanet,satellite,family,destination){
  const slot=$('#jump'),words=meaning(query);
  const field=catalogueView(query);
+ const view=reachTerms.get(query);
+ if(view){reachOffer(slot,view);return}
  if(field){offerPortrait(slot,field);return}
  const previousWorld=slot.classList.contains('world-choice');
  // A named satellite in eclipse is not Earth's solar eclipse exercise.
@@ -2978,11 +3023,16 @@ function search(){
     [row.name,row.title,row.body].some(field=>(' '+field+' ').includes(moon)));
  }
  if(activity?.[4]==='gallery'||activity?.[4]==='article'||activity?.[4]==='model'||(comparison&&!keys.length))matched=[];
+ const route=reachTerms.get(query);
+ if(route){
+  const guides=reachViews[route][2].map(id=>rows.find(row=>row.id===id)).filter(Boolean);
+  matched=wideReach.has(query)?[...new Set([...guides,...matched])]:guides;
+ }
  const exact=namedExercises.get(query);
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family,destination);
  results.toggleAttribute('data-destination',!!destination);
- $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro,#jump .m82-route,#jump .iris-card')||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro,#jump .m82-route,#jump .iris-card,#jump .reach')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
@@ -3030,6 +3080,7 @@ function search(){
  $('#empty').hidden=!active||hasJump||!!matched.length||!!lookupTimer||status==='pending';
  alternatives(keys);
  count.textContent=active&&hasJump&&!matched.length?screening?(screening[3]==='discover.html#cinema'?'Six films':'One film'):'One experience':active?matched.length+' question'+(matched.length===1?'':'s'):'Browse the Library';
+ if(route)count.textContent='Telescope · '+count.textContent;
  if(screening&&matched.length&&$('#jump .screening'))count.textContent='1 film · '+count.textContent;
  if(activity?.[4]==='first-light')count.textContent='1 puzzle · '+count.textContent;
  if(activity?.[4]==='air-view')count.textContent='Webb · '+count.textContent;
@@ -3067,7 +3118,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...irisTerms.keys(),...catalogueIndex.keys(),'crab nebula','crab nebula hubble detail','crab nebula webb detail','hubble crab nebula detail','webb crab nebula detail','hubble crab detail','webb crab detail','jwst','inspect the crab nebula','crab in infrared','crab in visible light','crab nebula in visible light','crab nebula in infrared','compare the crab nebula','m1','messier 1','crab visible light','crab infrared','radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of [...reachTerms.keys(),...irisTerms.keys(),...catalogueIndex.keys(),'crab nebula','crab nebula hubble detail','crab nebula webb detail','hubble crab nebula detail','webb crab nebula detail','hubble crab detail','webb crab detail','jwst','inspect the crab nebula','crab in infrared','crab in visible light','crab nebula in visible light','crab nebula in infrared','compare the crab nebula','m1','messier 1','crab visible light','crab infrared','radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'great red spot','jupiter s great red spot','jupiter great red spot','red spot on jupiter','how deep is the great red spot',
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){
@@ -3245,7 +3296,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a,#next-destination');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,.m82-route,.iris-card,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,.m82-route,.iris-card,.reach,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{

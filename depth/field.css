@@ -160,3 +160,34 @@ body:is([data-mode="oldest"],[data-mode="closeup"]) #span::after{display:none}
 @media(max-width:695px) and (max-height:500px) and (orientation:landscape){
  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+#depth-return{display:inline-flex;flex:none;white-space:nowrap;align-items:center;min-height:44px;min-width:44px;color:var(--honey);font:550 .92rem/1.1 system-ui;text-decoration:none}
+#depth-return:not([hidden])~h1{overflow-wrap:anywhere}
+/* Reserve the measured width of Search. Tabs and title share a row only
+   where both still fit at the reader's chosen text size. */
+main{container:instrument / inline-size}
+@container instrument (max-width:15rem){
+ header{flex-wrap:wrap;row-gap:1px}
+ header h1{order:1;flex-basis:100%;padding-block:3px 7px;text-align:center}
+}
+@media (min-width:550px) and (max-height:500px) and (orientation:landscape){
+ @container instrument (max-width:44rem){
+  h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ }
+ @container instrument (max-width:24rem){
+  header h1{position:static;clip-path:none;width:auto;height:auto}
+  .observatory{display:flex}
+  #stops{padding-inline:6px;border-bottom:1px solid #899bc230}
+ }
+}
+@media (min-width:900px){
+ @container instrument (max-width:45rem){
+  .observatory{display:flex}
+  #stops{padding-inline:8px;background:#090d17}
+  #stops a{min-height:44px;padding:6px 9px}
+ }
+}
+@media (orientation:portrait){
+ @container instrument (max-width:17rem){
+  #caption:not(:has(#free:not([hidden]))){margin-top:230px}
+ }
+}
