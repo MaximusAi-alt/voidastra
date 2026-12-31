@@ -171,6 +171,47 @@ window.voidViewCollection = function (storage, validate) {
   const [z,x,y]=match[2]===undefined?[1,.5,.5]:match.slice(2).map(Number);
   return z>=1&&z<=16&&x>=0&&x<=1&&y>=0&&y<=1?{i,z,x,y,alternate}:null;
  }
+ // Use the reader's existing explanation or second instrument section.
+ const reading=$('read'),articles={"hourglass":["read-sky-l1527-hourglass.html","explained"],"hourglass-miri":["read-sky-l1527-hourglass.html","rp-title"],"southern-ring":["read-sky-southern-ring-shapers.html","explained"],"southern-ring-miri":["read-sky-southern-ring-shapers.html","rp-title"],"quintet":["read-sky-stephan-quintet-shock.html","explained"],"quintet-composite":["read-sky-stephan-quintet-shock.html","rp-title"]};
+ function readLink(){
+  const [key,title,band]=record;
+  const [file,id]=articles[key];
+  reading.href=file+'#'+id;
+  reading.setAttribute('aria-label','Read the story · '+title+' · '+band);
+ }
+ reading.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||!session)return;
+  stop();
+  const [file,id]=articles[record[0]];
+  const {z,x,y}=lens?.get()||parse(session.route)||{z:1,x:.5,y:.5};
+  const route=fragment(current,z,x,y,record);
+  const visit={route,section:file+'#'+id};
+  try{
+   // Keep the originating chapter, both cameras' positions and the exact pan in this tab.
+   const ltRead={route,z,x,y,views:session.views};
+   history.replaceState({...history.state,ltRead},'',route);
+   session.route=route;
+   const nav=window.navigation;
+   if(location.protocol!=='file:'&&nav?.currentEntry&&nav.updateCurrentEntry){
+    nav.updateCurrentEntry({state:{...nav.currentEntry.getState(),webbArticle:visit}});
+    return;
+   }
+  }catch{}
+  // Older browsers and local files can still offer a normal return link.
+  reading.href=file+'?look='+encodeURIComponent(route.slice(6))+'#'+id;
+ });
+ function restoreReading(route){
+  const saved=history.state?.ltRead;
+  if(!saved||saved.route!==route)return;
+  const {z,x,y,views}=saved;
+  const valid=v=>v&&[v.z,v.x,v.y].every(Number.isFinite)&&v.z>=1&&v.z<=16&&v.x>=0&&v.x<=1&&v.y>=0&&v.y<=1;
+  if(!valid(saved))return;
+  const {i,alternate}=parse(route);
+  if(fragment(i,z,x,y,alternate?second[i]:entries[i])!==route)return;
+  session.views={};
+  for(const [key] of [entries[i],second[i]])if(valid(views?.[key]))session.views[key]=views[key];
+  return {z,x,y};
+ }
  function saveHash(hash){
   try{history.replaceState(history.state,'',hash)}catch{}
  }
@@ -179,6 +220,7 @@ window.voidViewCollection = function (storage, validate) {
   const job=which;
   record=alternate?second[i]:entries[i];
   const [key,title,camera,label,,,,story]=record,a=openers[i];
+  readLink();
   dlg.setAttribute('data-pair','');
   $('band').hidden=false;
   $('near').textContent=i===2?'Mid-infrared':'Near infrared';
@@ -283,7 +325,8 @@ window.voidViewCollection = function (storage, validate) {
    // Shared arrivals only need the underlying chapter after dismissal.
   }
   session.route=location.hash;
-  show(i,z,x,y,alternate);
+  const pose=restoreReading(location.hash)||{z,x,y};
+  show(i,pose.z,pose.x,pose.y,alternate);
  }
  openers.forEach((a,i)=>{
   a.setAttribute('aria-haspopup','dialog');

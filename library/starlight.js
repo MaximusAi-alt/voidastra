@@ -42,6 +42,68 @@
   }
 
  }
+ // Only these two published bands belong to this article.
+ function readerReturn(){
+  const paired=document.currentScript?.dataset.views;
+  if(!paired)return;
+  const views=JSON.parse(paired),file=location.pathname.split('/').pop();
+  function previousVisit(){
+   try{
+    const nav=window.navigation;
+    return nav.entries()[nav.currentEntry.index-1]?.getState()?.webbArticle;
+   }catch{return null}
+  }
+  const field=new URLSearchParams(location.search);
+  if(location.search&&(field.getAll('look').length!==1||[...field.keys()].length!==1))return;
+  const previous=previousVisit();
+  const data=field.has('look')?{route:'#webb='+field.get('look'),section:file+location.hash}:history.state?.webbStory||previous;
+  if(!data||typeof data.route!=='string'||data.route.length>85||data.section!==file+location.hash)return;
+  const match=/^#webb=([a-z-]+)(?:,(\d{1,2}(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?),(\d(?:\.\d{1,5})?))?$/.exec(data.route);
+  if(!match||!Object.hasOwn(views,match[1]))return;
+  const [anchor,band]=views[match[1]];
+  if(location.hash!=='#'+anchor)return;
+  const [z,x,y]=match[2]===undefined?[1,.5,.5]:match.slice(2).map(Number);
+  if(z<1||z>16||x>1||y>1)return;
+  const secondary=anchor==='rp-title';
+  const photo=document.querySelector(secondary?'.rp-feature figure img':'.opener .st-plate img');
+  if(!photo)return;
+  const code=data.route;
+  const back=document.createElement('a'),frame=document.createElement('span'),shot=new Image();
+  back.className='st-return';
+  back.href='index.html'+code;
+  const caption=document.createElement('span'),who=document.createElement('small');
+  who.textContent=band+' · '+Number(z.toFixed(2))+'×';
+  caption.append('Back to image',who);
+  const r=Number(photo.getAttribute('width'))/Number(photo.getAttribute('height'));
+  const centre=(v,ratio)=>Math.min(1-.5/(z*ratio),Math.max(.5/(z*ratio),v))*100;
+  shot.alt='';shot.src=photo.getAttribute('src');
+  shot.onerror=()=>frame.hidden=true;
+  shot.style[r>1?'height':'width']='100%';
+  shot.style.transform='scale('+z+') translate(-'+centre(x,Math.max(1,r))+'%,-'+centre(y,Math.max(1,1/r))+'%)';
+  frame.className='st-focus';frame.append(shot);
+  back.append(frame,caption);
+  const mark=$(anchor);
+  if(secondary){
+   mark.after(back);
+   const inspect=document.querySelector('.rp-enter');
+   if(inspect)inspect.href=back.href;
+  }else mark.prepend(back);
+  const visit={route:code,section:data.section};
+  try{
+   const address=location.protocol==='file:'?location.href:location.pathname+location.hash;
+   history.replaceState({...history.state,webbStory:visit},'',address);
+  }catch{}
+  const follow=e=>{
+   if(e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   const prev=previousVisit();
+   if(prev?.section===visit.section&&prev.route===code){
+    e.preventDefault();history.back();
+   }
+  };
+  back.addEventListener('click',follow);
+  if(secondary)document.querySelector('.rp-enter')?.addEventListener('click',follow);
+ }
+ readerReturn();
  if(!dialog?.showModal||!window.PointerEvent)return;
  let image=$('frame'),loading=false,full=false;
  const status=$('st-load'),detail=$('st-detail'),factor=$('factor');

@@ -41,3 +41,15 @@ body.folio-reader .opener .st-trail small.badge{display:block;text-align:center;
  #viewer .adjust{grid-template-columns:auto 1fr auto}
  #viewer #magnification{grid-area:1/1/2/4}
 }
+
+body.folio-reader .copy a.st-return{display:flex;align-items:center;gap:13px;box-sizing:border-box;width:fit-content;max-width:100%;padding:8px 18px 8px 8px;margin:0 0 20px;background:linear-gradient(115deg,#152237,#0d1524);color:#fff1d9;border:1px solid #89bee854;border-radius:15px;font:550 1rem/1.25 system-ui,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+body.folio-reader .copy a.st-return::after{content:'↗';color:#ffde9f;font-size:1.22rem}
+body.folio-reader .copy a.st-return:hover{border-color:#ffdb9c}
+body.folio-reader .copy a.st-return:focus-visible{outline:3px solid #ffdea0;outline-offset:3px}
+body.folio-reader .copy .st-return small{display:block;letter-spacing:.02em;text-transform:none;color:#b4dbfa;font:500 .8rem/1.3 system-ui,sans-serif;margin:.28em 0 0}
+.st-return .st-focus{position:relative;overflow:hidden;flex:0 0 58px;height:58px;border-radius:9px}
+body.folio-reader .copy .st-focus img{display:block;position:absolute;left:50%;top:50%;max-width:none;max-height:none;width:auto;height:auto;border:0;border-radius:0;margin:0;transform-origin:0 0}
+.rp-feature #rp-title:has(+.st-return){scroll-margin-top:3.25rem}
+body.folio-reader .copy a.st-return{width:min(100%,17.8rem);justify-content:flex-start}
+body.folio-reader .copy a.st-return::after{margin-left:auto}
+body.folio-reader .copy a.st-return>span:not(.st-focus){flex:1;min-width:0}

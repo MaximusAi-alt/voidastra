@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050810">
+<meta name="referrer" content="no-referrer">
+<title>Deep Field Telescope · MoM-z14 and the oldest light | VOID</title>
+<meta name="description" content="Zoom across Webb’s COSMOS field to find MoM-z14, then switch to NASA’s map of light from when the Universe was just 380,000 years old.">
+<link rel="canonical" href="https://www.voidastra.com/deep-field.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Deep Field Telescope · VOID">
+<meta property="og:description" content="From a galaxy at redshift 14.44 to the oldest light we can observe.">
+<meta property="og:url" content="https://www.voidastra.com/deep-field.html">
+<meta property="og:image" content="https://www.voidastra.com/depth/weic2603c.jpg">
+<meta property="og:image:alt" content="Webb’s COSMOS field. NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)">
+<link rel="icon" href="atlas/assets/mark.svg">
+<link rel="stylesheet" href="depth/field.css">
+<script defer src="depth/field.js"></script>
+</head>
+<body data-mode="field">
+<a class="skip" href="#observations">Read the observations</a>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+ <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></symbol>
+ <symbol id="frame" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+</defs></svg>
+<main>
+<section class="observatory" id="instrument" aria-label="Deep Field Telescope">
+ <header><a class="logo" href="./" aria-label="VOID homepage"><img src="atlas/assets/void.svg" width="84" height="23" alt="VOID"></a><h1>Deep Field Telescope</h1>
+ <button id="send" aria-label="Share this view" title="Share this view" hidden><svg aria-hidden="true"><use href="#share"/></svg></button>
+ </header>
+ <nav id="stops" aria-label="Choose an observation" hidden>
+  <a href="#field" aria-current="step">Deep field</a><a href="#galaxy">MoM-z14</a><a href="#oldest">Oldest light</a>
+ </nav>
+ <div class="stage">
+  <img id="still" src="depth/field-preview.jpg" alt="Webb’s infrared view of the COSMOS field, scattered with small galaxies and bright spiked foreground stars." width="1280" height="533" fetchpriority="high">
+  <canvas id="glass" tabindex="0" role="group" aria-label="Webb COSMOS field" aria-describedby="help" hidden></canvas>
+  <div id="reticle" aria-hidden="true" hidden><i></i></div>
+  <div class="readout" hidden><span id="camera">Webb · NIRCam</span><span id="span"></span></div>
+  <div id="tools" role="group" aria-label="Magnification" hidden>
+   <button id="plus" aria-label="Zoom in">+</button>
+   <button id="minus" aria-label="Zoom out">−</button>
+   <button id="fit" aria-label="Fit whole field"><svg aria-hidden="true"><use href="#frame"/></svg></button>
+  </div>
+  <div class="copy" id="caption">
+   <div id="intro" class="panel">
+    <p class="overline">COSMOS · James Webb Space Telescope</p>
+    <h2>13.5 billion<br><em>years of light</em></h2>
+    <p>That’s how long light from one faint galaxy in this field took to reach us.</p>
+    <a class="cta" href="#locator" id="seek"><svg aria-hidden="true"><use href="#cross"/></svg>Find MoM-z14</a>
+   </div>
+   <div id="target" class="panel" hidden>
+    <p class="overline">MoM-z14 · Redshift 14.44</p>
+    <h2>Inside the circle</h2>
+    <p id="instruction">The mark surrounds the galaxy’s location. Open Webb’s enlarged image to see the faint glow.</p>
+    <a class="cta" href="#closeup">Webb’s close-up <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div id="portrait" class="panel" hidden>
+    <p class="overline">MoM-z14 · Published enlargement</p>
+    <h2>280 million <em>years</em></h2>
+    <p>That was the age of the Universe when this galaxy emitted the light we see. Webb measured its redshift from a spectrum.</p>
+    <a class="cta" href="#oldest">See the oldest light <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div id="background" class="panel" hidden>
+    <p class="overline">Microwave sky · WMAP</p>
+    <h2>380,000 <em>years</em></h2>
+    <p>The Universe was this young when light could travel freely. This all-sky map shows tiny temperature differences in that ancient glow.</p>
+    <a class="cta" href="#limit">Can we see farther? <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div id="free" class="panel" hidden>
+    <a class="cta" id="locate" href="#galaxy"><svg aria-hidden="true"><use href="#cross"/></svg><span>Find MoM-z14</span></a>
+   </div>
+  </div>
+  <div id="error" role="status" hidden><span></span><button type="button">Retry</button></div>
+ </div>
+ <div class="under">
+  <p id="help">Pinch to zoom · Drag to explore · Keyboard +, −, arrows and Home</p>
+  <p class="credit" id="webb"><a href="https://esawebb.org/images/weic2603c/">NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="#observations">Image notes ↓</a></p>
+  <p class="credit" id="nasa" hidden><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html">NASA / WMAP Science Team</a> · Nine-year microwave map · <a href="#limit">Map key ↓</a></p>
+ </div>
+ <span id="status" role="status" class="sr"></span>
+ <form id="copy" hidden><label for="link">Link to this view</label><button type="button" id="dismiss">Done</button><input id="link" type="text" readonly><button type="submit">Copy link</button><span role="status" id="confirmed"></span></form>
+</section>
+<article id="observations">
+ <p class="overline">Observation notes &nbsp; / &nbsp; 01</p>
+ <h2>Which speck is <em>MoM-z14?</em></h2>
+ <p>Webb’s NIRCam recorded this patch of sky in infrared light. Bright stars in our own galaxy have spikes. Many of the smaller smudges are galaxies, each at its own distance. A small spot alone tells us very little about how far its light has travelled.</p>
+ <figure id="locator">
+  <a href="depth/weic2603a.jpg" aria-label="Open the 4,000-pixel Webb locator image"><img id="guide-image" src="depth/guide-preview.jpg" loading="lazy" width="1280" height="533" alt="Webb’s locator marks MoM-z14 below and right of the centre. The inset shows a faint yellow-green glow."></a>
+  <figcaption>Published locator and enlarged inset · Assigned-colour infrared · <a href="https://esawebb.org/images/weic2603a/">NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+ </figure>
+ <h3>How do we know when it shone?</h3>
+ <p>Webb’s NIRSpec split the light into a spectrum. Astronomers measured a <strong>redshift of 14.44</strong>. Expansion stretched the light to about 15.44 times its emitted wavelength. In the standard model of the Universe, we see the galaxy as it was roughly 280 million years after the Big Bang.</p>
+ <p>The journey took about 13.5 billion years. The space between us and the galaxy expanded while the light was on its way, so its distance today is a different measurement.</p>
+ <div class="references"><a href="read-beyond-momz14-bright.html">Why was MoM-z14 so bright? →</a><a href="depth/weic2603c.jpg">Open the full 4K field ↗</a><a href="https://esawebb.org/news/weic2603/">ESA/Webb discovery report ↗</a><a href="https://doi.org/10.33232/001c.156033">Discovery paper ↗</a></div>
+ <details><summary>Field scale, processing and position</summary>
+  <p>The <a href="https://esawebb.org/images/weic2603c/">COSMOS field</a> covers about 16.36 by 6.82 arcminutes. The scale indicator estimates the angular width on screen. There are 60 arcminutes in a degree. Zoom enlarges the same recorded field.</p>
+  <p>VOID uses ESA/Webb’s 4,000-pixel field and a small patch of <a href="https://esawebb.org/images/weic2603c/zoomable/">the full-resolution release</a> around the target. The circle is an approximate guide taken from the published locator. The close-up is the team’s own inset. Colours represent infrared filters.</p>
+ </details>
+ <section id="limit">
+  <p class="overline">Observation notes &nbsp; / &nbsp; 02</p>
+  <h2>Is this the <em>edge?</em></h2>
+  <p>Look in any direction and the oldest light we can see comes from a time when the Universe became transparent. Before then, free electrons kept scattering light, much as droplets scatter light in fog. This limit tells us about an early time. It doesn’t mark a wall in space.</p>
+  <figure>
+   <a href="depth/wmap.png" aria-label="Open NASA’s full 4,096-pixel microwave map"><img id="map-image" loading="lazy" width="720" height="360" src="depth/map-preview.jpg" alt="The full microwave sky in an oval projection, with orange, yellow, blue and green patches."></a>
+   <figcaption><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html">NASA / WMAP Science Team</a> · Nine-year microwave sky, Galactic coordinates, Mollweide projection. The map spans roughly 200 millionths of a kelvin above and below the mean. Warm colours indicate slightly warmer regions.</figcaption>
+  </figure>
+  <p>The map combines five microwave bands to reduce foreground light from our galaxy. It covers the whole sky. Switching to it changes both the instrument and the sky coverage.</p>
+  <div class="references"><a href="https://science.nasa.gov/universe/overview/">NASA · The first atoms and the oldest light ↗</a><a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#ilc9yr_m">NASA · Map processing ↗</a><a href="lighttime.html">Explore light travel time →</a></div>
+ </section>
+</article>
+</main>
+<footer><a href="#instrument">↑ Telescope</a><a href="telescope.html">Compare fields</a><a href="library.html">Space Library</a></footer>
+</body>
+</html>

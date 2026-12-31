@@ -153,3 +153,23 @@ html:has(#lt[open]),body:has(#lt[open]){overflow:hidden;overscroll-behavior:none
 /* Keep the preview usable when detail cannot load. */
 #lt #lt-retry:not([hidden]){position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);padding:.5rem .88rem;border-radius:22px;background:#070914ed;border:1px solid #ffdea978;color:var(--lt-gold);font-size:.89rem}
 #lt #lt-retry[hidden]{display:none}
+
+#lt .lt-actions{display:flex;align-items:center;gap:8px;max-width:100%}
+#lt #lt-read{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#d3ecff;background:#122137;border:1px solid #95cdff57;border-radius:28px;text-decoration:none;font:550 .92rem/1.25 system-ui,sans-serif;min-height:44px;min-width:44px;padding:6px 13px;text-align:center;flex:none;touch-action:manipulation}
+#lt #lt-read .lt-icon{width:18px;height:18px}
+#lt #lt-read:hover{background:#1f3856;color:white}
+#lt .lt-actions #lt-find{min-width:0;max-width:100%;gap:7px;padding-inline:12px;text-wrap:balance}
+#lt .lt-actions #lt-find span{overflow-wrap:anywhere}
+@media(max-width:470px),(max-height:520px),(min-width:900px) and (max-width:1280px){
+ #lt #lt-read .lt-extra{display:none}
+ #lt .lt-actions{gap:6px}
+ #lt #lt-read{font-size:.88rem;gap:6px;padding-inline:10px}
+ #lt .lt-actions #lt-find{font-size:.89rem;padding-inline:10px}
+}
+@media(max-width:365px),(orientation:landscape) and (max-width:1100px){
+ #lt .lt-actions #lt-find .lt-icon{display:none}
+ #lt .lt-actions #lt-find{font-size:.85rem;line-height:1.24}
+}
+@media(max-width:22em){
+ #lt #lt-read .lt-icon{display:none}
+}
