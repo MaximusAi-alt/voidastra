@@ -485,8 +485,18 @@
    stop();selected=requested;orient([0,0],face(selected),1);ui();wake();
  }
  window.addEventListener('hashchange',route);
+ const guideLink=document.activeElement?.closest('#fallback [data-flight]');
  $('cockpit').hidden=false;$('how').hidden=false;$('fallback').hidden=true;
  route();resize();
+ // Only hand off focus if someone was using a guide link while we loaded.
+ if(guideLink&&!history.state?.flightPanel){
+   // Fragment positioning can clear focus after the guide becomes hidden.
+   document.addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>{
+     if(document.activeElement!==document.body&&document.activeElement!==guideLink)return;
+     const sameStop=guideLink.dataset.flight===records[selected].id;
+     $(sameStop?'observe':'route').focus({preventScroll:true});
+   }),{once:true});
+ }
  if(selected===4&&!motion.matches)sweep=4.2;
  if(history.state?.flightPanel)window.dispatchEvent(new Event('popstate'));
  if(window.ResizeObserver)new ResizeObserver(resize).observe(space);else addEventListener('resize',resize);

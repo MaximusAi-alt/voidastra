@@ -202,12 +202,12 @@ body[data-clear-view] #space{min-width:0}
 
 /* A direct link still identifies the observation in the static guide. */
 #fallback [data-flight] { scroll-margin-top: calc(90px + env(safe-area-inset-top)); }
-#fallback [data-flight]:target {
+#fallback [data-flight]:is(:target,[aria-current="location"]) {
   color: var(--gold);
   background: linear-gradient(90deg, #ffd19824, transparent);
   box-shadow: inset 2px 0 var(--gold);
 }
-#fallback [data-flight]:target .stop-name {
+#fallback [data-flight]:is(:target,[aria-current="location"]) .stop-name {
   text-decoration: underline;
   text-underline-offset: .2em;
 }

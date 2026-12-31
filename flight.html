@@ -9,14 +9,40 @@
 <link rel="canonical" href="https://www.voidastra.com/flight.html">
 <link rel="icon" href="atlas/assets/mark.svg">
 <script>
- // Let the deferred flight decide whether the static guide is needed.
- document.documentElement.classList.add('await-flight');
- document.addEventListener('DOMContentLoaded',()=>document.documentElement.classList.remove('await-flight'),{once:true});
+ // A fast launch skips the illustration sheet until the chart is opened.
+ // If a deferred script stalls, make the guide readable while it loads.
+ (()=>{
+   const root=document.documentElement;
+   root.classList.add('await-flight');
+   let frame,timer,current;
+   function markStop(){
+     current?.removeAttribute('aria-current');
+     const link=document.getElementById(location.hash.slice(1));
+     current=link?.matches('#fallback [data-flight]')?link:null;
+     current?.setAttribute('aria-current','location');
+   }
+   document.addEventListener('readystatechange',()=>{
+     frame=requestAnimationFrame(()=>{
+       timer=setTimeout(()=>{
+         root.classList.remove('await-flight');
+         markStop();
+         window.addEventListener('hashchange',markStop);
+       },300);
+     });
+   },{once:true});
+   document.addEventListener('DOMContentLoaded',()=>{
+     cancelAnimationFrame(frame);
+     clearTimeout(timer);
+     root.classList.remove('await-flight');
+     window.removeEventListener('hashchange',markStop);
+     current?.removeAttribute('aria-current');
+   },{once:true});
+ })();
 </script>
-<link rel="stylesheet" href="universe/flight.css?v=rim1">
+<link rel="stylesheet" href="universe/flight.css?v=guide1">
 <script defer src="universe/sky.js"></script>
 <script defer src="universe/objects.js?v=dawn1"></script>
-<script defer src="universe/flight.js?v=fit1"></script>
+<script defer src="universe/flight.js?v=guide1"></script>
 <link rel="stylesheet" href="nova/transit.css"><link rel="stylesheet" href="nova/flare-flight.css"><link rel="stylesheet" href="nova/lumen-type.css"><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-orbit.css">
 </head>
