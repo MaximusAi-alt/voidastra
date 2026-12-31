@@ -153,7 +153,8 @@ function atlasPreview(link,match){
  link.append(kind,action,disc);
 }
 
-const titleOnly=query=>filmOnly(query)||!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
+const arcSubject=words=>/^(?:(?:the )?(?:meerkat )?radio arc|meerkat|(?:galactic cent(?:re|er) )?radio filaments?|meerkat (?:radio )?filaments?|(?:follow|trace|explore) (?:the )?radio arc)$/.test(words);
+const titleOnly=query=>arcSubject(query)||filmOnly(query)||!!atlasIntent()||(airQuestion(query)&&!airTopic(query))||(eclipseLesson(query)&&!eclipseTopic(query))||spotQuery(query)||directSignals.has(query)||e21Names.has(query)||replayOnly.has(query)||turnDisc.has(query)||discViews.has(query)||swordGuide.has(query)||printGuides.has(query)||onShelf(query)||moonVoyageQueries.has(query)||starPatternQueries.has(query)||journalQueries.has(query)||pictureQuizQueries.has(query)||ringJournalQueries.has(query)||pairJournalQueries.has(query)||binocularFieldQueries.has(query)||meteorTraceQueries.has(query);
 const pathQuery=s=>/^invisible gravity(?: path| trail)?$/.test(s);
 let resultQuery='';
 // The interactive catalogue and its search results open the same exercise.
@@ -2225,6 +2226,19 @@ function jump(query,observation,namedPlanet,satellite,family,destination){
  const link=document.createElement('a'),tag=document.createElement('small'),label=document.createElement('span');
  if(webb||observation)link.className=match[3]==='sun'?'webb-view solar-link':'webb-view';
  tag.textContent=match[0];label.textContent=match[1];link.href=match[2];link.append(tag,label);
+ if(match[4]==='arc-trace'){
+  const photo=document.createElement('img'),credit=document.createElement('em');
+  link.className='arc-observation';
+  photo.alt='';
+  photo.onerror=()=>{
+   photo.onerror=()=>photo.remove();
+   photo.src='plates-radio/apjac449af11_hr.jpg';
+  };
+  photo.src='plates-radio/figure11.webp';
+  credit.textContent='I. Heywood et al. · Fig. 11 · crop · CC BY 4.0';
+  link.prepend(photo);
+  link.append(credit);
+ }
  if(match[4]==='first-light')firstLightCard(link);
  if(match[4]==='departure')previewDeparture(link,match[5]);
  if(match[4]==='study')lightBadge(link,match[5]);
@@ -2568,6 +2582,7 @@ function drawLabPlot(link,model){
  link.insertBefore(prompt,link.lastChild);
 }
 function contextualActivity(words,libraryQuery=''){
+ if(arcSubject(words))return ['MeerKAT · 1,284 MHz','Trace the Radio Arc','radio.html#arc-50','radio','arc-trace'];
  // Keep the unqualified title and film searches in Cinema.
  const crater=/^(?:the )?(?:lunar x|(?:moon|lunar) crater (?:light|lighting|shadow|shadows))$/.test(words);
  const puzzle=/^(?:(?:play|try|start) (?:the )?)?(?:(?:moon |lunar )?first light|lunar x|(?:moon|lunar) crater(?: light| shadow)?|light (?:a|the) crater) (?:puzzle|game|challenge)$/.test(words)
@@ -2809,7 +2824,7 @@ function reveal(){
 // Keep title matches immediate. Give a partially typed shortcut a moment
 // to resolve before loading the full 800-article index.
 const prefixes=new Set();
-for(const name of [...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
+for(const name of ['radio arc','meerkat','radio filaments','the radio arc','meerkat radio arc','trace the radio arc',...flybyNames,...e21Names,...insideIo,...titanRadar,...mirandaViews.keys(),...readingSets.keys(),...experimentsByArticle.flatMap(item=>item.terms),...moonVoyageQueries,...starPatternQueries.keys(),...journalQueries,...pictureQuizQueries,...turnDisc,...discViews,...swordGuide,...ringJournalQueries,...pairJournalQueries,...printGuides.keys(),...binocularFieldQueries,...meteorTraceQueries,
  'great red spot','jupiter s great red spot','jupiter great red spot','red spot on jupiter','how deep is the great red spot',
  'interactive articles','interactive reads','interactive models','hands on articles',
  'hands on reads','hands on readings','interactive readings','small worlds','small world','beneath the ice','counting light','tonight s sky','tonights sky','tonight sky']){

@@ -1,5 +1,13 @@
 'use strict';
 // Native fragment links keep the four views usable from the offline copy without scripts.
+// Allow the full survey image to stand in for an unavailable preview.
+const preview = document.querySelector('.frame img.arc');
+function recoverRadio() {
+  const variant = preview.parentElement.querySelector('source');
+  if (variant) variant.remove();
+}
+preview.addEventListener('error',recoverRadio,{once:true});
+if (preview.complete && !preview.naturalWidth) recoverRadio();
 const modes = document.querySelector('.modes');
 const choices = Array.from(modes.children);
 function current() {

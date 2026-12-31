@@ -8,10 +8,19 @@
 
 <title>Explore by wavelength · VOID Universe Field Guide</title>
 <meta name="description" content="Compare Hubble and Webb views of the Crab Nebula in visible and infrared light. Then switch to radio to follow the Radio Arc in the Galactic Centre.">
+<script>
+// Chromium can start loading the default pair before the fragment becomes :target.
+if (/^#(radio|visible|infrared)$/.test(location.hash)) {
+  document.documentElement.dataset.arrival=location.hash.slice(1);
+  const clearArrival=()=>{ delete document.documentElement.dataset.arrival; };
+  addEventListener('hashchange',clearArrival,{once:true});
+  addEventListener('load',()=>requestAnimationFrame(clearArrival),{once:true});
+}
+</script>
 <link rel="icon" href="atlas/assets/mark.svg">
 <link rel="stylesheet" href="guide/guide.css">
-<link rel="stylesheet" href="wavelengths.css">
-<script src="wavelengths.js" defer></script>
+<link rel="stylesheet" href="wavelengths.css?v=beam1">
+<script src="wavelengths.js?v=beam1" defer></script>
 <script defer src="bookmark.js"></script><link rel="canonical" href="https://www.voidastra.com/wavelengths.html">
 <link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
@@ -35,9 +44,9 @@
 </div>
 <figure>
 <div class="frame">
-<img class="opt" src="plates/weic2326d.jpg" width="1280" height="1115" alt="Hubble shows bright orange threads of gas around a blue centre in the Crab Nebula.">
-<img class="ir" src="plates/weic2326e.jpg" width="1280" height="1115" alt="Webb shows curling white wisps inside the Crab’s tangled pink shell.">
-<img class="arc" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" fetchpriority="low" alt="A separate view near the Galactic Centre. Gold strands of radio emission run diagonally across the field.">
+<img loading="lazy" class="opt" src="plates/weic2326d.jpg" width="1280" height="1115" alt="Hubble shows bright orange threads of gas around a blue centre in the Crab Nebula.">
+<img loading="lazy" class="ir" src="plates/weic2326e.jpg" width="1280" height="1115" alt="Webb shows curling white wisps inside the Crab’s tangled pink shell.">
+<picture><source type="image/webp" srcset="plates-radio/figure11.webp"><img class="arc" src="plates-radio/apjac449af11_hr.jpg" width="2017" height="2009" loading="lazy" alt="A separate view near the Galactic Centre. Gold strands of radio emission run diagonally across the field."></picture>
 <input hidden class="duo" type="range" id="curtain" min="8" max="92" value="50" step="1" aria-label="Compare the Crab Nebula. Hubble on the left, Webb on the right.">
 <i aria-hidden="true" class="duo"></i>
 </div>
@@ -64,7 +73,7 @@
 <section class="arc">
 <p>Near the heart of the Milky Way, one golden ribbon resolves into fine strands. They glow in radio waves.</p>
 <small>Brighter gold means stronger radio emission.</small>
-<a class="jump" href="radio.html#window" data-view="arc-50">Follow the Radio Arc</a>
+<a class="jump" href="radio.html#window" data-view="arc-50">Trace the Radio Arc</a>
 </section>
 </div>
 </div>
@@ -80,7 +89,7 @@
 </div>
 <div class="arc">
 <p>I. Heywood et al. · <a href="https://doi.org/10.3847/1538-4357/ac449a">The 1.28 GHz MeerKAT Galactic Center Mosaic</a>, The Astrophysical Journal 925, 165 (2022), Fig. 11.</p>
-<p>© 2022 The Authors. Published by the American Astronomical Society. Cropped · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p>© 2022 The Authors. Published by the American Astronomical Society. Compressed display crop · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 <p>Logarithmic brightness scale · 4″ resolution · north up, east left.</p>
 <a class="source" href="radio.html#sources">Radio image record →</a>
 </div>

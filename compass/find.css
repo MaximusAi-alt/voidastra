@@ -1748,3 +1748,14 @@
  #next-destination small{grid-area:2/1/3/-1;margin-top:6px}
  #next-destination span{grid-area:3/1/4/-1;font-size:1.1rem}
 }
+
+/* The same MeerKAT field leads from the search result to the calibrated viewer. */
+#jump a.arc-observation{align-content:end;gap:5px 10px;background:#23110c;min-height:clamp(190px,37svh,312px);padding:18px clamp(14px,4vw,30px);border-color:#f9bc8057;color:#fff7e9}
+#jump a.arc-observation img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 32%;transform:scale(1.5);transform-origin:38% 24%;z-index:-2}
+#jump a.arc-observation:before{inset:0;height:auto;width:auto;border-radius:0;box-shadow:none;background:linear-gradient(0deg,#0a080bf7,#140d10ec 4.2rem,transparent 73%)}
+#jump a.arc-observation:after{grid-area:1/2/3/3;color:#ffdfb0}
+#jump a.arc-observation small{letter-spacing:.11em;color:#ffdc9d}
+#jump a.arc-observation span{font-size:clamp(1.6rem,5vw,2.75rem);line-height:1.06;text-wrap:balance}
+#jump a.arc-observation em{grid-column:1/-1;font:400 .76rem/1.4 system-ui;color:#e0d5d0;margin-top:3px}
+#jump a.arc-observation:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#jump a.arc-observation:hover{border-color:#ffdfb0}
