@@ -203,7 +203,20 @@ body.crab{background:#090b10;color:var(--ice);color-scheme:dark;font:16px/1.52 -
  .crab .spectrum{grid-row:3}
 }
 @media(max-width:370px){.crab .spectrum .filter-key{font-size:13px}}
-.crab .print.pending:after{content:'Loading Hubble…';position:absolute;inset:0;display:grid;place-items:center;color:var(--quiet);background:#10151d}
+/* The requested photograph leads even if the comparison script is slow.
+   The independent, two-figure reading order stays available without script. */
+html[data-first-plate=webb] .crab .observatory:not(.enhanced) .plates{display:flex;flex-direction:column-reverse;gap:28px}
+html[data-first-plate=webb] .crab .observatory:not(.enhanced) .plates figure{margin-top:0}
+.crab .enhanced .plates :is(figure,.print){scroll-margin-top:100vh}
+.crab .print.pending{display:grid;align-content:center;justify-items:center;gap:14px;background:radial-gradient(ellipse at 50% 41%,#182737,#080e19 58%,#04070d)}
+.crab .print.pending img{position:absolute;inset:0;opacity:0}
+.crab .print.pending:before{content:'';display:block;width:min(34%,128px);aspect-ratio:1;border-radius:50%;background:#101620 url("library/crab-pair.webp") left center / 200% 100% no-repeat;box-shadow:0 0 0 1px #edd3ab7a,0 0 0 6px #09101b,0 0 0 7px #ffdaa226,0 0 38px #8fb3df25}
+.crab #webb .print.pending:before{background-position:right center}
+.crab .print.pending:after{content:'Hubble  ·  Preview';font:550 clamp(11px,1.6vw,14px)/1.3 -apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;text-transform:uppercase;color:#f9e3c3;letter-spacing:.14em}
+.crab #webb .print.pending:after{content:'Webb  ·  Preview'}
+.crab .enhanced fieldset input:disabled:checked+span{opacity:1}
+.crab fieldset label[data-failed] input+span{cursor:not-allowed;opacity:1;border-style:dashed}
+.crab fieldset label[data-failed] small{color:#f7cba3}
 .crab #availability:not(:empty){padding:12px 0;font-size:15px;color:var(--mist)}
 
 #pulse-lesson{margin:1.8rem 0 1rem;padding:clamp(16px,3vw,32px);background:radial-gradient(ellipse at 82% 18%,#182a46,transparent 68%),#0e1521;border:1px solid #9ecde23d;border-radius:18px}

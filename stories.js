@@ -27,8 +27,17 @@
    ['Around the pulsar','Follow the curved white wisps near the middle. They trace synchrotron light from fast particles in the pulsar’s magnetic field.']
  ];
  let band=0,zoom=false,press=null;
- const linkedBand=()=>['#hubble','#webb'].indexOf(location.hash);
+ const views=['#hubble','#webb','#hubble-detail','#webb-detail'];
+ const linkedBand=()=>views.indexOf(location.hash)%2;
  let requested=linkedBand();
+ zoom=views.indexOf(location.hash)>=2;
+ function keepView(){
+  // A choice replaces the current view. Respect links to the lesson and
+  // sources, and leave the independent observation drawer's history alone.
+  if((location.hash&&linkedBand()<0)||history.state?.voidObservation)return;
+  const hash=views[band+(zoom?2:0)];
+  if(hash!==location.hash)try{history.replaceState(history.state,'',hash)}catch{}
+ }
  const lesson=q('#pulse-lesson');
  if(lesson){
   const link=q('#interval-lab'),choices=q('#interval-choices'),answer=q('#interval-answer');
@@ -73,7 +82,7 @@
  }
  window.addEventListener('hashchange',()=>{
    requested=linkedBand();
-   if(requested>=0&&images.every(i=>i.complete&&i.naturalWidth))show(requested);
+   if(requested>=0){zoom=views.indexOf(location.hash)>=2;initialise()}
  });
  function show(n){
   band=n;core.disabled=radios[n].disabled;
@@ -83,19 +92,25 @@
   core.setAttribute('aria-pressed',String(zoom));
   core.querySelector('span').textContent=zoom?'Full field':'Look closer';
   const [title,description]=words[n+(zoom?2:0)];
-  lead.textContent=title;prompt.textContent=description;
+  lead.textContent=title;
+  prompt.textContent=n===0&&images[1].complete&&!images[1].naturalWidth
+   ?'Follow the bright strands of gas towards the blue glow around the pulsar.'
+   :description;
  }
  function revealPlate(){
   const b=prints[band].getBoundingClientRect();
   if(b.top<0||b.bottom>innerHeight)prints[band].scrollIntoView({block:b.height>innerHeight?'center':'nearest'});
  }
- function choose(n){requested=-1;if(!radios[n].disabled&&n!==band){show(n);revealPlate()}}
+ function choose(n){
+  if(radios[n].disabled||n===band)return;
+  requested=n;initialise();keepView();revealPlate();
+ }
  radios.forEach((r,i)=>r.addEventListener('change',()=>{if(r.checked)choose(i)}));
- core.onclick=()=>{zoom=!zoom;show(band);revealPlate()};
+ core.onclick=()=>{zoom=!zoom;show(band);keepView();revealPlate()};
  document.addEventListener('keydown',ev=>{
   if(ev.defaultPrevented||sources.open)return;
   if(ev.key==='Escape'&&zoom&&(field.contains(ev.target)||ev.target===document.body)){
-   ev.preventDefault();zoom=false;show(band);
+   ev.preventDefault();zoom=false;show(band);keepView();
   }
  });
  prints.forEach(el=>{
@@ -114,35 +129,39 @@
   el.addEventListener('lostpointercapture',()=>{press=null});
  });
  function initialise(){
-  if(!images.every(img=>img.complete)){
-   // Reserve the final frame during a slow second request. Hubble is usable
-   // immediately and the plain two-figure document still works without script.
-   field.classList.add('enhanced');
-   tools.hidden=core.hidden=false;
-   const ready=images.map(img=>img.complete&&!!img.naturalWidth);
-   // Never let download order decide which band opens. An early Webb
-   // photograph is available by choice while Hubble is still loading.
-   const chosen=ready[1]&&(requested===1||requested<0&&radios[1].checked)?1:0;
-   prints[0].classList.toggle('pending',!ready[0]);
-   note.textContent=ready[0]?'Webb’s photograph is loading.':ready[1]?'Hubble is loading. Webb is ready to view.':'Loading the photographs…';
-   radios.forEach((r,i)=>r.disabled=!ready[i]);
-   core.disabled=!ready[chosen];
-   show(chosen);
-   return;
-  }
-  prints[0].classList.remove('pending');
-  note.textContent='';
-  radios.forEach(r=>r.disabled=false);core.disabled=false;
-  if(images.some(img=>!img.naturalWidth)){
-   field.classList.remove('enhanced','detail');tools.hidden=core.hidden=true;
-   figures.forEach((f,i)=>f.hidden=!images[i].naturalWidth);
+  // The arrival link or the viewer's last action wins over download order.
+  const ready=images.map(img=>img.complete&&img.naturalWidth>0);
+  const failed=images.map((img,i)=>img.complete&&!ready[i]);
+  const names=['Hubble','Webb'];
+  const desired=requested>=0?requested:radios[1].checked?1:0;
+  const chosen=failed[desired]?1-desired:desired;
+  const other=1-chosen;
+  prints.forEach((print,i)=>{
+   const pending=!ready[i]&&!failed[i];
+   print.classList.toggle('pending',pending);
+   print.setAttribute('aria-busy',String(pending));
+   const label=radios[i].closest('label');
+   if(label.hasAttribute('data-failed')!==failed[i]){
+    label.toggleAttribute('data-failed',failed[i]);
+    label.querySelector('small').textContent=failed[i]?'Unavailable':i?'Infrared':'Visible light';
+   }
+   radios[i].disabled=!ready[i];
+  });
+  if(failed.every(Boolean)){
+   field.classList.remove('enhanced','detail');
+   tools.hidden=core.hidden=true;
+   figures.forEach(f=>f.hidden=true);
    lead.textContent='The Crab pulsar';
    prompt.textContent='A spinning neutron star powers the glow inside the expanding shell.';
-   note.textContent='A photograph is unavailable. Reload to try again. The image records are available in Sources.';
+   note.textContent='Neither photograph loaded. Reload to try again or open Details for the observation records.';
    return;
   }
-  field.classList.add('enhanced');tools.hidden=core.hidden=false;
-  show(requested>=0?requested:radios[1].checked?1:0);
+  field.classList.add('enhanced');
+  tools.hidden=core.hidden=false;
+  if(failed[other])note.textContent=names[other]+' is unavailable. Reload to try again.';
+  else if(!ready[chosen])note.textContent='Loading '+names[chosen]+'.'+(ready[other]?' You can switch to '+names[other]+' now.':'');
+  else note.textContent=ready[other]?'':'Loading '+names[other]+'…';
+  show(chosen);
  }
  for(const image of images){
   image.draggable=false;

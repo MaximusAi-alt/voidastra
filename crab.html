@@ -9,10 +9,20 @@
 <title>Crab Nebula · VOID</title>
 <meta name="description" content="Find the pale wisps around the Crab pulsar in Hubble’s visible light and Webb’s infrared portrait.">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="stories.css?v=interval1">
-<script defer src="stories.js?v=interval1"></script>
+<script>
+(()=>{
+ const webb=location.hash==='#webb'||location.hash==='#webb-detail';
+ const plate=document.createElement('link');
+ plate.rel='preload';plate.as='image';plate.setAttribute('fetchpriority','high');
+ plate.href=webb?'plates/weic2326e.jpg':'plates/weic2326d.jpg';
+ document.head.append(plate);
+ if(webb)document.documentElement.dataset.firstPlate='webb';
+})();
+</script>
+<link rel="stylesheet" href="stories.css?v=crab2">
+<script defer src="stories.js?v=crab2"></script>
 <link rel="stylesheet" href="guide/route.css"><script defer src="guide/route.js"></script>
-<link rel="stylesheet" href="observation.css"><script defer src="observation.js"></script>
+<link rel="stylesheet" href="observation.css"><script defer src="observation.js?v=crab2"></script>
 <script defer src="bookmark.js"></script><link rel="stylesheet" href="cinema/return.css"><script defer src="cinema/return.js?v=bootes1"></script><link rel="canonical" href="https://www.voidastra.com/crab.html">
 <style>.crab:has(.route #scene-return[data-question]) #hubble{scroll-margin-top:100vh}</style><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-field.css">
@@ -37,11 +47,11 @@
   </div>
   <div class="plates">
    <figure id="hubble">
-    <div class="print"><img width="1280" height="1115" fetchpriority="high" src="plates/weic2326d.jpg" alt="Hubble’s visible-light view. A lattice of orange and green gas surrounds a blue centre with fine strands stretching across it."></div>
+    <div class="print" id="hubble-detail"><img width="1280" height="1115" src="plates/weic2326d.jpg" alt="Hubble’s visible-light view. A lattice of orange and green gas surrounds a blue centre with fine strands stretching across it."></div>
     <figcaption><span class="source-kind">Hubble · WFPC2 · Visible light</span><div><a href="https://esawebb.org/images/weic2326d/">NASA, ESA, A. Loll/J. Hester (Arizona State University)</a> <span aria-hidden="true">·</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></figcaption>
    </figure>
    <figure id="webb">
-    <div class="print"><img width="1280" height="1115" src="plates/weic2326e.jpg" alt="Webb’s infrared view. Pale, curved wisps cross the blue centre. Pink and amber strands trace the outer shell."></div>
+    <div class="print" id="webb-detail"><img width="1280" height="1115" src="plates/weic2326e.jpg" alt="Webb’s infrared view. Pale, curved wisps cross the blue centre. Pink and amber strands trace the outer shell."></div>
     <figcaption><span class="source-kind">Webb · NIRCam + MIRI · Infrared</span><div><a href="https://esawebb.org/images/weic2326e/">NASA, ESA, CSA, STScI, T. Temim (Princeton University)</a> <span aria-hidden="true">·</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></figcaption>
    </figure>
   </div>
