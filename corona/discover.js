@@ -7,6 +7,8 @@ for (const link of document.querySelectorAll('.discover-opening a[href^="discove
     // Discover restores its filters on hashchange before this focus and scroll.
     const destination = document.getElementById(link.hash.slice(1));
     const visit = () => {
+      // Do not pull focus away if a keyboard visitor has already entered the section.
+      if (destination !== document.activeElement && destination.contains(document.activeElement)) return;
       destination.tabIndex = -1;
       destination.focus({preventScroll: true});
       destination.scrollIntoView();

@@ -75,12 +75,86 @@
     }
   }
 
-  function remember() {
+  // One guide, two separate observations. Never add a catalogue entry.
+  const timeGuide=byId('deep-time'),timeSwitch=byId('dt-switch');
+  const scopes=new Map();
+  {
+    // Exact Deep Field Telescope phrases from the Space Library.
+    const terms=(view,names)=>{for(const name of names)scopes.set(fold(name),view)};
+    terms('field',['deep field','deep fields','deepfield','deep field telescope','void telescope','web telescope','webb deep field','deep field telescope webb','webb deep field telescope','webb cosmos deep field','james webb deep field','james webb space telescope deep field','how far can we see','how far can webb see','edge of the universe','edge of the observable universe']);
+    for(const name of ['mom z14','mom z 14','momz14','momz 14']){
+     terms('galaxy',[name,'find '+name,'webb '+name,...['galaxy','image','locator','location'].map(word=>name+' '+word)]);
+     const about=words=>words.flatMap(word=>[name+' '+word,word+' '+name,word+' of '+name,'webb '+name+' '+word]);
+     terms('evidence',about(['filter','filters','seven filters','7 filters','nircam','nircam filters','photometry','evidence','filter comparison','F150W','F200W','F150W F200W']));
+     terms('spectrum',about(['spectrum','spectra','prism spectrum','redshift','nirspec','nirspec spectrum','spectroscopy','lyman break']));
+     terms('closeup',['close up of '+name,...['closeup','close up','inset','zoom'].map(word=>name+' '+word)]);
+    }
+    terms('oldest',['wmap','wmap map','wmap sky','wmap cmb','wilkinson microwave anisotropy probe','cmb','cmb map','cosmic microwave background','cosmic microwave background radiation','cosmic microwave background map','oldest light','the oldest light','oldest light in the universe','the oldest light in the universe','earliest light','microwave sky','how far back can we see']);
+    terms('field',['telescope','deep time','how far back','cosmic dawn','how far into space can we see','how far into the past can we see']);
+    terms('galaxy',['early galaxy','young galaxy','first galaxies','MoM-z14 infrared','MoM-z14 Webb']);
+    terms('oldest',['microwaves','microwave','microwave background','background radiation','cmb radiation','cosmic background','WMAP microwave sky']);
+  }
+  const timeView=()=>byId('dt-wmap').checked?'wmap':'webb';
+  const currentView=()=>timeGuide.querySelector('.dt-'+timeView()+' .dt-go');
+  for(const img of timeGuide.querySelectorAll('img')){
+    const failed=()=>{
+      img.closest('picture').hidden=true;
+      img.closest('.dt-frame').querySelector('small').hidden=false;
+    };
+    img.addEventListener('error',failed,{once:true});
+    if(img.complete&&!img.naturalWidth)failed();
+  }
+  function deepTime(normal,view){
+    const route=normal?scopes.get(normal.replace(/\bjwst\b/g,'webb')):'field';
+    const tone=band.value==='Infrared'?'webb':band.value==='Microwave'?'wmap':'';
+    const side=route==='oldest'?'wmap':'webb';
+    timeGuide.hidden=!!(picked||!route||(kind.value&&kind.value!=='Guide')||
+      (band.value&&(!tone||normal&&tone!==side)));
+    if(timeGuide.hidden)return false;
+    timeSwitch.hidden=!!tone;
+    const active=tone||(view==='webb'||view==='wmap'?view:side);
+    byId('dt-'+active).checked=true;
+    const go=timeGuide.querySelector('.dt-webb .dt-go');
+    const title={field:'Open the deep field',galaxy:'Find MoM-z14',closeup:'See Webb’s close-up',evidence:'Compare seven filters',spectrum:'Read the spectrum'};
+    const main=side==='webb'?route:'galaxy';
+    go.querySelector('span').textContent=title[main];
+    const links=timeGuide.querySelectorAll('.dt-tools a');
+    const others=['evidence','spectrum','galaxy'].filter(key=>key!==main);
+    const brief={evidence:'Seven filters',spectrum:'Spectrum',galaxy:'Find MoM-z14'};
+    const send=(link,scope,target)=>{
+      const params=new URLSearchParams({from:'discover',sky:scope});
+      if(query.value.trim()&&!/[\u0000-\u001f\u007f]/.test(query.value))params.set('q',query.value);
+      if(band.value)params.set('band',band.value);
+      if(kind.value)params.set('kind',kind.value);
+      link.href='deep-field.html?'+params+'#'+target;
+    };
+    send(go,'webb',main);
+    send(timeGuide.querySelector('.dt-wmap .dt-go'),'wmap','oldest');
+    links.forEach((link,i)=>{
+      link.textContent=brief[others[i]];
+      send(link,'webb',others[i]);
+    });
+    return true;
+  }
+  function revealTime(link){
+    // At large text sizes the photo and the focused action can be a screen apart.
+    const photo=currentView().closest('.dt-stage').querySelector('picture');
+    photo.querySelector('img').loading='eager';
+    photo.querySelector('source[media]')?.remove();
+    timeGuide.scrollIntoView({block:'start'});
+    if(link){
+      link.focus({preventScroll:true});
+      if(link.getBoundingClientRect().bottom>innerHeight-10)link.scrollIntoView({block:'end'});
+    }
+  }
+  timeSwitch.addEventListener('change',()=>remember(true));
+  function remember(choosing=false) {
     if (picked) return;
     const state = new URLSearchParams();
     if (query.value) state.set('q',query.value);
     if (band.value) state.set('band',band.value);
     if (kind.value) state.set('kind',kind.value);
+    if(!timeGuide.hidden&&(choosing===true||options().has('sky')&&timeView()===options().get('sky')))state.set('sky',timeView());
     if (!chart.hidden && chart.open) state.set('chart','1');
     for (const {node} of entries) if (node.open && !node.hidden) state.append('record',node.dataset.key);
     const next = state.size ? '#' + state.toString() : '';
@@ -105,7 +179,7 @@ function contextualActivity(words,libraryQuery=''){
  if(/^(?:pulse timing|pulsar timing|pulse spacing|pulsar period|pulse period|time a pulsar)$/.test(words))
   return ['Space Lab · Simulation','Align the timing markers','lab.html#pulsar',null];
 }
-  function filter(open = [], showChart = false) {
+  function filter(open = [], showChart = false, view = null) {
     const selected=!!picked?.classList.contains('plate');
     const anchor=document.activeElement;
     const hold=!selected&&document.documentElement.classList.contains('on-plate')&&byId('filters').contains(anchor);
@@ -117,6 +191,7 @@ function contextualActivity(words,libraryQuery=''){
     byId('collections-label').firstChild.nodeValue=picked?'Related collections ':'Collections ';
     // Normalise common catalogue spacing without merging unrelated terms.
     const normal=fold(query.value).replace(/\b(?:messier|m) +(\d+)\b/g,'m$1').replace(/\bngc(\d+)\b/g,'ngc $1');
+    const guided=deepTime(normal,view);
     const terms = normal.split(' ');
     const activity=!picked&&!band.value&&!kind.value&&contextualActivity(normal);
     const match=byId('pulse-match');
@@ -175,6 +250,7 @@ function contextualActivity(words,libraryQuery=''){
       ?'Films combine different kinds of imagery. Choose All bands to see films.'
       :'Try a shorter search or clear the filters to see everything.';
     byId('count').textContent = [
+      guided && '1 guide',
       activity && '1 activity',
       stories && (stories === 1 ? '1 story' : stories + ' stories'),
       filmCount && (filmCount === 1 ? '1 film' : filmCount + ' films'),
@@ -187,7 +263,7 @@ function contextualActivity(words,libraryQuery=''){
     byId('cosmos').hidden = entries.slice(0,2).every(c => c.node.hidden);
     chart.hidden = entries.slice(0,2).some(c => c.node.hidden);
     chart.open = !chart.hidden && showChart;
-    byId('empty').hidden = !!(activity || stories || records || filmCount);
+    byId('empty').hidden = !!(guided || activity || stories || records || filmCount);
   }
   function restore() {
     const saved = options();
@@ -197,7 +273,7 @@ function contextualActivity(words,libraryQuery=''){
       const value = saved.get(el.id);
       el.value = Array.from(el.options).some(opt => opt.value === value) ? value : '';
     }
-    filter(saved.getAll('record'),saved.get('chart') === '1');
+    filter(saved.getAll('record'),saved.get('chart') === '1',saved.get('sky'));
   }
   for (const el of [query,band,kind]) el.addEventListener(el === query ? 'input' : 'change', () => {
     picked=null; filter(); remember();
@@ -222,6 +298,7 @@ function contextualActivity(words,libraryQuery=''){
   query.addEventListener('keydown',event=>{
     if(event.key!=='Enter'||event.isComposing)return;
     event.preventDefault();
+    if(!timeGuide.hidden&&(query.value.trim()||band.value||kind.value)){revealTime(currentView());return}
     const hits=cinema.querySelectorAll('.cut:not([hidden]) .match');
     const exactFilm=films.find(({node})=>!node.hidden && fold(node.querySelector('.cut-main strong').textContent)===fold(query.value));
     const sceneNames=films.filter(({node})=>!node.hidden).flatMap(({scenes})=>scenes.filter(({words})=>words.split(' ').includes(fold(query.value))).map(({a})=>a));
@@ -248,13 +325,22 @@ function contextualActivity(words,libraryQuery=''){
   });
   byId('filters').hidden = false;
   restore();
-  window.addEventListener('pageshow',restore);
+  function arrive(){
+    if(timeGuide.hidden||timeSwitch.contains(document.activeElement))return;
+    const view=options().get('sky');
+    if(view==='webb'||view==='wmap')revealTime(currentView());
+    else if(query.value.trim()&&!document.activeElement?.closest('#filters'))revealTime();
+  }
+  window.addEventListener('pageshow',event=>{
+    restore();
+    if(!event.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')arrive();
+  });
   window.addEventListener('hashchange',()=>{
     const previous=picked;
-    restore();showPlate(previous);switching=null;
+    restore();showPlate(previous);switching=null;arrive();
   });
 document.addEventListener('click',e=>{
- const a=e.target.closest?.('#pulse-match a,.plate .inspect,.plate .exposure');
+ const a=e.target.closest?.('#pulse-match a,.plate .inspect,.plate .exposure,#deep-time a[href*="deep-field.html"]');
  if(!a||e.defaultPrevented||e.detail||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
@@ -264,7 +350,7 @@ window.addEventListener('pageshow',e=>{
  try{const state={...history.state};delete state.pulseLink;history.replaceState(state,'')}catch{}
  if(!e.persisted&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
  requestAnimationFrame(()=>{
-  const a=[...document.querySelectorAll('#pulse-match a,.plate .inspect,.plate .exposure')]
+  const a=[...document.querySelectorAll('#pulse-match a,.plate .inspect,.plate .exposure,#deep-time a[href*="deep-field.html"]')]
     .find(el=>el.offsetWidth&&el.getAttribute('href')===link);
   if(a&&(document.activeElement===document.body||document.activeElement===picked)){
     a.focus({preventScroll:true});

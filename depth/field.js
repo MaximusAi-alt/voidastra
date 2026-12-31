@@ -8,10 +8,26 @@
  const query=valid?'?q='+encodeURIComponent(term):'';
  const article=reader&&[...via].length===(term===null?1:2)&&(term===null||valid);
  const timed=origin==='time'&&[...via].length===1,search=valid&&[...via].length===1;
- if(back&&(article||timed||search)){
-  back.href=article?reader+query+'#sky-view':timed?'library.html#time-journey':'library.html'+query+'#chapters';
-  back.textContent=article?'← Article':timed?'← Times':'← Search';
-  back.setAttribute('aria-label',article?'Return to the Library article':timed?'Return to light and flight times':'Return to Library search');
+ // Only named views can return to Discover. Search words remain text.
+ function discoverRoute(){
+  if(origin!=='discover'||(term!==null&&!valid))return '';
+  const sky=via.get('sky'),band=via.get('band'),kind=via.get('kind');
+  if(sky!=='webb'&&sky!=='wmap')return '';
+  if(kind!==null&&kind!=='Guide')return '';
+  if(band!==null&&band!==(sky==='webb'?'Infrared':'Microwave'))return '';
+  const state=new URLSearchParams();
+  if(valid)state.set('q',term);
+  if(band)state.set('band',band);
+  if(kind)state.set('kind',kind);
+  state.set('sky',sky);
+  if([...state].length+1!==[...via].length)return '';
+  return 'discover.html#'+state;
+ }
+ const discover=discoverRoute();
+ if(back&&(discover||article||timed||search)){
+  back.href=discover?discover:article?reader+query+'#sky-view':timed?'library.html#time-journey':'library.html'+query+'#chapters';
+  back.textContent=discover?'← Discover':article?'← Article':timed?'← Times':'← Search';
+  back.setAttribute('aria-label',discover?'Return to Discover':article?'Return to the Library article':timed?'Return to light and flight times':'Return to Library search');
   back.hidden=false;
   document.querySelector('header .logo').hidden=true;
   $('depth-home').hidden=false;

@@ -31,7 +31,7 @@
 })();
 </script>
 <link rel="stylesheet" href="discover.css?v=meridian1">
-<script src="discover.js?v=signal1" defer></script>
+<script src="discover.js?v=dawn1" defer></script>
 <link rel="stylesheet" href="observation.css"><link rel="canonical" href="https://www.voidastra.com/discover.html">
 <link rel="stylesheet" href="discover-night.css">
 <style>
@@ -41,10 +41,11 @@
 #mosaic-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 </style><link rel="stylesheet" href="signal.css">
 <link rel="stylesheet" href="corona/discover.css?v=guide1">
-<script src="corona/discover.js" defer></script>
+<script src="corona/discover.js?v=dawn1" defer></script>
 <link rel="stylesheet" href="nova/explore.css">
 <link rel="stylesheet" href="nova/lumen-discover.css"><link rel="stylesheet" href="nova/lumen-reel.css"><link rel="stylesheet" href="nova/lumen-type.css"><script defer src="nova/lumen-reel.js"></script><link rel="stylesheet" href="nova/aurora-base.css">
 <link rel="stylesheet" href="nova/aurora-guide.css">
+<link rel="stylesheet" href="depth/discover.css?v=1">
 </head>
 <body data-aurora="discover" class="nova-discover">
 <header><a class="brand" href="./" aria-label="VOID home"><img width="88" height="24" src="atlas/assets/void.svg" alt="VOID"></a>
@@ -74,18 +75,19 @@
 <label class="search"><span class="reader">Search by film, scene, mission, object or ID</span>
 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
 <input type="search" id="query" autocomplete="off" maxlength="100" placeholder="Search the sky" enterkeyhint="search" spellcheck="false"></label>
-<label class="select"><span class="reader">Wavelength</span><select id="band"><option value="">All bands</option><option>Radio</option><option>Millimetre</option><option>Infrared</option><option>Visible</option><option>Ultraviolet</option><option>X-ray</option><option>Gamma ray</option></select></label>
-<label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Film</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
+<label class="select"><span class="reader">Wavelength</span><select id="band"><option value="">All bands</option><option>Radio</option><option>Microwave</option><option>Millimetre</option><option>Infrared</option><option>Visible</option><option>Ultraviolet</option><option>X-ray</option><option>Gamma ray</option></select></label>
+<label class="select"><span class="reader">Type of record</span><select id="kind"><option value="">All types</option><option>Story</option><option>Guide</option><option>Film</option><option>Observed</option><option>Registry only</option><option>Simulated</option></select></label>
 <button type="button" id="clear">Clear</button>
 </div>
 <noscript><p>All entries are shown. Open a question for its details or use Find on Page to search.</p></noscript>
   <nav aria-label="Ways to discover">
+    <a href="discover.html#deep-time">Deep field <span aria-hidden="true">↓</span></a>
     <a href="discover.html#stories">Sky stories <span aria-hidden="true">↓</span></a>
     <a href="discover.html#cinema">Cinema <span aria-hidden="true">↓</span></a>
     <a href="library.html">Space Library <span aria-hidden="true">↗</span></a>
   </nav>
 </div>
-<p id="count" role="status">9 stories · 6 films · 15 collections</p>
+<p id="count" role="status">1 guide · 9 stories · 6 films · 15 collections</p>
 <div class="picked plate" id="picked-cliffs-webb" data-show="story-cliffs" data-tone="Infrared" tabindex="-1">
  <a class="exposure" href="cliffs.html" data-start="" aria-label="Open view · Cosmic Cliffs · NGC 3324 · Webb · Near-infrared">
   <img src="atlas/assets/webb-small.webp" width="1800" height="1043" loading="lazy" alt="Young stars scattered across a steep amber cloud edge.">
@@ -334,6 +336,47 @@
  <nav aria-label="Keep exploring"><a href="discover.html">Explore all →</a></nav>
 </div>
 <div id="pulse-match" hidden><a><span><small></small><strong></strong></span><i aria-hidden="true">↗</i></a></div>
+<section id="deep-time" tabindex="-1" aria-labelledby="dt-title">
+ <div class="dt-head">
+  <div><p>Deep Field Telescope</p><h2 id="dt-title">How far <em>back</em> can we see?</h2></div>
+  <div id="dt-switch" role="radiogroup" aria-label="Choose an observation">
+   <label><input id="dt-webb" type="radio" name="dt-view" value="webb" checked><span>Early galaxy<small>Webb</small></span></label>
+   <label><input id="dt-wmap" type="radio" name="dt-view" value="wmap"><span>Oldest light<small>WMAP</small></span></label>
+  </div>
+ </div>
+ <div class="dt-webb dt-stage">
+  <div class="dt-frame">
+   <picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="depth/field-preview.jpg" width="1280" height="533" loading="lazy" alt="A crop of Webb’s COSMOS field filled with tiny galaxies and a few bright spiked stars."></picture>
+   <small hidden>Field preview unavailable</small>
+  </div>
+  <div class="dt-copy">
+   <p class="dt-mission">MoM-z14 · Webb infrared</p>
+   <h3>280 million years</h3>
+   <p class="dt-era">after the Big Bang · estimated</p>
+   <p class="dt-text">Light from one faint galaxy here travelled for about 13.5 billion years. Can you find it?</p>
+   <a class="dt-go" href="deep-field.html?from=discover&amp;sky=webb#galaxy"><span>Find MoM-z14</span><i aria-hidden="true">↗</i></a>
+   <div class="dt-tools">
+    <a href="deep-field.html?from=discover&amp;sky=webb#evidence">Seven filters</a>
+    <a href="deep-field.html?from=discover&amp;sky=webb#spectrum">Spectrum</a>
+   </div>
+  </div>
+  <div class="dt-credits"><a href="https://esawebb.org/images/weic2603c/" rel="noreferrer">NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI) · Display crop</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></div>
+ </div>
+ <div class="dt-wmap dt-stage">
+  <div class="dt-frame">
+   <picture data-row><source media="(scripting: enabled)" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"><img src="depth/map-preview.jpg" width="720" height="360" loading="lazy" alt="The full microwave sky in an oval projection, with orange and blue temperature variations."></picture>
+   <small hidden>Map preview unavailable</small>
+  </div>
+  <div class="dt-copy">
+   <p class="dt-mission">Whole sky · WMAP microwaves</p>
+   <h3>380,000 years</h3>
+   <p class="dt-era">after the Big Bang · estimated</p>
+   <p class="dt-text">The colours show tiny temperature differences in light from before the first stars.</p>
+   <a class="dt-go" href="deep-field.html?from=discover&amp;sky=wmap#oldest"><span>Explore the oldest light</span><i aria-hidden="true">↗</i></a>
+  </div>
+  <div class="dt-credits"><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html" rel="noreferrer">NASA / WMAP Science Team · Nine-year microwave sky</a></div>
+ </div>
+</section>
 <section id="stories" aria-labelledby="stories-label">
 <h2 id="stories-label">Sky stories <small>Explore offline</small></h2>
 <div id="gallery"><figure class="local-story" data-kind="Story" data-bands="Visible|Infrared" data-search="Cosmic Cliffs NGC 3324 NGC3324 Carina Nancy Grace Roman telescope compare star Webb WFI JWST NIRCam dust stars">
@@ -502,13 +545,15 @@
   image.closest('picture').querySelector('source')?.remove();
  }
  if(!('IntersectionObserver' in window)){rows.forEach(reveal);return}
- const watcher=new IntersectionObserver(items=>{
+ function showRow(items,watcher){
   for(const item of items)if(item.isIntersecting){
    watcher.unobserve(item.target);
    reveal(item.target);
   }
- },{rootMargin:'280px 0px'});
- rows.forEach(image=>watcher.observe(image));
+ }
+ const watcher=new IntersectionObserver(showRow,{rootMargin:'280px 0px'});
+ const timeEntry=new IntersectionObserver(showRow);
+ rows.forEach(image=>(image.closest('#deep-time')?timeEntry:watcher).observe(image));
 })();
 </script>
 </body>

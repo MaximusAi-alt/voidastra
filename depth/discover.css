@@ -1,0 +1,81 @@
+/* Keep the current telescope above the new guide. */
+.nova-discover .discover-opening>nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nova-discover .discover-opening>nav a{overflow-wrap:anywhere;padding-inline:6px;min-height:48px}
+@media(max-width:670px){
+ .nova-discover .discover-opening>nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nova-discover .discover-opening>nav a:nth-child(odd){border-inline-start:0}
+ .nova-discover .discover-opening>nav a:nth-child(n+3){border-top:1px solid var(--discover-line)}
+}
+html.on-plate #deep-time,.picked:target~#deep-time,#deep-time[hidden],#deep-time [hidden]{display:none!important}
+#deep-time{--warm:#ffdda4;--cold:#b8e6fe;color:#fffaf1;isolation:isolate;margin:1.15rem 0 2.4rem;padding:18px 0 0;scroll-margin-top:8px;outline-offset:5px;overflow-wrap:anywhere}
+#deep-time .dt-head{display:grid;align-items:end;gap:16px;margin-bottom:12px}
+#deep-time p,#deep-time h2,#deep-time h3{margin:0;padding:0}
+#deep-time .dt-head p,#deep-time .dt-mission{text-transform:uppercase;font:650 .7rem/1.4 system-ui;letter-spacing:.135em;color:var(--warm)}
+#deep-time h2,#deep-time h3{display:block;text-wrap:balance;font:500 clamp(2.15rem,5.1vw,4rem)/1.025 Spectral,Georgia,serif;letter-spacing:-.043em}
+#deep-time h2{margin-top:7px}
+#deep-time h2 em{color:var(--warm)}
+#deep-time h3{font-size:clamp(2.03rem,5vw,3.4rem);margin:.25rem 0;color:#fff7e6}
+#dt-switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:11px;border:1px solid #64728d80;background:#0e172a;padding:4px}
+#dt-switch label{position:relative;cursor:pointer}
+#dt-switch input{opacity:.001;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#dt-switch label span{display:grid;min-height:48px;align-content:center;justify-items:center;padding:5px 4px;gap:1px;color:#ecf0fa;font:590 .91rem/1.25 system-ui;border-radius:7px;text-align:center}
+#dt-switch small{color:#b6c9df;font-size:.74rem}
+#dt-switch :checked+span{background:linear-gradient(115deg,#fff2db,#ffc786);color:#131117}
+#dt-switch #dt-wmap:checked+span{background:linear-gradient(115deg,#b9eaff,#94c2ff)}
+#dt-switch :checked+span small{color:#443629}
+#dt-switch label:hover span,#deep-time a:hover{box-shadow:inset 0 0 0 1px var(--cold)}
+#deep-time :is(a,input):focus-visible,#dt-switch input:focus-visible+span{outline:3px solid var(--warm);outline-offset:3px}
+#deep-time .dt-stage{display:grid;grid-template-columns:minmax(0,1fr);isolation:isolate;position:relative;overflow:hidden;border-radius:15px;border:1px solid #566884;background:#060b16}
+#deep-time:has(#dt-wmap:checked) .dt-webb,#deep-time:has(#dt-webb:checked) .dt-wmap{display:none}
+#deep-time .dt-frame{display:grid;place-items:center;position:relative;height:clamp(174px,29svh,288px);overflow:hidden;z-index:-1}
+#deep-time .dt-frame picture{position:absolute;inset:0}
+#deep-time .dt-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 48%}
+#deep-time .dt-frame small{padding:16px;position:relative;color:#d7e5ff;font:500 .88rem/1.45 system-ui}
+#deep-time .dt-webb .dt-frame:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 57%,#060b16)}
+#deep-time .dt-wmap .dt-frame{height:auto;aspect-ratio:2;width:92%;margin:1rem auto 0}
+#deep-time .dt-wmap picture{border-radius:50%;overflow:hidden}
+#deep-time .dt-wmap img{object-fit:contain}
+#deep-time .dt-copy{padding:0 clamp(14px,4vw,36px) 10px;margin-top:-.6rem}
+#deep-time .dt-wmap .dt-copy{margin-top:1.1rem}
+#deep-time .dt-wmap .dt-mission{color:var(--cold)}
+#deep-time .dt-era{font:490 .82rem/1.4 system-ui;color:#bad3ee}
+#deep-time .dt-text{margin:.8rem 0 1.05rem;max-width:41ch;font:430 1rem/1.46 system-ui;color:#e0e8f5;text-wrap:pretty}
+#deep-time a{display:flex;min-height:44px;align-items:center;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#758ba0}
+#deep-time .dt-go{display:flex;gap:12px;min-height:50px;justify-content:space-between;line-height:1.25;padding:10px 15px;background:linear-gradient(115deg,#fff2db,#ffc786);color:#151120;border-radius:9px;text-decoration:none;font-weight:650}
+#deep-time .dt-go i{font:500 1.38rem/1 system-ui}
+#deep-time .dt-wmap .dt-go{background:linear-gradient(120deg,#d9f4ff,#9cd0ff)}
+#deep-time .dt-tools,#deep-time .dt-credits{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center}
+#deep-time .dt-tools a{color:var(--warm);font:550 .92rem/1.38 system-ui}
+#deep-time .dt-credits{grid-column:1/-1;padding:4px clamp(14px,4vw,36px);border-top:1px solid #93b2d83b;background:#0e1524;gap:0 16px}
+#deep-time .dt-credits a{font:440 .79rem/1.38 system-ui;color:#cad7e9;padding:.3rem 0}
+@media(min-width:780px){
+ #deep-time .dt-head{grid-template-columns:minmax(0,1fr) minmax(290px,32%);margin-bottom:20px}
+ #deep-time .dt-stage{grid-template-columns:minmax(0,54fr) minmax(0,46fr);align-items:center}
+ #deep-time .dt-frame{grid-column:1;grid-row:1;height:100%;min-height:345px}
+ #deep-time .dt-webb .dt-frame:after{background:linear-gradient(to right,transparent 66%,#060b16)}
+ #deep-time .dt-wmap .dt-frame{min-height:0;margin:0 auto}
+ #deep-time .dt-stage .dt-copy{grid-area:1/2;padding:30px clamp(18px,3vw,40px) 26px 12px;margin:0}
+}
+@media(max-height:540px) and (min-width:560px) and (max-width:779px){
+ #deep-time .dt-head{grid-template-columns:minmax(0,1fr) minmax(258px,40%)}
+ #deep-time h2{font-size:1.75rem}
+ #deep-time .dt-stage{grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center}
+ #deep-time .dt-frame{height:100%}
+ #deep-time .dt-webb .dt-frame:after{background:linear-gradient(to right,transparent 66%,#060b16)}
+ #deep-time .dt-wmap .dt-frame{margin:0 auto}
+ #deep-time .dt-stage .dt-copy{grid-area:1/2;margin:0;padding:16px 17px 10px 10px}
+ #deep-time .dt-text{font-size:.93rem;margin:.5rem 0}
+}
+@media(forced-colors:active){#dt-switch :checked+span,#deep-time .dt-go{border:2px solid ButtonText}}
+@media(max-width:420px) and (max-height:680px){
+ #deep-time{padding-top:8px}
+ #deep-time h2{font-size:1.87rem}
+ #deep-time h3{font-size:1.88rem}
+ #deep-time .dt-head{gap:10px;margin-bottom:9px}
+ #deep-time .dt-frame{height:25svh;min-height:125px}
+ #deep-time .dt-wmap .dt-frame{min-height:0;height:auto;max-width:49svh;margin-top:8px}
+ #deep-time .dt-text{margin:9px 0 12px;font-size:.95rem}
+}
+/* WebKit can move native radio focus on ArrowRight without matching :focus-visible. */
+#dt-switch input:focus+span{outline:3px solid var(--warm);outline-offset:2px}
+#deep-time .dt-go{scroll-margin-bottom:max(12px,env(safe-area-inset-bottom))}
