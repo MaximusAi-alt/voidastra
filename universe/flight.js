@@ -136,6 +136,23 @@
    $('hint').hidden=!$('locate').hidden;
    if(away)$('locate').firstElementChild.style.transform='rotate('+center.bearing+'rad)';
  }
+ // Fit only a completed arrival in portrait Clear view. The camera stays
+ // where it landed. The sky and every foreground layer share one lens.
+ function projection(){
+   fov=W<H?1.10:.94;
+   focal=H/(2*Math.tan(fov/2));
+   if(arrived&&!viewBounds&&W<H){
+     const target=layout[selected],range=hypot(...sub(target,camera.p));
+     // The two rings have bright arcs just outside their nominal radii.
+     const radius=W*((selected===6||selected===7) ? .42 : .45);
+     const limit=radius*range/target[3];
+     if(limit>0&&limit<focal){
+       focal=limit;
+       fov=2*Math.atan(H/(2*focal));
+     }
+   }
+   skyLast=[];
+ }
  function resize(){
    W=space.clientWidth;H=space.clientHeight;
    if(!(W&&H))return;
@@ -146,7 +163,7 @@
    };
    dpr=Math.min(3,devicePixelRatio||1,4096/Math.max(W,H));
    for(const c of [canvas,sky]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
-   fov=W<H?1.10:.94;focal=H/(2*Math.tan(fov/2));skyLast=[];draw();
+   projection();draw();
  }
  function ui(){
    const running=mode==='flying'||mode==='dwell',paused=mode==='paused',free=mode==='cruise',reduced=motion.matches;
@@ -213,6 +230,7 @@
    visited.add(selected);
    if(tour>1&&!motion.matches){mode='dwell';dwell=2.7}else stop();
    arrived=true;
+   if(!viewBounds)projection();
    announce('Arrived at '+records[selected].name+'. Observation available.');ui();
  }
  function fly(){
