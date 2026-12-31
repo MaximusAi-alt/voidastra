@@ -15,10 +15,10 @@
 <meta property="og:image" content="https://www.voidastra.com/depth/weic2603c.jpg">
 <meta property="og:image:alt" content="Webb’s COSMOS field. NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="depth/field.css?v=inspect1">
+<link rel="stylesheet" href="depth/field.css?v=point1">
 <noscript><style>#evidence .ex-photo{background-image:url(depth/mom-z14-figure1.png)}#ex-print{display:none}</style></noscript>
 <script defer src="depth/field.js?v=inspect1"></script>
-<script defer src="depth/signals.js?v=inspect1"></script>
+<script defer src="depth/signals.js?v=point1"></script>
 <script defer src="depth/trace.js?v=2"></script>
 </head>
 <body data-mode="field">
@@ -237,7 +237,12 @@
  <div class="mw-deck">
   <div class="mw-head">
    <div><p>WMAP · Nine years</p><h2 id="mw-title">Microwave <em>sky</em></h2></div>
-   <button id="mw-done" type="button" autofocus>Done</button>
+   <div class="mw-actions">
+    <button id="mw-share" type="button" aria-label="Share this sky view" title="Share this sky view" disabled>
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M7 10H4v11h16V10h-3"/></svg>
+    </button>
+    <button id="mw-done" type="button" autofocus>Done</button>
+   </div>
   </div>
   <div class="mw-window">
    <canvas id="mw-glass" width="1" height="1" tabindex="0" role="img" aria-label="Microwave sky detail" aria-describedby="mw-help mw-note"></canvas>
@@ -263,6 +268,24 @@
    <div id="mw-credit"><a rel="noreferrer"></a><a>Original ↗</a></div>
   </div>
  </div>
+</dialog>
+<dialog id="mw-link" aria-labelledby="mw-link-title" aria-describedby="mw-description">
+ <form>
+  <p id="mw-link-key"></p>
+  <h2 id="mw-link-title">Share this <em>view</em></h2>
+  <figure>
+   <canvas id="mw-print" width="1" height="1" aria-hidden="true"></canvas>
+   <figcaption id="mw-by"></figcaption>
+  </figure>
+  <p id="mw-description">The link keeps your frequency, centre and zoom. The edges may vary by screen.</p>
+  <label for="mw-url">View link</label>
+  <input id="mw-url" readonly type="text" spellcheck="false">
+  <p id="mw-message" role="status"></p>
+  <div>
+   <button id="mw-copy" type="submit" autofocus>Copy link</button>
+   <button id="mw-return" type="button">Close</button>
+  </div>
+ </form>
 </dialog>
 </body>
 </html>

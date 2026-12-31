@@ -120,6 +120,66 @@ function inspection(){
  let pos,frame=0,opening,owner,picture,gesture,moved,navEntry=false,leaving=false;
  const active=()=>originals[keys.indexOf(current)];
  const start=()=>({x:.5,y:.5,z:1});
+ // Share a location on the published image, never a physical sky coordinate.
+ const sendView=id('mw-share'),sheet=id('mw-link'),snapshot=id('mw-print');
+ const address=id('mw-url'),result=id('mw-message'),copyButton=id('mw-copy');
+ let linked=null,session=0;
+ function readView(){
+  const key=keys.find(k=>route(k)===location.hash);
+  if(!key||location.search.length>78)return;
+  const raw=location.search.replace(/%2c/ig,',');
+  if(!/^\?skyview=\d{1,2}(?:\.\d{1,7})?(?:,[01](?:\.\d{1,7})?){2}$/.test(raw))return;
+  const [z,x,y]=raw.slice(9).split(',').map(Number);
+  const edge=.5/z-1e-7;
+  if(z<1||z>15||Math.min(x,1-x,y,1-y)<edge||Math.hypot(x-.5,y-.5)>.5000001)return;
+  return {key,z,x,y};
+ }
+ function viewLink(){
+  const target=new URL('deep-field.html',location.protocol==='file:'?'https://www.voidastra.com/':location.href);
+  target.search='?skyview='+[pos.z,pos.x,pos.y].map(n=>Number(n.toFixed(7))).join(',');
+  target.hash=route(current);
+  return target.href;
+ }
+ function leaveLink(){
+  if(!sheet.open)return;
+  sheet.close();snapshot.width=1;snapshot.height=1;
+  address.value='';result.textContent='';sendView.focus({preventScroll:true});
+ }
+ sheet.addEventListener('keydown',e=>{
+  if(e.key!=='Tab'||e.metaKey||e.ctrlKey)return;
+  const last=id('mw-return');
+  if(e.shiftKey&&(e.target===address||e.target===sheet)){e.preventDefault();last.focus()}
+  else if(!e.shiftKey&&e.target===last){e.preventDefault();address.focus()}
+ });
+ sheet.addEventListener('cancel',e=>{e.preventDefault();leaveLink()});
+ id('mw-return').onclick=leaveLink;
+ address.onclick=()=>address.select();
+ sheet.querySelector('form').onsubmit=async e=>{
+  e.preventDefault();
+  const text=address.value;
+  const manual=()=>{address.focus();address.select();result.textContent='Select Copy on your device.'};
+  if(!navigator.clipboard?.writeText){manual();return}
+  try{
+   await navigator.clipboard.writeText(text);
+   if(sheet.open&&address.value===text)result.textContent='Link copied.';
+  }catch{if(sheet.open&&address.value===text)manual()}
+ };
+ sendView.onclick=async()=>{
+  if(!box.open||sheet.open||box.dataset.ready!=='full')return;
+  if(frame){cancelAnimationFrame(frame);render()}
+  const saved=session,url=viewLink();
+  const title='WMAP · '+choices[keys.indexOf(current)].textContent+' · '+total.textContent;
+  if(navigator.share)try{await navigator.share({title,url});return}catch(e){if(e.name==='AbortError')return}
+  if(!box.open||sheet.open||saved!==session||url!==viewLink())return;
+  const ratio=Math.min(1,900/Math.max(glass.width,glass.height));
+  snapshot.width=Math.max(1,Math.round(glass.width*ratio));
+  snapshot.height=Math.max(1,Math.round(glass.height*ratio));
+  snapshot.getContext('2d').drawImage(glass,0,0,snapshot.width,snapshot.height);
+  id('mw-by').textContent=credit.textContent;
+  id('mw-link-key').textContent=title;
+  address.value=url;result.textContent='';
+  sheet.showModal();sheet.scrollTop=0;copyButton.focus({preventScroll:true});
+ };
  function present(){
   if(frame||!box.open)return;
   frame=requestAnimationFrame(render);
@@ -133,7 +193,9 @@ function inspection(){
   const {w,h,sw,sh}=view();
   if(!sw)return;
   // Keep the centre in the published oval, even near the map corners.
-  const x=Math.min(.5,w/(2*sw)),y=Math.min(.5,h/(2*sh));
+  // Allow the original centre to remain visible on a differently shaped screen.
+  const margin=(v,axis)=>linked?Math.max(.5/pos.z,Math.min(v,linked[axis],1-linked[axis])):Math.min(.5,v);
+  const x=margin(w/(2*sw),'x'),y=margin(h/(2*sh),'y');
   pos.x=bounds(pos.x,x,1-x);pos.y=bounds(pos.y,y,1-y);
   const r=2*Math.hypot(pos.x-.5,pos.y-.5);
   if(r>1){pos.x=(pos.x-.5)/r+.5;pos.y=(pos.y-.5)/r+.5}
@@ -176,6 +238,7 @@ function inspection(){
  function status(){
   if(!box.open)return;
   const ok=picture.complete&&picture.naturalWidth>0,failed=picture.complete&&!ok;
+  sendView.disabled=!ok;
   box.dataset.ready=ok?'full':failed?'failed':'loading';
   glass.setAttribute('aria-busy',String(!picture.complete));
   waiting.hidden=ok;repeat.hidden=!failed;
@@ -202,25 +265,34 @@ function inspection(){
   if(navEntry&&history.state?.mwInspect!==key)try{history.replaceState({...history.state,mwInspect:key},'')}catch{}
   status();
  }
- function show(trigger,key=current,reopen=false){
+ function show(trigger,key=current,reopen=false,crop=null){
   if(box.open)return;
-  owner=trigger;opening=current;leaving=false;
+  owner=trigger;opening=current;leaving=false;linked=crop;session++;
   box.showModal();document.documentElement.classList.add('mw-active');
   navEntry=reopen;
-  if(!reopen)try{history.pushState({...history.state,mwInspect:key,mwButton:trigger===openButton},'');navEntry=true}catch{}
+  if(!reopen&&!linked)try{history.pushState({...history.state,mwInspect:key,mwButton:trigger===openButton},'');navEntry=true}catch{}
   pos=start();select(key);
   const {base,h}=view();
-  pos.z=bounds(1.93*h/Math.max(1,base),1.65,2.55);
+  if(linked)pos={x:linked.x,y:linked.y,z:linked.z};
+  else pos.z=bounds(1.93*h/Math.max(1,base),1.65,2.55);
   present();id('mw-done').focus({preventScroll:true});
  }
  function hide(){
   if(!box.open)return;
   leaving=false;navEntry=false;touches.clear();gesture=null;
+  leaveLink();session++;
   box.close();document.documentElement.classList.remove('mw-active');
   if(frame)cancelAnimationFrame(frame);frame=0;
   // Free the large backing store while retaining the already loaded originals.
   glass.width=1;glass.height=1;
-  if(current!==opening)try{history.replaceState(history.state,'',route(current))}catch{}
+  if(linked){
+   linked=null;
+   if(readView()){
+    const to=new URL(location.href);to.search='';to.hash=route(current);
+    try{history.replaceState(history.state,'',to.href)}
+    catch{location.replace(to.href);return}
+   }
+  }else if(current!==opening)try{history.replaceState(history.state,'',route(current))}catch{}
   const focus=owner===openButton?openButton:active();
   // Some browsers clear focus after completing same-document history traversal.
   requestAnimationFrame(()=>{
@@ -239,6 +311,16 @@ function inspection(){
   hide();
  }
  function checkHistory(){
+  const crop=readView();
+  if(crop){
+   if(!box.open)show(openButton,crop.key,false,crop);
+   // Initial fragment navigation can clear the dialog's autofocus.
+   requestAnimationFrame(()=>{
+    if(linked&&box.open&&!sheet.open&&!box.contains(document.activeElement))
+     id('mw-done').focus({preventScroll:true});
+   });
+   return;
+  }
   const key=history.state?.mwInspect;
   if(keys.includes(key)){if(!box.open)show(history.state.mwButton?openButton:active(),key,true)}
   else if(box.open)hide();
@@ -247,6 +329,12 @@ function inspection(){
  id('mw-done').onclick=exit;
  window.addEventListener('popstate',checkHistory);
  window.addEventListener('pageshow',checkHistory);
+ // Let the visitor change band or leave even while the original downloads.
+ if(readView()){
+  panel.scrollIntoView({block:'start',behavior:'instant'});
+  checkHistory();
+  document.addEventListener('DOMContentLoaded',checkHistory,{once:true});
+ }
  window.addEventListener('resize',present);
  if(window.ResizeObserver){const size=new ResizeObserver(present);size.observe(glass);size.observe(overview)}
  if(matchMedia('(pointer:fine)').matches)id('mw-help').firstChild.textContent='Drag to pan · Click or use + and − to zoom';
