@@ -155,7 +155,30 @@ function atlasPreview(link,match){
 
 const arcSubject=words=>/^(?:(?:the )?(?:meerkat )?radio arc|meerkat|(?:galactic cent(?:re|er) )?radio filaments?|meerkat (?:radio )?filaments?|(?:follow|trace|explore) (?:the )?radio arc)$/.test(words);
 // Resolve complete designations before splitting the number into unrelated words.
+const whirlNames=['m51','messier 51','messier51','whirlpool','whirlpool galaxy','the whirlpool galaxy'];
+const whirlAliases=whirlNames.flatMap(name=>[name,...['nircam','miri','webb','compare'].flatMap(view=>[view+' '+name,name+' '+view])]);
+function spiralBand(query){
+ return query.split(' ').find(x=>x==='miri'||x==='nircam')||'mix';
+}
+function spiralEntry(slot){
+ const band=spiralBand(resultQuery),address='read-far-m51-streaming.html?q='+encodeURIComponent(queryLimit(q.value))+'#'+(band==='mix'?'mix-50':band);
+ const old=slot.querySelector('.whirl-intro');
+ if(old?.dataset.whirl===band){old.querySelector('.whirl-link').href=address;return}
+ const box=$('#portrait-51').content.firstElementChild.cloneNode(true);
+ const link=box.querySelector('.whirl-link'),img=document.createElement('img'),mid=band!=='nircam';
+ box.dataset.whirl=band;
+ link.href=address;
+ link.querySelector('small').textContent='M51 · Webb · '+(mid?'MIRI':'NIRCam')+' crop';
+ link.querySelector('strong').textContent=band==='mix'?'Compare the spiral arms':mid?'See the dust in MIRI':'See the stars in NIRCam';
+ img.alt='';
+ img.width=1280;img.height=481;
+ img.onerror=()=>img.remove();
+ img.src=mid?'plates/potm2308d.jpg':'plates/potm2308b.jpg';
+ link.prepend(img);
+ slot.replaceChildren(box);
+}
 const catalogueFields=[
+ ['51',['far-m51-streaming','path-herschel-petals'],whirlAliases],
  ['87',['sky-m87-polarisation'],['m87 s black hole','m87 black hole','black hole in m87','messier 87 black hole']],
  ['101',['far-m101-plume','deep-sn2023ixf-flash'],['pinwheel','pinwheel galaxy','the pinwheel galaxy']],
  ['104',['far-sombrero-clumps'],['sombrero','sombrero galaxy','the sombrero galaxy']]
@@ -172,6 +195,7 @@ function catalogueView(query){
 function offerPortrait(slot,record){
  slot.classList.remove('world-choice');
  slot.hidden=false;
+ if(record[0]==='51'){spiralEntry(slot);return}
  if(slot.firstElementChild?.dataset.messier===record[0])return;
  const frame=document.getElementById('portrait-'+record[0]).content.firstElementChild.cloneNode(true);
  slot.replaceChildren(frame);
@@ -325,6 +349,10 @@ function resultHref(row){
  if(row.id==='ring-study')return row.el.getAttribute('href');
  const query=resultQuery;
  const context='?q='+encodeURIComponent(queryLimit(q.value));
+ if(row.id==='far-m51-streaming'&&catalogueView(query)?.[0]==='51'){
+  const band=spiralBand(query);
+  return row.el.getAttribute('href')+context+(band==='mix'?'':'#'+band);
+ }
  const exact=namedExercises.get(query);
  if(exact?.row===row)return exact.href.replace(/^[^?#]+/,base=>base+context).replace(/\?trail=/,'&trail=');
  if(interactiveQuery(query)||readingSets.has(query)){
@@ -2771,6 +2799,7 @@ function search(){
    else if(pin)matched=[pin.row,...matched.filter(row=>row!==pin.row)];
   }
  }
+ if(field?.[0]==='51'&&/(?:^| )(nircam|miri|webb|compare)(?: |$)/.test(query))matched=matched.filter(row=>row.id==='far-m51-streaming');
  const comparison=modeComparison(query);
  const shadow=lunarView(query),cycle=phaseChoice(query);
  const activity=ioEclipse(query)?['Io','In Jupiter’s shadow',null,'terrain-io-eclipse-air','io-key']:cycle!==undefined?['Moon','Moon phases',null,null,'phase-wheel',cycle]:shadow?['Moon','Lunar eclipses',null,null,'lunar-key',shadow]:airExample(query)||(eclipseLesson(query)?['Space Lab','Solar eclipses','lab.html#eclipse','sol-annular-shadow','eclipse-key']:
@@ -2808,7 +2837,7 @@ function search(){
  if(exact&&!observation)matched=[exact.row,...matched.filter(r=>r!==exact.row)];
  jump(query,observation,pair||plutoGroup||keys.length>0||!!exact,satellite,family,destination);
  results.toggleAttribute('data-destination',!!destination);
- $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet')||$('#jump').classList.contains('world-choice'));
+ $('#jump').toggleAttribute('data-timing',!!activity||!!screening||!!$('#jump .moon-family,#jump .flight-choice,#jump .crab-duet,#jump .whirl-intro')||$('#jump').classList.contains('world-choice'));
  if(observation||$('#jump a')?.getAttribute('href')==='lab.html?run=comet,50#comet'){
   const evidence=rows.find(row=>row.id===(activity?activity[3]:observation?.[3]||'sol-comet-tails'));
   if(evidence)matched=[evidence,...matched.filter(row=>row!==evidence)];
@@ -3066,7 +3095,7 @@ window.addEventListener('hashchange',reveal);restore();
 document.addEventListener('click',e=>{
  if(planTimer&&e.target.closest?.('a[href]'))savePlan();
  const a=e.target.closest?.('#light-choice a,#jump[data-timing] a,#results a,#next-destination');
- if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+ if(!a||e.defaultPrevented||(e.detail&&!a.closest('#next-destination,#results[data-moons] a,#results[data-destination] a,#results [data-daylight],#results [data-place],.spot-result,.moon-family,.flight-choice,.crab-duet,.whirl-intro,#jump.world-choice,.atlas-portrait,.atlas-gallery,.sunline,.sunline-ends,.eclipse-key,.lunar-key,.phase-wheel,.io-key,.air-view,.pair-notes,.direct-leg,.leg-tools,.first-light,.screening,.film-catalogue,.film-guide a')&&!(a.parentElement===results&&$('#jump .eclipse-key,#jump .lunar-key,#jump .phase-wheel,#jump .io-key,#jump .air-view')))||e.button||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
  try{history.replaceState({...history.state,pulseLink:a.getAttribute('href')},'')}catch{}
 });
 window.addEventListener('pageshow',e=>{
