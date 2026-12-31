@@ -187,10 +187,39 @@ article:target{border-color:var(--tone)}article:focus,section:focus{outline:0}ar
 }
 @media(forced-colors:active){.chapters span,.chapters time{color:LinkText}}
 </style>
+<style>
+.backdrop{display:none}
+@media screen {
+ [data-aurora="read-film"] section::before{background:linear-gradient(180deg,#05091266 12%,#070b10b8 65%,#070b10)}
+ .backdrop{position:absolute;display:block;inset:0 -5% auto;z-index:-2;width:110%;height:clamp(250px,34svh,350px);object-fit:cover;object-position:center 44%;pointer-events:none}
+}
+@media (forced-colors:active),(prefers-contrast:more){.backdrop{display:none}}
+/* Keep a failed preview's place with its chapter number. */
+.chapters{counter-reset:scene}
+.chapters a{counter-increment:scene}
+.chapters picture:has(img[hidden])::before{content:counter(scene,decimal-leading-zero);position:absolute;inset:0;display:grid;place-items:center;font:500 .92rem/1 ui-monospace,monospace;color:var(--soft)}
+img.backdrop[hidden],.chapters img[hidden]{display:none}
+.arriving-second #first-light:not(:target) :is(.backdrop,.chapters img){display:none}
+</style>
+<script>
+document.addEventListener('error',function(event){
+ const image=event.target;
+ if(image instanceof HTMLImageElement && image.matches('.backdrop,.chapters img'))image.hidden=true;
+},true);
+// A browser can check lazy images at the top before it scrolls to the second film.
+if(/^#(ringfall|ice|shadow|sun|rings)$/.test(location.hash)){
+ const root=document.documentElement;
+ const restore=()=>root.classList.remove('arriving-second');
+ window.addEventListener('hashchange',restore,{once:true});
+ window.addEventListener('pageshow',()=>requestAnimationFrame(()=>requestAnimationFrame(restore)),{once:true});
+ root.classList.add('arriving-second');
+}
+</script>
 </head><body data-aurora="read-film" data-screening="read-film">
 <header><a href="./">← VOID</a><h1 class="lumen-title">Read the films</h1></header><main>
 
 <section id="first-light" tabindex="-1" aria-labelledby="first-light-title">
+    <img class="backdrop" loading="lazy" src="cinema/horizon.jpg" width="1920" height="1080" alt="">
 <div class="reel"><div class="film-intro">
     <div class="line"><span>Film 01 &nbsp; / &nbsp; 00:40</span><a href="#ringfall">Ringfall ↓</a></div>
     <h2 id="first-light-title" class="aurora-ink">First <em>Light</em></h2><p class="lead">An illustrated sunrise frames three separate infrared views. The colours are assigned. Each camera move travels across a still image at its own scale.</p>
@@ -261,6 +290,7 @@ article:target{border-color:var(--tone)}article:focus,section:focus{outline:0}ar
         <div class="links"><a href="scenes.html#return" aria-label="Open scene · The last light">Open scene ↗</a><a href="./#film-notes" aria-label="Credits · The last light">Credits</a></div></div></article>
 </section>
 <section id="ringfall" tabindex="-1" aria-labelledby="ringfall-title">
+    <img class="backdrop" loading="lazy" src="ringfall/flight-rings.jpg" width="1920" height="1080" alt="">
 <div class="reel"><div class="film-intro">
     <div class="line"><span>Film 02 &nbsp; / &nbsp; 00:15.75</span><a href="#first-light">First Light ↑</a></div>
     <h2 id="ringfall-title" class="aurora-ink">Ringfall</h2><p class="lead">An imagined flight through planetary rings, created with Seedance 2.5. These cues follow Sunward, the HD and 4K score. The 480p cut features Current, a lighter arrangement.</p>
