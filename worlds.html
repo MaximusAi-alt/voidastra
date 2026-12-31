@@ -278,6 +278,17 @@ body:has(#loupe[open]){overflow:hidden}
  font:500 .85rem/1.4 system-ui;color:#c5daef;white-space:nowrap;pointer-events:none
 }
 .aurora-worlds .hero[hidden]{display:none}
+/* Show an interim portrait at exactly the final size, with a distinct status. */
+.aurora-worlds .visual img.atlas-preview{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none
+}
+.aurora-worlds .visual:has(.atlas-preview)::before{content:none}
+.aurora-worlds .visual:has(.atlas-preview)::after{
+ content:"Preview · Loading 4K";top:auto;bottom:0;transform:translateX(-50%);
+ width:max-content;max-width:calc(100% - 22px);padding:5px 9px;
+ color:#ffdcab;background:#07101ce8;border:1px solid #a8834f82;border-radius:9px;
+ white-space:normal;text-align:center;text-wrap:balance;font:560 .76rem/1.3 system-ui
+}
 /* Keep both detail actions beside the overview on a small phone. */
 #loupe .lens-tools,#loupe .aim>div,#loupe .lens-head>div{min-width:0}
 #loupe .aim{gap:clamp(8px,3.3vw,24px);flex-wrap:wrap}
@@ -549,9 +560,44 @@ body:has(#world-panel[open]){overflow:hidden}
  const first=photos[0], saver=navigator.connection?.saveData
  const scheduled=new Map()
  let watcher
+ // Only a selected portrait gets an interim image. Its 4K source, link and
+ // Inspect readiness continue to belong to the original image element.
+ let pending
+ function clearPreview(){
+  if(!pending)return
+  clearTimeout(pending.timer)
+  pending.small?.remove()
+  pending=null
+ }
+ function preview(img){
+  if(pending?.img===img)return
+  clearPreview()
+  if(saver||img===first||!img.classList.contains('waiting'))return
+  const frame=img.closest('a.visual'),id=frame?.closest('section')?.id
+  if(!id||img.dataset.portrait!==(id==='earth'?'horizon/globe.webp':'meridian/'+id+'.webp'))return
+  const job=pending={img}
+  function visible(){
+   if(document.hidden||img.complete||!frame.hasAttribute('aria-busy'))return false
+   const r=frame.getBoundingClientRect()
+   return r.width>0&&Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>Math.min(r.height*.3,innerHeight*.5)
+  }
+  job.timer=setTimeout(()=>{
+   if(!visible()){clearPreview();return}
+   const small=job.small=new Image(256,256)
+   small.className='atlas-preview'
+   small.alt='';small.decoding='async';small.fetchPriority='low'
+   small.onload=()=>{
+    if(job!==pending)return
+    if(!visible()){clearPreview();return}
+    frame.append(small)
+   }
+   small.onerror=()=>{if(job===pending)clearPreview()}
+   small.src='compass/discs/'+id+'.webp'
+  },300)
+ }
  function load(img,priority=false){
   if(!img)return
-  if(priority)img.setAttribute('fetchpriority','high')
+  if(priority){img.setAttribute('fetchpriority','high');preview(img)}
   if(img.hasAttribute('src'))return
   clearTimeout(scheduled.get(img));scheduled.delete(img)
   watcher?.unobserve(img)
@@ -568,7 +614,10 @@ body:has(#world-panel[open]){overflow:hidden}
  }
  for(const img of photos){
   const frame=img.closest('a.visual')
-  const done=()=>{img.classList.remove('waiting');frame?.removeAttribute('aria-busy')}
+  const done=()=>{
+   if(pending?.img===img)clearPreview()
+   img.classList.remove('waiting');frame?.removeAttribute('aria-busy')
+  }
   img.addEventListener('load',done,{once:true})
   img.addEventListener('error',done,{once:true})
   frame?.addEventListener('focus',()=>load(img,true))
