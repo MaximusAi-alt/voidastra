@@ -195,6 +195,8 @@
    document.querySelector('#direct').href=film+'#t='+start+','+stop;
    const dest=document.querySelector('#destination'),route=item.querySelector('.explore');
    dest.href=route.href;dest.textContent=route.textContent;
+   // A touch in WebKit may leave the document body focused before showModal.
+   link.focus({preventScroll:true});
    dialog.showModal();close.focus();reflect();
    if(video.dataset.film!==film||video.error){
      video.dataset.film=film;
@@ -239,6 +241,7 @@
   function reload(switchFrame){
    if(!requested)return;
    if(switchFrame)requested.file=requested.file.includes('portrait')?'cinema/first-light.mp4':'cinema/first-light-portrait.mp4';
+   (switchFrame?other:retry).focus({preventScroll:true});
    loading=true;describe();
    media.pause();media.preload='auto';
    media.dataset.film=requested.file;
