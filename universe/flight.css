@@ -211,3 +211,43 @@ body[data-clear-view] #space{min-width:0}
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+/* Keep a short phone's viewfinder off the arriving world. */
+@media(orientation:portrait) and (max-height:640px){
+ body:not([data-clear-view]) #cockpit > #clear-view{
+  flex-direction:column;gap:2px;line-height:1.2;padding:4px 6px;
+ }
+}
+@media(orientation:portrait) and (max-height:544px){
+ body:not([data-clear-view]) #cockpit > #clear-view{width:50px;padding-inline:3px}
+ body:not([data-clear-view]) #clear-view svg{display:none}
+}
+@media(orientation:landscape) and (max-height:599px) and (max-width:740px){
+ body:not([data-clear-view]) #cockpit:not([hidden]){
+  display:grid;
+  grid-template-columns:minmax(0,1fr) calc(254px + env(safe-area-inset-right));
+  grid-template-rows:minmax(0,1fr) auto fit-content(calc(100dvh - 56px)) minmax(0,1fr);
+ }
+ body:not([data-clear-view]) #cockpit::before{
+  content:"";grid-area:1/2/5/3;pointer-events:none;
+  background:linear-gradient(140deg,#14293d,#0b1422 63%,#07101c);
+  border-left:1px solid #badcf13b;
+ }
+ body:not([data-clear-view]) #cockpit > #space{
+  grid-area:1/1/5/2;min-width:0;
+ }
+ body:not([data-clear-view]) #cockpit > #clear-view{
+  grid-area:2/2;position:static;align-self:end;justify-self:stretch;
+  margin:6px calc(12px + env(safe-area-inset-right)) 4px 12px;
+  min-height:44px;background:linear-gradient(110deg,#163049,#0c1b2a);
+ }
+ #cockpit > #flight-controls.helm{
+  grid-area:3/2;align-content:start;padding-block:6px max(6px,env(safe-area-inset-bottom));
+  background:none;border:0;box-shadow:none;gap:clamp(6px,2dvh,10px);
+ }
+ #cockpit #flight-controls::before{display:none}
+ #cockpit #flight-controls #track{top:0}
+ #cockpit #flight-controls .course{min-height:66px}
+ #cockpit #flight-controls #status{letter-spacing:.09em}
+ #cockpit #flight-controls #target{font-size:21px;text-wrap:wrap}
+}
