@@ -44,6 +44,17 @@
  const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v));
  let w,h,pixel,pose,mode,layer,frame=0,flight=0,patch=null,patchBusy=false,patchError=false;
  const points=new Map();
+ let mapFailed=false;
+ const quick=$('map-image');
+ function needSky(){
+  if(layer!=='oldest'||mapFailed||images.oldest||busy.has('oldest'))return;
+  // A fitted view uses the preview when it already covers every device pixel.
+  // Request the full map on zoom, on a denser display or as a fallback.
+  const frame=focal();
+  if(mode==='free'||(quick.complete&&!quick.naturalWidth)||
+     (quick.naturalWidth&&Math.min(frame.width,frame.height*2)*pixel>quick.naturalWidth))request('oldest');
+ }
+ quick.addEventListener('error',()=>{if(layer==='oldest'&&pose)needSky()});
  const labels={field:'Webb COSMOS field',galaxy:'Location of MoM-z14 in the COSMOS field',closeup:'ESA/Webb’s enlarged inset of MoM-z14',oldest:'The whole microwave sky, observed by WMAP',free:'Explore the image'};
  const show=(el,on)=>el.hidden=!on;
  function drawSoon(){if(!frame)frame=requestAnimationFrame(draw)}
@@ -52,13 +63,15 @@
  }
  function request(kind){
   if(images[kind]||busy.has(kind))return;
+  if(kind==='oldest')mapFailed=false;
   busy.add(kind);
   const img=new Image();
   img.decoding='async';
   img.onload=()=>{busy.delete(kind);images[kind]=img;drawSoon()};
   img.onerror=()=>{
    busy.delete(kind);
-   if(kind===layer)issue(kind,kind==='field'?'Field preview only.':'Observation unavailable.');
+   if(kind==='oldest')mapFailed=true;
+   if(kind===layer)issue(kind,kind==='field'?'Field preview only.':kind==='oldest'&&quick.naturalWidth?'Microwave preview only.':'Observation unavailable.');
    drawSoon();
   };
   img.src='depth/'+files[kind];
@@ -138,6 +151,7 @@
   if(!pose||!w||!h)return;
   ctx.setTransform(pixel,0,0,pixel,0,0);ctx.fillStyle='#04070e';ctx.fillRect(0,0,w,h);
   const {x,y,width,height}=focal(),mark=$('reticle'),map=layer==='oldest';
+  if(map)needSky();
   const img=images[layer]||(layer==='field'?images.fieldPreview:map?$('map-image'):$('guide-image'));
   show(mark,false);
   if(!img?.naturalWidth){
@@ -215,7 +229,13 @@
   $('locate').querySelector('span').textContent=layer==='oldest'?'See the whole sky':'Find MoM-z14';
   canvas.setAttribute('aria-label',labels[next]+'. '+$('help').textContent);
   $('status').textContent=labels[next];
-  if(!previewOnly){pendingField=false;request(layer)}
+  if(!previewOnly){
+   pendingField=false;
+   if(layer==='oldest'){
+    quick.fetchPriority='high';quick.loading='eager';
+    if(mapFailed)issue('oldest',quick.naturalWidth?'Microwave preview only.':'Observation unavailable.');
+   }else request(layer);
+  }
   if(next==='galaxy')fine();
   pose=manual||null;size();
   if(next==='galaxy'&&animate&&previous==='field'&&from&&!motion.matches)fly(from,pose);
@@ -343,10 +363,10 @@
  if(window.ResizeObserver){const watcher=new ResizeObserver(size);watcher.observe(stage);watcher.observe(caption);watcher.observe(stage.querySelector('.readout'))}
  window.addEventListener('hashchange',route);
  const initial=parse();
- // A filters or spectrum link opens below the telescope. Let the anchor
+ // An observation note can open below the telescope. Let the anchor
  // settle before deciding whether the 4K field is actually on screen.
  const entry=$(location.hash.slice(1));
- let pendingField=!!(entry&&$('evidence')?.contains(entry)&&'IntersectionObserver' in window);
+ let pendingField=!!(entry&&($('evidence')?.contains(entry)||$('limit')?.contains(entry))&&'IntersectionObserver' in window);
  if(pendingField)select('field',null,false,true);
  else select(...(initial||['field']));
  if(pendingField){

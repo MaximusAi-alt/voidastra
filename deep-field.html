@@ -15,9 +15,10 @@
 <meta property="og:image" content="https://www.voidastra.com/depth/weic2603c.jpg">
 <meta property="og:image:alt" content="Webb’s COSMOS field. NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)">
 <link rel="icon" href="atlas/assets/mark.svg">
-<link rel="stylesheet" href="depth/field.css?v=light2">
+<link rel="stylesheet" href="depth/field.css?v=glow1">
 <noscript><style>#evidence .ex-photo{background-image:url(depth/mom-z14-figure1.png)}#ex-print{display:none}</style></noscript>
-<script defer src="depth/field.js?v=dawn1"></script>
+<script defer src="depth/field.js?v=glow1"></script>
+<script defer src="depth/signals.js?v=1"></script>
 <script defer src="depth/trace.js?v=2"></script>
 </head>
 <body data-mode="field">
@@ -81,7 +82,7 @@
   <a id="ex-invite" href="#evidence"><span>See it through seven Webb filters</span><span aria-hidden="true">↓</span></a>
   <p id="help">Pinch to zoom · Drag to explore · Keyboard +, −, arrows and Home</p>
   <p class="credit" id="webb"><a href="https://esawebb.org/images/weic2603c/">NASA, ESA, CSA, STScI, R. Naidu (MIT), Image Processing: J. DePasquale (STScI)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="#observations">Image notes ↓</a><span class="ex-note"> · <a href="#evidence">Seven filters ↓</a></span></p>
-  <p class="credit" id="nasa" hidden><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html">NASA / WMAP Science Team</a> · Nine-year microwave map · <a href="#limit">Map key ↓</a></p>
+  <p class="credit" id="nasa" hidden><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html">NASA / WMAP Science Team</a> · Nine-year microwave map · <a href="#signals">Compare frequencies ↓</a></p>
  </div>
  <span id="status" role="status" class="sr"></span>
  <form id="copy" hidden><label for="link">Link to this view</label><button type="button" id="dismiss">Done</button><input id="link" type="text" readonly><button type="submit">Copy link</button><span role="status" id="confirmed"></span></form>
@@ -187,12 +188,45 @@
  <noscript><span id="oldest"></span></noscript><section id="limit">
   <p class="overline">Observation notes &nbsp; / &nbsp; 02</p>
   <h2>Is this the <em>edge?</em></h2>
-  <p>Look in any direction and the oldest light we can see comes from a time when the Universe became transparent. Before then, free electrons kept scattering light, much as droplets scatter light in fog. This limit tells us about an early time. It doesn’t mark a wall in space.</p>
-  <figure>
-   <a href="depth/wmap.png" aria-label="Open NASA’s full 4,096-pixel microwave map"><img id="map-image" loading="lazy" width="720" height="360" src="depth/map-preview.jpg" alt="The full microwave sky in an oval projection, with orange, yellow, blue and green patches."></a>
-   <figcaption><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html">NASA / WMAP Science Team</a> · Nine-year microwave sky, Galactic coordinates, Mollweide projection. The map spans roughly 200 millionths of a kelvin above and below the mean. Warm colours indicate slightly warmer regions.</figcaption>
-  </figure>
-  <p>The map combines five microwave bands to reduce foreground light from our galaxy. It covers the whole sky. Switching to it changes both the instrument and the sky coverage.</p>
+  <p class="fog">No. We see the time when light could travel freely. Earlier, free electrons scattered it like fog.</p>
+  <section id="signals" data-signal="combined" aria-labelledby="signal-title" tabindex="-1">
+   <span class="signal-anchor" id="signal-23"></span><span class="signal-anchor" id="signal-94"></span><span class="signal-anchor" id="signal-combined"></span>
+   <div class="signal-top"><a data-depth-return hidden></a><p class="overline">WMAP · Nine years</p></div>
+   <h3 id="signal-title">Behind the <em>Milky Way</em></h3>
+   <p class="signal-intro">Find our galaxy’s red stripe at 23 GHz.</p>
+   <div id="signal-pick" role="group" aria-label="Microwave sky view">
+    <a href="depth/k_9yr_temp_4096.png" data-signal="23">23 GHz</a>
+    <a href="depth/w_9yr_temp_4096.png" data-signal="94">94 GHz</a>
+    <a href="depth/wmap.png" data-signal="combined">Combined</a>
+   </div>
+   <noscript><p>Open each full map above. The red stripe of our galaxy is broader at 23 GHz than at 94 GHz. Both frequency maps come from the <a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#tmap9yr">NASA / LAMBDA Archive Team</a>.</p></noscript>
+   <div class="signal-plate" id="signal-plate">
+    <a data-frame="23" href="depth/k_9yr_temp_4096.png" aria-label="Open the full 4K WMAP K-band map">
+    </a>
+    <a data-frame="94" href="depth/w_9yr_temp_4096.png" aria-label="Open the full 4K WMAP W-band map">
+    </a>
+    <a data-frame="combined" href="depth/wmap.png" aria-label="Open NASA’s full 4,096-pixel microwave map"><img id="map-image" loading="lazy" width="720" height="360" src="depth/map-preview.jpg" alt="The full microwave sky in an oval projection, with orange, yellow, blue and green patches."></a>
+    <div id="signal-load" hidden role="status"><span></span><button type="button" hidden>Retry</button></div>
+   </div>
+   <div class="signal-read" aria-live="polite" aria-atomic="true">
+    <p data-note="23"><strong>K band · 23 GHz</strong>That broad red stripe is microwave emission from our own galaxy. It obscures much of the older, fainter pattern. Try 94 GHz.</p>
+    <p data-note="94"><strong>W band · 94 GHz</strong>The stripe looks thinner here. The Milky Way contributes less to this view, but its signal is still there. Try Combined.</p>
+    <p data-note="combined"><strong>Five bands combined</strong>The team combined five maps to reduce our galaxy’s signal. What remains reveals tiny temperature differences in the oldest light.</p>
+   </div>
+   <div class="signal-actions"><a data-file="23" href="depth/k_9yr_temp_4096.png">Full K map ↗</a><a data-file="94" href="depth/w_9yr_temp_4096.png">Full W map ↗</a><a data-file="combined" href="depth/wmap.png">Full map ↗</a><button id="signal-share" type="button" hidden>Share view</button></div>
+   <form id="signal-copy" hidden><label for="signal-url">Link to this view</label><input id="signal-url" type="text" readonly spellcheck="false"><button type="submit">Copy</button><button id="signal-close" type="button">Done</button><span role="status"></span></form>
+   <div class="signal-source">
+    <p data-source="band"><a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#tmap9yr">NASA / LAMBDA Archive Team</a> · WMAP nine-year temperature maps</p>
+    <p data-source="combined"><a href="https://lambda.gsfc.nasa.gov/education/graphic_history/power_spectrum.html">NASA / WMAP Science Team</a> · Nine-year microwave sky, Galactic coordinates, Mollweide projection</p>
+   </div>
+   <details><summary>How to read the colours</summary>
+    <p>Each map covers the whole sky. A gigahertz (GHz) means one billion cycles per second. Changing frequency changes which signals stand out.</p>
+    <p>Blue marks cooler patches and red marks warmer ones. The display runs from about 200 millionths of a kelvin below the mean to 200 above. A solid red patch can exceed the display range.</p>
+    <p>The combined map uses 23, 33, 41, 61 and 94 GHz. It is a processed estimate of the cosmic microwave background. The maps differ in sharpness, and some foreground signal can remain.</p>
+    <div class="references"><a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#tmap9yr">All five maps ↗</a><a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#ilc9yr_m">How NASA combined them ↗</a></div>
+   </details>
+   <a href="#oldest" class="signal-zoom">↑ Explore the combined sky</a>
+  </section>
   <div class="references"><a href="https://science.nasa.gov/universe/overview/">NASA · The first atoms and the oldest light ↗</a><a href="https://lambda.gsfc.nasa.gov/product/wmap/dr5/m_images.html#ilc9yr_m">NASA · Map processing ↗</a><a href="lighttime.html">Explore light travel time →</a></div>
  </section>
 </article>
