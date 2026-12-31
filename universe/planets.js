@@ -1127,15 +1127,45 @@
    return {world,title,href:file+(term?'?q='+encodeURIComponent(term):'')};
  }
  const articleOrigin=articleForFlight(location,document.referrer);
+ // A family search can reopen the moon picker. It never supplies article context.
+ function familyForFlight(here,previous){
+   if(!previous||here.search||!/^https?:$/.test(here.protocol))return null;
+   const moon=data.find(v=>v.parent&&'#'+v.id===here.hash);
+   if(!moon)return null;
+   let source;
+   try{source=new URL(previous)}catch{return null}
+   const library=new URL('library.html',here.href);
+   if(source.origin!==library.origin||source.pathname!==library.pathname||
+      source.username||source.password||source.hash||!/^\?q=[^&]+$/.test(source.search))return null;
+   const term=source.searchParams.get('q');
+   if(!term||term.length>100||/[\u0000-\u001f\u007f\uFFFD]/.test(term))return null;
+   // Match only named moon groups offered by the Library, for this moon's parent.
+   const text=term.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ')
+     .replace(/[?!.]+$/,'').replace(/[, ]+/g,' ').replace(/^(?:show me|explore|fly around) /,'').replace(/^the /,'');
+   const host=moon.parent;
+   const forms=[host,host+"'s",host+"'"];
+   if(!host.endsWith('s'))forms.push(host+'s');
+   const paired=text==='moons of '+host||forms.some(word=>text===word+' moons');
+   const galilean=host==='jupiter'&&/^(?:jupiter(?:'s|s)? )?(?:(?:four|4) )?galilean (?:moons|satellites)(?: of jupiter)?$/.test(text);
+   if(!paired&&!galilean)return null;
+   return {world:moon.id,label:host==='earth'?'Moon search':'Moons of '+data.find(v=>v.id===host).name,
+     results:'library.html?q='+encodeURIComponent(term)+'#chapters'};
+ }
+ const familyOrigin=articleOrigin?null:familyForFlight(location,document.referrer);
  function readingLink(v,keepLight){
    // A search belongs to the originating world. Leave Flight and its shared URL clean.
    const back=$('results-return'),link=$('reading');
    const search=!keepLight&&articleOrigin?.primary&&articleOrigin.world===v.id;
-   back.hidden=!search;
-   if(search)back.href=articleOrigin.results;
+   const family=!keepLight&&familyOrigin?.world===v.id?familyOrigin:null;
+   const results=search?articleOrigin.results:family?.results;
+   back.hidden=!results;
+   if(results)back.href=results;
    else back.removeAttribute('href');
+   back.querySelector('span').textContent=family?family.label:'Search results';
+   if(family)back.setAttribute('aria-label','Back to search results · '+family.label);
+   else back.removeAttribute('aria-label');
    link.href=search?articleOrigin.href:'read-'+v.id+'.html'+(keepLight?originStudy.reader:'');
-   link.querySelector('span').textContent=search&&!articleOrigin.direct?'Back to article':'Read about '+v.name;
+   link.querySelector('span').textContent=search&&!articleOrigin.direct?'Back to article':'Read about '+(v.id==='moon'?'the Moon':v.name);
  }
  function showArticleReturn(id){
    const link=$('article-return');
