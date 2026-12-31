@@ -1,0 +1,43 @@
+.opener.hourglass picture.st-plate{display:block;position:absolute;inset:0;z-index:-2;pointer-events:none}
+.rp-feature picture.st-plate{display:block}
+.opener.hourglass a#inspect{position:absolute;display:inline-flex;align-items:center;justify-content:center;gap:9px;right:var(--g);bottom:42px;border:1px solid #dcefff85;border-radius:30px;padding:9px 17px;background:#040b1edb;font:600 .92rem/1.25 system-ui,sans-serif;letter-spacing:.01em;color:#f7fcff;min-height:46px;max-width:calc(100% - 2 * var(--g));overflow-wrap:anywhere;box-shadow:0 5px 18px #02071c65}
+.opener.hourglass a#inspect svg{height:18px;width:18px;flex:none;color:#ffde9f}
+.opener.hourglass a#inspect:hover{background:#152742}
+.st-trail[hidden]{display:none}
+.st-trail{display:grid;grid-template-columns:auto minmax(0,1fr) auto;place-items:center;gap:6px;max-width:26rem;border-block:1px solid #d5eeff40;margin-bottom:14px;background:linear-gradient(95deg,#10192690,#12243888,#10192690)}
+.st-trail a{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:46px;font:500 1.36rem/1 system-ui,sans-serif;color:#f9dbab}
+body.folio-reader .opener .st-trail small.badge{display:block;text-align:center;font:600 .76rem/1.38 system-ui,sans-serif;letter-spacing:.085em;margin:0;color:#bee9fc;overflow-wrap:anywhere}
+#viewer[open]{overflow:auto}
+#viewer nav{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
+#viewer #object{font:550 1rem/1.25 system-ui;color:#fff;overflow-wrap:anywhere}
+#viewer #st-detail{border:1px solid #b5daf080;border-radius:7px;background:#101c2c;color:#cdf1ff;font-size:.92rem;min-width:5.7em;white-space:nowrap}
+#viewer .adjust{display:grid;grid-template-columns:auto minmax(50px,1fr) auto auto;align-items:center;gap:4px 12px}
+#viewer .adjust input{width:100%;min-width:0}
+#viewer .adjust label{font-size:0;position:absolute;clip-path:inset(50%)}
+#viewer output{font-size:.9rem;text-align:center;min-width:2.6em}
+#viewer #frame{max-height:none}
+#viewer p{line-height:1.35;overflow-wrap:anywhere}
+#viewer p a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.19em}
+#st-load:not(:empty){display:block;color:#ffda9e;margin-block:.15em}
+#viewer :is(button,a,input):focus-visible,#inspect:focus-visible,.st-trail a:focus-visible{outline:3px solid #fff0b8;outline-offset:-3px}
+@media(max-width:760px){
+ html body.folio-reader>header{position:relative}
+ body.folio-reader article>.opener.hourglass{padding-top:clamp(228px,70vw,369px)}
+ .opener.hourglass a#inspect{position:relative;bottom:auto;right:auto;margin:0 0 13px auto;display:flex;width:fit-content;max-width:100%;font-size:clamp(.87rem,2vw,1.13rem);box-shadow:0 5px 18px #02071c2e}
+ .opener.hourglass .sky{object-position:50% 46%}
+}
+@media(max-height:480px),(max-width:360px){
+ #viewer .adjust{column-gap:4px}
+ #viewer #st-detail{min-width:0;font-size:.86rem;padding-inline:6px}
+ #viewer button{padding-inline:6px}
+}
+@media(max-height:480px){
+ #viewer .adjust{grid-template-columns:auto 1fr auto}
+ #viewer #magnification{grid-area:1/1/2/4}
+ #viewer nav{grid-template-columns:1fr auto}
+ #viewer #object{font-size:.87rem}
+}
+@media(max-width:380px) and (min-height:481px){
+ #viewer .adjust{grid-template-columns:auto 1fr auto}
+ #viewer #magnification{grid-area:1/1/2/4}
+}
