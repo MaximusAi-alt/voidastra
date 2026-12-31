@@ -27,7 +27,6 @@ h1{font-size:clamp(3rem,min(7.1vw,10svh),8.6rem);margin-top:.15em;letter-spacing
 .locator{position:relative;width:clamp(175px,23vw,420px);background:black;flex:none;align-self:center}
 .locator img{display:block;width:100%;height:auto}
 .finder{position:absolute;box-shadow:0 0 0 1px var(--gold),inset 0 0 0 1px #070b1466;background:#ffdc940d;pointer-events:none}
-.finder i{position:absolute;inset:50% auto auto 50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#ffdfac;box-shadow:0 0 0 1px #041529,0 0 9px #ffc46a}
 figure{display:flex;flex:1;flex-direction:column;min-width:0}
 #view{position:relative;isolation:isolate;background:#000;flex:1;overflow:hidden;display:grid;place-items:center;min-height:min(28vw,45svh)}
 #vista{display:block;height:auto;width:100%}
@@ -200,7 +199,6 @@ footer a{text-decoration:none;min-height:44px}
  .mast{padding:18px 0 14px}
  .mast h1{font-size:9.3vw}
  .mast .locator{width:21vw}
- .finder i{width:4px;height:4px}
  .eyebrow{gap:.58em;letter-spacing:.14em}
  .eyebrow span{width:22px}
  #view{min-height:clamp(215px,63vw,375px)}
@@ -267,3 +265,32 @@ body:has(#palette[open]){overflow:hidden}
 #palette .bar{gap:12px}
 #palette .eyebrow{min-width:0}
 #palette h2{font-size:clamp(min(1.8rem,13vw),6vw,2.7rem)}
+
+/* A locator for the whole strip. The fine box follows the actual view. */
+.locator{isolation:isolate;outline:1px solid #d1def245;box-shadow:0 0 15px #97c3ff0d;overflow:hidden}
+.locator .finder{box-shadow:0 0 0 1px #ffdfa9,inset 0 0 0 1px #080f20a6,0 0 0 440px #050c1a4a;background:none}
+.locator>i{position:absolute;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#ffedc4;box-shadow:0 0 0 1px #091121,0 0 6px #ecb671}
+.locator>i:before,.locator>i:after{content:'';position:absolute;width:1px;height:90px;left:2px;background:#ffe4b6a6;bottom:calc(100% + 3px)}
+.locator>i:after{bottom:auto;top:calc(100% + 3px)}
+#readout{display:flex;align-items:center;gap:.6em;letter-spacing:.02em;font-variant-numeric:tabular-nums;background:#050711df}
+#readout b{font-weight:550}
+#readout span{font-size:.88em;color:#ffe3b6;letter-spacing:.09em;text-transform:uppercase;border-left:1px solid #ffdea56b;padding-left:.65em}
+#view:has(#retry:not([hidden]),#loading:not([hidden])) #readout span{display:none}
+@media(max-width:720px) and (orientation:portrait){
+ .mast .locator{width:30vw;max-width:160px}
+}
+@media(orientation:landscape) and (max-height:540px){
+ header .locator{display:block;width:clamp(88px,20vw,166px);margin-inline:auto;flex:0 1 auto;min-width:0}
+}
+@media(max-width:30rem) and (orientation:landscape),(max-width:19rem){
+ #voyage .locator{display:none}
+}
+@media(max-width:23rem){
+ #readout span{font-size:.85em}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body:not(.expanded) #travel{padding-inline:.68em;gap:.4em}
+ body:not(.expanded) #transport{gap:8px}
+ body:not(.expanded) #transport .track{min-width:44px}
+ body:not(.expanded) #voyage.ready figure{height:max(calc(100svh - 60px),11rem)}
+}

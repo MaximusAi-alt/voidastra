@@ -97,19 +97,26 @@
  // upper left. They identify crops, not stellar positions or survey coordinates.
  const stops={
   blue:{name:'Blue stars',x:25728,y:2432,
-   wide:['How many stars make a glow?','Zoom into the blue edge of the disc. Look for a bright point with fine spikes.'],
-   close:['Look between the stars.','Even the spaces around that bright point are crowded with blue and golden pinpricks of light.'],
+   wide:['Where’s the blue?','Along the outer disc, blue patches stand out against the golden glow.'],
+   field:['A patch of blue','Find the blue knots. Zoom in to pick out a bright point with fine spikes.'],
+   scene:'Faint blue knots and individual bright points trace the outer part of Andromeda’s disc.',
+   close:['Between the stars','Look past the bright point. Even the gaps are crowded with blue and gold.'],
    alt:'A blue star field with a bright spiked point surrounded by a multitude of small blue and gold lights.'},
   dust:{name:'Dust lane',x:8832,y:5248,
-   wide:['Is that a gap in the galaxy?','Follow the dark ribbon across Andromeda’s disc. Dust hides some of the light from stars behind it.'],
-   close:['A veil of dust','Even in this dark lane, points of light shine through. Trace the irregular dark patches against the gold.'],
+   wide:['A gap in the stars?','Follow the dark ribbon through Andromeda. Dust hides stars behind it.'],
+   field:['A lane of dust','Trace the dark streak. Dust blocks some of the starlight behind it.'],
+   scene:'A ragged dark lane cuts through the mottled light of Andromeda’s disc.',
+   close:['A veil of dust','Look for points of light among the dark patches. The dust forms an uneven veil.'],
    alt:'Dark streaks crossing a dense field of gold and blue stars in the Andromeda galaxy.'},
   island:{name:'M32',x:11136,y:2432,
-   wide:['A galaxy in the picture','Find the small golden oval above and left of Andromeda’s centre. M32 is a separate galaxy orbiting its neighbour.'],
-   close:['At the edge of M32','A grain of light in the panorama becomes a flood of stars. Look to the right for the bright centre of this small galaxy.'],
-   alt:'Packed points of light become an almost smooth golden glow toward the centre of M32 on the right.'}
+   mosaic:['A second galaxy','The little golden oval above and left of Andromeda’s bright centre is M32.'],
+   wide:['A smaller galaxy','M32 is a companion of Andromeda. Zoom in to see what makes its golden glow.'],
+   field:['Inside the golden oval','That glow is M32, a galaxy in its own right. Zoom in to see the stars at its edge.'],
+   scene:'A golden glow from the companion galaxy M32 shines against a field of much fainter stars.',
+   close:['The edge of M32','Look from left to right. Points of light merge into a soft golden glow.'],
+   alt:'The points of light around M32 become a golden glow that brightens towards the right.'}
  };
- let transfer=null;
+ let transfer=null,rightMargin=.25;
  let slug='blue',zoom=0,w=0,h=0,scaleMin=1,scaleMax=1,startZoom=0,frame=0,end=null,mark='',active=false;
  const limit=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
  const ease=x=>x*x*(3-2*x);
@@ -150,20 +157,45 @@
   if(z>.59)getLevel(slug,7);
   if(z>.77)getLevel(slug,8);
  }
+ // Target and viewport use the same pixel coordinates as the camera.
+ // The dot marks a chosen crop, not the centre of the current viewport.
+ const destination=map.querySelector('i'),caption=id('readout'),phase=document.createElement('span');
+ map.append(destination);
+ const factor=document.createElement('b');
+ caption.append(factor,phase);
+ const mast=map.parentElement,header=gallery.querySelector('header');
+ const sideways=matchMedia('(orientation:landscape) and (max-height:540px)');
+ function placeMap(){
+  if(sideways.matches)header.querySelector('.home').after(map);
+  else mast.append(map);
+ }
+ placeMap();sideways.addEventListener?.('change',placeMap);
+ function positionCaption(item,name){
+  if(name==='Moving')return ['Travelling to '+item.name,'The view pulls back across the mosaic, then moves in on the new region.','Crossing the Andromeda mosaic towards '+item.name+'.'];
+  if(name==='Mosaic')return [...(item.mosaic||item.wide),photo.alt+' Selected region: '+item.name+'.'];
+  if(name==='Wide')return [...item.wide,'Wider view of the disc of Andromeda, towards '+item.name+'.'];
+  if(name==='Field')return [...item.field,item.scene];
+  if(name==='Preview')return ['A closer look at '+item.name,'This enlarged view uses the wider image until the detail arrives.','Enlarged preview of '+item.name+' from the wider mosaic.'];
+  return [...item.close,item.alt];
+ }
  function updateText(){
   if(gallery.dataset.stop!==slug)gallery.dataset.stop=slug;
   const detail=transfer?'field':zoom>.78?'deep':zoom<.45?'overview':'field';
   if(gallery.dataset.depth!==detail)gallery.dataset.depth=detail;
-  const item=stops[slug],key=slug+(transfer?'travelling':zoom>.78?'close':'wide');
+  const item=stops[slug];
+  const name=transfer?'Moving':zoom===0?'Mosaic':zoom<.45?'Wide':zoom<=.78?'Field':+sky.dataset.resolution<7?'Preview':'Detail';
+  const key=slug+name;
   const label=transfer?'Zoom in':end!==null?'Pause':zoom>.97?'Pull back':'Zoom in';
   if(actionText.textContent!==label)actionText.textContent=label;
   view.classList.toggle('deep',zoom>.97);
   if(mark===key)return;
   mark=key;
-  const [title,caption]=!transfer&&zoom>.78?item.close:item.wide;
+  const [title,description,alt]=positionCaption(item,name);
+  phase.textContent=name;
+  destination.style.left=100*item.x/W+'%';destination.style.top=100*item.y/H+'%';
   id('question').textContent=title;
-  id('answer').textContent=caption;
-  sky.setAttribute('aria-label',!transfer&&zoom>.78?item.alt:photo.alt+' Selected region: '+item.name+'.');
+  id('answer').textContent=description;
+  sky.setAttribute('aria-label',alt);
   for(const t of tabs)t.setAttribute('aria-pressed',String(t.dataset.stop===slug));
  }
  function camera(){
@@ -172,8 +204,18 @@
   const detail=ease(limit((zoom-startZoom)/(.66-startZoom)));
   const x=17400+(W/2-17400)*wide+(item.x-17400)*detail;
   const y=4960+(H/2-4960)*wide+(item.y-4960)*detail;
-  const centre=(v,extent,window)=>window>=extent?extent/2:limit(v,window/2,extent-window/2);
-  const cx=centre(x,W,w/s),cy=centre(y,H,h/s);
+  // Halfway into a tall frame, the galaxy centre and the chosen crop can no
+  // longer fit together. Ease the camera towards the crop before it leaves.
+  const centre=(v,goal,extent,window,inset)=>{
+   if(window>=extent)return extent/2;
+   const d=(v-goal)/window,inner=.5-inset-.07;
+   if(Math.abs(d)>inner){
+    const t=limit((Math.abs(d)-inner)/.14);
+    v=goal+Math.sign(d)*window*(inner+.07*t*(2-t));
+   }
+   return limit(v,window/2,extent-window/2);
+  };
+  const cx=centre(x,item.x,W,w/s,x<item.x?rightMargin:.14),cy=centre(y,item.y,H,h/s,.2);
   return {s,left:cx-w/(2*s),top:cy-h/(2*s),width:w/s,height:h/s};
  }
  function paint(){
@@ -203,7 +245,7 @@
   range.value=String(Math.round(zoom*1000));
   range.style.setProperty('--progress',100*zoom+'%');
   range.setAttribute('aria-valuetext',number+' times the whole mosaic · '+target.name);
-  id('readout').textContent=number+'×';
+  const scale=number+'×';if(factor.textContent!==scale)factor.textContent=scale;
   const key=transfer?'':zoom>.84?slug+8:zoom>.7?slug+7:zoom>.55?slug+6:'';
   id('retry').hidden=!failed.has(key);
   id('loading').hidden=!inflight.has(key);
@@ -215,6 +257,7 @@
  }
  function size(){
   const bounds=view.getBoundingClientRect(),density=Math.min(2,devicePixelRatio||1,2200/Math.max(bounds.width,bounds.height,1));
+  rightMargin=limit(88/Math.max(1,bounds.width),.14,.32);
   w=Math.max(1,Math.round(bounds.width*density));h=Math.max(1,Math.round(bounds.height*density));
   if(sky.width!==w)sky.width=w;
   if(sky.height!==h)sky.height=h;
@@ -253,7 +296,7 @@
   if(motion.matches||old===to){move(old===to&&at>=.45?at:.58);return}
   // Both paths share a single, exact wide view. Pull back through the old
   // pixels, then move into the new field. The requested target can interrupt.
-  const wide=Math.min(at,startZoom,.14);
+  const wide=0;
   const down=at-wide<.01?0:220+1060*(at-wide);
   const up=420+1000*(.58-wide),begin=performance.now();
   transfer={outbound:old};end=.58;request(.58);updateText();
@@ -309,11 +352,12 @@
   const large=photo.naturalWidth===4000&&photo.naturalHeight===935;
   const small=overview.naturalWidth===1280&&overview.naturalHeight===299;
   if(!large&&!small)return;
+  map.hidden=!small;
   baseImage=large?photo:overview;
   sky.dataset.base=String(baseImage.naturalWidth);
   if(active){paint();return}
   gallery.classList.add('ready');
-  id('console').hidden=sky.hidden=map.hidden=id('readout').hidden=false;
+  id('console').hidden=sky.hidden=id('readout').hidden=false;
   id('simple').hidden=true;
   size();restore();active=true;paint();
   new ResizeObserver(()=>{
