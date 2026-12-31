@@ -635,12 +635,42 @@
   root.hidden=false;
   select(active,false);
   setPhase(phase,false);
+  // Track the top of the study while the portrait is on screen. A shared
+  // fragment can remain in the address long after its reader has scrolled on.
+  const orientation=matchMedia('(orientation:landscape)');
+  let wide=orientation.matches,near=false,aligned=false;
+  function notePosition(){
+    if(wide!==(innerWidth>innerHeight))return;
+    aligned=near&&innerWidth<=950&&Math.abs(section.getBoundingClientRect().top)<=Math.min(72,innerHeight*.18);
+  }
+  function trackPortrait(visible){
+    near=visible;
+    if(near)addEventListener('scroll',notePosition,{passive:true});
+    else removeEventListener('scroll',notePosition);
+    notePosition();
+  }
+  function turn(){
+    if(wide===orientation.matches)return;
+    wide=orientation.matches;
+    if(aligned&&innerWidth<=950&&!document.hidden&&!document.querySelector('dialog[open]')&&
+       (!window.visualViewport||visualViewport.scale===1)){
+      const top=section.getBoundingClientRect().top;
+      if(Math.abs(top)>2)scrollBy({top,behavior:'instant'});
+    }
+    aligned=false;
+    requestAnimationFrame(notePosition);
+  }
+  if(orientation.addEventListener)orientation.addEventListener('change',turn);
+  else orientation.addListener(turn);
+  addEventListener('pagehide',()=>{aligned=false});
+  addEventListener('pageshow',notePosition);
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(records=>{
+      trackPortrait(records[records.length-1].isIntersecting);
       if(records.some(e=>e.isIntersecting))begin();else pauseInPlace()
     },{threshold:.01});
     observer.observe(portrait);
-  }else begin();
+  }else{begin();trackPortrait(true)}
   root.addEventListener('focusin',begin,{once:true});
   root.addEventListener('pointerdown',begin,{once:true});
   addEventListener('popstate',()=>{
