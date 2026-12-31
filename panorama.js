@@ -2,6 +2,39 @@
 (()=>{
  const id=n=>document.getElementById(n);
  const gallery=id('voyage'),view=id('view'),sky=id('sky'),range=id('depth');
+ // A local fragment carries only the view and a known origin. Keep ordinary
+ // Hubble links shareable after arrival, including reload and drawer history.
+ function surveyReturn(){
+  const arrival=/^#(island&)?survey=([a-z0-9.]{1,40})$/.exec(location.hash);
+  const state=arrival?arrival[2]:history.state?.surveyReturn;
+  if(typeof state!=='string'||state.length>40)return '';
+  const values=/^(0|[1-9]\d?|100)\.([12])\.(core|m32|m110)\.([01])\.(sky|scene|read|cinema|stars|article|film(?:2[4-9]\d|3[01]\d)[01])$/.exec(state);
+  if(!values)return '';
+  const [,split,zoom,target,marks,source]=values;
+  if((zoom==='1'&&target!=='core')||(arrival&&Boolean(arrival[1])!==(target==='m32')))return '';
+  if(arrival){
+   const clean=location.href.split('#')[0]+(target==='m32'?'#island':'');
+   try{history.replaceState({...history.state,surveyReturn:state},'',clean)}catch{}
+  }
+  const origins={sky:'',scene:'?from=first-light',read:'?from=reader',cinema:'?from=encore',article:'?from=question',stars:'?from=question&trail=stars'};
+  const from=source.startsWith('film')?'?from=first-light&tick='+source.slice(4,7)+'&mute='+source[7]:origins[source];
+  const hash='#split='+split+'&zoom='+zoom+(target==='core'?'':'&target='+target)+(marks==='1'?'&marks=1':'');
+  const href='andromeda.html'+from+hash;
+  const name=target==='core'?'Andromeda':target.toUpperCase();
+  const view=split==='100'?'infrared':split==='0'?'optical':split+'% infrared, '+(100-Number(split))+'% optical';
+  const label='Return to your '+name+' comparison · '+view+(marks==='1'?' · markers on':'');
+  const foot=document.querySelector('footer a[href="andromeda.html"]');
+  for(const link of [gallery.querySelector('.survey'),foot]){
+   if(!link)continue;
+   link.href=href;link.setAttribute('aria-label',link.textContent.trim()+' · '+label);
+   link.title=label;
+  }
+  return href;
+ }
+ const comparison=surveyReturn();
+ function updateReturn(){
+  gallery.querySelector('.survey').href=comparison||(slug==='island'?'andromeda.html#split=100&zoom=2&target=m32':'andromeda.html');
+ }
  const ctx=sky.getContext('2d',{alpha:false}),photo=id('vista');
  if(!ctx||!window.ResizeObserver)return;
  function colourKey(){
@@ -191,8 +224,7 @@
  function save(){
   const hash='#'+slug+'&z='+Math.round(zoom*1000);
   try{history.replaceState(history.state,'',location.href.split('#')[0]+hash)}catch{}
-  const back=gallery.querySelector('.survey');
-  back.href=slug==='island'?'andromeda.html#split=100&zoom=2&target=m32':'andromeda.html';
+  updateReturn();
  }
  function cancel(){cancelAnimationFrame(frame);end=null;transfer=null}
  function move(to){
@@ -242,7 +274,7 @@
   slug=Object.hasOwn(stops,name)?name:'blue';
   const input=new URLSearchParams(args.join('&')).get('z');
   zoom=/^(?:\d{1,3}|1000)$/.test(input)?Number(input)/1000:Object.hasOwn(stops,name)?.58:startZoom;
-  gallery.querySelector('.survey').href=slug==='island'?'andromeda.html#split=100&zoom=2&target=m32':'andromeda.html';
+  updateReturn();
   paint();
  }
  function enableImmersion(){

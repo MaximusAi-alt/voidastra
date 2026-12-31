@@ -11,6 +11,32 @@
  let position=54,zoom=2,previous=54,marked=false,target='';
  const pins=id('companions'),mark=id('mark');
  const labels=['wise','ps1'].map(k=>id(k).querySelector('span'));
+ // Only pass known destinations. Never copy a reader's search or the page URL.
+ function origin(){
+   const link=id('scene-return');
+   if(!link)return 'sky';
+   const href=link.getAttribute('href');
+   if(href.endsWith('scenes.html#andromeda'))return 'scene';
+   if(href==='read-film.html#andromeda')return 'read';
+   if(href==='./#next-andromeda')return 'cinema';
+   if(/^read-andromeda\.html(?:\?|$)/.test(href)){
+     return new URL(link.href).searchParams.get('trail')==='stars'?'stars':'article';
+   }
+   const movie=/^\.\/#film=(2[4-9]\d|3[01]\d)&mute=([01])$/.exec(href);
+   return movie?'film'+movie[1]+movie[2]:'sky';
+ }
+ function connectPanorama(){
+   if(!frame.dataset.mode)return;
+   const hubble=document.querySelector('.panorama-entry');
+   if(!hubble)return;
+   const island=target==='m32';
+   const route=[position,zoom,target||'core',Number(marked),origin()].join('.');
+   hubble.href='panorama.html#'+(island?'island&':'')+'survey='+route;
+   const title=hubble.querySelector('span'),text=island?'M32 in detail':'Into Andromeda';
+   if(title.textContent!==text)title.textContent=text;
+ }
+ // Cinema may install its return link after the cached images are ready.
+ document.addEventListener('DOMContentLoaded',connectPanorama,{once:true});
  function label(){
    const width=frame.clientWidth;
    labels.forEach((el,i)=>{
@@ -57,11 +83,6 @@
    const mode=dual?'split':position?'wise':'ps1';
    if(mode!==frame.dataset.mode||target!==frame.dataset.target){
      frame.dataset.target=target;
-     const hubble=document.querySelector('.panorama-entry');
-     if(hubble){
-       hubble.href=target==='m32'?'panorama.html#island':'panorama.html';
-       hubble.querySelector('span').textContent=target==='m32'?'M32 in detail':'Into Andromeda';
-     }
      frame.dataset.mode=mode;
      id('reading').textContent=target?{split:'The two images share a sky grid. Slide the divider across the companion at the centre to inspect its outline.',wise:'Blue and green represent infrared light at 3.4 and 4.6 micrometres. The turquoise is an assigned colour.',ps1:'The optical colours combine three filters. Background subtraction can change how much of the diffuse light survives.'}[mode]:{
        split:'Follow the diagonal disc through the bright centre. In infrared, the glow extends far beyond the core.',
@@ -69,6 +90,7 @@
        ps1:'Pan-STARRS1 combines i, r and g. Look at the patchy colours around the nucleus. Each filter had its own background estimate.'
      }[mode];
    }
+   connectPanorama();
    label();
    if(save){
      try{history.replaceState(history.state,'',location.href.split('#')[0]+'#split='+position+'&zoom='+zoom+(target?'&target='+target:'')+(marked?'&marks=1':''))}catch{}
